@@ -23,6 +23,11 @@ if (attrs) Object.keys(attrs).forEach((k)=>n.setAttribute(k,String(attrs[k])));
 if (parent) parent.appendChild(n);
 return n;
 }
+function icoEl(symId,cls) {
+const s=svgEl("svg",{ class:"ws-ico"+(cls?" "+cls:""),"aria-hidden":"true" });
+svgEl("use",{ href:"#"+symId },s);
+return s;
+}
 const DEFAULT_NOSE={
 golden:{ cx:303.2,cy:87.2,rx:11.4,ry:9.2 },
 samoyed:{ cx:299.5,cy:99.0,rx:10.8,ry:8.8 },
@@ -81,12 +86,12 @@ hlCutout|一键去白底|1-Click Cutout
 hlAlign|拖圆点对齐|Drag Pins
 hlPaws|60FPS 动效前爪|60FPS Paws
 btnStartUpload|去上传我的图片 →|Upload My Images →
-lblQuickCoat|✨ 一键套用热门花色：|✨ Quick Coat Presets:
+lblQuickCoat|一键套用热门花色：|Quick Coat Presets:
 preBorderCollie|边牧黑白|Border Collie
 preGsShort|德牧黑口套|Shepherd Mask
 preCorgiShort|柯基白手套|Corgi Socks
 preIceShort|冰蓝异瞳|Ice Heterochromia
-s2aTitle|🎨 在狗狗身上直接涂色|🎨 Paint Directly on Your Dog
+s2aTitle|在狗狗身上直接涂色|Paint Directly on Your Dog
 s2aSub|默认只涂在狗狗轮廓内，放心画不会出界，右侧实时同步！|Alpha-Lock keeps strokes inside the dog silhouette and syncs live!
 btnSwitchToUpload|改用传图|Switch to Upload
 btnSwitchToPaint|改用网页画|Switch to Paint
@@ -122,23 +127,23 @@ pawBlackSock|墨黑爪套|Black Socks
 pawDarkLeg|炭黑腿套|Dark Legs
 pawGolden|金黄|Golden
 pawCaramel|焦糖|Caramel
-s2bTitle|📤 上传你画好的小狗图片|📤 Upload Custom Drawings
-s2bSub|支持 PNG / WebP / JPG，白底照片点一下「✨ 去白底」就能自动变透明！|PNG/WebP/JPG supported. Click ✨ Remove White BG for instant transparency!
+s2bTitle|上传你画好的小狗图片|Upload Custom Drawings
+s2bSub|支持 PNG / WebP / JPG，白底照片点一下「去白底」就能自动变透明！|PNG/WebP/JPG supported. Click Remove White BG for instant transparency!
 upDropTip|点击或拖图进来|Click or drop image
-btnMagicBg|✨ 去白底|✨ Remove White BG
+btnMagicBg|去白底|Remove White BG
 btnRestorePart|恢复默认|Restore
-alignTitle|🎯 拖动圆点调位置|🎯 Drag Pins to Align
+alignTitle|拖动圆点调位置|Drag Pins to Align
 alignSub|拖一下就对齐耳朵、尾巴、眼睛和微笑，不用背数字|Drag pins to align ears, tail, eyes & smile — no numbers needed
 btnOpenAlign|打开对齐画布|Open Align Canvas
 btnCloseAlign|收起对齐画布|Hide Align Canvas
 alignDragTip|按住彩色圆点拖动，右边小狗实时跟着对齐|Drag any colored pin — live dog updates immediately
-pawCardTitle|🐾 前爪与腿部配色|🐾 Animated Typing Paws
+pawCardTitle|前爪与腿部配色|Animated Typing Paws
 pawCardDesc|敲键盘的前爪是实时 60FPS 动画，选个颜色就能和身体无缝融合|Typing paws animate at 60FPS! Pick a color or socks to blend seamlessly.
 lblSockStyle|袜套长度：|Sock Length:
 sockNone|无|None
 sockShort|短袜|Short
 sockLong|长袜|Long
-s3Title|🎉 给小狗起个名字，带回家！|🎉 Name Your Pup & Download!
+s3Title|给小狗起个名字，带回家！|Name Your Pup & Download!
 s3Sub|起个好听的名字即可下载，系统会自动生成规范皮肤包。|Name your pup and download — auto-packaged & validated!
 btnBackEdit|← 返回继续改|← Back to Edit
 lblBigName|给小狗起个名字|Give Your Pup a Name
@@ -150,7 +155,7 @@ s3DropTip|下载后直接拖进 PotePup 桌宠窗口就能换肤|Drop the .potep
 btnImportGuide|导入教程|How to Import
 guideStep1|1. 打开桌面上的 PotePup 小狗窗口。|1. Open the PotePup desktop pet window.
 guideStep2|2. 把刚下载好的 .potepup 文件直接拖到小狗身上松手，立刻换新皮肤！|2. Drag & drop the .potepup file onto the pup for instant swap!
-btnAdvDrawer|高级微调（老手选项：锚点数字 / 14 分区精调 / 2.5D 嘴筒 / JSON）|Advanced Controls (Numeric Anchors / 14-Zone DIY / 2.5D Snout / JSON)
+btnAdvDrawer|高级微调|Advanced
 secStarter|起点模板与身份|Starter & Identity
 dropTip|拖入 .potepup 回炉|Drop .potepup
 breedGolden|金毛|Golden
@@ -188,7 +193,7 @@ lgPivot|耳/尾/颈|Ear/Tail/Neck
 lgPaw|肩/落爪|Shoulder/Rest
 lgWarp|neckWarp|neckWarp
 lgMuzzle|2.5D 嘴筒|2.5D Snout
-secDiyZones|🎨 全身色块与 2.5D 嘴筒 DIY|🎨 Body Zones & 2.5D Snout DIY
+secDiyZones|全身色块与 2.5D 嘴筒 DIY|Body Zones & 2.5D Snout DIY
 btnDiyEnabled|DIY 已启用|DIY Enabled
 btnDiyDisabled|DIY 已暂停|DIY Paused
 diyCountBadge|{n} 分区启用|{n} Zone(s) On
@@ -249,11 +254,11 @@ lblSockCol|袜套颜色|Sock Color
 lblSockLen|袜套长度|Sock Length
 toastPresetApplied|已套用花色：{name}|Applied coat: {name}
 toastDiyReset|已无损还原原图天然毛色与默认分区|Restored original fur & reset DIY zones
-toastCutoutOk|✨ 已自动去除白底，边缘透明自然！|✨ White background removed!
+toastCutoutOk|已自动去除白底，边缘透明自然！|White background removed!
 toastCutoutNone|这张图已经是透明背景啦|Already transparent!
-toastJpgHint|已导入图片！如果是白底，点「✨ 去白底」一键变透明|Loaded! Click ✨ Remove White BG if needed.
+toastJpgHint|已导入图片！如果是白底，点「去白底」一键变透明|Loaded! Click Remove White BG if needed.
 toastPartReset|已恢复「{part}」默认图|Restored default {part}
-toastExportSuccess|🎉 制作完成！拖进 PotePup 桌宠窗口就能用|🎉 Ready! Drop onto PotePup desktop pet!
+toastExportSuccess|制作完成！拖进 PotePup 桌宠窗口就能用|Ready! Drop onto PotePup desktop pet!
 inspFace|面部眼鼻嘴|Face & Mouth
 inspLimbs|耳尾肩爪|Ears & Paws
 inspWarp|变形与耳机|Warp & Headset
@@ -297,8 +302,8 @@ galTitle|预设模板画廊 · Starter Gallery|Starter Gallery · Ready-to-Use P
 galSub|7 款 100% 离线原创衍生皮肤与精品机械键盘主题，一键载入工坊或直接下载。|7 offline dog skins & keyboard themes. Edit in Studio or download directly.
 galBadge1|零外链 · 100% 本地合成|Zero External URLs · Offline
 galBadge2|自动通过 validate.mjs 校验|100% validate.mjs Compliant
-galDogsHead|🐾 原创衍生狗狗皮肤包 (.potepup)|🐾 Original Dog Skins (.potepup)
-galKbsHead|⌨️ 精品机械键盘主题 (.potepup-kb)|⌨️ Mechanical Keyboard Themes (.potepup-kb)
+galDogsHead|原创衍生狗狗皮肤包 (.potepup)|Original Dog Skins (.potepup)
+galKbsHead|精品机械键盘主题 (.potepup-kb)|Mechanical Keyboard Themes (.potepup-kb)
 dropTitle|松手导入皮肤包或键盘主题|Drop Skin Pack or Keyboard Theme
 dropDesc|支持 .potepup (ZIP)、.potepup.json、.potepup-kb 或 manifest.json + PNG|Accepts .potepup, .potepup.json, .potepup-kb, or manifest.json + PNGs
 validOkShort|校验通过|Valid Pack
@@ -324,13 +329,17 @@ idRegexWarn|ID 需为 2–32 位小写字母、数字、_ 或 -。|ID must match
 pickPrompt|点击画布吸取「{label}」（Esc 取消）|Click canvas to pick {label} (Esc cancels)
 corePropsTitle|core · 主体比例与偏移|core · Body Proportions
 partPlaceTitle|{part} · 位置与旋转|{part} · Placement & Rotation
-galSponsorTitle|喜欢 PotePup 离线工坊？请作者喝杯咖啡 ☕|Enjoying PotePup Workshop? Buy the author a coffee ☕
+galSponsorTitle|喜欢 PotePup 离线工坊？请作者喝杯咖啡|Enjoying PotePup Workshop? Buy the author a coffee
 galSponsorDesc|完全免费、100% 离线开源。你的每一份支持，都会化作更多原创犬种与贴心更新。|100% free, offline, and open source. Your support fuels new dog breeds.
 btnSponsorCard|查看微信赞赏码|WeChat Tip QR
-sponsorPill|♥ 微信赞赏|♥ WeChat Tip
+sponsorPill|微信赞赏|WeChat Tip
 sponsorTitle|请作者喝杯咖啡|Buy the Author a Coffee
 sponsorDesc|PotePup 与离线皮肤工坊持续免费开源维护，欢迎扫码请作者喝杯咖啡。|PotePup & Workshop are free and open source. Scan to support updates.
-sponsorNote|微信扫一扫 · 感谢每一份心意 🐾|Scan with WeChat · Thank you! 🐾`;
+sponsorNote|微信扫一扫 · 感谢每一份心意|Scan with WeChat · Thank you!
+footerTagline|PotePup Workshop · 100% 离线开源|PotePup Workshop · 100% Offline & Open Source
+linkWebsite|PotePup 官网|PotePup Website
+linkGithub|GitHub|GitHub
+linkKurocat|姐妹项目 KuroCat|Sister Project KuroCat`;
 const I18N={ zh:{},en:{} };
 I18N_RAW.split("\n").forEach((line)=>{ const p=line.split("|");I18N.zh[p[0]]=p[1];I18N.en[p[0]]=p[2];});
 function rgbToHex(r,g,b) {
@@ -872,6 +881,8 @@ $$("[data-brush-size]").forEach((b)=>b.classList.toggle("active",Number(b.getAtt
 const al=$("btn-alpha-lock");
 if (al) {
 al.classList.toggle("active",P.alphaLock);
+const u=al.querySelector("use");
+if (u) u.setAttribute("href",P.alphaLock?"#ic-lock":"#ic-unlock");
 const sp=al.querySelector("span");
 if (sp) sp.textContent=t(P.alphaLock?"lblAlphaLockOn":"lblAlphaLockOff");
 }
@@ -1187,11 +1198,13 @@ else el("span","ws-part-empty",t("emptyEar"),dz);
 el("span","ws-upload-drop-tip",t("upDropTip"),dz);
 dz.onclick=()=>{ S.uploadPart=k;$("input-simple-part").click();};
 const act=el("div","ws-upload-actions",null,card);
-const bBg=el("button","ws-btn ws-btn-magic ws-btn-xs",t("btnMagicBg"),act);
+const bBg=el("button","ws-btn ws-btn-magic ws-btn-xs",null,act);
 bBg.type="button";bBg.setAttribute("data-remove-bg",k);bBg.disabled=!uri;
+bBg.appendChild(icoEl("ic-wand","ws-ico-sm"));el("span","",t("btnMagicBg"),bBg);
 bBg.onclick=(ev)=>{ ev.stopPropagation();removeWhiteBgForPart(k);};
-const bRes=el("button","ws-btn ws-btn-soft ws-btn-xs",t("btnRestorePart"),act);
+const bRes=el("button","ws-btn ws-btn-soft ws-btn-xs",null,act);
 bRes.type="button";bRes.setAttribute("data-restore-part",k);bRes.disabled=!S.starterParts[k];
+bRes.appendChild(icoEl("ic-refresh","ws-ico-sm"));el("span","",t("btnRestorePart"),bRes);
 bRes.onclick=(ev)=>{
 ev.stopPropagation();
 if (!S.starterParts[k]) return;
@@ -1994,7 +2007,8 @@ const pill=$("pill-valid-status"),box=$("valid-box"),list=$("valid-errors");
 pill.classList.toggle("ok",res.valid);pill.classList.toggle("err",!res.valid);
 box.classList.toggle("ok",res.valid);box.classList.toggle("err",!res.valid);
 $("lbl-valid-short").textContent=res.valid?t("validOkShort"):t("validErrShort",{ n:res.errors.length });
-$("valid-icon").textContent=res.valid?"✓":"!";
+const viUse=$("valid-icon")&&$("valid-icon").querySelector("use");
+if (viUse) viUse.setAttribute("href",res.valid?"#ic-check":"#ic-alert");
 $("valid-msg").textContent=res.valid?t("validOkFull"):t("validErrFull",{ n:res.errors.length });
 list.textContent="";list.hidden=res.valid;
 if (!res.valid) res.errors.slice(0,8).forEach((e)=>el("li","",`[${e.code}] ${e.path}: ${e.message}`,list));
@@ -2218,7 +2232,7 @@ const pos=toBox416(pBoard,e),pt=canvasToPart(pos.x,pos.y,P.part);if (!pt) return
 e.preventDefault();
 if (P.tool==="eyedropper") {
 const hex=sampleCanvas($("paint-canvas").getContext("2d"),DOG_SIZE,DOG_SIZE,pos.x,pos.y,1);
-if (hex) { P.color=hex;P.tool="brush";syncPaintUiState();toast("🎨 "+hex);}
+if (hex) { P.color=hex;P.tool="brush";syncPaintUiState();toast((S.lang==="en"?"Picked ":"已吸取颜色 ")+hex);}
 return;
 }
 if (P.tool==="bucket") {
@@ -2341,7 +2355,7 @@ if (spModal) spModal.onclick=(e)=>{ if (e.target===spModal) spModal.hidden=true;
 $("btn-toggle-guides").onclick=(e)=>{ S.showGuides=!S.showGuides;e.currentTarget.classList.toggle("active",S.showGuides);renderCalSvg();};
 $("btn-toggle-hp-guide").onclick=(e)=>{ S.showHpGuide=!S.showHpGuide;e.currentTarget.classList.toggle("active",S.showHpGuide);renderCalSvg();};
 onA("data-cbg",(v,b)=>{ document.body.setAttribute("data-canvas-bg",v);$$("[data-cbg]").forEach((x)=>x.classList.toggle("active",x===b));});
-const setStageBg=(bg)=>{ document.body.setAttribute("data-stage-bg",bg);$$("[data-sbg]").forEach((x)=>x.classList.toggle("active",x.getAttribute("data-sbg")===bg));};
+const setStageBg=(bg)=>{ document.body.setAttribute("data-stage-bg",bg);$$("[data-sbg]").forEach((x)=>x.classList.toggle("active",x.getAttribute("data-sbg")===bg));const tu=$("btn-stage-theme")&&$("btn-stage-theme").querySelector("use");if (tu) tu.setAttribute("href",bg==="dark"?"#ic-sun":"#ic-moon");};
 onA("data-sbg",setStageBg);
 $("btn-stage-theme").onclick=()=>{ const cur=document.body.getAttribute("data-stage-bg")||"warm";setStageBg(cur==="warm"?"dark":cur==="dark"?"checker":"warm");};
 onA("data-insp-tab",(v,b)=>{ S.inspTab=v;$$("[data-insp-tab]").forEach((x)=>x.classList.toggle("active",x===b));renderInspector();});

@@ -6,7 +6,8 @@
  *   Step 2B Custom Image Upload + 1-Click White-BG Removal + 7-Pin Drag Align + Paw Socks, Step 3 Auto-Slug Naming + Giant Export
  * - Verifies Collapsed Advanced Drawer + full backward compatibility (2.5D Muzzle + 14-zone DIY + round-trip .potepup import +
  *   German Shepherd almond iris + Keyboard Studio + Starter Gallery + Offline Sponsor QR Modal)
- * - Audits workshop/ size budget (<= 230 KB raw, <= 85 KB gzipped) & 0 forbidden tokens / 0 external URLs / 0 personal paths
+ * - Audits workshop/ size budget (<= 270 KB raw, <= 98 KB gzipped), 0 forbidden tokens, 0 external runtime requests,
+ *   0 emoji characters in source & rendered DOM, valid inline Iconfont SVG sprite, shortened Advanced label & footer <a href> links
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -22,8 +23,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 const WORKSHOP_DIR = path.join(REPO_ROOT, "workshop");
 const VALIDATOR_CLI = path.join(REPO_ROOT, "tools", "potepup-skin-validator", "validate.mjs");
-const OUT_DIR = "/tmp/potepup-workshop-simple-331";
+const OUT_DIR = "/tmp/potepup-icons-336";
 const BLOCKED_PORTS = new Set([8765, 8766, 18765, 18767]);
+const ALLOWED_FOOTER_HREFS = [
+  "https://chanke17.github.io/PotePup/",
+  "https://github.com/chanke17/PotePup",
+  "https://kurocat.cc/"
+];
+const EMOJI_RE = /[\p{Extended_Pictographic}\uFE0F\u2600-\u27BF]/u;
 
 const pw = require("/opt/homebrew/lib/node_modules/@playwright/cli/node_modules/playwright-core");
 
@@ -76,9 +83,9 @@ function startRepoServer(rootDir) {
       fs.createReadStream(filePath).pipe(res);
     });
 
-    let candidatePort = 18924 + Math.floor(Math.random() * 400);
+    let candidatePort = 18950 + Math.floor(Math.random() * 400);
     const tryListen = () => {
-      while (BLOCKED_PORTS.has(candidatePort) || candidatePort < 18920) candidatePort++;
+      while (BLOCKED_PORTS.has(candidatePort) || candidatePort < 18950) candidatePort++;
       server.once("error", (err) => {
         if (err && err.code === "EADDRINUSE") {
           candidatePort++;
@@ -89,7 +96,7 @@ function startRepoServer(rootDir) {
       });
       server.listen(candidatePort, "127.0.0.1", () => {
         const addr = server.address();
-        if (!addr || BLOCKED_PORTS.has(addr.port) || addr.port < 18920) {
+        if (!addr || BLOCKED_PORTS.has(addr.port) || addr.port < 18950) {
           server.close();
           reject(new Error(`Invalid bound port: ${addr && addr.port}`));
           return;
@@ -114,9 +121,9 @@ function checkBudgetsAndAudit() {
     sizes[f] = { raw: buf.length, gz: gz.length };
   }
   console.log("[Budget] workshop/ code sizes:", JSON.stringify(sizes));
-  console.log(`[Budget] Total raw=${rawTotal} B (${(rawTotal / 1024).toFixed(2)} KB <= 230 KB), gzip=${gzTotal} B (${(gzTotal / 1024).toFixed(2)} KB <= 85 KB)`);
-  if (rawTotal > 230 * 1024) throw new Error(`workshop/ raw size ${rawTotal} exceeds 230 KB limit!`);
-  if (gzTotal > 85 * 1024) throw new Error(`workshop/ gzip size ${gzTotal} exceeds 85 KB limit!`);
+  console.log(`[Budget] Total raw=${rawTotal} B (${(rawTotal / 1024).toFixed(2)} KB <= 270 KB), gzip=${gzTotal} B (${(gzTotal / 1024).toFixed(2)} KB <= 98 KB)`);
+  if (rawTotal > 270 * 1024) throw new Error(`workshop/ raw size ${rawTotal} exceeds 270 KB limit!`);
+  if (gzTotal > 98 * 1024) throw new Error(`workshop/ gzip size ${gzTotal} exceeds 98 KB limit!`);
 
   const forbidden = [
     "source" + "_original",
@@ -130,20 +137,29 @@ function checkBudgetsAndAudit() {
   const allFiles = [...codeFiles, "README.md"].map((f) => path.join(WORKSHOP_DIR, f));
   allFiles.push(path.join(REPO_ROOT, "scripts", "verify_workshop.mjs"));
   for (const fp of allFiles) {
-    const txt = fs.readFileSync(fp, "utf8").toLowerCase();
+    const rawTxt = fs.readFileSync(fp, "utf8");
+    const txt = rawTxt.toLowerCase();
     for (const tok of forbidden) {
       if (txt.includes(tok)) {
         throw new Error(`Forbidden token matched in ${fp}`);
       }
     }
     if (fp.startsWith(WORKSHOP_DIR) && !fp.endsWith(".md")) {
-      const stripped = txt.replace(/http:\/\/www\.w3\.org\/2000\/svg/gi, "");
+      if (EMOJI_RE.test(rawTxt)) {
+        const match = rawTxt.match(EMOJI_RE);
+        throw new Error(`Unicode emoji character found in ${fp}: ${JSON.stringify(match && match[0])}`);
+      }
+      let stripped = rawTxt.replace(/http:\/\/www\.w3\.org\/2000\/svg/gi, "");
+      for (const href of ALLOWED_FOOTER_HREFS) {
+        const escaped = href.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        stripped = stripped.replace(new RegExp(`href="${escaped}"`, "g"), "");
+      }
       if (/\bhttps?:\/\//i.test(stripped)) {
-        throw new Error(`External HTTP(S) URL found in offline workshop file: ${fp}`);
+        throw new Error(`Unexpected external HTTP(S) URL found in offline workshop file: ${fp}`);
       }
     }
   }
-  console.log("[Audit] 0 forbidden token hits & 0 external URLs in workshop/");
+  console.log("[Audit] 0 forbidden tokens, 0 emojis in workshop/ source, 0 external resource URLs");
   return { rawTotal, gzTotal, sizes };
 }
 
@@ -152,9 +168,21 @@ async function main() {
   const budget = checkBudgetsAndAudit();
 
   const { server, port, url: httpUrl } = await startRepoServer(REPO_ROOT);
-  console.log(`[Server] Bound ephemeral port ${port} (>= 18920)`);
+  console.log(`[Server] Bound ephemeral port ${port} (>= 18950)`);
   const fileUrl = `file://${path.join(WORKSHOP_DIR, "index.html")}`;
   const tmpExportDir = fs.mkdtempSync(path.join(os.tmpdir(), "potepup-ws-export-"));
+  const isLocalReqUrl = (u) => u.startsWith("file://") || u.startsWith(`http://127.0.0.1:${port}/`) || u.startsWith("data:") || u.startsWith("blob:");
+  const assertZeroRenderedEmoji = async (pg, label) => {
+    const res = await pg.evaluate(() => {
+      const txt = document.body.innerText || "";
+      const re = /[\p{Extended_Pictographic}\uFE0F\u2600-\u27BF]/gu;
+      const hits = txt.match(re) || [];
+      return { hits: [...new Set(hits)], len: txt.length };
+    });
+    if (res.hits.length > 0) {
+      throw new Error(`Rendered emoji found in ${label}: ${JSON.stringify(res.hits)}`);
+    }
+  };
 
   const browser = await pw.chromium.launch({
     headless: true,
@@ -170,6 +198,11 @@ async function main() {
     const fileCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 });
     const filePage = await fileCtx.newPage();
     const fileErrors = [];
+    const fileExternalReqs = [];
+    filePage.on("request", (req) => {
+      const u = req.url();
+      if (!isLocalReqUrl(u)) fileExternalReqs.push(u);
+    });
     filePage.on("console", (msg) => {
       if (msg.type() !== "error") return;
       const loc = typeof msg.location === "function" ? msg.location() : null;
@@ -203,6 +236,8 @@ async function main() {
       };
     });
     if (fileErrors.length > 0) throw new Error(`file:// console/page errors: ${fileErrors.join(" | ")}`);
+    if (fileExternalReqs.length > 0) throw new Error(`file:// external runtime requests blocked: ${fileExternalReqs.join(", ")}`);
+    await assertZeroRenderedEmoji(filePage, "file:// Step 1");
     if (!(fileCheck.dogZ > fileCheck.periphZ)) throw new Error(`file:// z-index contract broken: ${JSON.stringify(fileCheck)}`);
     if (!fileCheck.valid || fileCheck.step !== 1 || fileCheck.advOpen !== false || !fileCheck.alphaLock) {
       throw new Error(`file:// Simple Mode initial state invalid: ${JSON.stringify(fileCheck)}`);
@@ -222,6 +257,11 @@ async function main() {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 });
     const page = await ctx.newPage();
     const httpErrors = [];
+    const httpExternalReqs = [];
+    page.on("request", (req) => {
+      const u = req.url();
+      if (!isLocalReqUrl(u)) httpExternalReqs.push(u);
+    });
     page.on("console", (msg) => { if (msg.type() === "error") httpErrors.push(msg.text()); });
     page.on("pageerror", (err) => httpErrors.push(String(err)));
 
@@ -229,19 +269,44 @@ async function main() {
     await page.waitForFunction(() => Boolean(window.PotePupWorkshop && window.PotePupWorkshop.getController()));
     await page.waitForTimeout(500);
 
-    const stageStats = await page.evaluate(() => {
+    const stageStats = await page.evaluate((expectedHrefs) => {
       const dogZ = parseInt(getComputedStyle(document.getElementById("pet-dog-wrap")).zIndex, 10);
       const periphZ = parseInt(getComputedStyle(document.getElementById("pet-peripherals")).zIndex, 10);
       const st = window.PotePupWorkshop.getController().getState();
       const advHidden = document.getElementById("advanced-body").hidden === true;
-      return { dogZ, periphZ, ready: st.ready, keyCount: st.keyCount, advHidden };
-    });
+      const advLabel = document.querySelector('#btn-toggle-advanced [data-i18n="btnAdvDrawer"]')?.textContent?.trim();
+      const symbols = new Set(Array.from(document.querySelectorAll(".ws-icon-sprite symbol")).map((s) => s.id));
+      const uses = Array.from(document.querySelectorAll("svg.ws-ico use")).map((u) => (u.getAttribute("href") || "").replace(/^#/, ""));
+      const missingSymbols = uses.filter((id) => !symbols.has(id));
+      const footerLinks = Array.from(document.querySelectorAll(".ws-footer-link")).map((a) => ({
+        href: a.getAttribute("href"),
+        target: a.getAttribute("target"),
+        rel: a.getAttribute("rel") || "",
+        text: a.textContent.trim()
+      }));
+      const hrefsOk = expectedHrefs.every((h) => footerLinks.some((l) => l.href === h && l.target === "_blank" && l.rel.includes("noopener") && l.text.length > 0));
+      return {
+        dogZ, periphZ, ready: st.ready, keyCount: st.keyCount, advHidden, advLabel,
+        symbolCount: symbols.size, useCount: uses.length, missingSymbols, footerLinks, hrefsOk
+      };
+    }, ALLOWED_FOOTER_HREFS);
     if (!(stageStats.dogZ > stageStats.periphZ) || !stageStats.ready || stageStats.keyCount < 60 || !stageStats.advHidden) {
       throw new Error(`Initial stage / Simple Mode check failed: ${JSON.stringify(stageStats)}`);
     }
+    if (stageStats.advLabel !== "高级微调") {
+      throw new Error(`Expected shortened Advanced label '高级微调', got: ${JSON.stringify(stageStats.advLabel)}`);
+    }
+    if (stageStats.symbolCount < 35 || stageStats.useCount < 25 || stageStats.missingSymbols.length > 0) {
+      throw new Error(`Iconfont SVG sprite audit failed: ${JSON.stringify(stageStats)}`);
+    }
+    if (!stageStats.hrefsOk) {
+      throw new Error(`Footer cross-links audit failed: ${JSON.stringify(stageStats.footerLinks)}`);
+    }
+    await assertZeroRenderedEmoji(page, "http:// Step 1");
+    console.log(`[PASS] Iconfont SVG sprite (${stageStats.symbolCount} symbols, ${stageStats.useCount} uses, 0 missing), Advanced label ('${stageStats.advLabel}'), and 3 footer links verified`);
 
-    // --- SHOT 1: Step 1 Clean Welcome ---
-    const shot1 = path.join(OUT_DIR, "01-step1-welcome.png");
+    // --- SHOT 1: Step 1 Clean Welcome + Footer ---
+    const shot1 = path.join(OUT_DIR, "01-step1-no-emoji-icons.png");
     await page.screenshot({ path: shot1 });
     console.log(`[Shot 1] ${shot1}`);
 
@@ -300,8 +365,9 @@ async function main() {
     await page.waitForTimeout(250);
     console.log("[PASS] Step 2A In-Browser Alpha-Lock Painter + Undo/Redo + Paw styling verified:", JSON.stringify(paintAudit));
 
+    await assertZeroRenderedEmoji(page, "http:// Step 2A Painter");
     // --- SHOT 2: Step 2A In-Browser Painting ---
-    const shot2 = path.join(OUT_DIR, "02-step2a-paint-border-collie.png");
+    const shot2 = path.join(OUT_DIR, "02-step2a-paint-icons.png");
     await page.screenshot({ path: shot2 });
     console.log(`[Shot 2] ${shot2}`);
 
@@ -371,8 +437,9 @@ async function main() {
     await page.waitForTimeout(260);
     await page.evaluate(() => { const t = document.getElementById("ws-toast"); if (t) t.hidden = true; });
 
+    await assertZeroRenderedEmoji(page, "http:// Step 2B Upload");
     // --- SHOT 3: Step 2B Upload Cards + Magic Cutout + Paw Card ---
-    const shot3 = path.join(OUT_DIR, "03-step2b-upload-parts.png");
+    const shot3 = path.join(OUT_DIR, "03-step2b-upload-icons.png");
     await page.screenshot({ path: shot3 });
     console.log(`[Shot 3] ${shot3}`);
 
@@ -405,9 +472,13 @@ async function main() {
     const step3CliOut = execFileSync(process.execPath, [VALIDATOR_CLI, step3ZipPath], { encoding: "utf8" });
     console.log(`[CLI PASS Step 3 .potepup] ${step3CliOut.trim()}`);
 
-    // --- SHOT 4: Step 3 Ready to Export ---
-    const shot4 = path.join(OUT_DIR, "04-step3-export-ready.png");
-    await page.screenshot({ path: shot4 });
+    await assertZeroRenderedEmoji(page, "http:// Step 3 Export");
+    // --- SHOT 4: Footer Cross-Links Zoom ---
+    const footerEl = page.locator(".ws-footer");
+    await footerEl.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(160);
+    const shot4 = path.join(OUT_DIR, "04-footer-links-zoom.png");
+    await footerEl.screenshot({ path: shot4 });
     console.log(`[Shot 4] ${shot4}`);
 
     // --- PHASE 3: Expand Collapsed Advanced Drawer & Verify Full Power-User Compatibility ---
@@ -438,6 +509,7 @@ async function main() {
     });
     await page.waitForTimeout(180);
 
+    await assertZeroRenderedEmoji(page, "http:// Advanced Drawer Open");
     // --- SHOT 5: Advanced Drawer Open ---
     const shot5 = path.join(OUT_DIR, "05-advanced-drawer-open.png");
     await page.screenshot({ path: shot5 });
@@ -489,6 +561,7 @@ async function main() {
     // --- PHASE 4: Keyboard Studio + .potepup-kb CLI validation ---
     await page.click('[data-view-btn="kb"]');
     await page.waitForTimeout(200);
+    await assertZeroRenderedEmoji(page, "http:// Keyboard Studio");
     await page.click('[data-kb-base="cyber_mint_kb"]');
     await page.fill("#kb-id", "workshop_mint_pro");
     await page.click('[data-kb-rgb="rainbow"]');
@@ -500,13 +573,21 @@ async function main() {
 
     // --- PHASE 5: Starter Gallery + EN toggle + Offline Sponsor QR Modal ---
     await page.click('[data-view-btn="gallery"]');
+    await page.waitForTimeout(200);
+    await assertZeroRenderedEmoji(page, "http:// Gallery ZH");
     await page.click('[data-lang-btn="en"]');
     await page.waitForFunction(() => {
       const imgs = Array.from(document.querySelectorAll("#gallery-dogs img"));
       return imgs.length === 4 && imgs.every((im) => im.complete && im.naturalWidth > 100);
     }, { timeout: 15000 });
+    const advLabelEn = await page.evaluate(() => document.querySelector('#btn-toggle-advanced [data-i18n="btnAdvDrawer"]')?.textContent?.trim());
+    if (advLabelEn !== "Advanced") {
+      throw new Error(`Expected shortened EN Advanced label 'Advanced', got: ${JSON.stringify(advLabelEn)}`);
+    }
+    await assertZeroRenderedEmoji(page, "http:// Gallery EN");
     await page.click("#btn-gallery-sponsor");
     await page.waitForTimeout(160);
+    await assertZeroRenderedEmoji(page, "http:// Sponsor Modal EN");
     const spCheck = await page.evaluate(() => {
       const m = document.getElementById("sponsor-modal"), img = document.getElementById("sponsor-qr-img");
       return { open: !m.hidden, qrOk: img && img.complete && img.naturalWidth >= 400 };
@@ -521,6 +602,9 @@ async function main() {
     if (httpErrors.length > 0) {
       throw new Error(`http:// console/page errors: ${httpErrors.join(" | ")}`);
     }
+    if (httpExternalReqs.length > 0) {
+      throw new Error(`http:// external runtime requests blocked: ${httpExternalReqs.join(", ")}`);
+    }
 
     console.log("\n=== ALL PotePup Simple-First Workshop Checks PASSED ===");
     console.log(JSON.stringify({
@@ -528,6 +612,12 @@ async function main() {
       port,
       httpErrors: httpErrors.length,
       fileErrors: fileErrors.length,
+      httpExternalReqs: httpExternalReqs.length,
+      fileExternalReqs: fileExternalReqs.length,
+      spriteSymbols: stageStats.symbolCount,
+      spriteUses: stageStats.useCount,
+      advLabelZh: stageStats.advLabel,
+      advLabelEn,
       paintAudit,
       step3Check,
       screenshots: [shot1, shot2, shot3, shot4, shot5]
