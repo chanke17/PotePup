@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "packType": "skin",
+  "id": "my_pup_template",
+  "name": "自家小狗空白模板",
+  "nameEn": "My Pup Starter Template",
+  "author": "PotePup Community Template",
+  "version": "1.0.0",
+  "license": "CC0-1.0",
+  "description": "空白透明模板：替换 parts/ 下的 4 张透明 PNG 并微调 anchors 与 palette 即可导入自家小狗。",
+  "badgeColor": "#E8B982",
+  "sizeClass": "M",
+  "eyeStyle": "bean",
+  "components": {
+    "earType": "floppy",
+    "tailType": "plume",
+    "faceMaskType": "none",
+    "chestFluffType": "soft",
+    "eyeStyle": "bean",
+    "browDots": false
+  },
+  "proportions": {
+    "bodyScale": 1.0,
+    "headScale": 1.0,
+    "pawWidthScale": 1.0,
+    "fluffiness": 0.7,
+    "maxReachNear": 176,
+    "maxReachFar": 194,
+    "legStrokeScale": 1.0
+  },
+  "anchors": {
+    "tailPivot": { "x": 104, "y": 290 },
+    "bodyBase": { "x": 208, "y": 356 },
+    "neckPivot": { "x": 280, "y": 148 },
+    "nearShoulder": { "x": 258, "y": 274 },
+    "farShoulder": { "x": 298, "y": 264 },
+    "leftEarPivot": { "x": 232, "y": 68 },
+    "rightEarPivot": { "x": 324, "y": 46 },
+    "leftEye": { "cx": 268.5, "cy": 76.0, "rx": 6.6, "ry": 6.8 },
+    "rightEye": { "cx": 309.0, "cy": 62.0, "rx": 6.2, "ry": 6.5 },
+    "muzzleAnchor": { "x": 303.0, "y": 89.0, "cy": 89.0 },
+    "nearRestStage": { "x": 318, "y": 377 },
+    "farRestStage": { "x": 364, "y": 349 },
+    "noseGeom": { "cx": 303.0, "cy": 89.0, "rx": 11.0, "ry": 8.8 }
+  },
+  "palette": {
+    "ink": "#4A3424",
+    "furPrimary": "#F9E2C7",
+    "furSecondary": "#EEC99D",
+    "furShade": "#DFB07C",
+    "furHighlight": "#FFF5E8",
+    "maskLight": "#FDE9D2",
+    "legPrimary": "#FCE0BF",
+    "legShade": "#ECC08F",
+    "earInner": "#F4C49B",
+    "nose": "#1C140F",
+    "tongueTop": "#FDAE9E",
+    "tongueBottom": "#F28B80",
+    "oralCavity": "#3A261B",
+    "eyeFill": "#16110D",
+    "eyeAccent": null
+  },
+  "physics": {
+    "earSpring": {
+      "omega": 12.0,
+      "zeta": 1.06,
+      "maxDeg": 11.0,
+      "pitchDroopGain": 2.0
+    },
+    "tail": {
+      "idleHz": 0.92,
+      "fastHz": 4.0,
+      "idleAmpDeg": 6.6,
+      "fastAmpDeg": 21.5,
+      "skewRatio": 0.26
+    },
+    "head": {
+      "maxYawDeg": 22.5,
+      "maxPitchDownDeg": 20.0,
+      "maxPitchUpDeg": 16.5,
+      "rollGain": 7.8,
+      "typingRollGain": 5.2
+    },
+    "personality": {
+      "closedSmileLift": 1.1,
+      "idlePantMinSec": 10.5,
+      "idlePantMaxSec": 15.0,
+      "idlePantDurSec": 2.4,
+      "idleEarTwitch": false,
+      "earSweepOnExcite": false,
+      "heavyPawSquash": 1.0
+    }
+  },
+  "placements": {
+    "tail": {
+      "x": 24.0,
+      "y": 176.0,
+      "w": 110.0,
+      "h": 154.0,
+      "cx": 79.0,
+      "cy": 253.0,
+      "rotDeg": 0
+    },
+    "earLeft": {
+      "x": 190.0,
+      "y": 48.0,
+      "w": 66.0,
+      "h": 100.0,
+      "cx": 223.0,
+      "cy": 98.0,
+      "rotDeg": 0
+    },
+    "earRight": {
+      "x": 308.0,
+      "y": 22.0,
+      "w": 65.0,
+      "h": 102.0,
+      "cx": 340.5,
+      "cy": 73.0,
+      "rotDeg": -4.0
+    }
+  },
+  "neckWarp": {
+    "yTop": 136,
+    "yBot": 214
+  },
+  "nearMaskY": [248, 280],
+  "mouth": {
+    "lx": 276.8,
+    "ly": 105.0,
+    "mx": 296.5,
+    "my": 113.2,
+    "rx": 314.8,
+    "ry": 105.0,
+    "tipX": 324.8,
+    "tipY": 97.2,
+    "tonguePivotX": 309.5,
+    "tonguePivotY": 106.8,
+    "lipCoverColors": ["#FCE7CE", "#FBE4C8", "#FCE7CE"]
+  },
+  "parts": {
+    "core": "parts/core.png",
+    "tail": "parts/tail.png",
+    "earLeft": "parts/earLeft.png",
+    "earRight": "parts/earRight.png"
+  },
+  "headphoneSpec": {
+    "uCenter": -4.5,
+    "vCup": -15.0,
+    "halfSpan": 73.0,
+    "archV": 52.5,
+    "bandEndSpanRatio": 0.94,
+    "bandCtrlSpanRatio": 0.78,
+    "bandEndLift": 36.0,
+    "bandWidthCrown": 11.4,
+    "bandWidthEnd": 7.8,
+    "bandCushionDepth": 4.0,
+    "cupRx": 14.4,
+    "cupRy": 20.6
+  }
+}

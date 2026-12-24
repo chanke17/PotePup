@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "packType": "keyboard-theme",
+  "id": "sunset_amber_kb",
+  "name": "落日琥珀",
+  "nameEn": "Sunset Amber",
+  "author": "PotePup Community Example",
+  "version": "1.0.0",
+  "description": "暖橙晚霞配色机械键盘与无线小鼠主题，搭配柔和呼吸背光。",
+  "case": {
+    "top": ["#FDE8D7", "#F7C9A8", "#EBA87D"],
+    "wallLeft": ["#E49B70", "#CD7D53", "#B2633D"],
+    "wallFront": ["#CC7A51", "#B05E38", "#8F4727"],
+    "border": "#361D14",
+    "feet": "#5A3324",
+    "usbPort": "#452418"
+  },
+  "plate": {
+    "fill": ["#381F1A", "#4A2A22", "#5D352B"],
+    "border": "#2A1511"
+  },
+  "keycaps": {
+    "alpha": {
+      "top": "#FFF6EC",
+      "topLit": "#FFD485",
+      "leftWall": "#EBC9B0",
+      "frontWall": "#D6A787",
+      "wallLit": "#E68D47",
+      "legend": "#4A271B",
+      "legendLit": "#2E150C",
+      "hi": "rgba(255, 250, 244, 0.9)"
+    },
+    "mod": {
+      "top": "#F2B694",
+      "topLit": "#FFBF69",
+      "leftWall": "#D7926D",
+      "frontWall": "#BC7552",
+      "wallLit": "#DC7A35",
+      "legend": "#3F1F15",
+      "legendLit": "#29120A",
+      "hi": "rgba(255, 240, 228, 0.75)"
+    },
+    "space": {
+      "top": "#FBE5D3",
+      "topLit": "#FFCC70",
+      "leftWall": "#E3B89A",
+      "frontWall": "#CC9875",
+      "wallLit": "#E0883E",
+      "legend": "#73422E",
+      "legendLit": "#3D1D10",
+      "hi": "rgba(255, 248, 240, 0.85)"
+    },
+    "accent": {
+      "top": "#E85D4A",
+      "topLit": "#FF9770",
+      "leftWall": "#C74333",
+      "frontWall": "#A33124",
+      "wallLit": "#E66A3C",
+      "legend": "#FFF9F4",
+      "legendLit": "#3B130B",
+      "hi": "rgba(255, 232, 220, 0.65)"
+    }
+  },
+  "rgb": {
+    "defaultMode": "breathe",
+    "glowColor": "#FF8C42",
+    "glowSecondary": "#FF5E5B",
+    "brightness": 0.82,
+    "speed": 1.1
+  },
+  "mouse": {
+    "top": ["#FFF9F2", "#FCEADB", "#F3D3BC"],
+    "skirt": ["#DEAF90", "#C59071", "#A67154"],
+    "wheel": ["#FF9F68", "#E86446", "#B53C28"],
+    "border": "#361D14",
+    "aura": "rgba(255, 140, 66, 0.45)"
+  },
+  "bubbles": {
+    "alpha": {
+      "face": ["#FFF6EC", "#F9DFC7"],
+      "skirt": "#D6A787",
+      "stroke": "#361D14",
+      "text": "#3A1F15",
+      "hi": "rgba(255, 255, 255, 0.9)"
+    },
+    "accent": {
+      "face": ["#F5785D", "#E85D4A"],
+      "skirt": "#B83B2C",
+      "stroke": "#361D14",
+      "text": "#FFF9F4",
+      "hi": "rgba(255, 240, 230, 0.82)"
+    }
+  }
+}

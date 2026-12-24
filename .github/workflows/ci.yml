@@ -1,0 +1,93 @@
+name: PotePup CI (Skin Validator, Linux C++17 & macOS Swift Tests)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  skin-validator:
+    name: Node 20 Skin Validator & Pack Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Copyright 6-token isolation scan
+        run: |
+          set -euo pipefail
+          T1="source""_original"
+          T2="dog""_svg"
+          T3="dog""_assets"
+          T4="8906""294"
+          T5="png""tree"
+          T6="588""ku"
+          PATTERN="${T1}|${T2}|${T3}|${T4}|${T5}|${T6}"
+          for target in app/renderer workshop native site tools examples README.md README.zh-CN.md llms.txt llms-full.txt LICENSE SECURITY.md CONTRIBUTING.md; do
+            [ -e "$target" ] || continue
+            HITS="$(grep -rniIE --exclude-dir='.build' --exclude-dir='dist' --exclude-dir='.swiftpm' "$PATTERN" "$target" || true)"
+            if [ -n "$HITS" ]; then
+              echo "::error::Forbidden copyright token detected in $target"
+              echo "$HITS"
+              exit 1
+            fi
+          done
+          echo "Copyright isolation scan passed with 0 hits."
+
+      - name: Run skin validator & offline loader unit tests
+        run: node --test tools/potepup-skin-validator/validate.test.mjs
+
+      - name: Validate examples/*.potepup & starter templates
+        run: |
+          shopt -s nullglob
+          POTEPUP_FILES=(examples/*.potepup)
+          KB_FILES=(examples/sample-skin-template/*-kb.json)
+          node tools/potepup-skin-validator/validate.mjs \
+            "${POTEPUP_FILES[@]}" \
+            examples/sample-skin-template \
+            "${KB_FILES[@]}"
+
+  linux-cpp17-tests:
+    name: Linux C++17 Core & Host Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure, build & run Linux C++17 unit tests
+        run: |
+          cmake -S native/linux -B native/linux/build-tests -DPOTEPUP_BUILD_TESTS=ON -DPOTEPUP_TESTS_ONLY=ON -DCMAKE_BUILD_TYPE=Release
+          cmake --build native/linux/build-tests
+          ctest --test-dir native/linux/build-tests --output-on-failure
+
+      - name: Configure, build & run cross-platform Windows C++17 core logic tests
+        if: hashFiles('native/windows/CMakeLists.txt') != ''
+        run: |
+          cmake -S native/windows -B native/windows/build-tests -DPOTEPUP_BUILD_TESTS=ON -DPOTEPUP_TESTS_ONLY=ON -DCMAKE_BUILD_TYPE=Release
+          cmake --build native/windows/build-tests
+          ctest --test-dir native/windows/build-tests --output-on-failure
+
+  macos-swift-tests:
+    name: macOS SwiftPM Unit Tests (swift test)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run PotePupCore Swift unit tests
+        working-directory: native/macos
+        run: swift test

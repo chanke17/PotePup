@@ -1,0 +1,37 @@
+# Private prototype archive (contains third-party commercial reference — never commit)
+/prototype/
+prototype/golden-pseudo3d/
+docs/pseudo3d-exact-golden-spec.md
+
+# Raw art-generation intermediates, candidates & local references
+/assets/
+assets/candidates/
+assets/frisbee-sprites/
+assets/nano-parts/
+assets/segmentation-guides/
+app/renderer/assets/nano_clean/
+
+# Dev & QA verification screenshots / build scripts / temporary outputs
+app/renderer/screenshots/
+app/renderer/scripts/
+app/renderer/scripts/build_frisbee_sprites.py
+
+# Build & release artifacts
+node_modules/
+build/
+dist/
+/dist/
+_pages_dist/
+/_pages_dist/
+*.app
+*.app/
+*.dmg
+*.dSYM/
+native/macos/.build/
+native/macos/.swiftpm/
+native/macos/dist/
+
+# Python & OS metadata
+__pycache__/
+*.pyc
+.DS_Store

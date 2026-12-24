@@ -1,0 +1,230 @@
+name: Deploy PotePup Official Website, Live Demo & Workshop to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble _pages_dist for 100% 200-OK relative paths
+        run: |
+          set -euo pipefail
+          rm -rf _pages_dist
+          mkdir -p _pages_dist _pages_dist/site _pages_dist/app _pages_dist/workshop _pages_dist/examples _pages_dist/assets _pages_dist/docs/assets
+
+          # 1. Copy site/* to _pages_dist/ (Official Website at /PotePup/) AND to _pages_dist/site/
+          cp -R site/. _pages_dist/
+          cp -R site/. _pages_dist/site/
+
+          # 2. Copy app (app/renderer), workshop, examples, assets, and docs/assets
+          cp -R app/renderer _pages_dist/app/renderer
+          cp -R workshop/. _pages_dist/workshop/
+          cp -R examples/. _pages_dist/examples/
+          if [ -d assets ]; then
+            cp -R assets/. _pages_dist/assets/
+          fi
+          cp -R docs/assets/. _pages_dist/docs/assets/
+          if [ -d docs/images ]; then
+            mkdir -p _pages_dist/docs/images
+            cp -R docs/images/. _pages_dist/docs/images/
+          fi
+          if [ -f docs/custom-skin-format.md ]; then
+            cp -f docs/custom-skin-format.md _pages_dist/docs/custom-skin-format.md
+          fi
+
+          # 3. Ensure canonical llms.txt, llms-full.txt, robots.txt, sitemap.xml, and .nojekyll sit at _pages_dist/ root
+          if [ -f llms.txt ]; then
+            cp -f llms.txt _pages_dist/llms.txt
+          elif [ -f site/llms.txt ]; then
+            cp -f site/llms.txt _pages_dist/llms.txt
+          fi
+
+          if [ -f llms-full.txt ]; then
+            cp -f llms-full.txt _pages_dist/llms-full.txt
+          elif [ -f site/llms-full.txt ]; then
+            cp -f site/llms-full.txt _pages_dist/llms-full.txt
+          fi
+
+          if [ -f site/robots.txt ]; then
+            cp -f site/robots.txt _pages_dist/robots.txt
+          else
+            cat << 'EOF' > _pages_dist/robots.txt
+          User-agent: *
+          Allow: /
+
+          User-agent: GPTBot
+          Allow: /
+
+          User-agent: OAI-SearchBot
+          Allow: /
+
+          User-agent: ChatGPT-User
+          Allow: /
+
+          User-agent: ClaudeBot
+          Allow: /
+
+          User-agent: PerplexityBot
+          Allow: /
+
+          User-agent: Google-Extended
+          Allow: /
+
+          User-agent: Googlebot
+          Allow: /
+
+          User-agent: Bingbot
+          Allow: /
+
+          User-agent: Baiduspider
+          Allow: /
+
+          Sitemap: https://chanke17.github.io/PotePup/sitemap.xml
+          EOF
+          fi
+
+          if [ -f site/sitemap.xml ]; then
+            cp -f site/sitemap.xml _pages_dist/sitemap.xml
+          else
+            cat << 'EOF' > _pages_dist/sitemap.xml
+          <?xml version="1.0" encoding="UTF-8"?>
+          <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+            <url>
+              <loc>https://chanke17.github.io/PotePup/</loc>
+              <changefreq>weekly</changefreq>
+              <priority>1.0</priority>
+            </url>
+            <url>
+              <loc>https://chanke17.github.io/PotePup/workshop/</loc>
+              <changefreq>weekly</changefreq>
+              <priority>0.9</priority>
+            </url>
+            <url>
+              <loc>https://chanke17.github.io/PotePup/app/renderer/</loc>
+              <changefreq>weekly</changefreq>
+              <priority>0.8</priority>
+            </url>
+            <url>
+              <loc>https://chanke17.github.io/PotePup/llms.txt</loc>
+              <changefreq>weekly</changefreq>
+              <priority>0.8</priority>
+            </url>
+            <url>
+              <loc>https://chanke17.github.io/PotePup/llms-full.txt</loc>
+              <changefreq>weekly</changefreq>
+              <priority>0.7</priority>
+            </url>
+          </urlset>
+          EOF
+          fi
+
+          touch _pages_dist/.nojekyll
+
+          # 4. Normalize parent-relative HTML attributes in root _pages_dist/index.html ONLY
+          #    so /PotePup/ resolves ./workshop/, ./app/, ./examples/, ./assets/, ./docs/ with 200 OK,
+          #    while /PotePup/site/ preserves ../workshop/, ../app/, etc.
+          python3 - << 'PY'
+          import pathlib, re
+
+          root = pathlib.Path("_pages_dist")
+          root_index = root / "index.html"
+          if root_index.is_file():
+              html = root_index.read_text(encoding="utf-8")
+              html = re.sub(
+                  r'\b(href|src)=(["\'])\.\./(workshop|app|examples|assets|docs)/',
+                  r'\1=\2./\3/',
+                  html,
+              )
+              if not (root / "dist").exists():
+                  html = re.sub(
+                      r'\bhref=(["\'])\.\./dist/PotePup-[^"\']+\.dmg\1(\s+download)?',
+                      r'href="https://github.com/chanke17/PotePup/releases/latest"',
+                      html,
+                  )
+              root_index.write_text(html, encoding="utf-8")
+
+          site_index = root / "site" / "index.html"
+          if site_index.is_file() and not (root / "dist").exists():
+              s_html = site_index.read_text(encoding="utf-8")
+              s_html = re.sub(
+                  r'\bhref=(["\'])\.\./dist/PotePup-[^"\']+\.dmg\1(\s+download)?',
+                  r'href="https://github.com/chanke17/PotePup/releases/latest"',
+                  s_html,
+              )
+              site_index.write_text(s_html, encoding="utf-8")
+
+          # Remove any accidental .DS_Store files before artifact upload
+          for ds in root.rglob(".DS_Store"):
+              ds.unlink()
+
+          required = [
+              "index.html",
+              "site/index.html",
+              "workshop/index.html",
+              "app/renderer/index.html",
+              "llms.txt",
+              "llms-full.txt",
+              "robots.txt",
+              "sitemap.xml",
+              ".nojekyll",
+          ]
+          missing = [p for p in required if not (root / p).exists()]
+          if missing:
+              raise SystemExit(f"Missing required GitHub Pages files: {missing}")
+
+          # Verify static local href/src targets across assembled HTML entrypoints
+          attr_re = re.compile(r'\b(?:href|src)=["\']([^"\']+)["\']')
+          broken = []
+          for rel_html in ["index.html", "site/index.html", "workshop/index.html", "app/renderer/index.html"]:
+              page = root / rel_html
+              text = page.read_text(encoding="utf-8")
+              for m in attr_re.finditer(text):
+                  raw = m.group(1).strip()
+                  if not raw or raw.startswith(("#", "http://", "https://", "data:", "mailto:", "javascript:", "blob:")):
+                      continue
+                  if "${" in raw or "{{" in raw:
+                      continue
+                  clean = raw.split("#", 1)[0].split("?", 1)[0]
+                  if not clean:
+                      continue
+                  target = (page.parent / clean).resolve()
+                  if not target.exists():
+                      broken.append(f"{rel_html} -> {raw}")
+          if broken:
+              raise SystemExit("Broken relative Pages links detected:\n  " + "\n  ".join(broken))
+          print("Verified _pages_dist structure and 100% 200-OK relative links across all entrypoints.")
+          PY
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _pages_dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

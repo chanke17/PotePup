@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "packType": "keyboard-theme",
+  "id": "cyber_mint_kb",
+  "name": "赛博薄荷",
+  "nameEn": "Cyber Mint",
+  "author": "PotePup Community Example",
+  "version": "1.0.0",
+  "description": "深石墨机壳搭配清透薄荷青键帽与流光波浪背光。",
+  "case": {
+    "top": ["#2C3742", "#222B35", "#1A222A"],
+    "wallLeft": ["#1F2831", "#171E26", "#11171D"],
+    "wallFront": ["#192129", "#12181F", "#0C1116"],
+    "border": "#0A0F14",
+    "feet": "#121A22",
+    "usbPort": "#0E151B"
+  },
+  "plate": {
+    "fill": ["#0F1820", "#14222C", "#1B2E3A"],
+    "border": "#080D12"
+  },
+  "keycaps": {
+    "alpha": {
+      "top": "#E6FFF8",
+      "topLit": "#7CF7DC",
+      "leftWall": "#B5E8DC",
+      "frontWall": "#8FD1C2",
+      "wallLit": "#3DD4B4",
+      "legend": "#123438",
+      "legendLit": "#082024",
+      "hi": "rgba(240, 255, 252, 0.9)"
+    },
+    "mod": {
+      "top": "#334654",
+      "topLit": "#55DFC4",
+      "leftWall": "#263642",
+      "frontWall": "#1B2833",
+      "wallLit": "#2BB59A",
+      "legend": "#B8F7E8",
+      "legendLit": "#0B2428",
+      "hi": "rgba(184, 247, 232, 0.35)"
+    },
+    "space": {
+      "top": "#C9FAF0",
+      "topLit": "#6EF2D6",
+      "leftWall": "#9BDCD0",
+      "frontWall": "#77C2B4",
+      "wallLit": "#36C9AA",
+      "legend": "#19484D",
+      "legendLit": "#092124",
+      "hi": "rgba(235, 255, 250, 0.85)"
+    },
+    "accent": {
+      "top": "#23D5AB",
+      "topLit": "#8BFFE4",
+      "leftWall": "#19B08D",
+      "frontWall": "#128D70",
+      "wallLit": "#2FE0B8",
+      "legend": "#0B2421",
+      "legendLit": "#061614",
+      "hi": "rgba(220, 255, 246, 0.65)"
+    }
+  },
+  "rgb": {
+    "defaultMode": "wave",
+    "glowColor": "#2AF5C5",
+    "glowSecondary": "#38BDF8",
+    "brightness": 0.9,
+    "speed": 1.4
+  },
+  "mouse": {
+    "top": ["#2E3C47", "#24303A", "#1B252E"],
+    "skirt": ["#1B252E", "#141D24", "#0E151B"],
+    "wheel": ["#6EF7D8", "#23D5AB", "#148F72"],
+    "border": "#0A0F14",
+    "aura": "rgba(42, 245, 197, 0.42)"
+  },
+  "bubbles": {
+    "alpha": {
+      "face": ["#E6FFF8", "#C5F8EC"],
+      "skirt": "#8FD1C2",
+      "stroke": "#0A0F14",
+      "text": "#0E2D30",
+      "hi": "rgba(255, 255, 255, 0.88)"
+    },
+    "accent": {
+      "face": ["#3AE8BF", "#23D5AB"],
+      "skirt": "#128D70",
+      "stroke": "#0A0F14",
+      "text": "#071E1C",
+      "hi": "rgba(225, 255, 248, 0.8)"
+    }
+  }
+}

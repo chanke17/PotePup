@@ -1,0 +1,2 @@
+/* Shown by macOS when requesting Input Monitoring permission. */
+"NSInputMonitoringUsageDescription" = "PotePup only needs Input Monitoring permission to react to global keyboard and mouse activity in real time via hardware HID and read-only events (including across IME input). All input stays in local memory and is never logged, stored, or uploaded.";

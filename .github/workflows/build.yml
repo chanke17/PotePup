@@ -1,0 +1,245 @@
+name: Build & Release PotePup (macOS Universal, Windows & Linux)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify Info.plist version matches Git tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG_VER="${GITHUB_REF_NAME#v}"
+          PLIST_VER="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' native/macos/Resources/Info.plist)"
+          if [ "$PLIST_VER" != "$TAG_VER" ]; then
+            echo "::error::native/macos/Resources/Info.plist CFBundleShortVersionString ($PLIST_VER) does not match Git tag ($GITHUB_REF_NAME)."
+            exit 1
+          fi
+          echo "Verified Info.plist version ($PLIST_VER) matches tag $GITHUB_REF_NAME."
+
+      - name: Copyright 6-keyword isolation scan
+        run: |
+          set -euo pipefail
+          TOK_1="source""_original"
+          TOK_2="dog""_svg"
+          TOK_3="dog""_assets"
+          TOK_4="8906""294"
+          TOK_5="png""tree"
+          TOK_6="588""ku"
+          REGEX="${TOK_1}|${TOK_2}|${TOK_3}|${TOK_4}|${TOK_5}|${TOK_6}"
+          for dir in native app/renderer; do
+            [ -d "$dir" ] || continue
+            BAD_NAMES="$(find "$dir" \( -name '.build' -o -name 'dist' -o -name '.swiftpm' \) -prune -o \
+              \( -iname "*${TOK_1}*" -o -iname "*${TOK_2}*" -o -iname "*${TOK_3}*" \
+                 -o -iname "*${TOK_4}*" -o -iname "*${TOK_5}*" -o -iname "*${TOK_6}*" \) -print || true)"
+            if [ -n "$BAD_NAMES" ]; then
+              echo "::error::Forbidden filename found in $dir: $BAD_NAMES"
+              exit 1
+            fi
+            BAD_CONTENT="$(grep -rniIE --exclude-dir='.build' --exclude-dir='dist' --exclude-dir='.swiftpm' "$REGEX" "$dir" || true)"
+            if [ -n "$BAD_CONTENT" ]; then
+              echo "::error::Forbidden keyword found in $dir"
+              echo "$BAD_CONTENT"
+              exit 1
+            fi
+          done
+          echo "Copyright isolation scan passed (0 hits)."
+
+      - name: Run PotePupCore unit tests (swift test)
+        working-directory: native/macos
+        run: swift test
+
+      - name: Ensure Python Pillow is available for WebP & AppIcon optimization
+        run: |
+          python3 -c "from PIL import Image" 2>/dev/null || python3 -m pip install --quiet --user Pillow 2>/dev/null || python3 -m pip install --quiet --break-system-packages Pillow
+
+      - name: Import stable macOS signing certificate (when configured)
+        env:
+          P12_BASE64: ${{ secrets.MACOS_SIGN_P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.MACOS_SIGN_P12_PASSWORD }}
+        run: |
+          if [ -z "$P12_BASE64" ]; then
+            echo "::warning::MACOS_SIGN_P12_BASE64 secret is not configured; falling back to ad-hoc signature verification."
+            exit 0
+          fi
+          KC="$RUNNER_TEMP/potepup-sign.keychain-db"
+          KC_PW="$(uuidgen)"
+          security create-keychain -p "$KC_PW" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "$KC_PW" "$KC"
+          echo "$P12_BASE64" | base64 --decode > "$RUNNER_TEMP/potepup-signing.p12"
+          security import "$RUNNER_TEMP/potepup-signing.p12" -k "$KC" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KC_PW" "$KC"
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          rm -f "$RUNNER_TEMP/potepup-signing.p12"
+          echo "POTEPUP_CODESIGN_IDENTITY=PotePup Code Signing" >> "$GITHUB_ENV"
+          echo "POTEPUP_REQUIRE_STABLE_SIGNATURE=1" >> "$GITHUB_ENV"
+
+      - name: Build Universal PotePup.app (arm64 + x86_64) & DMG
+        working-directory: native/macos
+        run: |
+          chmod +x build.sh package_dmg.sh
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            TAG_VER="${GITHUB_REF_NAME#v}"
+          else
+            TAG_VER="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)"
+          fi
+          OUT_DMG="$GITHUB_WORKSPACE/dist/PotePup-v${TAG_VER}-macOS.dmg"
+          ./build.sh --arch universal --dmg --no-finder-layout --version "$TAG_VER" --dmg-output "$OUT_DMG"
+
+          LIPO_OUT="$(lipo -info dist/PotePup.app/Contents/MacOS/PotePup)"
+          echo "Verified architectures: $LIPO_OUT"
+          echo "$LIPO_OUT" | grep -q "arm64"
+          echo "$LIPO_OUT" | grep -q "x86_64"
+          codesign --verify --deep --strict dist/PotePup.app
+          codesign -d -r- dist/PotePup.app 2>&1 || true
+
+          (cd "$GITHUB_WORKSPACE/dist" && shasum -a 256 "$(basename "$OUT_DMG")" > SHA256SUMS.macos.txt)
+          cat "$GITHUB_WORKSPACE/dist/SHA256SUMS.macos.txt"
+
+      - name: Upload macOS Universal DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PotePup-macOS-universal
+          path: |
+            dist/PotePup-*-macOS.dmg
+            dist/SHA256SUMS.macos.txt
+
+  build-windows:
+    runs-on: windows-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check whether native/windows CMake project exists
+        id: check
+        shell: pwsh
+        run: |
+          if (Test-Path "native/windows/CMakeLists.txt") {
+            "exists=true" >> $env:GITHUB_OUTPUT
+          } else {
+            Write-Output "::notice::native/windows/CMakeLists.txt not present yet; skipping Windows build."
+            "exists=false" >> $env:GITHUB_OUTPUT
+          }
+
+      - name: Configure & Build Windows Release (build.ps1 + WebView2 SDK)
+        if: steps.check.outputs.exists == 'true'
+        shell: pwsh
+        run: |
+          & native/windows/build.ps1 -BuildType Release -CreateZip
+
+      - name: Upload Windows artifact
+        if: steps.check.outputs.exists == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: PotePup-Windows-x64
+          path: |
+            native/windows/dist/PotePup-Windows-x64/PotePup.exe
+            native/windows/dist/PotePup-Windows-x64.zip
+          if-no-files-found: warn
+
+  build-linux:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check whether native/linux CMake project exists
+        id: check
+        run: |
+          if [ -f "native/linux/CMakeLists.txt" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::native/linux/CMakeLists.txt not present yet; skipping Linux build."
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Linux build dependencies
+        if: steps.check.outputs.exists == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            build-essential cmake ninja-build g++ pkg-config \
+            libgtk-3-dev libwebkit2gtk-4.1-dev libcairo2-dev \
+            libx11-dev libxi-dev libxtst-dev \
+            libayatana-appindicator3-dev pulseaudio-utils
+
+      - name: Configure & Build Linux Release (CMake)
+        if: steps.check.outputs.exists == 'true'
+        run: |
+          cmake -S native/linux -B native/linux/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build native/linux/build
+          if [ -f "native/linux/build/CTestTestfile.cmake" ]; then
+            ctest --test-dir native/linux/build --output-on-failure
+          fi
+
+      - name: Upload Linux artifact
+        if: steps.check.outputs.exists == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: PotePup-Linux-x86_64
+          path: |
+            native/linux/build/potepup
+            native/linux/build/*.deb
+            native/linux/build/*.tar.gz
+          if-no-files-found: warn
+
+  release:
+    needs: [ build-macos, build-windows, build-linux ]
+    if: startsWith(github.ref, 'refs/tags/v') && needs.build-macos.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: PotePup-*
+          path: release-dist
+          merge-multiple: true
+
+      - name: Preserve pre-uploaded signed macOS DMG & generate SHA256SUMS.txt
+        working-directory: release-dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -f SHA256SUMS.macos.txt SHA256SUMS.txt
+          EXISTING_ASSETS="$(gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name' 2>/dev/null || true)"
+          for f in PotePup-*-macOS.dmg; do
+            [ -e "$f" ] || continue
+            if echo "$EXISTING_ASSETS" | grep -qx "$f"; then
+              echo "Preserving pre-uploaded signed $f on release $GITHUB_REF_NAME."
+              rm -f "$f"
+            fi
+          done
+          REMAINING="$(find . -maxdepth 1 -type f ! -name 'SHA256SUMS*.txt' -printf '%f\n' | LC_ALL=C sort)"
+          if [ -n "$REMAINING" ]; then
+            echo "$REMAINING" | xargs sha256sum > SHA256SUMS.txt
+            cat SHA256SUMS.txt
+          fi
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          overwrite_files: false
+          files: |
+            release-dist/PotePup-*-macOS.dmg
+            release-dist/SHA256SUMS.txt
+            release-dist/*.exe
+            release-dist/*.zip
+            release-dist/*.deb
+            release-dist/*.tar.gz

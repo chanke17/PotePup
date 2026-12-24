@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PotePup Workshop · 离线可视化皮肤与键盘工坊</title>
+<link rel="icon" type="image/png" href="./brand-icon.png" />
+<link rel="stylesheet" href="./workshop.css" />
+</head>
+<body data-view="dog" data-lang="zh" data-stage-bg="warm" data-canvas-bg="checker" data-renderer-base="">
+<header class="ws-topbar">
+<div class="ws-brand">
+<img class="ws-brand-mark" src="./brand-icon.png" alt="PotePup" width="32" height="32" />
+<div class="ws-brand-text">
+<span class="ws-brand-title">PotePup Workshop</span>
+<span class="ws-brand-tag" data-i18n="offlineBadge">100% 离线工坊</span>
+</div>
+</div>
+<nav class="ws-mode-tabs" role="tablist">
+<button class="ws-mode-tab active" type="button" role="tab" data-view-btn="dog" aria-selected="true">🐾 <span data-i18n="tabDog">狗狗皮肤工坊</span></button>
+<button class="ws-mode-tab" type="button" role="tab" data-view-btn="kb" aria-selected="false">⌨️ <span data-i18n="tabKb">机械键盘工坊</span></button>
+<button class="ws-mode-tab" type="button" role="tab" data-view-btn="gallery" aria-selected="false">✨ <span data-i18n="tabGallery">预设模板画廊</span></button>
+</nav>
+<div class="ws-top-actions">
+<button id="btn-import-pack" class="ws-btn ws-btn-ghost" type="button" data-i18n="btnImport">导入皮肤/键盘包</button>
+<input id="input-import-pack" type="file" accept=".potepup,.potepup-kb,.json,.zip" multiple hidden />
+<button id="pill-valid-status" class="ws-valid-pill ok" type="button"><span class="ws-valid-dot"></span><span id="lbl-valid-short">校验通过</span></button>
+<button id="btn-open-sponsor" class="ws-btn ws-btn-sponsor" type="button" data-open-sponsor aria-haspopup="dialog" aria-controls="sponsor-modal">☕ <span data-i18n="btnSponsor">赞赏支持</span></button>
+<div class="ws-lang-switch" role="group">
+<button class="ws-lang-btn active" type="button" data-lang-btn="zh">中文</button>
+<button class="ws-lang-btn" type="button" data-lang-btn="en">EN</button>
+</div>
+</div>
+</header>
+<main class="ws-main">
+<section id="panel-dog" class="ws-dog-grid">
+<aside class="ws-col ws-col-left">
+<div class="ws-card">
+<div class="ws-card-head">
+<h2 data-i18n="secStarter">起点模板与身份</h2>
+<span class="ws-hint-chip" data-i18n="dropTip">拖入 .potepup 回炉</span>
+</div>
+<div class="ws-clone-bar">
+<button class="ws-chip" type="button" data-clone-breed="golden" data-i18n="breedGolden">金毛</button>
+<button class="ws-chip" type="button" data-clone-breed="samoyed" data-i18n="breedSamoyed">萨摩耶</button>
+<button class="ws-chip" type="button" data-clone-breed="husky" data-i18n="breedHusky">哈士奇</button>
+<button class="ws-chip" type="button" data-clone-breed="malamute" data-i18n="breedMalamute">阿拉斯加</button>
+<button class="ws-chip" type="button" data-clone-breed="jack_russell" data-i18n="breedJrt">刀哥</button>
+<button class="ws-chip" type="button" data-clone-breed="shepherd" data-i18n="breedShepherd">德牧</button>
+<button class="ws-chip ws-chip-blank" type="button" data-clone-breed="__blank" data-i18n="breedBlank">空白模板</button>
+</div>
+<div class="ws-form-grid">
+<label class="ws-field"><span data-i18n="lblSkinId">皮肤 ID</span><input id="dog-id" type="text" maxlength="32" spellcheck="false" placeholder="my_corgi" /></label>
+<div class="ws-field-2col">
+<label class="ws-field"><span data-i18n="lblSkinName">显示名称</span><input id="dog-name" type="text" maxlength="64" placeholder="焦糖修勾" /></label>
+<label class="ws-field"><span data-i18n="lblSkinNameEn">英文名</span><input id="dog-name-en" type="text" maxlength="64" placeholder="Caramel Pup" /></label>
+</div>
+<div class="ws-field-row">
+<label class="ws-field"><span data-i18n="lblSizeClass">体型</span><select id="dog-size"><option value="S">S</option><option value="M" selected>M</option><option value="L">L</option></select></label>
+<label class="ws-field"><span data-i18n="lblEyeStyle">眼型</span><select id="dog-eye-style"><option value="bean" data-i18n="optBean">bean · 豆豆眼</option><option value="almond" data-i18n="optAlmondAmber">almond · 杏仁琥珀眼</option><option value="almond_whale" data-i18n="optAlmond">almond_whale · 斜视</option></select></label>
+<label class="ws-field" id="field-iris-color"><span data-i18n="lblIrisColor">虹膜</span><input id="dog-iris-color" type="color" value="#9E531D" /></label>
+<label class="ws-field"><span data-i18n="lblBadge">徽章</span><input id="dog-badge" type="color" value="#E8B074" /></label>
+</div>
+</div>
+<p id="dog-id-warn" class="ws-inline-warn" hidden></p>
+</div>
+<div class="ws-card">
+<div class="ws-card-head">
+<h2 data-i18n="secParts">4 部件透明 PNG 管理</h2>
+<span class="ws-hint-chip">PNG / WebP</span>
+</div>
+<div id="part-slots" class="ws-part-grid"></div>
+<input id="input-part-file" type="file" accept="image/png,image/webp" hidden />
+<div id="part-placement-box" class="ws-subbox">
+<div class="ws-subbox-head">
+<strong id="part-sel-title">core · 主体比例</strong>
+<button id="btn-reset-part-place" class="ws-link-btn" type="button" data-i18n="btnResetPlace">重置</button>
+</div>
+<div id="part-place-fields" class="ws-sliders-compact"></div>
+</div>
+</div>
+<div class="ws-card">
+<div class="ws-card-head">
+<h2 data-i18n="secPalette">毛色吸管与配色</h2>
+<button id="btn-auto-sample" class="ws-btn ws-btn-soft ws-btn-xs" type="button" data-i18n="btnAutoSample">一键吸取毛色</button>
+</div>
+<div class="ws-pick-bar">
+<span class="ws-pick-label" data-i18n="lblManualPick">画布取色：</span>
+<button class="ws-chip ws-chip-sm" type="button" data-pick-target="legPrimary" data-i18n="pickLeg1">前腿主色</button>
+<button class="ws-chip ws-chip-sm" type="button" data-pick-target="legShade" data-i18n="pickLeg2">前腿阴影</button>
+<button class="ws-chip ws-chip-sm" type="button" data-pick-target="lip" data-i18n="pickLip">上唇三色</button>
+</div>
+<div id="dog-palette-grid" class="ws-color-grid"></div>
+</div>
+</aside>
+<section class="ws-col ws-col-center">
+<div class="ws-card">
+<div class="ws-card-head ws-canvas-head">
+<div>
+<h2 data-i18n="secAnchorCanvas">416×416 交互式锚点校准画布</h2>
+<p class="ws-card-sub" id="anchor-status-readout" data-i18n="anchorDragHint">直接拖拽彩色手柄校准眼、鼻、嘴、耳根、尾根、肩爪与颈部变形区</p>
+</div>
+<div class="ws-canvas-tools">
+<button id="btn-toggle-guides" class="ws-pill-btn active" type="button" data-i18n="btnGuides">辅助线</button>
+<button id="btn-toggle-hp-guide" class="ws-pill-btn" type="button" data-i18n="btnHpGuide">耳机对齐</button>
+<div class="ws-mini-seg">
+<button class="ws-mini-btn active" type="button" data-cbg="checker">▦</button>
+<button class="ws-mini-btn" type="button" data-cbg="warm">☀</button>
+<button class="ws-mini-btn" type="button" data-cbg="dark">☾</button>
+</div>
+</div>
+</div>
+<div class="ws-cal-wrap">
+<div id="cal-board" class="ws-cal-board">
+<canvas id="cal-canvas" width="416" height="416"></canvas>
+<svg id="cal-svg" viewBox="0 0 416 416" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cal-pick-banner" class="ws-pick-banner" hidden></div>
+</div>
+<div class="ws-legend-row">
+<span><i class="lg-dot" style="background:#3B82F6"></i><em data-i18n="lgEye">眼/鼻</em></span>
+<span><i class="lg-dot" style="background:#EC4899"></i><em data-i18n="lgMouth">微笑/舌</em></span>
+<span><i class="lg-dot" style="background:#F59E0B"></i><em data-i18n="lgPivot">耳/尾/颈</em></span>
+<span><i class="lg-dot" style="background:#10B981"></i><em data-i18n="lgPaw">肩/落爪</em></span>
+<span><i class="lg-dot" style="background:#06B6D4"></i><em data-i18n="lgWarp">neckWarp</em></span>
+<span><i class="lg-dot" style="background:#EA580C"></i><em data-i18n="lgMuzzle">2.5D 嘴筒</em></span>
+<span id="hp-align-readout" class="ws-align-badge" hidden>|Δθ| 0.00°</span>
+</div>
+</div>
+</div>
+<div id="card-diy-zones" class="ws-card ws-diy-card">
+<div class="ws-card-head">
+<div class="ws-diy-title-wrap">
+<h2 data-i18n="secDiyZones">🎨 全身色块与 2.5D 嘴筒 DIY</h2>
+<span id="diy-active-badge" class="ws-hint-chip tabular">0 分区</span>
+</div>
+<button id="btn-diy-master" class="ws-pill-btn active" type="button" data-i18n="btnDiyEnabled">DIY 已启用</button>
+</div>
+<div class="ws-diy-preset-bar">
+<span class="ws-pick-label" data-i18n="lblDiyPresets">一键花色配方：</span>
+<button class="ws-diy-preset" type="button" data-diy-preset="gs_saddle"><i class="ws-preset-dot" style="background:linear-gradient(135deg,#261F1C 48%,#E3AD72 52%)"></i><span data-i18n="preGsSaddle">德牧黑口套·铁包金</span></button>
+<button class="ws-diy-preset" type="button" data-diy-preset="shiba_socks"><i class="ws-preset-dot" style="background:linear-gradient(135deg,#E28E4B 48%,#FFFDF9 52%)"></i><span data-i18n="preShibaSocks">柯基/柴犬白嘴套·白手套</span></button>
+<button class="ws-diy-preset" type="button" data-diy-preset="ice_smoke"><i class="ws-preset-dot" style="background:linear-gradient(135deg,#2EA8E6 48%,#D9821E 52%)"></i><span data-i18n="preIceSmoke">冰蓝鸳鸯眼·烟灰挑染</span></button>
+<button class="ws-diy-preset ws-diy-preset-reset" type="button" data-diy-preset="reset">↺ <span data-i18n="preResetDiy">重置分区染色</span></button>
+</div>
+<div id="diy-zone-pills" class="ws-zone-pills" role="group"></div>
+<div class="ws-subtabs ws-diy-tabs" role="tablist">
+<button class="ws-subtab active" type="button" data-diy-tab="muzzle" data-i18n="diyTabMuzzle">2.5D 伪立体嘴筒</button>
+<button class="ws-subtab" type="button" data-diy-tab="face" data-i18n="diyTabFace">面部特征色块</button>
+<button class="ws-subtab" type="button" data-diy-tab="fur" data-i18n="diyTabFur">全身 9 区毛色</button>
+<button class="ws-subtab" type="button" data-diy-tab="limbs" data-i18n="diyTabLimbs">四肢与勾线</button>
+</div>
+<div id="diy-editor-body" class="ws-diy-body"></div>
+</div>
+<div class="ws-card">
+<div class="ws-subtabs" role="tablist">
+<button class="ws-subtab active" type="button" data-insp-tab="face" data-i18n="inspFace">面部眼鼻嘴</button>
+<button class="ws-subtab" type="button" data-insp-tab="limbs" data-i18n="inspLimbs">耳尾肩爪</button>
+<button class="ws-subtab" type="button" data-insp-tab="warp" data-i18n="inspWarp">变形与耳机</button>
+<button class="ws-subtab" type="button" data-insp-tab="phys" data-i18n="inspPhys">物理参数</button>
+</div>
+<div id="inspector-body" class="ws-inspector-body"></div>
+</div>
+</section>
+</section>
+<section id="panel-kb" class="ws-kb-panel" hidden>
+<div class="ws-card">
+<div class="ws-card-head">
+<h2 data-i18n="secKbIdentity">机械键盘主题信息与预设起点</h2>
+<span class="ws-hint-chip" data-i18n="kbDropTip">支持拖入 .potepup-kb 回炉</span>
+</div>
+<div class="ws-clone-bar">
+<button class="ws-chip" type="button" data-kb-base="cream" data-i18n="kbCream">暖奶油</button>
+<button class="ws-chip" type="button" data-kb-base="espresso" data-i18n="kbEspresso">胡桃黑</button>
+<button class="ws-chip" type="button" data-kb-base="sakura" data-i18n="kbSakura">樱粉奶</button>
+<button class="ws-chip" type="button" data-kb-base="mint" data-i18n="kbMint">薄荷青</button>
+<button class="ws-chip ws-chip-accent" type="button" data-kb-base="cyber_mint_kb" data-i18n="kbCyber">赛博薄荷</button>
+<button class="ws-chip ws-chip-accent" type="button" data-kb-base="sunset_amber_kb" data-i18n="kbSunset">落日琥珀</button>
+<button class="ws-chip ws-chip-accent" type="button" data-kb-base="obsidian_gold_kb" data-i18n="kbGold">暗夜黑金</button>
+</div>
+<div class="ws-form-3col">
+<label class="ws-field"><span data-i18n="lblKbId">主题 ID</span><input id="kb-id" type="text" maxlength="32" spellcheck="false" /></label>
+<label class="ws-field"><span data-i18n="lblKbName">主题名称</span><input id="kb-name" type="text" maxlength="64" /></label>
+<label class="ws-field"><span data-i18n="lblKbNameEn">英文名</span><input id="kb-name-en" type="text" maxlength="64" /></label>
+</div>
+<p id="kb-id-warn" class="ws-inline-warn" hidden></p>
+</div>
+<div class="ws-kb-groups">
+<div class="ws-card"><div class="ws-card-head"><h2 data-i18n="secKbCase">外壳与定位板</h2></div><div id="kb-colors-case" class="ws-color-grid"></div></div>
+<div class="ws-card"><div class="ws-card-head"><h2 data-i18n="secKbAlpha">字母键帽 (Alpha)</h2></div><div id="kb-colors-alpha" class="ws-color-grid"></div></div>
+<div class="ws-card"><div class="ws-card-head"><h2 data-i18n="secKbMod">修饰键帽 (Mod)</h2></div><div id="kb-colors-mod" class="ws-color-grid"></div></div>
+<div class="ws-card"><div class="ws-card-head"><h2 data-i18n="secKbAccent">强调键帽 (Esc / Enter)</h2></div><div id="kb-colors-accent" class="ws-color-grid"></div></div>
+<div class="ws-card"><div class="ws-card-head"><h2 data-i18n="secKbMouse">3D 无线鼠标</h2></div><div id="kb-colors-mouse" class="ws-color-grid"></div></div>
+<div class="ws-card">
+<div class="ws-card-head"><h2 data-i18n="secKbRgb">默认 RGB 背光模式</h2></div>
+<div class="ws-rgb-controls">
+<div class="ws-seg-row">
+<button class="ws-seg-btn" type="button" data-kb-rgb="off" data-i18n="rgbOff">关闭</button>
+<button class="ws-seg-btn active" type="button" data-kb-rgb="breathe" data-i18n="rgbBreathe">呼吸灯</button>
+<button class="ws-seg-btn" type="button" data-kb-rgb="rainbow" data-i18n="rgbRainbow">彩虹流光</button>
+</div>
+<div class="ws-rgb-row">
+<label class="ws-color-chip"><span data-i18n="lblRgbColor">呼吸主色</span><div class="ws-swatch-in"><input id="kb-rgb-color" type="color" value="#FF8C42" /><input id="kb-rgb-hex" type="text" maxlength="9" value="#FF8C42" spellcheck="false" /></div></label>
+<label class="ws-range-chip"><span><em data-i18n="lblRgbBright">亮度</em><strong id="lbl-rgb-bright">0.85</strong></span><input id="kb-rgb-bright" type="range" min="0.1" max="1" step="0.05" value="0.85" /></label>
+<label class="ws-range-chip"><span><em data-i18n="lblRgbSpeed">速度</em><strong id="lbl-rgb-speed">1.1</strong></span><input id="kb-rgb-speed" type="range" min="0.2" max="3" step="0.1" value="1.1" /></label>
+</div>
+</div>
+</div>
+</div>
+</section>
+<aside id="panel-stage-col" class="ws-col ws-col-right">
+<div class="ws-card">
+<div class="ws-card-head">
+<div class="ws-stage-title-row">
+<h2 data-i18n="secLiveStage">60FPS 真引擎实时舞台</h2>
+<span id="stage-fps-badge" class="ws-fps-badge tabular">60 fps</span>
+</div>
+<div class="ws-mini-seg">
+<button class="ws-mini-btn" type="button" data-sbg="checker" data-i18n="bgChecker">棋盘格</button>
+<button class="ws-mini-btn active" type="button" data-sbg="warm" data-i18n="bgWarm">暖米底</button>
+<button class="ws-mini-btn" type="button" data-sbg="dark" data-i18n="bgDark">深色</button>
+</div>
+</div>
+<div id="ws-stage-box" class="ws-stage-box">
+<div id="pet-stage" class="pet-stage">
+<div id="pet-visual-wrap" class="pet-visual-wrap">
+<svg id="pet-peripherals" class="stage-layer periph-svg" viewBox="0 0 540 472"></svg>
+<div id="pet-dog-wrap" class="pet-dog-wrap">
+<svg id="pet-dog-back" class="stage-layer dog-back-svg" viewBox="0 0 540 472" aria-hidden="true"></svg>
+<canvas id="pet-dog-core" class="stage-layer dog-core-canvas" aria-hidden="true"></canvas>
+<svg id="pet-dog-svg" class="stage-layer dog-svg" viewBox="0 0 540 472"></svg>
+</div>
+</div>
+<svg id="pet-bubbles" class="stage-layer bubbles-svg" viewBox="0 0 540 472" aria-hidden="true"></svg>
+</div>
+</div>
+<div class="ws-test-bar">
+<button id="btn-test-typing" class="ws-test-btn" type="button">⌨️ <span data-i18n="actTyping">敲键打字</span></button>
+<button id="btn-test-mouse" class="ws-test-btn" type="button">🖱️ <span data-i18n="actMouse">移动握鼠</span></button>
+<button id="btn-test-headset" class="ws-test-btn" type="button">🎧 <span data-i18n="actHeadset">戴电竞耳机</span></button>
+<button id="btn-test-pet" class="ws-test-btn" type="button">🥰 <span data-i18n="actPet">摸头眯眼</span></button>
+<button id="btn-test-nap" class="ws-test-btn" type="button">😴 <span data-i18n="actNap">打哈欠/趴睡</span></button>
+</div>
+</div>
+<div id="card-export" class="ws-card">
+<div class="ws-card-head">
+<h2 data-i18n="secValidateExport">实时安全校验与打包导出</h2>
+<span id="export-size-badge" class="ws-hint-chip tabular">0 KB</span>
+</div>
+<div id="valid-box" class="ws-valid-box ok">
+<div class="ws-valid-summary"><span id="valid-icon" class="ws-valid-ico">✓</span><span id="valid-msg">校验通过</span></div>
+<ul id="valid-errors" class="ws-valid-errors" hidden></ul>
+</div>
+<div id="dog-export-actions" class="ws-export-actions">
+<button id="btn-export-zip" class="ws-btn ws-btn-primary" type="button" data-i18n="btnExportZip">导出 .potepup (ZIP)</button>
+<button id="btn-export-json" class="ws-btn ws-btn-soft" type="button" data-i18n="btnExportJson">导出 .potepup.json</button>
+</div>
+<div id="kb-export-actions" class="ws-export-actions" hidden>
+<button id="btn-export-kb" class="ws-btn ws-btn-primary" type="button" data-i18n="btnExportKb">导出 .potepup-kb</button>
+</div>
+<p class="ws-export-note" data-i18n="exportNote">导出后可直接拖入 PotePup 桌面端窗口换肤，或使用 validate.mjs 复检。</p>
+</div>
+</aside>
+<section id="panel-gallery" class="ws-gallery-panel" hidden>
+<div class="ws-gallery-hero">
+<div>
+<h1 data-i18n="galTitle">预设模板画廊 · Starter Gallery</h1>
+<p data-i18n="galSub">6 款 100% 离线原创衍生皮肤与精品机械键盘主题，支持一键载入工坊二次微调，或直接下载成品包体验换肤。</p>
+</div>
+<div class="ws-gallery-badges">
+<span class="ws-badge-soft" data-i18n="galBadge1">零外链 · 100% 本地合成</span>
+<span class="ws-badge-soft" data-i18n="galBadge2">自动通过 validate.mjs 校验</span>
+</div>
+</div>
+<div class="ws-gal-section"><h2 data-i18n="galDogsHead">🐾 原创衍生狗狗皮肤包 (.potepup)</h2><div id="gallery-dogs" class="ws-gal-grid"></div></div>
+<div class="ws-gal-section"><h2 data-i18n="galKbsHead">⌨️ 精品机械键盘主题 (.potepup-kb)</h2><div id="gallery-kbs" class="ws-gal-grid"></div></div>
+<div class="ws-gal-sponsor">
+<div class="ws-gal-sponsor-copy">
+<h3 data-i18n="galSponsorTitle">喜欢 PotePup 离线工坊？请作者喝杯咖啡 ☕</h3>
+<p data-i18n="galSponsorDesc">完全免费、100% 离线开源。你的每一份支持，都会化作更多原创犬种与贴心更新。</p>
+</div>
+<button id="btn-gallery-sponsor" class="ws-btn ws-btn-sponsor" type="button" data-open-sponsor aria-haspopup="dialog" aria-controls="sponsor-modal">☕ <span data-i18n="btnSponsorCard">查看微信赞赏码</span></button>
+</div>
+</section>
+</main>
+<div id="ws-drop-overlay" class="ws-drop-overlay" hidden>
+<div class="ws-drop-card">
+<div class="ws-drop-ico">📦</div>
+<h3 data-i18n="dropTitle">松手导入皮肤包或键盘主题</h3>
+<p data-i18n="dropDesc">支持 .potepup (ZIP)、.potepup.json、.potepup-kb 或 manifest.json + PNG 文件</p>
+</div>
+</div>
+<div id="sponsor-modal" class="ws-modal-backdrop" hidden>
+<div class="ws-sponsor-card" role="dialog" aria-modal="true" aria-labelledby="sponsor-modal-title">
+<button id="btn-close-sponsor" class="ws-modal-close" type="button" aria-label="Close">×</button>
+<span class="ws-sponsor-pill" data-i18n="sponsorPill">♥ 微信赞赏</span>
+<h3 id="sponsor-modal-title" data-i18n="sponsorTitle">请作者喝杯咖啡</h3>
+<p class="ws-sponsor-desc" data-i18n="sponsorDesc">PotePup 与离线皮肤工坊持续免费开源维护，欢迎扫码请作者喝杯咖啡。</p>
+<div class="ws-sponsor-qr-frame">
+<img id="sponsor-qr-img" src="data:image/webp;base64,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" alt="WeChat Sponsor QR" width="512" height="512" />
+</div>
+<p class="ws-sponsor-note" data-i18n="sponsorNote">微信扫一扫 · 感谢每一份心意 🐾</p>
+</div>
+</div>
+<div id="ws-toast" class="ws-toast" role="status" aria-live="polite" hidden></div>
+<script>(function(){var b=document.body.getAttribute("data-renderer-base")||(/\/Contents\/Resources\/workshop\//i.test(location.pathname)?"../renderer/js/":"../app/renderer/js/");["zone_tinter.js","breeds.js","breed_assets.js","skin_pack_loader.js","customization.js","stats_and_mood.js","core_webgl.js","svg_builder.js","svg_engine.js","peripherals.js","controller.js"].forEach(function(f){var s=document.createElement("script");s.src=b+f;s.async=false;if(f==="zone_tinter.js")s.onerror=function(){};document.body.appendChild(s);});var w=document.createElement("script");w.src="./workshop.js";w.async=false;document.body.appendChild(w);})();</script>
+</body>
+</html>

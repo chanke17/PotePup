@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="444" viewBox="0 0 1200 444" role="img" aria-labelledby="title desc">
+  <title id="title">PotePup 跨平台原生工作原理</title>
+  <desc id="desc">PotePup 在 macOS、Windows 与 Linux/UOS 上读取底层硬件键鼠与系统音频状态，通过轻量原生宿主驱动 60FPS WebGL + 矢量混合桌面萌犬叠加层，全程只在本地内存运行。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF7F0"/>
+      <stop offset="100%" stop-color="#EFE6D8"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F3E7D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="444" rx="28" fill="url(#bg)" stroke="#DDD0BE" stroke-width="2"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="58" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" letter-spacing="2" fill="#7D624C">运行平台</text>
+    <text x="256" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" letter-spacing="2" fill="#7D624C">硬件级键鼠与系统音频感知</text>
+    <text x="692" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" letter-spacing="2" fill="#7D624C">原生底座</text>
+    <text x="996" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" letter-spacing="2" fill="#7D624C">60FPS 舞台</text>
+
+    <!-- Row 1: macOS -->
+    <g transform="translate(58 88)">
+      <rect y="5" width="174" height="58" rx="13" fill="#241A14"/>
+      <rect width="174" height="56" rx="13" fill="#FFFFFF" stroke="#241A14" stroke-width="2.4"/>
+      <text x="87" y="36" text-anchor="middle" font-size="20" font-weight="800" fill="#241A14">macOS</text>
+    </g>
+    <path d="M236 116 H254" stroke="#241A14" stroke-width="2.4"/>
+    <g transform="translate(256 88)">
+      <rect width="412" height="56" rx="13" fill="#241A14"/>
+      <text x="20" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5" fill="#FBF7F0">IOHIDManager + CGEventTap + CoreAudio</text>
+    </g>
+    <path d="M672 116 H690" stroke="#241A14" stroke-width="2.4"/>
+    <g transform="translate(692 88)">
+      <rect width="256" height="56" rx="13" fill="#FFFFFF" stroke="#241A14" stroke-width="2.4"/>
+      <text x="128" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="600" fill="#241A14">Swift · AppKit (双架构)</text>
+    </g>
+    <path d="M952 116 C978 116 978 200 996 200" stroke="#241A14" stroke-width="2.4" fill="none"/>
+
+    <!-- Row 2: Windows -->
+    <g transform="translate(58 172)">
+      <rect y="5" width="174" height="58" rx="13" fill="#241A14"/>
+      <rect width="174" height="56" rx="13" fill="#FFFFFF" stroke="#241A14" stroke-width="2.4"/>
+      <text x="87" y="36" text-anchor="middle" font-size="20" font-weight="800" fill="#241A14">Windows</text>
+    </g>
+    <path d="M236 200 H254" stroke="#241A14" stroke-width="2.4"/>
+    <g transform="translate(256 172)">
+      <rect width="412" height="56" rx="13" fill="#241A14"/>
+      <text x="20" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5" fill="#FBF7F0">Raw Input (WM_INPUT) + WASAPI</text>
+    </g>
+    <path d="M672 200 H690" stroke="#241A14" stroke-width="2.4"/>
+    <g transform="translate(692 172)">
+      <rect width="256" height="56" rx="13" fill="#FFFFFF" stroke="#241A14" stroke-width="2.4"/>
+      <text x="128" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="600" fill="#241A14">C++17 · Win32 + WebView2</text>
+    </g>
+    <path d="M952 200 H996" stroke="#241A14" stroke-width="2.4" fill="none"/>
+
+    <!-- Row 3: Linux / UOS -->
+    <g transform="translate(58 256)">
+      <rect y="5" width="174" height="58" rx="13" fill="#241A14"/>
+      <rect width="174" height="56" rx="13" fill="#FFFFFF" stroke="#241A14" stroke-width="2.4"/>
+      <text x="87" y="36" text-anchor="middle" font-size="20" font-weight="800" fill="#241A14">Linux / UOS</text>
+    </g>
+    <path d="M236 284 H254" stroke="#241A14" stroke-width="2.4"/>
+    <g transform="translate(256 256)">
+      <rect width="412" height="56" rx="13" fill="#241A14"/>
+      <text x="20" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5" fill="#FBF7F0">XRecord / X11 + PipeWire / PulseAudio</text>
+    </g>
+    <path d="M672 284 H690" stroke="#241A14" stroke-width="2.4"/>
+    <g transform="translate(692 256)">
+      <rect width="256" height="56" rx="13" fill="#FFFFFF" stroke="#241A14" stroke-width="2.4"/>
+      <text x="128" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="600" fill="#241A14">C++17 · GTK3 + WebKit2GTK</text>
+    </g>
+    <path d="M952 284 C978 284 978 200 996 200" stroke="#241A14" stroke-width="2.4" fill="none"/>
+
+    <!-- Output card -->
+    <g transform="translate(998 88)">
+      <rect y="6" width="144" height="224" rx="20" fill="#241A14"/>
+      <rect width="144" height="224" rx="20" fill="url(#tile)" stroke="#241A14" stroke-width="2.4"/>
+      <circle cx="72" cy="70" r="34" fill="#241A14"/>
+      <circle cx="56" cy="58" r="7" fill="#F6B042"/>
+      <circle cx="72" cy="50" r="7.5" fill="#F6B042"/>
+      <circle cx="88" cy="58" r="7" fill="#F6B042"/>
+      <ellipse cx="72" cy="79" rx="15" ry="12" fill="#F6B042"/>
+      <text x="72" y="138" text-anchor="middle" font-size="16" font-weight="800" fill="#241A14">透明置顶浮窗</text>
+      <text x="72" y="162" text-anchor="middle" font-size="16" font-weight="800" fill="#241A14">OBS 直播捕获</text>
+      <text x="72" y="188" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#8C5D32">WebGL + 矢量</text>
+      <text x="72" y="206" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#8C5D32">60FPS 混合渲染</text>
+    </g>
+
+    <rect x="58" y="356" width="1084" height="2" fill="#241A14" opacity="0.12"/>
+    <circle cx="68" cy="396" r="7" fill="#E8892B"/>
+    <text x="88" y="402" font-size="17.5" font-weight="600" fill="#2D2118">所有键鼠与音频状态仅在本地内存实时处理 · 绝不记录按键明文 · 零遥测 · 隐藏或锁屏自动 0 FPS 省电</text>
+  </g>
+</svg>

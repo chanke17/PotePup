@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=PotePup
+GenericName=Desktop Dog Companion
+Comment=Original 5-breed transparent desktop dog companion
+Exec=/usr/bin/potepup
+Icon=potepup
+Terminal=false
+Categories=Utility;Amusement;
+Keywords=pet;desktop;dog;keyboard;companion;
+StartupNotify=false

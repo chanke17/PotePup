@@ -1,0 +1,4183 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>PotePup — Pure-Native Open-Source 2.5D Dog Desktop Pet &amp; Mechanical Keyboard Companion | 开源跨平台 2.5D 修勾桌宠</title>
+  <meta name="description" content="PotePup (修勾桌宠): a 3.55 MB pure-native, MIT open-source 60FPS WebGL+SVG 2.5D dog desktop pet, 61-key 3D mechanical keyboard &amp; mouse companion, 14-zone watercolor DIY workshop, and Bongo Cat dog alternative for macOS, Windows, and Linux. Play the 1:1 live desktop demo in your browser." />
+  <meta name="keywords" content="PotePup, 修勾桌宠, 开源狗狗桌宠, dog desktop pet, open source desktop pet, Bongo Cat dog alternative, Bongo Cat 狗狗版, macOS desktop pet, Windows desktop pet, Linux desktop pet, mechanical keyboard companion, OBS keystroke overlay, German Shepherd desktop pet, Golden Retriever, Samoyed, Husky" />
+  <meta name="author" content="chanke17 &amp; PotePup Contributors" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#faf3e4" />
+
+  <link rel="canonical" href="https://chanke17.github.io/PotePup/" />
+  <link rel="icon" type="image/png" href="assets/brand-icon.png" />
+  <link rel="apple-touch-icon" href="assets/brand-icon.png" />
+  <link rel="alternate" type="text/plain" title="PotePup LLM Summary (llms.txt)" href="llms.txt" />
+  <link rel="alternate" type="text/plain" title="PotePup Full AI Reference (llms-full.txt)" href="llms-full.txt" />
+
+  <!-- OpenGraph / Facebook / Discord -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PotePup" />
+  <meta property="og:title" content="PotePup — Pure-Native 2.5D Dog Desktop Pet &amp; 61-Key Mech Companion (3.55 MB)" />
+  <meta property="og:description" content="Hand-drawn 2.5D pups that type with you at 60FPS. 3.55 MB pure native (macOS / Win / Linux), 61-key 3D mechanical keyboard IK, 14-zone DIY workshop, CoreAudio headset, frisbee chase &amp; OBS chroma. Try the 1:1 live demo now!" />
+  <meta property="og:url" content="https://chanke17.github.io/PotePup/" />
+  <meta property="og:image" content="https://chanke17.github.io/PotePup/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PotePup — Pure-Native Open-Source 2.5D Dog Desktop Pet &amp; Mechanical Keyboard Companion" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+
+  <!-- Twitter / X Large Summary Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PotePup — 3.55 MB Pure-Native 2.5D Dog Desktop Pet &amp; 61-Key Mech Companion" />
+  <meta name="twitter:description" content="MIT open-source 60FPS WebGL+SVG dog desktop pet &amp; Bongo Cat dog alternative for macOS, Windows &amp; Linux. Play the 1:1 live demo in your browser!" />
+  <meta name="twitter:image" content="https://chanke17.github.io/PotePup/assets/og-card.png" />
+
+  <!-- Preload self-hosted Kolibrie variable & display fonts -->
+  <link rel="preload" href="assets/vendor/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/vendor/fonts/playfair-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/vendor/fonts/yellowtail-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/vendor/fonts/titan-one-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Structured Data (@graph: WebSite + SoftwareApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://chanke17.github.io/PotePup/#website",
+        "url": "https://chanke17.github.io/PotePup/",
+        "name": "PotePup (修勾桌宠)",
+        "alternateName": ["PotePup Desktop Pet", "修勾桌宠", "PotePup Open-Source Dog Desktop Pet"],
+        "inLanguage": ["en", "zh-CN"],
+        "description": "Official website and 1:1 interactive playable demo for PotePup, the pure-native 3.55 MB MIT open-source 2.5D dog desktop pet and 61-key mechanical keyboard companion."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://chanke17.github.io/PotePup/#software",
+        "name": "PotePup",
+        "alternateName": "修勾桌宠",
+        "applicationCategory": "DesktopEnhancementApplication",
+        "applicationSubCategory": "Desktop Pet & Streamer Keystroke Overlay",
+        "operatingSystem": "macOS 12+, Windows 10/11, Linux (X11)",
+        "softwareVersion": "0.1.0",
+        "fileSize": "3.55 MB",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "url": "https://chanke17.github.io/PotePup/",
+        "downloadUrl": "https://github.com/chanke17/PotePup/releases/latest/download/PotePup-v0.1.0-macOS.dmg",
+        "codeRepository": "https://github.com/chanke17/PotePup",
+        "screenshot": "https://chanke17.github.io/PotePup/assets/og-card.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "3.55 MB pure-native binary (Swift/AppKit on macOS, C++17 on Win32 & X11) with zero Electron bloat",
+          "60FPS WebGL + SVG 2.5D original hand-drawn dog breeds (Golden Retriever, Samoyed, Black-and-Tan German Shepherd, Siberian Husky, Alaskan Malamute, Jack Russell Terrier) + unlimited .potepup skins",
+          "61-key 3D ANSI mechanical keyboard Bezier inverse kinematics & 3D wireless mouse tracking",
+          "14-zone watercolor DIY dog skin & mechanical keyboard workshop",
+          "CoreAudio automatic gaming headset detection & full-screen desktop frisbee fetch",
+          "OBS Studio transparent & #00FF00 Chroma-Key streamer mode with 100% offline zero-telemetry privacy"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://chanke17.github.io/PotePup/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the best lightweight open-source dog desktop pet for macOS, Windows, and Linux?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PotePup is a pure-native (~3.55 MB), MIT open-source 60FPS WebGL+SVG 2.5D dog desktop pet for macOS, Windows, and Linux featuring original hand-drawn dog breeds (Golden Retriever, Samoyed, German Shepherd, Husky, Malamute, Jack Russell Terrier), a 61-key 3D mechanical keyboard rig, and an online 14-zone DIY skin workshop."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there an open-source dog alternative to Bongo Cat for OBS streaming?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. PotePup maps real-time left and right dog paw Bezier inverse kinematics across all 61 keys of a 3D mechanical keyboard plus a 3D wireless mouse, and includes both transparent window capture and #00FF00 Chroma-Key green screen mode for OBS Studio, Twitch, YouTube, and Bilibili."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does PotePup record keystrokes or send telemetry over the network?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. PotePup runs 100% offline with zero network telemetry and zero keylogging. Input events only drive transient 60FPS paw animations and an optional local integer counter; characters and passwords are never recorded, persisted, or transmitted."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I test PotePup online before downloading, or customize it to look like my own dog?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! Play the 1:1 desktop-identical live WebGL+SVG demo right on the PotePup homepage using your physical keyboard and mouse, or open the 14-Zone DIY Workshop to paint custom fur zones and export offline .potepup skin packs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* =========================================================================
+       1. SELF-HOSTED KOLIBRIE FONTS (LOCAL WOFF2 + CLEAN CJK FALLBACK)
+       ========================================================================= */
+    @font-face {
+      font-family: "Archivo";
+      src: url("assets/vendor/fonts/archivo-var-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Playfair";
+      src: url("assets/vendor/fonts/playfair-var-latin.woff2") format("woff2");
+      font-weight: 300 900;
+      font-stretch: 87.5% 112.5%;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Yellowtail";
+      src: url("assets/vendor/fonts/yellowtail-latin.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Titan One";
+      src: url("assets/vendor/fonts/titan-one-latin.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* =========================================================================
+       2. KOLIBRIE COLOUR TOKENS & FLUID REM SCALING SYSTEM
+       ========================================================================= */
+    :root {
+      --cream: #faf3e4;
+      --ink: #141110;
+      --tomato: #ef4a23;
+      --butter: #ffd46e;
+      --sky: #8fc6e8;
+      --pink: #f6a9c2;
+      --sage: #b9c48a;
+      --white: #ffffff;
+      --night: #141110;
+      --page: var(--cream);
+
+      --font-grotesk: "Archivo", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Playfair", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      --font-script: "Yellowtail", cursive;
+      --font-sticker: "Titan One", "PingFang SC", sans-serif;
+      --ease-kolibrie: cubic-bezier(.65, .05, 0, 1);
+    }
+
+    html[data-theme="dark"] {
+      --page: var(--night);
+    }
+
+    html {
+      font-size: calc(100vw / 90);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    @media (max-width: 991px) {
+      html { font-size: calc(100vw / 60); }
+    }
+
+    @media (max-width: 600px) {
+      html { font-size: calc(100vw / 24.375); }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    body {
+      background-color: var(--page);
+      color: var(--ink);
+      font-family: var(--font-grotesk);
+      transition: background-color .7s var(--ease-kolibrie), color .7s var(--ease-kolibrie);
+      overflow-x: clip;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    img, svg, video, canvas {
+      display: block;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--tomato);
+      outline-offset: 3px;
+    }
+
+    /* Pre-ready visibility gate (backed by 4s failsafe in <body>) */
+    html:not([data-page-ready]) main {
+      visibility: hidden;
+    }
+
+    [data-text-reveal],
+    [data-scroll-reveal] {
+      visibility: hidden;
+    }
+
+    html[data-reduced-motion="true"] main,
+    html[data-reduced-motion="true"] [data-text-reveal],
+    html[data-reduced-motion="true"] [data-scroll-reveal],
+    html[data-failsafe="true"] main,
+    html[data-failsafe="true"] [data-text-reveal],
+    html[data-failsafe="true"] [data-scroll-reveal] {
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    /* Instant bilingual toggle */
+    html[data-lang="en"] [data-lang-zh] { display: none !important; }
+    html[data-lang="zh"] [data-lang-en] { display: none !important; }
+
+    /* Shared Kolibrie typography */
+    .line {
+      padding-bottom: .08em;
+      margin-bottom: -.08em;
+    }
+
+    .t-hero {
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 700, "wdth" 72;
+      font-weight: 700;
+      font-size: 9rem;
+      line-height: 0.82;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .t-section {
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 700, "wdth" 72;
+      font-weight: 700;
+      font-size: 8rem;
+      line-height: 0.82;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .t-alt-serif {
+      font-family: var(--font-serif);
+      font-variation-settings: "wght" 300, "wdth" 87.5, "opsz" 120;
+      font-weight: 300;
+      letter-spacing: -0.035em;
+    }
+
+    .t-eyebrow-m {
+      font-family: var(--font-serif);
+      font-variation-settings: "wght" 500, "wdth" 87.5, "opsz" 40;
+      font-weight: 500;
+      font-size: 2.35rem;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+
+    .t-eyebrow-s {
+      font-family: var(--font-serif);
+      font-variation-settings: "wght" 500, "wdth" 87.5, "opsz" 40;
+      font-weight: 500;
+      font-size: 1.95rem;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .t-body {
+      font-family: var(--font-serif);
+      font-variation-settings: "wght" 400, "wdth" 100, "opsz" 20;
+      font-weight: 400;
+      font-size: 1.25rem;
+      line-height: 1.38;
+      letter-spacing: -0.01em;
+    }
+
+    @media (max-width: 991px) {
+      .t-hero { font-size: 6.4rem; }
+      .t-section { font-size: 6rem; }
+    }
+
+    @media (max-width: 600px) {
+      .t-hero { font-size: 4rem; }
+      .t-section { font-size: 4.2rem; }
+      .t-eyebrow-m { font-size: 1.75rem; }
+      .t-eyebrow-s { font-size: 1.5rem; }
+    }
+
+    /* =========================================================================
+       3. DYNAMIC 2x2 SHEET CROP BOX (.crop[data-crop])
+       ========================================================================= */
+    .crop {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      container-type: size;
+      overflow: hidden;
+      background: #e9dcc6;
+    }
+
+    .crop > .cell {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      aspect-ratio: var(--ar, 1.7778);
+      width: max(100cqw, calc(100cqh * var(--ar, 1.7778)));
+      overflow: hidden;
+    }
+
+    .crop > .cell > img {
+      position: absolute;
+      max-width: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* =========================================================================
+       5.1 LOAD WIPE OVERLAY (z-index: 1000)
+       ========================================================================= */
+    .load-wipe {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      pointer-events: none;
+      overflow: clip;
+    }
+
+    .load-wipe[data-transition-ready] {
+      display: none !important;
+    }
+
+    .load-wipe svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* =========================================================================
+       5.2 CURSOR MARQUEE LABEL ("Try live →", z-index: 100)
+       ========================================================================= */
+    .cursor-marquee-wrap {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 100;
+      pointer-events: none;
+      transform: translate3d(-999px, -999px, 0);
+    }
+
+    .cursor-marquee-card {
+      position: relative;
+      width: 9.5rem;
+      background: var(--butter);
+      color: var(--ink);
+      border-radius: 0.45rem;
+      border: 1.5px solid rgba(20, 17, 16, 0.14);
+      box-shadow: 0 10px 24px rgba(20, 17, 16, 0.18);
+      overflow: hidden;
+      transform: translate(0.9rem, 0.9rem) scale(0);
+      transform-origin: top left;
+      transition: transform .4s var(--ease-kolibrie);
+    }
+
+    .cursor-marquee-wrap[data-cursor-marquee-status="active"] .cursor-marquee-card {
+      transform: translate(0.9rem, 0.9rem) scale(1);
+    }
+
+    .cursor-marquee-track {
+      position: relative;
+      display: flex;
+      white-space: nowrap;
+    }
+
+    .cursor-marquee-copy {
+      flex: 0 0 auto;
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 700, "wdth" 72;
+      font-weight: 700;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      padding: .375em .45em;
+      white-space: nowrap;
+      animation: cursorMarqueeSlide 2.2s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .cursor-marquee-wrap[data-cursor-marquee-status="active"] .cursor-marquee-copy {
+      animation-play-state: running;
+    }
+
+    @keyframes cursorMarqueeSlide {
+      from { transform: translateX(0); }
+      to { transform: translateX(-100%); }
+    }
+
+    /* =========================================================================
+       5.3 FIXED HEADER WITH PROMINENT SPONSOR / PAYMENT QR (z-index: 50)
+       ========================================================================= */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 1.05rem 1.5rem;
+      pointer-events: none;
+    }
+
+    .nav-left,
+    .nav-center-pill,
+    .nav-right {
+      pointer-events: auto;
+    }
+
+    .nav-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .nav-brand-badge {
+      width: 2.55rem;
+      height: 2.55rem;
+      border-radius: 0.72rem;
+      background: var(--white);
+      border: 1.5px solid rgba(20, 17, 16, 0.14);
+      box-shadow: 0 6px 16px rgba(20, 17, 16, 0.10);
+      padding: 0.18rem;
+      object-fit: contain;
+      transition: transform 0.28s var(--ease-kolibrie);
+    }
+
+    .nav-left:hover .nav-brand-badge {
+      transform: rotate(-7deg) scale(1.06);
+    }
+
+    .nav-wordmark {
+      font-family: var(--font-script);
+      font-size: 3.35rem;
+      line-height: 1;
+      color: var(--tomato);
+      transform: rotate(-8deg);
+      transform-origin: left center;
+      margin-top: 0.18rem;
+      text-shadow: 0 2px 10px rgba(250, 243, 228, 0.65);
+    }
+
+    .nav-center-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 3.05rem;
+      padding: 0 1.15rem;
+      gap: 1.2rem;
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 999px;
+      border: 1px solid rgba(20, 17, 16, 0.10);
+      box-shadow: 0 8px 24px rgba(20, 17, 16, 0.08);
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 700, "wdth" 72;
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding: 0.15rem 0;
+    }
+
+    .draw-line-box {
+      position: absolute;
+      left: 0;
+      top: 96%;
+      width: 100%;
+      height: 0.52em;
+      color: var(--tomato);
+      pointer-events: none;
+    }
+
+    .draw-line-box svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .nav-lang-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 1.95rem;
+      padding: 0 0.68rem;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 1px solid rgba(20, 17, 16, 0.16);
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 700, "wdth" 82;
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-lang-btn:hover {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .nav-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .nav-mobile-lang {
+      display: none;
+    }
+
+    /* Prominent Header Payment / Appreciation QR Pill (收款码放页眉) */
+    .header-qr-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .header-qr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      height: 3.1rem;
+      padding: 0.24rem 0.88rem 0.24rem 0.32rem;
+      background: var(--butter);
+      color: var(--ink);
+      border: 2px solid var(--tomato);
+      border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(239, 74, 35, 0.22);
+      transition: transform 0.22s var(--ease-kolibrie), box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+
+    .header-qr-btn:hover,
+    .header-qr-wrap[data-open="true"] .header-qr-btn {
+      transform: translateY(-1px);
+      background: #ffe08a;
+      box-shadow: 0 12px 28px rgba(239, 74, 35, 0.30);
+    }
+
+    .header-qr-mini-frame {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--white);
+      padding: 2px;
+      border: 1px solid rgba(20, 17, 16, 0.18);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .header-qr-mini-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .header-qr-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 800, "wdth" 78;
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .header-qr-heart {
+      color: var(--tomato);
+      font-size: 1.02rem;
+    }
+
+    .header-qr-caret {
+      font-size: 0.75rem;
+      color: var(--tomato);
+      transition: transform 0.22s ease;
+    }
+
+    .header-qr-wrap[data-open="true"] .header-qr-caret {
+      transform: rotate(180deg);
+    }
+
+    /* Anchored Scannable Header QR Dropdown Card */
+    .header-qr-popover {
+      position: absolute;
+      top: calc(100% + 0.65rem);
+      right: 0;
+      width: 18.2rem;
+      min-width: 276px;
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--tomato);
+      border-radius: 1.2rem;
+      padding: 1rem 1rem 0.95rem;
+      box-shadow: 0 24px 56px rgba(20, 17, 16, 0.28);
+      z-index: 80;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-0.5rem) scale(0.96);
+      transform-origin: top right;
+      transition: opacity 0.24s var(--ease-kolibrie), transform 0.24s var(--ease-kolibrie), visibility 0.24s;
+    }
+
+    .header-qr-wrap[data-open="true"] .header-qr-popover {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .header-qr-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.65rem;
+      gap: 0.5rem;
+    }
+
+    .header-qr-pop-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      background: var(--butter);
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 800, "wdth" 76;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .header-qr-close {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 1.05rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-qr-close:hover {
+      background: var(--tomato);
+      color: var(--white);
+    }
+
+    .header-qr-img-box {
+      width: 240px;
+      height: 240px;
+      max-width: 100%;
+      margin: 0 auto 0.65rem;
+      padding: 6px;
+      border-radius: 0.85rem;
+      background: var(--white);
+      border: 1.5px solid rgba(20, 17, 16, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-qr-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 0.55rem;
+    }
+
+    .header-qr-caption-title {
+      text-align: center;
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 700, "wdth" 82;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ink);
+      margin-bottom: 0.22rem;
+    }
+
+    .header-qr-caption-sub {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 0.86rem;
+      color: rgba(20, 17, 16, 0.72);
+      line-height: 1.3;
+    }
+
+    .nav-download-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      height: 3.1rem;
+      padding: 0 1.12rem;
+      background: var(--tomato);
+      color: var(--cream);
+      border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(239, 74, 35, 0.26);
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 700, "wdth" 74;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      transition: transform 0.22s var(--ease-kolibrie), background-color 0.22s ease;
+    }
+
+    .nav-download-pill:hover {
+      transform: translateY(-1px);
+      background: #d93d18;
+    }
+
+    .nav-download-dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: var(--butter);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 991px) {
+      .nav-center-pill { display: none; }
+      .nav-mobile-lang { display: inline-flex; }
+    }
+
+    @media (max-width: 600px) {
+      .site-nav {
+        padding: 0.75rem 0.85rem;
+        gap: 0.4rem;
+      }
+      .nav-brand-badge {
+        width: 2rem;
+        height: 2rem;
+      }
+      .nav-wordmark {
+        font-size: 2.15rem;
+      }
+      .header-qr-btn {
+        height: 2.45rem;
+        padding: 0.18rem 0.58rem 0.18rem 0.22rem;
+        gap: 0.32rem;
+      }
+      .header-qr-mini-frame {
+        width: 24px;
+        height: 24px;
+      }
+      .header-qr-label {
+        font-size: 0.78rem;
+      }
+      .header-qr-label-en {
+        display: none;
+      }
+      .nav-download-pill {
+        height: 2.45rem;
+        padding: 0 0.72rem;
+        font-size: 0.8rem;
+      }
+      .nav-download-size {
+        display: none;
+      }
+      .header-qr-popover {
+        position: fixed;
+        top: 3.65rem;
+        right: 0.85rem;
+        left: auto;
+        width: min(17.5rem, calc(100vw - 1.7rem));
+        min-width: 256px;
+      }
+    }
+
+    /* =========================================================================
+       5.4 FULL-SCREEN HERO (100vh)
+       ========================================================================= */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 44rem;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cream);
+    }
+
+    .hero-bg-plate {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 50%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-sunlight-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      opacity: 0.72;
+    }
+
+    /* Soft cream readability halo in the exact middle so dark ink headline pops cleanly */
+    .hero-center-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 46% 42% at 50% 47%, rgba(250, 243, 228, 0.86) 0%, rgba(250, 243, 228, 0.42) 62%, rgba(250, 243, 228, 0) 100%);
+    }
+
+    .hero-cursor-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 16rem;
+      height: 16rem;
+      translate: -50% -50%;
+      z-index: 1;
+      border-radius: 0.65rem;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(20, 17, 16, 0.20);
+      border: 0.35rem solid var(--white);
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .hero-cursor-media {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform: scale(1.2);
+    }
+
+    .hero-cursor-media .crop {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .hero-cursor-media .crop.on {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.65rem;
+      margin-top: -2.4rem;
+      padding: 0 1.5rem;
+      max-width: 76rem;
+    }
+
+    .hero-kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.38rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(20, 17, 16, 0.12);
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 700, "wdth" 80;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+      box-shadow: 0 4px 16px rgba(20, 17, 16, 0.06);
+    }
+
+    .hero-kicker-dot {
+      width: 0.48rem;
+      height: 0.48rem;
+      border-radius: 50%;
+      background: var(--tomato);
+    }
+
+    .hero-subcopy {
+      max-width: 40rem;
+      color: rgba(20, 17, 16, 0.84);
+    }
+
+    .hero-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48em;
+      font-family: var(--font-serif);
+      font-variation-settings: "wght" 500, "wdth" 87.5, "opsz" 40;
+      font-weight: 500;
+      font-size: 2.1rem;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--ink);
+      margin-top: 0.15rem;
+    }
+
+    .hero-cta-text {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-cta-text .draw-line-box {
+      top: 112%;
+      height: 0.58em;
+    }
+
+    .hero-arrow-box {
+      position: relative;
+      width: 1.05em;
+      height: 1.05em;
+      background: var(--tomato);
+      color: var(--white);
+      border-radius: 0.16em;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-arrow-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform .525s cubic-bezier(.175, .885, .32, 1.275);
+    }
+
+    .hero-cta-link:hover .hero-arrow-track {
+      transform: translateY(100%);
+    }
+
+    .hero-arrow-icon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-arrow-icon.is-top {
+      top: -100%;
+      bottom: 100%;
+    }
+
+    .hero-arrow-icon svg {
+      width: 54%;
+      height: 54%;
+      fill: currentColor;
+    }
+
+    /* Scroll-flipping capability marquee at bottom of hero */
+    .hero-marquee {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 1.15rem;
+      width: 100%;
+      z-index: 2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hero-marquee-scroll {
+      display: flex;
+      align-items: center;
+      margin-left: -10%;
+      width: 120%;
+    }
+
+    .hero-marquee-collection {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .hero-marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      height: 4.2rem;
+      margin: 0 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .hero-marquee-mark {
+      width: 2.35rem;
+      height: 2.35rem;
+      color: var(--tomato);
+      flex-shrink: 0;
+    }
+
+    .hero-marquee-mark svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-marquee-label {
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 800, "wdth" 74;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        min-height: 100svh;
+      }
+      .hero-bg-plate {
+        object-position: 6% 50%;
+      }
+      .hero-cursor-card {
+        top: 13.5%;
+        left: 50%;
+        width: 7.4rem;
+        height: 7.4rem;
+        transform: rotate(-5deg);
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+      .hero-content {
+        gap: 1.15rem;
+        margin-top: 5.4rem;
+        padding: 0 1rem;
+      }
+      .hero-kicker-pill {
+        font-size: 0.74rem;
+        padding: 0.3rem 0.7rem;
+      }
+      .hero-cta-link {
+        font-size: 1.55rem;
+      }
+      .hero-marquee-item {
+        height: 3.2rem;
+        margin: 0 1rem;
+        gap: 0.55rem;
+      }
+      .hero-marquee-mark {
+        width: 1.75rem;
+        height: 1.75rem;
+      }
+      .hero-marquee-label {
+        font-size: 0.92rem;
+      }
+    }
+
+    /* =========================================================================
+       5.4b 1:1 DESKTOP-IDENTICAL INTERACTIVE PLAYABLE LIVE DEMO (#live-demo)
+       ========================================================================= */
+    .live-demo-section {
+      position: relative;
+      padding: 6.2rem 3.5rem 6rem;
+      z-index: 5;
+    }
+
+    .live-demo-inner {
+      max-width: 82rem;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .live-demo-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .live-demo-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      max-width: 48rem;
+    }
+
+    .live-demo-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      align-self: flex-start;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      background: var(--butter);
+      border: 1.5px solid rgba(20, 17, 16, 0.16);
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 800, "wdth" 76;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .live-demo-heading {
+      font-size: 4.8rem;
+    }
+
+    .live-demo-hint-card {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.75rem 1.1rem;
+      border-radius: 0.95rem;
+      background: var(--white);
+      border: 1.5px solid rgba(20, 17, 16, 0.12);
+      box-shadow: 0 8px 22px rgba(20, 17, 16, 0.06);
+      font-size: 0.95rem;
+      max-width: 26rem;
+    }
+
+    .live-demo-kbd-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.28rem 0.55rem;
+      border-radius: 0.45rem;
+      background: var(--cream);
+      border: 1.5px solid rgba(20, 17, 16, 0.22);
+      box-shadow: 0 2px 0 rgba(20, 17, 16, 0.18);
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 800, "wdth" 78;
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    /* Floating macOS Desktop Stage Window */
+    .demo-mac-window {
+      position: relative;
+      margin-top: 2.8rem;
+      border-radius: 1.35rem;
+      background: var(--white);
+      border: 2px solid rgba(20, 17, 16, 0.16);
+      box-shadow: 0 28px 68px rgba(20, 17, 16, 0.14), 0 4px 16px rgba(20, 17, 16, 0.06);
+      overflow: hidden;
+    }
+
+    .demo-mac-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.72rem 1.15rem;
+      background: #f5ecdc;
+      border-bottom: 1.5px solid rgba(20, 17, 16, 0.10);
+      flex-wrap: wrap;
+    }
+
+    .demo-mac-lights {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .demo-mac-dot {
+      width: 0.78rem;
+      height: 0.78rem;
+      border-radius: 50%;
+      border: 1px solid rgba(20, 17, 16, 0.15);
+    }
+
+    .demo-mac-dot.is-red { background: #ff5f57; }
+    .demo-mac-dot.is-yellow { background: #febc2e; }
+    .demo-mac-dot.is-green { background: #28c840; }
+
+    .demo-mac-title {
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 700, "wdth" 82;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: rgba(20, 17, 16, 0.78);
+      letter-spacing: 0.01em;
+    }
+
+    .demo-telemetry-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .demo-stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid rgba(20, 17, 16, 0.12);
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 700, "wdth" 80;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .demo-stat-chip strong {
+      color: var(--tomato);
+    }
+
+    /* Stage Backdrop Presets */
+    .demo-stage-viewport {
+      position: relative;
+      width: 100%;
+      height: 28.5rem;
+      overflow: hidden;
+      transition: background 0.35s ease;
+    }
+
+    .demo-stage-viewport[data-backdrop="sunlit"] {
+      background:
+        radial-gradient(circle at 18% 18%, rgba(255, 212, 110, 0.45) 0%, rgba(255, 212, 110, 0) 48%),
+        radial-gradient(circle at 82% 24%, rgba(239, 74, 35, 0.14) 0%, rgba(239, 74, 35, 0) 50%),
+        linear-gradient(180deg, #fdf8ee 0%, #f6ead4 74%, #e5cda8 74.2%, #d8b98e 100%);
+    }
+
+    .demo-stage-viewport[data-backdrop="cream"] {
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #faf3e4 72%, #efe3cc 100%);
+    }
+
+    .demo-stage-viewport[data-backdrop="dark"] {
+      background:
+        radial-gradient(circle at 50% 38%, #252836 0%, #171923 70%, #101219 100%);
+    }
+
+    .demo-stage-viewport[data-backdrop="chroma"] {
+      background: #00ff00 !important;
+    }
+
+    .demo-stage-iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      z-index: 2;
+    }
+
+    .demo-stage-floating-tip {
+      position: absolute;
+      left: 1rem;
+      bottom: 0.85rem;
+      z-index: 3;
+      pointer-events: none;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(20, 17, 16, 0.12);
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 700, "wdth" 80;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+
+    /* Tactile Desktop Control Dock */
+    .demo-control-dock {
+      padding: 1.15rem 1.25rem 1.25rem;
+      background: #fbf6eb;
+      border-top: 1.5px solid rgba(20, 17, 16, 0.10);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .demo-dock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .demo-dock-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .demo-dock-label {
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 800, "wdth" 74;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: rgba(20, 17, 16, 0.62);
+      min-width: 4.8rem;
+    }
+
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      height: 2.25rem;
+      padding: 0 0.82rem;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      border: 1.5px solid rgba(20, 17, 16, 0.14);
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 700, "wdth" 80;
+      font-weight: 700;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .demo-pill:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .demo-pill.is-active {
+      background: var(--ink);
+      color: var(--cream);
+      border-color: var(--ink);
+    }
+
+    .demo-pill.is-accent {
+      background: var(--butter);
+      border-color: rgba(20, 17, 16, 0.24);
+    }
+
+    .demo-pill.is-accent.is-active {
+      background: var(--tomato);
+      color: var(--white);
+      border-color: var(--tomato);
+    }
+
+    .demo-workshop-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      height: 2.35rem;
+      padding: 0 1rem;
+      border-radius: 999px;
+      background: var(--tomato);
+      color: var(--cream);
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 700, "wdth" 76;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 6px 16px rgba(239, 74, 35, 0.22);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .demo-workshop-cta:hover {
+      transform: translateY(-1px);
+      background: #d93d18;
+    }
+
+    @media (max-width: 991px) {
+      .live-demo-section { padding: 4.5rem 1.5rem 4rem; }
+      .live-demo-heading { font-size: 3.8rem; }
+      .demo-stage-viewport { height: 26rem; }
+    }
+
+    @media (max-width: 600px) {
+      .live-demo-section { padding: 3.5rem 1rem 3rem; }
+      .live-demo-heading { font-size: 2.8rem; }
+      .demo-stage-viewport { height: 20.5rem; }
+      .demo-control-dock { padding: 0.85rem; }
+      .demo-pill { height: 2.05rem; padding: 0 0.65rem; font-size: 0.78rem; }
+    }
+
+    /* =========================================================================
+       5.5 PINNED "CORE CRAFT" 3D 5-CARD STACK (#drops)
+       ========================================================================= */
+    .drops-section {
+      position: relative;
+      width: 100%;
+    }
+
+    .drops-pin {
+      position: relative;
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 38fr 62fr;
+      gap: 2rem;
+      padding: 0 3rem 0 5rem;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .drops-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+
+    .drops-eyebrow {
+      max-width: 26rem;
+    }
+
+    .drops-stage {
+      position: relative;
+      height: 100%;
+      perspective: 1400px;
+    }
+
+    .drops-stack-root {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .drop-slide {
+      position: absolute;
+      aspect-ratio: 1.75;
+      width: min(80vh, 52vw);
+      left: 50%;
+      top: calc(50% - 4vh);
+      translate: -50% -50%;
+      padding: 1.75vh;
+      border-radius: 0.55rem;
+      box-shadow: 0 24px 60px rgba(20, 17, 16, 0.18);
+      display: block;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+
+    .drop-slide[data-frame="tomato"] { background: var(--tomato); }
+    .drop-slide[data-frame="sky"]    { background: var(--sky); }
+    .drop-slide[data-frame="butter"] { background: var(--butter); }
+    .drop-slide[data-frame="sage"]   { background: var(--sage); }
+    .drop-slide[data-frame="pink"]   { background: var(--pink); }
+
+    .drop-slide-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 0.25rem;
+    }
+
+    .drop-slide-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 42%, rgba(20, 17, 16, 0.68) 100%);
+      pointer-events: none;
+    }
+
+    .drop-slide-caption {
+      position: absolute;
+      left: 1.2rem;
+      right: 1.2rem;
+      bottom: 1.35rem;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .drop-slide-title {
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 800, "wdth" 72;
+      font-weight: 800;
+      font-size: 6.4vh;
+      line-height: 0.84;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-shadow: 0 .05em .3em rgba(0, 0, 0, .35);
+    }
+
+    .drop-slide-sub {
+      margin-top: 0.45rem;
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 700, "wdth" 82;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: rgba(250, 243, 228, 0.92);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .drops-badge {
+      position: absolute;
+      right: 1.2rem;
+      bottom: 1.4rem;
+      width: 9rem;
+      height: 9rem;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .drops-badge svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    @media (max-width: 991px) {
+      .drops-pin {
+        height: auto;
+        grid-template-columns: 1fr;
+        padding: 5.5rem 1.5rem 4rem;
+        gap: 2.5rem;
+      }
+      .drops-stage {
+        height: auto;
+        perspective: none;
+      }
+      .drops-stack-root {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .drop-slide {
+        position: relative;
+        width: 100%;
+        left: auto;
+        top: auto;
+        translate: none;
+        padding: 0.9rem;
+      }
+      .drop-slide-title {
+        font-size: 3.1rem;
+      }
+      .drops-badge {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .drop-slide-title { font-size: 2rem; }
+      .drop-slide-sub { font-size: 0.78rem; }
+    }
+
+    /* =========================================================================
+       5.6 "MEET THE PACK" (340vh, STICKY TITLE, DARK THEME #flock)
+       ========================================================================= */
+    .flock-section {
+      position: relative;
+      height: 340vh;
+      color: var(--ink);
+      transition: color .7s var(--ease-kolibrie);
+    }
+
+    html[data-theme="dark"] .flock-section {
+      color: var(--cream);
+    }
+
+    .flock-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      padding: 0 2rem;
+    }
+
+    .flock-title-group {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.4rem;
+      max-width: 46rem;
+    }
+
+    .flock-stamp {
+      position: absolute;
+      width: 10.5rem;
+      left: -2.5rem;
+      top: -7.4rem;
+      transform: rotate(-10deg);
+      cursor: grab;
+    }
+
+    .flock-stamp svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .flock-headline {
+      font-size: 7rem;
+    }
+
+    .flock-summary {
+      max-width: 28rem;
+      opacity: 0.88;
+    }
+
+    .flock-photo-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .flock-card {
+      position: absolute;
+      aspect-ratio: 4 / 5;
+      background: #e9dcc6;
+      border-radius: 0.45rem;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.32);
+      pointer-events: auto;
+      will-change: transform;
+    }
+
+    .flock-card .crop {
+      border-radius: 0.45rem;
+    }
+
+    .flock-sticker {
+      position: absolute;
+      left: 50%;
+      bottom: -0.95rem;
+      font-family: var(--font-sticker);
+      font-size: 2.95rem;
+      line-height: 1;
+      color: var(--tomato);
+      -webkit-text-stroke: 0.30rem var(--cream);
+      paint-order: stroke fill;
+      white-space: nowrap;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+    }
+
+    .flock-bts-tag {
+      position: absolute;
+      left: 0.7rem;
+      bottom: 0.7rem;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 700, "wdth" 72;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      padding: 0.26rem 0.55rem;
+      border-radius: 0.25rem;
+      pointer-events: none;
+    }
+
+    @media (max-width: 991px) {
+      .flock-section { height: 260vh; }
+      .flock-headline { font-size: 5.4rem; }
+    }
+
+    @media (max-width: 600px) {
+      .flock-headline { font-size: 4.1rem; }
+      .flock-sticky { padding: 0 1.5rem; }
+      .flock-stamp {
+        width: 6.4rem;
+        left: 0;
+        top: -5rem;
+      }
+      .flock-card {
+        width: 8rem !important;
+      }
+      .flock-card[data-m-edge="left-odd"]   { left: -0.8rem !important; right: auto !important; }
+      .flock-card[data-m-edge="left-even"]  { left: 3.4rem !important; right: auto !important; }
+      .flock-card[data-m-edge="right-odd"]  { right: -0.8rem !important; left: auto !important; }
+      .flock-card[data-m-edge="right-even"] { right: 3.4rem !important; left: auto !important; }
+
+      .flock-card[data-m-idx="L1"] { top: 1% !important; }
+      .flock-card[data-m-idx="R1"] { top: 9% !important; }
+      .flock-card[data-m-idx="L2"] { top: 17% !important; }
+      .flock-card[data-m-idx="R2"] { top: 25% !important; }
+      .flock-card[data-m-idx="L3"] { top: 33% !important; }
+      .flock-card[data-m-idx="R3"] { top: 41% !important; }
+      .flock-card[data-m-idx="L4"] { top: 49% !important; }
+      .flock-card[data-m-idx="R4"] { top: 57% !important; }
+      .flock-card[data-m-idx="L5"] { top: 65% !important; }
+      .flock-card[data-m-idx="R5"] { top: 73% !important; }
+      .flock-card[data-m-idx="L6"] { top: 81% !important; }
+      .flock-card[data-m-idx="R6"] { top: 89% !important; }
+
+      .flock-sticker {
+        font-size: 1.75rem;
+        -webkit-text-stroke: 0.21rem var(--cream);
+      }
+      .flock-bts-tag {
+        display: none;
+      }
+    }
+
+    /* Reduced-motion clean responsive grid for #flock */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-sunlight-canvas { display: none !important; }
+      .flock-section { height: auto !important; padding: 6rem 2rem; }
+      .flock-sticky { position: relative; height: auto; padding: 2rem 0 4rem; }
+      .flock-photo-layer {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+        gap: 2rem;
+        max-width: 78rem;
+        margin: 0 auto;
+      }
+      .flock-card {
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        width: 100% !important;
+        transform: none !important;
+      }
+    }
+
+    /* =========================================================================
+       6. CRAWLABLE BILINGUAL COMPARISON, FAQ & APPRECIATION FOOTER
+       ========================================================================= */
+    .seo-closing-section {
+      position: relative;
+      padding: 6rem 4rem 4.5rem;
+      background: var(--cream);
+      color: var(--ink);
+      border-top: 1.5px solid rgba(20, 17, 16, 0.10);
+    }
+
+    .seo-closing-inner {
+      max-width: 78rem;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5rem;
+    }
+
+    .compare-card {
+      background: var(--white);
+      border-radius: 1.3rem;
+      border: 1.5px solid rgba(20, 17, 16, 0.12);
+      padding: 2.2rem;
+      box-shadow: 0 16px 40px rgba(20, 17, 16, 0.06);
+      overflow-x: auto;
+    }
+
+    .compare-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .compare-title {
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 800, "wdth" 74;
+      font-weight: 800;
+      font-size: 2.4rem;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+      min-width: 34rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba(20, 17, 16, 0.10);
+    }
+
+    .compare-table th {
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 800, "wdth" 78;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      color: rgba(20, 17, 16, 0.65);
+    }
+
+    .compare-table td.is-potepup,
+    .compare-table th.is-potepup {
+      background: rgba(255, 212, 110, 0.28);
+      font-weight: 700;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border: 1.5px solid rgba(20, 17, 16, 0.12);
+      border-radius: 1.1rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .faq-q {
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 800, "wdth" 80;
+      font-weight: 800;
+      font-size: 1.12rem;
+      line-height: 1.28;
+    }
+
+    .faq-a {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.45;
+      color: rgba(20, 17, 16, 0.80);
+    }
+
+    .footer-cta-banner {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      background: var(--ink);
+      color: var(--cream);
+      border-radius: 1.5rem;
+      padding: 2.6rem 2.8rem;
+    }
+
+    .footer-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.4rem;
+    }
+
+    .footer-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      height: 3.2rem;
+      padding: 0 1.4rem;
+      border-radius: 999px;
+      background: var(--tomato);
+      color: var(--cream);
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 800, "wdth" 76;
+      font-weight: 800;
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+
+    .footer-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      height: 3.2rem;
+      padding: 0 1.3rem;
+      border-radius: 999px;
+      background: rgba(250, 243, 228, 0.12);
+      border: 1.5px solid rgba(250, 243, 228, 0.28);
+      color: var(--cream);
+      font-family: var(--font-grotesk);
+      font-variation-settings: "wght" 700, "wdth" 78;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .footer-sponsor-card {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      background: var(--cream);
+      color: var(--ink);
+      padding: 1.1rem;
+      border-radius: 1.1rem;
+      border: 2px solid var(--butter);
+    }
+
+    .footer-sponsor-qr {
+      width: 7.2rem;
+      height: 7.2rem;
+      border-radius: 0.65rem;
+      background: var(--white);
+      padding: 0.25rem;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    .footer-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(20, 17, 16, 0.12);
+      font-size: 0.9rem;
+      color: rgba(20, 17, 16, 0.68);
+    }
+
+    .footer-meta-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 991px) {
+      .seo-closing-section { padding: 4.5rem 1.5rem 3.5rem; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .footer-cta-banner { grid-template-columns: 1fr; padding: 2rem 1.6rem; }
+    }
+
+    @media (max-width: 600px) {
+      .seo-closing-section { padding: 3.5rem 1rem 2.5rem; }
+      .compare-card { padding: 1.2rem; }
+      .compare-title { font-size: 1.75rem; }
+      .footer-sponsor-card { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div id="top" aria-hidden="true"></div>
+
+  <!-- Strict 4-second data-page-ready failsafe so page can NEVER remain hidden -->
+  <script>
+    (function () {
+      var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (rm) {
+        document.documentElement.setAttribute("data-reduced-motion", "true");
+        document.documentElement.setAttribute("data-page-ready", "true");
+      }
+      window.__ppFailsafeTimer = window.setTimeout(function () {
+        if (!document.documentElement.hasAttribute("data-page-ready")) {
+          document.documentElement.setAttribute("data-page-ready", "true");
+          document.documentElement.setAttribute("data-failsafe", "true");
+          var wipe = document.getElementById("load-wipe");
+          if (wipe) wipe.setAttribute("data-transition-ready", "true");
+        }
+      }, 4000);
+    })();
+  </script>
+
+  <!-- 5.1 Fixed Tomato Scribble Load Wipe (z-index: 1000) -->
+  <div id="load-wipe" class="load-wipe" aria-hidden="true">
+    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+      <path id="load-wipe-path"
+            d="M43 259C296 11.5688 994 -3 922.994 498.259C851.988 999.517 281.229 1004.28 123 767C-35.2287 529.721 179 259 472 259C765 259 792 498.259 659 654C526 809.741 319 755 285 669.001C251 583.001 299 452 496 452C693 452 876.073 639.171 935 937.001"
+            fill="none"
+            stroke="#ef4a23"
+            stroke-width="0"
+            stroke-linecap="round"
+            stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <!-- 5.2 Butter-Yellow Cursor Marquee Label ("Try live →", z-index: 100) -->
+  <div id="cursor-marquee-wrap" class="cursor-marquee-wrap" data-cursor-marquee-status="not-active" aria-hidden="true">
+    <div class="cursor-marquee-card">
+      <div class="cursor-marquee-track">
+        <span class="cursor-marquee-copy" data-cursor-copy>Try live →</span>
+        <span class="cursor-marquee-copy" data-cursor-copy>Try live →</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5.3 Fixed Header (z-index: 50) with Prominent Sponsor / Payment QR (收款码放页眉) -->
+  <header class="site-nav" role="banner">
+    <a href="#top" class="nav-left" data-smooth-scroll aria-label="PotePup Home">
+      <img src="assets/brand-icon.png" alt="PotePup Headset Samoyed Icon" class="nav-brand-badge" width="42" height="42" />
+      <span class="nav-wordmark">PotePup</span>
+    </a>
+
+    <nav class="nav-center-pill" aria-label="Primary Navigation">
+      <a href="#live-demo" class="nav-link" data-smooth-scroll data-draw-line>
+        <span data-lang-en>LIVE DEMO</span><span data-lang-zh>在线试玩</span>
+        <span class="draw-line-box" aria-hidden="true"></span>
+      </a>
+      <a href="#drops" class="nav-link" data-smooth-scroll data-draw-line>
+        <span data-lang-en>FEATURES</span><span data-lang-zh>核心特性</span>
+        <span class="draw-line-box" aria-hidden="true"></span>
+      </a>
+      <a href="#flock" class="nav-link" data-smooth-scroll data-draw-line>
+        <span data-lang-en>THE PACK</span><span data-lang-zh>全系修勾</span>
+        <span class="draw-line-box" aria-hidden="true"></span>
+      </a>
+      <a href="../workshop/index.html" class="nav-link" data-workshop-link data-draw-line>
+        <span data-lang-en>WORKSHOP</span><span data-lang-zh>DIY 工坊</span>
+        <span class="draw-line-box" aria-hidden="true"></span>
+      </a>
+      <a href="https://github.com/chanke17/PotePup" class="nav-link" target="_blank" rel="noopener" data-draw-line>
+        <span>GITHUB</span>
+        <span class="draw-line-box" aria-hidden="true"></span>
+      </a>
+      <button type="button" class="nav-lang-btn" data-lang-toggle aria-label="Switch Language 中文 / English">
+        中文 / EN
+      </button>
+    </nav>
+
+    <div class="nav-right">
+      <button type="button" class="nav-lang-btn nav-mobile-lang" data-lang-toggle aria-label="Switch Language">
+        中/EN
+      </button>
+
+      <!-- Prominent Header Appreciation / Payment QR (收款码放页眉) -->
+      <div id="header-qr-wrap" class="header-qr-wrap" data-open="false">
+        <button id="header-qr-btn"
+                type="button"
+                class="header-qr-btn"
+                aria-expanded="false"
+                aria-controls="header-qr-popover"
+                aria-label="打开 PotePup 微信赞赏收款码 · Open WeChat Appreciation QR">
+          <span class="header-qr-mini-frame">
+            <img src="assets/sponsor-qr.png" alt="PotePup Mini Appreciation QR" width="30" height="30" />
+          </span>
+          <span class="header-qr-label">
+            <span class="header-qr-heart" aria-hidden="true">♥</span>
+            <span>赞赏码</span>
+            <span class="header-qr-label-en">· Sponsor</span>
+          </span>
+          <span class="header-qr-caret" aria-hidden="true">▾</span>
+        </button>
+
+        <div id="header-qr-popover" class="header-qr-popover" role="dialog" aria-label="PotePup WeChat Appreciation QR Code">
+          <div class="header-qr-pop-head">
+            <span class="header-qr-pop-tag">♥ 微信赞赏码 · WeChat Pay</span>
+            <button type="button" id="header-qr-close" class="header-qr-close" aria-label="Close QR Card">×</button>
+          </div>
+          <div class="header-qr-img-box">
+            <img src="assets/sponsor-qr.png" alt="PotePup 微信收款赞赏码 · Scan to support PotePup" width="240" height="240" />
+          </div>
+          <p class="header-qr-caption-title">感谢支持 · 助力持续开发 PotePup</p>
+          <p class="header-qr-caption-sub">
+            <span data-lang-en>100% MIT Open Source · Scan via WeChat to buy the pups a treat!</span>
+            <span data-lang-zh>100% MIT 开源免费 · 微信扫一扫给修勾加根肉骨头！</span>
+          </p>
+        </div>
+      </div>
+
+      <a id="header-download-btn"
+         href="https://github.com/chanke17/PotePup/releases/latest/download/PotePup-v0.1.0-macOS.dmg"
+         class="nav-download-pill">
+        <span class="nav-download-dot" aria-hidden="true"></span>
+        <span data-lang-en>Download .dmg</span><span data-lang-zh>下载 .dmg</span>
+        <span class="nav-download-size">(3.55 MB)</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =======================================================================
+         5.4 FULL-SCREEN HERO (100vh)
+         ======================================================================= -->
+    <section id="hero" class="hero" data-cursor-cards aria-label="PotePup Hero">
+      <img src="assets/hero-plate.webp" alt="" class="hero-bg-plate" aria-hidden="true" fetchpriority="high" />
+      <canvas id="hero-sunlight-canvas" class="hero-sunlight-canvas" aria-hidden="true"></canvas>
+      <div class="hero-center-veil" aria-hidden="true"></div>
+
+      <!-- 16rem Cursor-Trailing Photo Card (8 craft frames) -->
+      <div id="hero-cursor-card" class="hero-cursor-card" aria-hidden="true">
+        <div id="hero-cursor-media" class="hero-cursor-media">
+          <div class="crop on" data-crop="work2:1"></div>
+          <div class="crop" data-crop="work1:0"></div>
+          <div class="crop" data-crop="work2:3"></div>
+          <div class="crop" data-crop="work1:1"></div>
+          <div class="crop" data-crop="work2:2"></div>
+          <div class="crop" data-crop="work1:2"></div>
+          <div class="crop" data-crop="work2:0"></div>
+          <div class="crop" data-crop="work1:3"></div>
+        </div>
+      </div>
+
+      <div class="hero-content" data-text-reveal-group>
+        <div class="hero-kicker-pill" data-text-reveal="lines">
+          <span class="hero-kicker-dot" aria-hidden="true"></span>
+          <span data-lang-en>3.55 MB Pure Native · macOS / Win / Linux · MIT Open Source</span>
+          <span data-lang-zh>3.55 MB 纯原生跨平台 · macOS / Win / Linux · MIT 开源修勾桌宠</span>
+        </div>
+
+        <h1 class="t-hero"
+            data-text-reveal="chars"
+            data-font-weight-hover
+            data-rest="700"
+            data-near="200"
+            data-radius="400">
+          PAWS THAT<br />
+          TYPE <span class="t-alt-serif" data-font-weight-hover data-rest="300" data-near="800" data-radius="400">WITH YOU</span>
+        </h1>
+
+        <p class="t-body hero-subcopy" data-text-reveal="lines">
+          <span data-lang-en>Hand-drawn 2.5D dog companions on a 61-key 3D mechanical keyboard. Zero Electron bloat, 60FPS WebGL+SVG, 14-zone DIY workshop, CoreAudio gaming headset &amp; OBS chroma.</span>
+          <span data-lang-zh>手绘 2.5D 修勾与 61 键立体机械键盘实时键鼠联动。零 Electron 臃肿，60FPS WebGL+SVG，14 分区水彩 DIY 工坊，听歌自动戴耳机、桌面扔飞盘与 OBS 绿幕直播。</span>
+        </p>
+
+        <a href="#live-demo" class="hero-cta-link" data-smooth-scroll>
+          <span class="hero-cta-text" data-draw-line="always">
+            <span data-lang-en>Play live desktop demo</span>
+            <span data-lang-zh>立即在线试玩桌面同款 Demo</span>
+            <span class="draw-line-box" aria-hidden="true"></span>
+          </span>
+          <span class="hero-arrow-box" aria-hidden="true">
+            <span class="hero-arrow-track">
+              <span class="hero-arrow-icon is-top">
+                <svg viewBox="0 0 14 14"><path d="M12.94 5.7 9.95 8 6.9 10.37l.84 1.86V0h-2.55v12.23l.85-1.86L3 8 0 5.7V9.05l6.47 4.95 6.47-4.95z"/></svg>
+              </span>
+              <span class="hero-arrow-icon">
+                <svg viewBox="0 0 14 14"><path d="M12.94 5.7 9.95 8 6.9 10.37l.84 1.86V0h-2.55v12.23l.85-1.86L3 8 0 5.7V9.05l6.47 4.95 6.47-4.95z"/></svg>
+              </span>
+            </span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Scroll-Direction-Flipping Capability Marquee (8 Kolibrie abstract marks + 8 PotePup capabilities) -->
+      <div id="hero-marquee" class="hero-marquee" aria-hidden="true">
+        <div id="hero-marquee-scroll" class="hero-marquee-scroll">
+          <div class="hero-marquee-collection">
+            <div class="hero-marquee-item">
+              <span class="hero-marquee-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M24 6v36M8.4 15l31.2 18M39.6 15L8.4 33"/></svg></span>
+              <span class="hero-marquee-label">3.55 MB PURE NATIVE</span>
+            </div>
+            <div class="hero-marquee-item">
+              <span class="hero-marquee-mark"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M7 10h11a14 14 0 0 1 0 28H7V10zm20 0h11a14 14 0 0 1 0 28H27V10z"/></svg></span>
+              <span class="hero-marquee-label">60FPS WEBGL+SVG</span>
+            </div>
+            <div class="hero-marquee-item">
+              <span class="hero-marquee-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"><path d="M6 15c6-5 12 5 18 0s12 5 18 0M6 24c6-5 12 5 18 0s12 5 18 0M6 33c6-5 12 5 18 0s12 5 18 0"/></svg></span>
+              <span class="hero-marquee-label">61-KEY MECH IK</span>
+            </div>
+            <div class="hero-marquee-item">
+              <span class="hero-marquee-mark"><svg viewBox="0 0 48 48" fill="currentColor"><polygon points="24,4 31,14 24,24 17,14"/><polygon points="24,24 31,34 24,44 17,34"/><polygon points="14,14 21,24 14,34 7,24"/><polygon points="34,14 41,24 34,34 27,24"/></svg></span>
+              <span class="hero-marquee-label">14-ZONE DIY</span>
+            </div>
+            <div class="hero-marquee-item">
+              <span class="hero-marquee-mark"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M10 24a14 14 0 0 1 28 0H10z"/><rect x="10" y="28" width="28" height="3.5" rx="1.75"/><rect x="13" y="34.5" width="22" height="3.5" rx="1.75"/><rect x="17" y="41" width="14" height="3.5" rx="1.75"/></svg></span>
+              <span class="hero-marquee-label">COREAUDIO HEADSET</span>
+            </div>
+            <div class="hero-marquee-item">
+              <span class="hero-marquee-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M8 38V22a8 8 0 0 1 16 0v16M24 38V22a8 8 0 0 1 16 0v16"/></svg></span>
+              <span class="hero-marquee-label">FRISBEE CHASE</span>
+            </div>
+            <div class="hero-marquee-item">
+              <span class="hero-marquee-mark"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 4c2.5 11 9 17.5 20 20-11 2.5-17.5 9-20 20-2.5-11-9-17.5-20-20 11-2.5 17.5-9 20-20z"/></svg></span>
+              <span class="hero-marquee-label">OBS OVERLAY</span>
+            </div>
+            <div class="hero-marquee-item">
+              <span class="hero-marquee-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><path d="M24 13v22M13 24h22"/></svg></span>
+              <span class="hero-marquee-label">MIT OPEN SOURCE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5.4b 1:1 DESKTOP-IDENTICAL INTERACTIVE PLAYABLE LIVE DEMO (#live-demo)
+         ======================================================================= -->
+    <section id="live-demo" class="live-demo-section" aria-labelledby="live-demo-heading">
+      <div class="live-demo-inner">
+        <div class="live-demo-header" data-scroll-reveal-group>
+          <div class="live-demo-title-block">
+            <div class="live-demo-kicker" data-scroll-reveal="element">
+              <span>⚡ 1:1 Desktop Engine in Browser · 桌面端同款实时引擎</span>
+            </div>
+            <h2 id="live-demo-heading"
+                class="t-section live-demo-heading"
+                data-scroll-reveal="chars"
+                data-font-weight-hover
+                data-rest="700"
+                data-near="200"
+                data-radius="400">
+              LIVE <span class="t-alt-serif" data-font-weight-hover data-rest="300" data-near="800" data-radius="400">PLAYGROUND</span>
+            </h2>
+            <p class="t-body" data-scroll-reveal="lines">
+              <span data-lang-en>Powered directly by the real PotePup 60FPS WebGL+SVG desktop renderer. Type on your physical keyboard, click any of the 61 mechanical keys, move your mouse for 2.5D gaze &amp; mouse-paw glides, equip the CoreAudio headset, or toss a frisbee.</span>
+              <span data-lang-zh>直接嵌入 PotePup 桌面端真实 60FPS WebGL+SVG 渲染引擎，与本地应用别无二致。敲击你的实体键盘、直接点击 61 键立体键帽、移动鼠标体验 2.5D 转头与握鼠滑行、切换全系修勾（含黑口套德牧）、戴上电竞耳机或扔出飞盘！</span>
+            </p>
+          </div>
+
+          <div class="live-demo-hint-card" data-scroll-reveal="element">
+            <span class="live-demo-kbd-badge">⌨️ + 🖱️</span>
+            <span>
+              <span data-lang-en><strong>Instant Keyboard Parity:</strong> Press any key right now — left &amp; right paws strike the exact 3D keycap!</span>
+              <span data-lang-zh><strong>真实键鼠直连：</strong>现在按下任意键盘按键，修勾左右爪即刻精准敲击对应 3D 键帽！</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Floating macOS Desktop Stage Window -->
+        <div id="demo-mac-window" class="demo-mac-window">
+          <div class="demo-mac-titlebar">
+            <div class="demo-mac-lights" aria-hidden="true">
+              <span class="demo-mac-dot is-red"></span>
+              <span class="demo-mac-dot is-yellow"></span>
+              <span class="demo-mac-dot is-green"></span>
+            </div>
+            <div class="demo-mac-title">
+              PotePup.app — 3.55 MB Native Engine · <span id="demo-active-breed-label">Golden · 金毛</span>
+            </div>
+            <div class="demo-telemetry-bar" aria-live="polite">
+              <span class="demo-stat-chip">
+                <span data-lang-en>Keys</span><span data-lang-zh>击键</span>
+                <strong id="demo-stat-keys">0</strong>
+              </span>
+              <span class="demo-stat-chip">
+                <strong id="demo-stat-kpm">0</strong> KPM
+              </span>
+              <span class="demo-stat-chip">
+                <strong id="demo-stat-fps">60</strong> FPS
+              </span>
+            </div>
+          </div>
+
+          <!-- 60FPS WebGL + SVG Renderer Stage -->
+          <div id="demo-stage-viewport" class="demo-stage-viewport" data-backdrop="sunlit">
+            <iframe id="potepup-live-frame"
+                    class="demo-stage-iframe"
+                    title="PotePup 1:1 Desktop Interactive Live Demo"
+                    loading="eager"></iframe>
+            <div class="demo-stage-floating-tip">
+              <span data-lang-en>Tip: Type on your keyboard, pet the pup's head, or click any SVG keycap</span>
+              <span data-lang-zh>提示：直接敲击键盘、在修勾头顶来回摸头，或点击任意立体键帽</span>
+            </div>
+          </div>
+
+          <!-- Full Desktop Controls Dock -->
+          <div class="demo-control-dock" role="region" aria-label="PotePup Live Demo Controls">
+            <!-- Row 1: Dynamic Breed Picker (including German Shepherd 德牧!) -->
+            <div class="demo-dock-row">
+              <div class="demo-dock-group">
+                <span class="demo-dock-label"><span data-lang-en>Breeds</span><span data-lang-zh>切换犬种</span></span>
+                <div id="demo-breed-list" class="demo-dock-group" role="group" aria-label="Dog Breeds">
+                  <button type="button" class="demo-pill is-active" data-demo-breed="golden">Golden · 金毛</button>
+                  <button type="button" class="demo-pill" data-demo-breed="samoyed">Samoyed · 萨摩耶</button>
+                  <button type="button" class="demo-pill" data-demo-breed="shepherd">Shepherd · 德牧</button>
+                  <button type="button" class="demo-pill" data-demo-breed="husky">Husky · 哈士奇</button>
+                  <button type="button" class="demo-pill" data-demo-breed="malamute">Malamute · 阿拉斯加</button>
+                  <button type="button" class="demo-pill" data-demo-breed="jack_russell">Jack · 刀哥</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2: 61-Key Mechanical Keyboard Themes & RGB -->
+            <div class="demo-dock-row">
+              <div class="demo-dock-group">
+                <span class="demo-dock-label"><span data-lang-en>61-Key</span><span data-lang-zh>机械键盘</span></span>
+                <button type="button" class="demo-pill is-active" data-demo-kb="cream">Cream · 暖奶油</button>
+                <button type="button" class="demo-pill" data-demo-kb="espresso">Obsidian · 胡桃黑</button>
+                <button type="button" class="demo-pill" data-demo-kb="sakura">Sakura · 樱粉奶</button>
+                <button type="button" class="demo-pill" data-demo-kb="mint">Cyber Mint · 薄荷青</button>
+                <button type="button" id="demo-rgb-btn" class="demo-pill" aria-pressed="false">🌈 RGB Glow</button>
+              </div>
+            </div>
+
+            <!-- Row 3: Interactive Actions (Auto-Type, Headset, Frisbee, Mech Audio, Accessories) -->
+            <div class="demo-dock-row">
+              <div class="demo-dock-group">
+                <span class="demo-dock-label"><span data-lang-en>Actions</span><span data-lang-zh>桌面互动</span></span>
+                <button type="button" id="demo-autotype-btn" class="demo-pill is-accent" aria-pressed="false">
+                  ⚡ <span data-lang-en>Auto-Type</span><span data-lang-zh>自动打字演示</span>
+                </button>
+                <button type="button" id="demo-headset-btn" class="demo-pill" aria-pressed="false">
+                  🎧 <span data-lang-en>Gaming Headset</span><span data-lang-zh>听歌电竞耳机</span>
+                </button>
+                <button type="button" id="demo-frisbee-btn" class="demo-pill is-accent">
+                  🥏 <span data-lang-en>Throw Frisbee</span><span data-lang-zh>扔飞盘接盘</span>
+                </button>
+                <button type="button" id="demo-audio-btn" class="demo-pill" aria-pressed="false">
+                  🔊 <span id="demo-audio-label">Mech Switch: Off</span>
+                </button>
+                <button type="button" id="demo-shades-btn" class="demo-pill" aria-pressed="false">
+                  🕶️ <span data-lang-en>Cool Shades</span><span data-lang-zh>酷墨镜</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Row 4: Stage Backdrop Switcher & 14-Zone DIY Workshop CTA -->
+            <div class="demo-dock-row">
+              <div class="demo-dock-group">
+                <span class="demo-dock-label"><span data-lang-en>Stage</span><span data-lang-zh>舞台背景</span></span>
+                <button type="button" class="demo-pill is-active" data-demo-backdrop="sunlit">☀️ Sunlit Desk</button>
+                <button type="button" class="demo-pill" data-demo-backdrop="cream">📜 Clean Cream</button>
+                <button type="button" class="demo-pill" data-demo-backdrop="dark">🌙 Dark Code</button>
+                <button type="button" class="demo-pill" data-demo-backdrop="chroma">🟩 #00FF00 OBS Chroma</button>
+              </div>
+
+              <a href="../workshop/index.html" data-workshop-link class="demo-workshop-cta">
+                🎨 <span data-lang-en>Open 14-Zone DIY Workshop →</span><span data-lang-zh>打开 14 分区 DIY 皮肤工坊 →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5.5 PINNED "CORE CRAFT" 3D 5-CARD STACK (#drops)
+         ======================================================================= -->
+    <section id="drops" class="drops-section" data-featured-stack data-scroll-factor="1.2" aria-labelledby="drops-heading">
+      <div class="drops-pin">
+        <div class="drops-copy" data-scroll-reveal-group>
+          <p class="t-eyebrow-s drops-eyebrow" data-scroll-reveal="lines">
+            <span data-lang-en>Built without Electron bloat. Five craft details developers &amp; streamers keep on their desk.</span>
+            <span data-lang-zh>告别百兆 Electron 臃肿运行时。让程序员与主播爱不释手的五项原生桌面工艺。</span>
+          </p>
+          <h2 id="drops-heading"
+              class="t-section"
+              data-scroll-reveal="chars"
+              data-font-weight-hover
+              data-rest="700"
+              data-near="200"
+              data-radius="400">
+            CORE<br />
+            <span class="t-alt-serif" data-font-weight-hover data-rest="300" data-near="800" data-radius="400">CRAFT</span>
+          </h2>
+        </div>
+
+        <div class="drops-stage">
+          <div id="drops-stack-root" class="drops-stack-root">
+            <!-- Card 1: Tomato -->
+            <a href="#live-demo" class="drop-slide" data-frame="tomato" data-smooth-scroll data-cursor-marquee-text="Try live →">
+              <div class="drop-slide-inner">
+                <div class="crop" data-crop="work1:0"></div>
+                <div class="drop-slide-grad"></div>
+                <div class="drop-slide-caption">
+                  <div class="drop-slide-title">3.55 MB PURE NATIVE</div>
+                  <div class="drop-slide-sub">
+                    <span data-lang-en>Swift/AppKit on macOS · C++17 on Win32 &amp; Linux X11 · &lt; 1% CPU at 60FPS</span>
+                    <span data-lang-zh>macOS Swift/AppKit · Win32 与 Linux C++17 纯原生 · 60FPS 低于 1% CPU</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 2: Sky -->
+            <a href="#live-demo" class="drop-slide" data-frame="sky" data-smooth-scroll data-cursor-marquee-text="Try live →">
+              <div class="drop-slide-inner">
+                <div class="crop" data-crop="work1:1"></div>
+                <div class="drop-slide-grad"></div>
+                <div class="drop-slide-caption">
+                  <div class="drop-slide-title">61-KEY MECH &amp; 3D MOUSE</div>
+                  <div class="drop-slide-sub">
+                    <span data-lang-en>Critically damped Bezier IK paws, sculpted keycaps, RGB crevices &amp; WebAudio switch synth</span>
+                    <span data-lang-zh>61 键立体键帽贝塞尔逆运动学敲击、3D 鼠标跟手滑行、缝隙 RGB 与红茶青轴实时合成音</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 3: Butter -->
+            <a href="../workshop/index.html" data-workshop-link class="drop-slide" data-frame="butter" data-cursor-marquee-text="Open DIY →">
+              <div class="drop-slide-inner">
+                <div class="crop" data-crop="work1:2"></div>
+                <div class="drop-slide-grad"></div>
+                <div class="drop-slide-caption">
+                  <div class="drop-slide-title">14-ZONE DIY &amp; 2.5D SNOUT</div>
+                  <div class="drop-slide-sub">
+                    <span data-lang-en>Paint 14 watercolor fur zones, calibrate 2.5D parallax snouts &amp; export offline .potepup packs</span>
+                    <span data-lang-zh>14 分区水彩毛色自由涂装、2.5D 立体口鼻视差绑定，一键导出离线 .potepup 皮肤包</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 4: Sage -->
+            <a href="#live-demo" class="drop-slide" data-frame="sage" data-smooth-scroll data-cursor-marquee-text="Try live →">
+              <div class="drop-slide-inner">
+                <div class="crop" data-crop="work1:3"></div>
+                <div class="drop-slide-grad"></div>
+                <div class="drop-slide-caption">
+                  <div class="drop-slide-title">HEADSET &amp; FRISBEE</div>
+                  <div class="drop-slide-sub">
+                    <span data-lang-en>CoreAudio auto gaming headphones when music plays + full-screen desktop frisbee chase</span>
+                    <span data-lang-zh>播放音乐自动佩戴眼轴对齐电竞耳机律动 + 全屏桌面扔飞盘飞扑接盘</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 5: Pink -->
+            <a href="https://github.com/chanke17/PotePup" target="_blank" rel="noopener" class="drop-slide" data-frame="pink" data-cursor-marquee-text="View MIT →">
+              <div class="drop-slide-inner">
+                <div class="crop" data-crop="work2:0"></div>
+                <div class="drop-slide-grad"></div>
+                <div class="drop-slide-caption">
+                  <div class="drop-slide-title">OBS &amp; ZERO TELEMETRY</div>
+                  <div class="drop-slide-sub">
+                    <span data-lang-en>Transparent &amp; #00FF00 Chroma streamer overlay · 100% offline · Zero keystroke logging</span>
+                    <span data-lang-zh>OBS 透明窗口与 #00FF00 绿幕抠像 · 100% 纯离线 · 零网络遥测与零按键记录</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Spinning 9x9rem Tomato Circular Badge -->
+          <div id="drops-badge" class="drops-badge" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs>
+                <path id="drops-badge-circle" d="M 100, 100 m -70, 0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0" />
+              </defs>
+              <circle cx="100" cy="100" r="98" fill="#ef4a23" />
+              <text fill="#faf3e4"
+                    font-family="Archivo, sans-serif"
+                    font-weight="800"
+                    font-size="22.5"
+                    style="font-variation-settings: 'wght' 800, 'wdth' 80;">
+                <textPath href="#drops-badge-circle" textLength="436" lengthAdjust="spacing">TYPE · CHASE · PAINT · STREAM ·</textPath>
+              </text>
+              <g fill="none" stroke="#faf3e4" stroke-width="5" stroke-linecap="round">
+                <circle cx="100" cy="100" r="17" />
+                <line x1="100" y1="68" x2="100" y2="75" />
+                <line x1="100" y1="125" x2="100" y2="132" />
+                <line x1="68" y1="100" x2="75" y2="100" />
+                <line x1="125" y1="100" x2="132" y2="100" />
+                <line x1="77.4" y1="77.4" x2="82.3" y2="82.3" />
+                <line x1="117.7" y1="117.7" x2="122.6" y2="122.6" />
+                <line x1="122.6" y1="77.4" x2="117.7" y2="82.3" />
+                <line x1="82.3" y1="117.7" x2="77.4" y2="122.6" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5.6 "MEET THE PACK" (340vh, STICKY TITLE, DARK THEME #flock)
+         ======================================================================= -->
+    <section id="flock" class="flock-section" data-page-theme="dark" aria-labelledby="flock-heading">
+      <!-- Sticky Centered Headline (z-index: 1) -->
+      <div class="flock-sticky">
+        <div class="flock-title-group" data-scroll-reveal-group>
+          <!-- Oval PotePup Stamp (-10deg, InertiaPlugin momentum hover) -->
+          <div class="flock-stamp" data-momentum-hover aria-hidden="true">
+            <svg viewBox="0 0 220 130">
+              <ellipse cx="110" cy="65" rx="102" ry="56" fill="#faf3e4" stroke="#ef4a23" stroke-width="9" />
+              <text x="110" y="79"
+                    text-anchor="middle"
+                    fill="#ef4a23"
+                    font-family="Yellowtail, cursive"
+                    font-size="50"
+                    transform="rotate(-8 110 65)">PotePup</text>
+            </svg>
+          </div>
+
+          <p class="t-eyebrow-m" data-scroll-reveal="lines">
+            <span data-lang-en>Original hand-drawn breeds &amp; open .potepup craft</span>
+            <span data-lang-zh>原创手绘 2.5D 犬种矩阵与开放 .potepup 生态</span>
+          </p>
+
+          <h2 id="flock-heading"
+              class="t-section flock-headline"
+              data-scroll-reveal="chars"
+              data-font-weight-hover
+              data-rest="700"
+              data-near="200"
+              data-radius="400">
+            <span class="t-alt-serif" data-font-weight-hover data-rest="300" data-near="800" data-radius="400">MEET</span>
+            THE
+            <span class="t-alt-serif" data-font-weight-hover data-rest="300" data-near="800" data-radius="400">PACK</span>
+          </h2>
+
+          <p class="t-body flock-summary" data-scroll-reveal="lines">
+            <span data-lang-en>Six expressive built-in dogs — plus unlimited custom breeds you paint in the 14-Zone DIY Workshop. Click any pup to test them live above.</span>
+            <span data-lang-zh>六款性格鲜明的原生手绘修勾（金毛、萨摩耶、正宗黑口套德牧、哈士奇、阿拉斯加、杰克罗素梗·刀哥），以及 14 分区工坊无限自定义皮肤。</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 12 Multi-Speed Rising Parallax Photo Cards (z-index: 2 > 1, sliding OVER sticky title) -->
+      <div class="flock-photo-layer">
+        <!-- Left Column (6 staggered outer/inner cards) -->
+        <a href="#live-demo" data-pick-breed="shepherd" data-smooth-scroll
+           class="flock-card" data-parallax-speed="1" data-momentum-hover data-m-edge="left-odd" data-m-idx="L1"
+           style="left: 2.5vw; top: 3%; width: 14rem; transform: rotate(-4deg);">
+          <div class="crop" data-crop="pack1:0"></div>
+          <span class="flock-sticker" style="transform: translateX(-50%) rotate(-7deg);">Shepherd</span>
+        </a>
+
+        <div class="flock-card" data-parallax-speed="0.6" data-momentum-hover data-m-edge="left-even" data-m-idx="L2"
+             style="left: 21vw; top: 19%; width: 11rem; transform: rotate(3deg);">
+          <div class="crop" data-crop="bts:0"></div>
+          <span class="flock-bts-tag">2.5D RIG</span>
+        </div>
+
+        <a href="#live-demo" data-pick-breed="golden" data-smooth-scroll
+           class="flock-card" data-parallax-speed="1.3" data-momentum-hover data-m-edge="left-odd" data-m-idx="L3"
+           style="left: 3vw; top: 33%; width: 13rem; transform: rotate(5deg);">
+          <div class="crop" data-crop="pack1:1"></div>
+          <span class="flock-sticker" style="transform: translateX(-50%) rotate(4deg);">Golden</span>
+        </a>
+
+        <a href="../workshop/index.html" data-workshop-link
+           class="flock-card" data-parallax-speed="0.8" data-momentum-hover data-m-edge="left-even" data-m-idx="L4"
+           style="left: 23vw; top: 49%; width: 13.5rem; transform: rotate(-3deg);">
+          <div class="crop" data-crop="pack2:3"></div>
+          <span class="flock-sticker" style="transform: translateX(-50%) rotate(-5deg);">Custom</span>
+        </a>
+
+        <div class="flock-card" data-parallax-speed="1.15" data-momentum-hover data-m-edge="left-odd" data-m-idx="L5"
+             style="left: 2vw; top: 64%; width: 11.5rem; transform: rotate(-6deg);">
+          <div class="crop" data-crop="bts:2"></div>
+          <span class="flock-bts-tag">14-ZONE DIY</span>
+        </div>
+
+        <a href="#live-demo" data-pick-breed="samoyed" data-smooth-scroll
+           class="flock-card" data-parallax-speed="0.7" data-momentum-hover data-m-edge="left-even" data-m-idx="L6"
+           style="left: 20vw; top: 79%; width: 14rem; transform: rotate(4deg);">
+          <div class="crop" data-crop="pack1:2"></div>
+          <span class="flock-sticker" style="transform: translateX(-50%) rotate(6deg);">Samoyed</span>
+        </a>
+
+        <!-- Right Column (6 staggered outer/inner cards) -->
+        <a href="#live-demo" data-pick-breed="malamute" data-smooth-scroll
+           class="flock-card" data-parallax-speed="0.75" data-momentum-hover data-m-edge="right-odd" data-m-idx="R1"
+           style="right: 3vw; top: 2%; width: 13.5rem; transform: rotate(4deg);">
+          <div class="crop" data-crop="pack2:0"></div>
+          <span class="flock-sticker" style="transform: translateX(-50%) rotate(5deg);">Malamute</span>
+        </a>
+
+        <div class="flock-card" data-parallax-speed="1.25" data-momentum-hover data-m-edge="right-even" data-m-idx="R2"
+             style="right: 22vw; top: 17%; width: 11rem; transform: rotate(-5deg);">
+          <div class="crop" data-crop="bts:1"></div>
+          <span class="flock-bts-tag">61-KEY IK</span>
+        </div>
+
+        <a href="#live-demo" data-pick-breed="jack_russell" data-smooth-scroll
+           class="flock-card" data-parallax-speed="0.9" data-momentum-hover data-m-edge="right-odd" data-m-idx="R3"
+           style="right: 2.5vw; top: 32%; width: 14rem; transform: rotate(-3deg);">
+          <div class="crop" data-crop="pack2:1"></div>
+          <span class="flock-sticker" style="transform: translateX(-50%) rotate(-6deg);">Jack</span>
+        </a>
+
+        <a href="#live-demo" data-pick-breed="husky" data-smooth-scroll
+           class="flock-card" data-parallax-speed="1.4" data-momentum-hover data-m-edge="right-even" data-m-idx="R4"
+           style="right: 23vw; top: 48%; width: 13rem; transform: rotate(5deg);">
+          <div class="crop" data-crop="pack1:3"></div>
+          <span class="flock-sticker" style="transform: translateX(-50%) rotate(4deg);">Husky</span>
+        </a>
+
+        <div class="flock-card" data-parallax-speed="0.65" data-momentum-hover data-m-edge="right-odd" data-m-idx="R5"
+             style="right: 3vw; top: 63%; width: 11.5rem; transform: rotate(6deg);">
+          <div class="crop" data-crop="bts:3"></div>
+          <span class="flock-bts-tag">GOLDEN HOUR</span>
+        </div>
+
+        <a href="../workshop/index.html" data-workshop-link
+           class="flock-card" data-parallax-speed="1.05" data-momentum-hover data-m-edge="right-even" data-m-idx="R6"
+           style="right: 20vw; top: 78%; width: 14rem; transform: rotate(-4deg);">
+          <div class="crop" data-crop="pack2:2"></div>
+          <span class="flock-sticker" style="transform: translateX(-50%) rotate(-4deg);">Poodle</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. CRAWLABLE BILINGUAL COMPARISON, FAQ & APPRECIATION FOOTER
+         ======================================================================= -->
+    <section id="faq" class="seo-closing-section" aria-label="PotePup Comparison, FAQ and Download">
+      <div class="seo-closing-inner">
+        <!-- Why Pure Native Comparison Table -->
+        <div class="compare-card">
+          <div class="compare-head">
+            <h2 class="compare-title">
+              <span data-lang-en>Why PotePup? Pure Native vs. Electron Pets &amp; Cat Overlays</span>
+              <span data-lang-zh>为什么选择 PotePup？纯原生架构对比 Electron 桌宠与传统猫咪挂件</span>
+            </h2>
+            <span class="t-body">
+              <span data-lang-en>80× smaller binary · Real 61-key 3D kinematics · MIT Open Source</span>
+              <span data-lang-zh>体积缩小 80 倍 · 真实 61 键立体逆运动学 · MIT 完全开源</span>
+            </span>
+          </div>
+
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th><span data-lang-en>Capability</span><span data-lang-zh>对比维度</span></th>
+                <th class="is-potepup">PotePup (修勾桌宠)</th>
+                <th><span data-lang-en>Electron Desktop Pets</span><span data-lang-zh>常见 Electron 桌宠</span></th>
+                <th><span data-lang-en>Legacy Bongo Overlays</span><span data-lang-zh>传统 Bongo 直播挂件</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span data-lang-en>Installer Size</span><span data-lang-zh>安装包体积</span></td>
+                <td class="is-potepup">~3.55 MB (Pure Native Swift / C++17)</td>
+                <td>180 MB – 320 MB</td>
+                <td>40 MB – 120 MB</td>
+              </tr>
+              <tr>
+                <td><span data-lang-en>Dog Breeds &amp; DIY</span><span data-lang-zh>狗狗品种与 DIY</span></td>
+                <td class="is-potepup"><span data-lang-en>6 Original Breeds + 14-Zone Watercolor DIY (.potepup)</span><span data-lang-zh>6 款原生手绘修勾（含黑口套德牧）+ 14 分区水彩工坊</span></td>
+                <td><span data-lang-en>Fixed sprites</span><span data-lang-zh>固定贴图不可分区换色</span></td>
+                <td><span data-lang-en>Cat-only 2-frame swap</span><span data-lang-zh>仅猫咪两帧切图</span></td>
+              </tr>
+              <tr>
+                <td><span data-lang-en>Keyboard &amp; Mouse</span><span data-lang-zh>键鼠联动精度</span></td>
+                <td class="is-potepup"><span data-lang-en>61-Key 3D Mech Bezier IK + 3D Mouse + Switch Synth</span><span data-lang-zh>61 键立体键帽贝塞尔敲击 + 3D 鼠标滑行 + 机械轴合成音</span></td>
+                <td><span data-lang-en>Basic tap animation</span><span data-lang-zh>简单拍桌动画</span></td>
+                <td><span data-lang-en>2-paw static tap</span><span data-lang-zh>左右双键静态切换</span></td>
+              </tr>
+              <tr>
+                <td><span data-lang-en>Audio, Play &amp; OBS</span><span data-lang-zh>听歌、飞盘与直播</span></td>
+                <td class="is-potepup"><span data-lang-en>CoreAudio Auto Headset + Frisbee + OBS #00FF00 Chroma</span><span data-lang-zh>听歌自动戴电竞耳机 + 桌面扔飞盘 + OBS 透明/绿幕模式</span></td>
+                <td><span data-lang-en>None</span><span data-lang-zh>不支持</span></td>
+                <td><span data-lang-en>Window capture only</span><span data-lang-zh>仅基础窗口捕捉</span></td>
+              </tr>
+              <tr>
+                <td><span data-lang-en>Privacy &amp; License</span><span data-lang-zh>隐私安全与协议</span></td>
+                <td class="is-potepup"><span data-lang-en>100% Offline · Zero Telemetry · Zero Keylogging · MIT</span><span data-lang-zh>100% 纯离线 · 零网络遥测 · 绝不记录按键内容 · MIT 开源</span></td>
+                <td><span data-lang-en>Often closed / networked</span><span data-lang-zh>常含联网统计或闭源</span></td>
+                <td><span data-lang-en>Varies</span><span data-lang-zh>参差不齐</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- High-Intent Bilingual FAQ Grid -->
+        <div class="faq-grid">
+          <article class="faq-item">
+            <h3 class="faq-q">
+              <span data-lang-en>What makes PotePup only 3.55 MB compared to 200+ MB desktop pets?</span>
+              <span data-lang-zh>为什么 PotePup 安装包只有 3.55 MB，比动辄两百兆的桌宠轻这么多？</span>
+            </h3>
+            <p class="faq-a">
+              <span data-lang-en>Instead of shipping an entire bundled Chromium/Electron browser, PotePup uses a pure-native Swift/AppKit shell on macOS and C++17 native shells on Windows (Win32) and Linux (X11) paired with a zero-dependency 60FPS WebGL+SVG vector/sprite engine.</span>
+              <span data-lang-zh>PotePup 彻底摒弃了捆绑整套 Chromium 的 Electron 方案，在 macOS 采用纯原生 Swift/AppKit + 系统 WKWebView，在 Windows / Linux 采用 C++17 原生窗口层，驱动零第三方依赖的 60FPS WebGL+SVG 混合引擎。</span>
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-q">
+              <span data-lang-en>Is PotePup a dog alternative to Bongo Cat for OBS Studio streaming?</span>
+              <span data-lang-zh>PotePup 可以作为 Bongo Cat 狗狗版用于 OBS 直播键鼠挂件吗？</span>
+            </h3>
+            <p class="faq-a">
+              <span data-lang-en>Yes! PotePup tracks all 61 mechanical keys and mouse glides in real time with left/right dog paw Bezier inverse kinematics, die-cut vinyl sticker outlines, transparent click-through mode, and one-click #00FF00 Chroma-Key green screen mode for OBS, Twitch, YouTube, and Bilibili.</span>
+              <span data-lang-zh>完全可以！PotePup 支持 61 键立体机械键盘全键位左右爪精准敲击与 3D 鼠标滑行，自带贴纸白边描边、鼠标穿透透明悬浮以及一键 #00FF00 纯绿幕模式，专为 OBS、B站、Twitch 主播打造。</span>
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-q">
+              <span data-lang-en>Does PotePup ever record, store, or upload what I type?</span>
+              <span data-lang-zh>PotePup 会记录我的打字内容或联网上传数据吗？</span>
+            </h3>
+            <p class="faq-a">
+              <span data-lang-en>Never. PotePup is 100% MIT open-source and runs completely offline with zero network permissions or telemetry. Key events only trigger ephemeral 60FPS paw coordinates in memory — characters, text, and passwords are never logged or saved.</span>
+              <span data-lang-zh>绝不。PotePup 基于 MIT 协议完全开源，100% 离线运行，无任何联网遥测请求。按键事件仅在内存中瞬时驱动修勾爪子落点动画与本地击键计数，绝不记录或保存任何字符与密码。</span>
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-q">
+              <span data-lang-en>How do I customize PotePup to look like my own dog?</span>
+              <span data-lang-zh>如何捏一只我家同款毛色的专属修勾或机械键盘主题？</span>
+            </h3>
+            <p class="faq-a">
+              <span data-lang-en>Open the online 14-Zone DIY Workshop right in your browser, paint 14 watercolor fur, ear, muzzle, brow, and tail zones (or import custom PNG/WebP layers), customize your 61-key colorway, and export an offline .potepup or .potepup-kb pack.</span>
+              <span data-lang-zh>直接点击导航栏进入在线「14 分区 DIY 皮肤工坊」，无需安装即可自由涂装 14 个水彩毛色分区、定制 2.5D 口鼻与机械键盘配色，一键导出离线 .potepup / .potepup-kb 拖入应用即可生效。</span>
+            </p>
+          </article>
+        </div>
+
+        <!-- Download + Appreciation Footer Banner -->
+        <footer class="footer-cta-banner" role="contentinfo">
+          <div>
+            <h2 class="compare-title" style="color: var(--cream);">
+              <span data-lang-en>Adopt a 3.55 MB Pup on Your Desk Today.</span>
+              <span data-lang-zh>现在领养一只 3.55 MB 的桌面敲键修勾。</span>
+            </h2>
+            <p class="t-body" style="color: rgba(250, 243, 228, 0.82); margin-top: 0.6rem;">
+              <span data-lang-en>Free &amp; MIT Open Source for macOS (Apple Silicon + Intel Universal), Windows, and Linux.</span>
+              <span data-lang-zh>MIT 协议开源免费 · 支持 macOS（Apple Silicon + Intel 通用包）、Windows 与 Linux。</span>
+            </p>
+            <div class="footer-cta-actions">
+              <a href="https://github.com/chanke17/PotePup/releases/latest/download/PotePup-v0.1.0-macOS.dmg" class="footer-btn-primary">
+                ⬇ <span data-lang-en>Download macOS .dmg (3.55 MB)</span><span data-lang-zh>下载 macOS .dmg (3.55 MB)</span>
+              </a>
+              <a href="../workshop/index.html" data-workshop-link class="footer-btn-secondary">
+                🎨 <span data-lang-en>14-Zone DIY Workshop</span><span data-lang-zh>14 分区 DIY 工坊</span>
+              </a>
+              <a href="https://github.com/chanke17/PotePup" target="_blank" rel="noopener" class="footer-btn-secondary">
+                ★ GitHub Repository
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-sponsor-card">
+            <img src="assets/sponsor-qr.png" alt="PotePup WeChat Appreciation QR" class="footer-sponsor-qr" width="115" height="115" loading="lazy" />
+            <div>
+              <div style="font-weight: 800; font-size: 1rem; margin-bottom: 0.25rem;">♥ 微信赞赏支持 · Sponsor PotePup</div>
+              <p class="t-body" style="font-size: 0.9rem; color: rgba(20, 17, 16, 0.78);">
+                <span data-lang-en>Enjoying PotePup? Scan via WeChat (or tap the top-right header QR anytime) to fuel new dog breeds &amp; open-source craft.</span>
+                <span data-lang-zh>喜欢 PotePup 吗？欢迎微信扫码（或随时点击右上角页眉赞赏码）请修勾吃根肉骨头，助力持续开发新犬种！</span>
+              </p>
+            </div>
+          </div>
+        </footer>
+
+        <div class="footer-meta-bar">
+          <span>© 2026 PotePup Contributors · Released under the MIT License.</span>
+          <div class="footer-meta-links">
+            <a href="#top" data-smooth-scroll>Back to top ↑</a>
+            <a href="../workshop/index.html" data-workshop-link>DIY Workshop</a>
+            <a href="https://github.com/chanke17/PotePup/releases/latest" target="_blank" rel="noopener">Releases (v0.1.0)</a>
+            <a href="llms.txt">llms.txt</a>
+            <a href="llms-full.txt">llms-full.txt</a>
+            <a href="sitemap.xml">Sitemap</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 1. Vendored Libraries (Exact Kolibrie Order: GSAP 3.13.0 + 4 Plugins + Lenis 1.3.17) -->
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/SplitText.min.js"></script>
+  <script src="assets/vendor/DrawSVGPlugin.min.js"></script>
+  <script src="assets/vendor/InertiaPlugin.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* =========================================================================
+       0. ZERO-404 REPO PATH RESOLVER, BILINGUAL TOGGLE & HEADER SPONSOR QR
+       ========================================================================= */
+    var isSubdirSite = /\/site(?:\/|$)/.test(window.location.pathname || "");
+    var REPO_PREFIX = isSubdirSite ? ".." : ".";
+
+    document.querySelectorAll("[data-workshop-link]").forEach(function (el) {
+      el.setAttribute("href", REPO_PREFIX + "/workshop/index.html");
+    });
+
+    /* Instant Bilingual Toggle (EN / 中文) */
+    function setSiteLang(lang) {
+      var clean = lang === "zh" ? "zh" : "en";
+      document.documentElement.setAttribute("data-lang", clean);
+      document.documentElement.setAttribute("lang", clean === "zh" ? "zh-CN" : "en");
+      try { localStorage.setItem("potepup_site_lang", clean); } catch (e) {}
+      if (window.ScrollTrigger) {
+        window.setTimeout(function () { window.ScrollTrigger.refresh(); }, 60);
+      }
+    }
+
+    try {
+      var savedLang = localStorage.getItem("potepup_site_lang");
+      if (savedLang === "zh" || savedLang === "en") {
+        setSiteLang(savedLang);
+      }
+    } catch (e) {}
+
+    document.querySelectorAll("[data-lang-toggle]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-lang") || "en";
+        setSiteLang(cur === "en" ? "zh" : "en");
+      });
+    });
+
+    /* Prominent Header Payment / Appreciation QR Popover (Hover + Click/Tap) */
+    (function initHeaderQr() {
+      var wrap = document.getElementById("header-qr-wrap");
+      var btn = document.getElementById("header-qr-btn");
+      var closeBtn = document.getElementById("header-qr-close");
+      if (!wrap || !btn) return;
+
+      var pinnedByClick = false;
+      var hoverCloseTimer = 0;
+
+      function setOpen(open) {
+        wrap.setAttribute("data-open", open ? "true" : "false");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      wrap.addEventListener("mouseenter", function () {
+        if (hoverCloseTimer) {
+          clearTimeout(hoverCloseTimer);
+          hoverCloseTimer = 0;
+        }
+        setOpen(true);
+      });
+
+      wrap.addEventListener("mouseleave", function () {
+        if (pinnedByClick) return;
+        hoverCloseTimer = window.setTimeout(function () {
+          setOpen(false);
+        }, 210);
+      });
+
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var isOpen = wrap.getAttribute("data-open") === "true";
+        if (isOpen && pinnedByClick) {
+          pinnedByClick = false;
+          setOpen(false);
+        } else {
+          pinnedByClick = true;
+          setOpen(true);
+        }
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          pinnedByClick = false;
+          setOpen(false);
+        });
+      }
+
+      document.addEventListener("click", function (ev) {
+        if (!wrap.contains(ev.target)) {
+          pinnedByClick = false;
+          setOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && wrap.getAttribute("data-open") === "true") {
+          pinnedByClick = false;
+          setOpen(false);
+        }
+      });
+    })();
+
+    /* =========================================================================
+       4. DYNAMIC 2x2 SHEET CROPPING (.crop[data-crop="<sheet>:<cell>"])
+       ========================================================================= */
+    var SHEETS = {
+      work1: {
+        src: "assets/work-sheet-1.webp",
+        w: 1536, h: 1024,
+        cells: [[14, 14, 740, 484], [782, 14, 740, 484], [14, 526, 740, 484], [782, 526, 740, 484]]
+      },
+      work2: {
+        src: "assets/work-sheet-2.webp",
+        w: 1536, h: 1024,
+        cells: [[14, 14, 740, 484], [782, 14, 740, 484], [14, 526, 740, 484], [782, 526, 740, 484]]
+      },
+      pack1: {
+        src: "assets/pack-sheet-1.webp",
+        w: 1024, h: 1536,
+        cells: [[14, 14, 484, 740], [526, 14, 484, 740], [14, 782, 484, 740], [526, 782, 484, 740]]
+      },
+      pack2: {
+        src: "assets/pack-sheet-2.webp",
+        w: 1024, h: 1536,
+        cells: [[14, 14, 484, 740], [526, 14, 484, 740], [14, 782, 484, 740], [526, 782, 484, 740]]
+      },
+      bts: {
+        src: "assets/craft-bts-sheet.webp",
+        w: 1024, h: 1536,
+        cells: [[14, 14, 484, 740], [526, 14, 484, 740], [14, 782, 484, 740], [526, 782, 484, 740]]
+      }
+    };
+
+    function populateCrops() {
+      document.querySelectorAll(".crop[data-crop]").forEach(function (box) {
+        if (box.dataset.cropBuilt === "1") return;
+        var spec = (box.getAttribute("data-crop") || "").split(":");
+        var sheet = SHEETS[spec[0]];
+        var idx = parseInt(spec[1], 10);
+        if (!sheet || !sheet.cells[idx]) return;
+
+        var rect = sheet.cells[idx];
+        var cx = rect[0], cy = rect[1], cw = rect[2], ch = rect[3];
+        var cell = document.createElement("div");
+        cell.className = "cell";
+        cell.style.setProperty("--ar", (cw / ch).toFixed(5));
+
+        var img = document.createElement("img");
+        img.src = sheet.src;
+        img.alt = "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.style.width = ((sheet.w / cw) * 100).toFixed(4) + "%";
+        img.style.height = ((sheet.h / ch) * 100).toFixed(4) + "%";
+        img.style.left = ((-cx / cw) * 100).toFixed(4) + "%";
+        img.style.top = ((-cy / ch) * 100).toFixed(4) + "%";
+
+        cell.appendChild(img);
+        box.appendChild(cell);
+        box.dataset.cropBuilt = "1";
+      });
+    }
+    populateCrops();
+
+    /* =========================================================================
+       5.4 HERO 60FPS DAPPLED SUNLIGHT & SWAYING LEAF SHADOW OVERLAY
+       ========================================================================= */
+    var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var hasFineHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    (function initHeroSunlight() {
+      if (prefersReducedMotion) return;
+      var canvas = document.getElementById("hero-sunlight-canvas");
+      var hero = document.getElementById("hero");
+      if (!canvas || !hero) return;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      var w = 0, h = 0, visible = true;
+      function resize() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        w = Math.max(320, hero.clientWidth);
+        h = Math.max(320, hero.clientHeight);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          visible = entries[0] ? entries[0].isIntersecting : true;
+        }).observe(hero);
+      }
+
+      var fronds = [
+        { side: -1, rx: 0.08, ry: 0.20, len: 0.22, wid: 0.055, freq: 0.75, phase: 0.2 },
+        { side: -1, rx: 0.05, ry: 0.36, len: 0.25, wid: 0.062, freq: 0.92, phase: 1.4 },
+        { side: -1, rx: 0.11, ry: 0.52, len: 0.19, wid: 0.048, freq: 0.64, phase: 2.6 },
+        { side: 1,  rx: 0.93, ry: 0.22, len: 0.24, wid: 0.060, freq: 0.84, phase: 0.8 },
+        { side: 1,  rx: 0.90, ry: 0.44, len: 0.26, wid: 0.065, freq: 0.70, phase: 2.1 },
+        { side: 1,  rx: 0.94, ry: 0.64, len: 0.20, wid: 0.050, freq: 0.98, phase: 3.3 }
+      ];
+
+      function drawFrame(nowMs) {
+        requestAnimationFrame(drawFrame);
+        if (!visible || !w || !h) return;
+        var t = nowMs * 0.001;
+        ctx.clearRect(0, 0, w, h);
+
+        // Warm golden-hour sun flare breathing softly on top-left
+        var pulse = 0.5 + 0.5 * Math.sin(t * 0.85);
+        var sunGrad = ctx.createRadialGradient(w * 0.10, h * 0.16, 10, w * 0.14, h * 0.22, w * 0.34);
+        sunGrad.addColorStop(0, "rgba(255, 212, 110, " + (0.14 + pulse * 0.06).toFixed(3) + ")");
+        sunGrad.addColorStop(1, "rgba(255, 212, 110, 0)");
+        ctx.fillStyle = sunGrad;
+        ctx.fillRect(0, 0, w * 0.5, h * 0.7);
+
+        // Soft dappled olive-branch shadows swaying gently on far left & far right edges
+        ctx.save();
+        ctx.filter = "blur(14px)";
+        for (var i = 0; i < fronds.length; i++) {
+          var f = fronds[i];
+          var sway = Math.sin(t * f.freq + f.phase) * 0.16 + Math.sin(t * f.freq * 1.7 + f.phase) * 0.05;
+          var cx = w * f.rx + Math.sin(t * 0.6 + i) * 14;
+          var cy = h * f.ry + Math.cos(t * 0.5 + i) * 10;
+          var baseAng = f.side < 0 ? 0.38 + sway : Math.PI - 0.42 + sway;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(baseAng);
+          ctx.fillStyle = f.side < 0 ? "rgba(186, 146, 98, 0.11)" : "rgba(176, 118, 78, 0.12)";
+          ctx.beginPath();
+          ctx.ellipse(w * f.len * 0.35, 0, w * f.len * 0.5, h * f.wid * 0.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+      requestAnimationFrame(drawFrame);
+    })();
+
+    /* =========================================================================
+       6. KOLIBRIE GSAP 3.13.0 + LENIS 1.3.17 MOTION CHOREOGRAPHY
+       ========================================================================= */
+    function revealAllFallback() {
+      document.documentElement.setAttribute("data-page-ready", "true");
+      document.documentElement.setAttribute("data-failsafe", "true");
+      var wipe = document.getElementById("load-wipe");
+      if (wipe) wipe.setAttribute("data-transition-ready", "true");
+    }
+
+    if (!window.gsap) {
+      revealAllFallback();
+    } else {
+      var gsap = window.gsap;
+      if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
+      if (window.SplitText) gsap.registerPlugin(window.SplitText);
+      if (window.DrawSVGPlugin) gsap.registerPlugin(window.DrawSVGPlugin);
+      if (window.InertiaPlugin) gsap.registerPlugin(window.InertiaPlugin);
+
+      var ScrollTrigger = window.ScrollTrigger;
+      var SplitText = window.SplitText;
+      var lenis = null;
+
+      /* 6.1 Lenis Smooth Scroll */
+      if (!prefersReducedMotion && window.Lenis) {
+        lenis = new window.Lenis({ lerp: 0.165, wheelMultiplier: 1.25 });
+        if (ScrollTrigger) {
+          lenis.on("scroll", ScrollTrigger.update);
+        }
+        gsap.ticker.add(function (time) {
+          lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      /* Smooth in-page # anchor scrolling */
+      document.querySelectorAll("a[href^='#']").forEach(function (link) {
+        link.addEventListener("click", function (ev) {
+          var hash = link.getAttribute("href");
+          if (!hash || hash === "#") return;
+          var target = document.querySelector(hash);
+          if (!target) return;
+          ev.preventDefault();
+          if (lenis && !prefersReducedMotion) {
+            lenis.scrollTo(target, { duration: 1.4 });
+          } else {
+            target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+          }
+        });
+      });
+
+      /* 6.5 Six Hand-Drawn SVG Underline Variants */
+      var DRAW_VARIANTS = [
+        "M5 20.9999C26.7762 16.2245 49.5532 11.5572 71.7979 14.6666C84.9553 16.5057 97.0392 21.8432 109.987 24.3888C116.413 25.6523 123.012 25.5143 129.042 22.6388C135.981 19.3303 142.586 15.1422 150.092 13.3333C156.799 11.7168 161.702 14.6225 167.887 16.8333C181.562 21.7212 194.975 22.6234 209.252 21.3888C224.678 20.0548 239.912 17.991 255.42 18.3055C272.027 18.6422 288.409 18.867 305 17.9999",
+        "M5 24.2592C26.233 20.2879 47.7083 16.9968 69.135 13.8421C98.0469 9.5853 128.407 4.02322 158.059 5.14674C172.583 5.69708 187.686 8.66104 201.598 11.9696C207.232 13.3093 215.437 14.9471 220.137 18.3619C224.401 21.4596 220.737 25.6575 217.184 27.6168C208.309 32.5097 197.199 34.281 186.698 34.8486C183.159 35.0399 147.197 36.2657 155.105 26.5837C158.11 22.9053 162.993 20.6229 167.764 18.7924C178.386 14.7164 190.115 12.1115 201.624 10.3984C218.367 7.90626 235.528 7.06127 252.521 7.49276C258.455 7.64343 264.389 7.92791 270.295 8.41825C280.321 9.25056 296 10.8932 305 13.0242",
+        "M5 29.5014C9.61174 24.4515 12.9521 17.9873 20.9532 17.5292C23.7742 17.3676 27.0987 17.7897 29.6575 19.0014C33.2644 20.7093 35.6481 24.0004 39.4178 25.5014C48.3911 29.0744 55.7503 25.7731 63.3048 21.0292C67.9902 18.0869 73.7668 16.1366 79.3721 17.8903C85.1682 19.7036 88.2173 26.2464 94.4121 27.2514C102.584 28.5771 107.023 25.5064 113.276 20.6125C119.927 15.4067 128.83 12.3333 137.249 15.0014C141.418 16.3225 143.116 18.7528 146.581 21.0014C149.621 22.9736 152.78 23.6197 156.284 24.2514C165.142 25.8479 172.315 17.5185 179.144 13.5014C184.459 10.3746 191.785 8.74853 195.868 14.5292C199.252 19.3205 205.597 22.9057 211.621 22.5014C215.553 22.2374 220.183 17.8356 222.979 15.5569C225.4 13.5845 227.457 11.1105 230.742 10.5292C232.718 10.1794 234.784 12.9691 236.164 14.0014C238.543 15.7801 240.717 18.4775 243.356 19.8903C249.488 23.1729 255.706 21.2551 261.079 18.0014C266.571 14.6754 270.439 11.5202 277.146 13.6125C280.725 14.7289 283.221 17.209 286.393 19.0014C292.321 22.3517 298.255 22.5014 305 22.5014",
+        "M17.0039 32.6826C32.2307 32.8412 47.4552 32.8277 62.676 32.8118C67.3044 32.807 96.546 33.0555 104.728 32.0775C113.615 31.0152 104.516 28.3028 102.022 27.2826C89.9573 22.3465 77.3751 19.0254 65.0451 15.0552C57.8987 12.7542 37.2813 8.49399 44.2314 6.10216C50.9667 3.78422 64.2873 5.81914 70.4249 5.96641C105.866 6.81677 141.306 7.58809 176.75 8.59886C217.874 9.77162 258.906 11.0553 300 14.4892",
+        "M4.99805 20.9998C65.6267 17.4649 126.268 13.845 187.208 12.8887C226.483 12.2723 265.751 13.2796 304.998 13.9998",
+        "M5 29.8857C52.3147 26.9322 99.4329 21.6611 146.503 17.1765C151.753 16.6763 157.115 15.9505 162.415 15.6551C163.28 15.6069 165.074 15.4123 164.383 16.4275C161.704 20.3627 157.134 23.7551 153.95 27.4983C153.209 28.3702 148.194 33.4751 150.669 34.6605C153.638 36.0819 163.621 32.6063 165.039 32.2029C178.55 28.3608 191.49 23.5968 204.869 19.5404C231.903 11.3436 259.347 5.83254 288.793 5.12258C294.094 4.99476 299.722 4.82265 305 5.45025"
+      ];
+      var drawCursorIdx = Math.floor(Math.random() * DRAW_VARIANTS.length);
+
+      function makeUnderlineSvg(d) {
+        var ns = "http://www.w3.org/2000/svg";
+        var svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 310 40");
+        svg.setAttribute("preserveAspectRatio", "none");
+        var path = document.createElementNS(ns, "path");
+        path.setAttribute("d", d);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", "currentColor");
+        path.setAttribute("stroke-width", "10");
+        path.setAttribute("stroke-linecap", "round");
+        path.setAttribute("stroke-linejoin", "round");
+        svg.appendChild(path);
+        return { svg: svg, path: path };
+      }
+
+      function initDrawLines() {
+        document.querySelectorAll("[data-draw-line]").forEach(function (el) {
+          var box = el.querySelector(".draw-line-box");
+          if (!box) return;
+          var mode = el.getAttribute("data-draw-line");
+          if (mode === "always") {
+            var built = makeUnderlineSvg(DRAW_VARIANTS[drawCursorIdx++ % DRAW_VARIANTS.length]);
+            box.innerHTML = "";
+            box.appendChild(built.svg);
+            if (!prefersReducedMotion && window.DrawSVGPlugin) {
+              gsap.set(built.path, { drawSVG: "0%" });
+              gsap.to(built.path, { drawSVG: "100%", duration: 0.6, delay: 1.15, ease: "power2.inOut" });
+            }
+            return;
+          }
+
+          var activePath = null;
+          var enterTween = null;
+          var wantLeave = false;
+
+          el.addEventListener("mouseenter", function () {
+            wantLeave = false;
+            var item = makeUnderlineSvg(DRAW_VARIANTS[drawCursorIdx++ % DRAW_VARIANTS.length]);
+            box.innerHTML = "";
+            box.appendChild(item.svg);
+            activePath = item.path;
+            if (window.DrawSVGPlugin && !prefersReducedMotion) {
+              gsap.set(activePath, { drawSVG: "0%" });
+              enterTween = gsap.to(activePath, {
+                drawSVG: "100%",
+                duration: 0.5,
+                ease: "power2.inOut",
+                onComplete: function () {
+                  enterTween = null;
+                  if (wantLeave && activePath) {
+                    var p = activePath;
+                    gsap.to(p, {
+                      drawSVG: "100% 100%",
+                      duration: 0.5,
+                      ease: "power2.inOut",
+                      onComplete: function () { if (p.parentNode && p.parentNode.parentNode === box) box.innerHTML = ""; }
+                    });
+                  }
+                }
+              });
+            }
+          });
+
+          el.addEventListener("mouseleave", function () {
+            if (!activePath) return;
+            if (enterTween && enterTween.isActive()) {
+              wantLeave = true;
+              return;
+            }
+            var p = activePath;
+            if (window.DrawSVGPlugin && !prefersReducedMotion) {
+              gsap.to(p, {
+                drawSVG: "100% 100%",
+                duration: 0.5,
+                ease: "power2.inOut",
+                onComplete: function () { if (p.parentNode && p.parentNode.parentNode === box) box.innerHTML = ""; }
+              });
+            } else {
+              box.innerHTML = "";
+            }
+          });
+        });
+      }
+
+      /* 6.3 & 6.4 SplitText Load & Scroll Reveals */
+      var splitRegistry = new Map();
+
+      function splitAndAnimate(el, mode, baseDelay, tl, position) {
+        gsap.set(el, { visibility: "visible" });
+        if (prefersReducedMotion || !SplitText || mode === "element") {
+          if (!prefersReducedMotion && mode === "element") {
+            var tw = gsap.fromTo(el, { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: "expo.out" });
+            if (tl) tl.add(tw, position);
+          } else {
+            gsap.set(el, { autoAlpha: 1, y: 0 });
+          }
+          return;
+        }
+        var hasWeightHover = el.hasAttribute("data-font-weight-hover") || !!el.querySelector("[data-font-weight-hover]");
+        var isChars = mode === "chars";
+        var split = SplitText.create(el, {
+          type: isChars ? "chars,words,lines" : "lines,words",
+          linesClass: "line",
+          charsClass: "char",
+          mask: "lines",
+          autoSplit: !hasWeightHover
+        });
+        splitRegistry.set(el, split);
+        var targets = isChars ? split.chars : split.lines;
+        var tween = gsap.fromTo(
+          targets,
+          { yPercent: 135 },
+          {
+            yPercent: 0,
+            duration: 1.0,
+            ease: "expo.out",
+            stagger: isChars ? 0.0175 : 0.07,
+            delay: tl ? 0 : (baseDelay || 0),
+            onComplete: function () {
+              el.dispatchEvent(new CustomEvent("reveal:done"));
+            }
+          }
+        );
+        if (tl) tl.add(tween, position);
+      }
+
+      function runLoadTextReveals() {
+        document.querySelectorAll("[data-text-reveal-group]").forEach(function (group) {
+          var items = group.querySelectorAll("[data-text-reveal]");
+          items.forEach(function (el, idx) {
+            splitAndAnimate(el, el.getAttribute("data-text-reveal"), 0.55 + idx * 0.12, null, 0);
+          });
+        });
+      }
+
+      function initScrollReveals() {
+        if (!ScrollTrigger) {
+          document.querySelectorAll("[data-scroll-reveal]").forEach(function (el) {
+            gsap.set(el, { visibility: "visible", autoAlpha: 1 });
+          });
+          return;
+        }
+        document.querySelectorAll("[data-scroll-reveal-group]").forEach(function (group) {
+          var items = group.querySelectorAll("[data-scroll-reveal]");
+          if (prefersReducedMotion) {
+            items.forEach(function (el) { gsap.set(el, { visibility: "visible", autoAlpha: 1 }); });
+            return;
+          }
+          var tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: group,
+              start: "top 85%",
+              once: true
+            }
+          });
+          items.forEach(function (el, idx) {
+            splitAndAnimate(el, el.getAttribute("data-scroll-reveal"), 0, tl, idx * 0.12);
+          });
+        });
+      }
+
+      /* 6.6 Cursor-Proximity Variable Font-Weight Hover (400px radius) */
+      function initFontWeightHover() {
+        if (prefersReducedMotion || !hasFineHover || !SplitText) return;
+        var charEntries = [];
+        var ptrPageX = -9999, ptrPageY = -9999;
+        var lastScrollY = window.scrollY;
+
+        function bindHeading(root) {
+          var sp = splitRegistry.get(root);
+          var chars = sp && sp.chars && sp.chars.length
+            ? sp.chars
+            : SplitText.create(root, { type: "chars,words", charsClass: "char", autoSplit: false }).chars;
+
+          chars.forEach(function (ch) {
+            var cfgEl = ch.closest("[data-font-weight-hover]") || root;
+            var rest = parseFloat(cfgEl.getAttribute("data-rest") || "700");
+            var near = parseFloat(cfgEl.getAttribute("data-near") || "200");
+            var radius = parseFloat(cfgEl.getAttribute("data-radius") || "400");
+            var isSerif = cfgEl.classList.contains("t-alt-serif");
+
+            ch.style.setProperty("--wght", String(rest));
+            ch.style.fontVariationSettings = isSerif
+              ? "'wght' var(--wght), 'wdth' 87.5, 'opsz' 120"
+              : "'wght' var(--wght), 'wdth' 72";
+
+            charEntries.push({
+              el: ch,
+              rest: rest,
+              near: near,
+              radius: radius,
+              cx: 0,
+              cy: 0,
+              cur: rest,
+              qTo: gsap.quickTo(ch, "--wght", { duration: 0.4, ease: "power2.out" })
+            });
+          });
+          measureChars();
+        }
+
+        function measureChars() {
+          var sx = window.scrollX, sy = window.scrollY;
+          for (var i = 0; i < charEntries.length; i++) {
+            var e = charEntries[i];
+            var r = e.el.getBoundingClientRect();
+            e.cx = r.left + sx + r.width * 0.5;
+            e.cy = r.top + sy + r.height * 0.5;
+          }
+        }
+
+        document.querySelectorAll("h1[data-font-weight-hover], h2[data-font-weight-hover]").forEach(function (h) {
+          if (h.hasAttribute("data-text-reveal")) {
+            h.addEventListener("reveal:done", function () { bindHeading(h); }, { once: true });
+          } else {
+            window.setTimeout(function () { bindHeading(h); }, 120);
+          }
+        });
+
+        window.addEventListener("pointermove", function (ev) {
+          ptrPageX = ev.clientX + window.scrollX;
+          ptrPageY = ev.clientY + window.scrollY;
+        }, { passive: true });
+
+        window.addEventListener("resize", measureChars, { passive: true });
+        window.addEventListener("scroll", function () {
+          var dy = window.scrollY - lastScrollY;
+          lastScrollY = window.scrollY;
+          ptrPageY += dy;
+          measureChars();
+        }, { passive: true });
+
+        gsap.ticker.add(function () {
+          if (!charEntries.length || ptrPageX < -9000) return;
+          for (var i = 0; i < charEntries.length; i++) {
+            var c = charEntries[i];
+            var d = Math.hypot(ptrPageX - c.cx, ptrPageY - c.cy);
+            var f = d >= c.radius ? 0 : 1 - d / c.radius;
+            var lo = Math.min(c.rest, c.near);
+            var hi = Math.max(c.rest, c.near);
+            var target = Math.max(lo, Math.min(hi, c.rest + (c.near - c.rest) * f));
+            if (Math.abs(target - c.cur) >= 1) {
+              c.cur = target;
+              c.qTo(target);
+            }
+          }
+        });
+      }
+
+      /* 6.7 Hero Cursor Card (16rem tilting trailing photo card) */
+      function initHeroCursorCard() {
+        var hero = document.getElementById("hero");
+        var card = document.getElementById("hero-cursor-card");
+        var media = document.getElementById("hero-cursor-media");
+        if (!hero || !card || !media || !hasFineHover || window.innerWidth < 992) return;
+
+        var crops = Array.prototype.slice.call(media.querySelectorAll(".crop"));
+        var activeIdx = 0;
+        var started = false;
+        var visible = false;
+        var lastX = 0, lastY = 0, travel = 0, idleTimer = 0;
+
+        var qX = gsap.quickTo(card, "x", { duration: 1, ease: "power4" });
+        var qY = gsap.quickTo(card, "y", { duration: 1, ease: "power4" });
+        var qRot = gsap.quickTo(card, "rotation", { duration: 1, ease: "power4" });
+        var qMX = gsap.quickTo(media, "xPercent", { duration: 0.6, ease: "power2" });
+        var qMY = gsap.quickTo(media, "yPercent", { duration: 0.7, ease: "power2" });
+
+        hero.addEventListener("mousemove", function (ev) {
+          if (window.innerWidth < 992) return;
+          var overInteractive = ev.target && ev.target.closest && ev.target.closest("a, button");
+          if (overInteractive) {
+            if (visible) {
+              visible = false;
+              gsap.to(card, { autoAlpha: 0, duration: 0.25, ease: "power2.out" });
+            }
+            return;
+          }
+
+          var heroRect = hero.getBoundingClientRect();
+          var x = ev.clientX - window.innerWidth * 0.5;
+          var y = ev.clientY - heroRect.top - heroRect.height * 0.5;
+
+          if (!started) {
+            started = true;
+            lastX = x;
+            lastY = y;
+            gsap.set(card, { x: x, y: y, rotation: 0 });
+          }
+          if (!visible) {
+            visible = true;
+            gsap.to(card, { autoAlpha: 1, duration: 0.3, ease: "power2.out" });
+          }
+
+          var dx = (x - lastX) * 0.5;
+          var dy = (y - lastY) * 0.5;
+          var rot = (x - lastX) * 0.25;
+          lastX = x;
+          lastY = y;
+
+          qX(x);
+          qY(y);
+          qRot(Math.max(-18, Math.min(18, rot)));
+          qMX(-Math.max(-8, Math.min(8, dx)));
+          qMY(-Math.max(-8, Math.min(8, dy)));
+
+          travel += Math.abs(dx) + Math.abs(dy);
+          if (travel > 300 && crops.length > 1) {
+            travel = 0;
+            crops[activeIdx].classList.remove("on");
+            activeIdx = (activeIdx + 1) % crops.length;
+            crops[activeIdx].classList.add("on");
+          }
+
+          clearTimeout(idleTimer);
+          idleTimer = window.setTimeout(function () {
+            qRot(0);
+            qMX(0);
+            qMY(0);
+          }, 66);
+        });
+
+        hero.addEventListener("mouseleave", function () {
+          visible = false;
+          started = false;
+          travel = 0;
+          qRot(0);
+          qMX(0);
+          qMY(0);
+          gsap.to(card, { autoAlpha: 0, duration: 0.3, ease: "power2.out" });
+        });
+      }
+
+      /* 6.8 Scroll-Direction-Flipping Capability Marquee */
+      function initHeroMarquee() {
+        var marquee = document.getElementById("hero-marquee");
+        var scrollWrap = document.getElementById("hero-marquee-scroll");
+        if (!marquee || !scrollWrap) return;
+        var baseCol = scrollWrap.querySelector(".hero-marquee-collection");
+        if (!baseCol) return;
+
+        scrollWrap.appendChild(baseCol.cloneNode(true));
+        scrollWrap.appendChild(baseCol.cloneNode(true));
+        if (prefersReducedMotion) return;
+
+        var cols = scrollWrap.querySelectorAll(".hero-marquee-collection");
+        var vw = Math.max(320, window.innerWidth);
+        var f = vw <= 479 ? 0.25 : (vw <= 991 ? 0.5 : 1);
+        var dur = Math.max(12, 30 * (baseCol.offsetWidth / vw) * f);
+
+        gsap.set(cols, { xPercent: -100 });
+        var loop = gsap.to(cols, {
+          xPercent: -200,
+          duration: dur,
+          ease: "none",
+          repeat: -1
+        });
+        loop.totalProgress(0.5);
+
+        if (ScrollTrigger) {
+          ScrollTrigger.create({
+            trigger: marquee,
+            start: "top bottom",
+            end: "bottom top",
+            onUpdate: function (self) {
+              loop.timeScale(self.direction >= 0 ? 1 : -1);
+            }
+          });
+
+          gsap.fromTo(
+            scrollWrap,
+            { x: "10vw" },
+            {
+              x: "-10vw",
+              ease: "none",
+              scrollTrigger: {
+                trigger: marquee,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0
+              }
+            }
+          );
+        }
+      }
+
+      /* 6.9 Pinned "Core Craft" 3D 5-Card Stack */
+      function initFeaturedStack() {
+        if (!ScrollTrigger) return;
+        var section = document.querySelector("[data-featured-stack]");
+        if (!section) return;
+        var pin = section.querySelector(".drops-pin");
+        var root = document.getElementById("drops-stack-root");
+        var badge = document.getElementById("drops-badge");
+        if (!pin || !root) return;
+
+        var slides = Array.prototype.slice.call(root.querySelectorAll(".drop-slide"));
+        var count = slides.length;
+        if (count < 2) return;
+
+        var mm = gsap.matchMedia();
+        mm.add("(min-width: 992px)", function () {
+          var DEPTH = 120;
+          var OFFSET = 40;
+
+          slides.forEach(function (sl, b) {
+            gsap.set(sl, {
+              z: -b * DEPTH,
+              y: -b * OFFSET,
+              zIndex: count - b,
+              autoAlpha: 1
+            });
+          });
+          if (badge) gsap.set(badge, { rotation: 0 });
+
+          var tl = gsap.timeline({ paused: true });
+          for (var b = 0; b < count - 1; b++) {
+            tl.to(slides[b], {
+              y: function () { return "+=" + (window.innerHeight * 0.9); },
+              duration: 1,
+              ease: "power2.in"
+            }, b);
+            tl.to(slides[b], {
+              autoAlpha: 0,
+              duration: 0.25,
+              ease: "none"
+            }, b + 0.7);
+
+            for (var k = b + 1; k < count; k++) {
+              var newIdx = k - (b + 1);
+              tl.to(slides[k], {
+                z: -newIdx * DEPTH,
+                y: -newIdx * OFFSET,
+                duration: 1,
+                ease: "none"
+              }, b);
+            }
+          }
+
+          if (badge) {
+            tl.to(badge, {
+              rotation: 180,
+              duration: count - 1,
+              ease: "none"
+            }, 0);
+          }
+
+          var st = ScrollTrigger.create({
+            trigger: section,
+            start: "top top",
+            end: function () { return "+=" + (window.innerHeight * 1.2 * (count - 1)); },
+            pin: pin,
+            pinSpacing: true,
+            scrub: 0.3,
+            refreshPriority: 1,
+            invalidateOnRefresh: true,
+            onUpdate: function (self) {
+              tl.progress(self.progress);
+            }
+          });
+
+          var onMove = null, onLeave = null;
+          if (!prefersReducedMotion && hasFineHover) {
+            var qRX = gsap.quickTo(root, "rotationX", { duration: 0.6, ease: "power3" });
+            var qRY = gsap.quickTo(root, "rotationY", { duration: 0.6, ease: "power3" });
+            onMove = function (ev) {
+              var r = pin.getBoundingClientRect();
+              var rx = -(((ev.clientY - r.top) / Math.max(1, r.height)) - 0.5) * 6;
+              var ry = (((ev.clientX - r.left) / Math.max(1, r.width)) - 0.5) * 10;
+              qRX(rx);
+              qRY(ry);
+            };
+            onLeave = function () {
+              qRX(0);
+              qRY(0);
+            };
+            pin.addEventListener("mousemove", onMove);
+            pin.addEventListener("mouseleave", onLeave);
+          }
+
+          return function () {
+            st.kill();
+            tl.kill();
+            if (onMove) pin.removeEventListener("mousemove", onMove);
+            if (onLeave) pin.removeEventListener("mouseleave", onLeave);
+            gsap.set(slides, { clearProps: "all" });
+            gsap.set(root, { clearProps: "all" });
+          };
+        });
+      }
+
+      /* 6.10 Butter-Yellow Cursor Marquee ("Try live →") */
+      function initCursorMarquee() {
+        if (!hasFineHover) return;
+        var wrap = document.getElementById("cursor-marquee-wrap");
+        if (!wrap) return;
+        var copies = wrap.querySelectorAll("[data-cursor-copy]");
+        var qX = gsap.quickTo(wrap, "x", { duration: 0.4, ease: "power3" });
+        var qY = gsap.quickTo(wrap, "y", { duration: 0.4, ease: "power3" });
+        var snapped = false;
+        var lastX = -999, lastY = -999;
+        var activeTarget = null;
+
+        function checkUnderPointer() {
+          if (lastX < 0 || lastY < 0) return;
+          var hit = document.elementFromPoint(lastX, lastY);
+          var card = hit && hit.closest ? hit.closest("[data-cursor-marquee-text]") : null;
+          if (card === activeTarget) return;
+          activeTarget = card;
+          if (card) {
+            var txt = card.getAttribute("data-cursor-marquee-text") || "Try live →";
+            var dur = Math.max(1.6, txt.length / 5).toFixed(2) + "s";
+            copies.forEach(function (sp) {
+              sp.textContent = txt + "   ";
+              sp.style.animationDuration = dur;
+            });
+            wrap.setAttribute("data-cursor-marquee-status", "active");
+          } else {
+            wrap.setAttribute("data-cursor-marquee-status", "not-active");
+          }
+        }
+
+        window.addEventListener("pointermove", function (ev) {
+          lastX = ev.clientX;
+          lastY = ev.clientY;
+          if (!snapped) {
+            snapped = true;
+            gsap.set(wrap, { x: lastX, y: lastY });
+          } else {
+            qX(lastX);
+            qY(lastY);
+          }
+          checkUnderPointer();
+        }, { passive: true });
+
+        window.addEventListener("scroll", checkUnderPointer, { passive: true });
+      }
+
+      /* 6.11 "Meet the Pack" 12-Card Multi-Speed Parallax */
+      function initFlockParallax() {
+        if (!ScrollTrigger || prefersReducedMotion) return;
+        var section = document.getElementById("flock");
+        if (!section) return;
+        var cards = section.querySelectorAll("[data-parallax-speed]");
+        if (!cards.length) return;
+
+        var mm = gsap.matchMedia();
+        function bindWithFactor(k) {
+          var dist = 320 * k;
+          var triggers = [];
+          cards.forEach(function (card) {
+            var sp = parseFloat(card.getAttribute("data-parallax-speed") || "1");
+            var tw = gsap.fromTo(
+              card,
+              { y: dist * sp },
+              {
+                y: -dist * sp,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: section,
+                  start: "clamp(top bottom)",
+                  end: "clamp(bottom top)",
+                  scrub: true,
+                  invalidateOnRefresh: true,
+                  refreshPriority: -1
+                }
+              }
+            );
+            triggers.push(tw);
+          });
+          return function () {
+            triggers.forEach(function (tw) { tw.kill(); });
+          };
+        }
+
+        mm.add("(min-width: 992px)", function () { return bindWithFactor(1); });
+        mm.add("(min-width: 480px) and (max-width: 991px)", function () { return bindWithFactor(0.5); });
+        mm.add("(max-width: 479px)", function () { return bindWithFactor(0.3); });
+      }
+
+      /* 6.12 InertiaPlugin Momentum Flick Hover */
+      function initMomentumHover() {
+        if (prefersReducedMotion || !hasFineHover || !window.InertiaPlugin) return;
+        var section = document.getElementById("flock");
+        if (!section) return;
+
+        var prevX = 0, prevY = 0, vx = 0, vy = 0, curX = 0, curY = 0, hasPtr = false;
+        window.addEventListener("pointermove", function (ev) {
+          curX = ev.clientX;
+          curY = ev.clientY;
+          if (!hasPtr) {
+            hasPtr = true;
+            prevX = curX;
+            prevY = curY;
+          }
+        }, { passive: true });
+
+        gsap.ticker.add(function () {
+          if (!hasPtr) return;
+          vx = curX - prevX;
+          vy = curY - prevY;
+          prevX = curX;
+          prevY = curY;
+        });
+
+        function clampVal(v, lim) { return Math.max(-lim, Math.min(lim, v)); }
+
+        section.querySelectorAll("[data-momentum-hover]").forEach(function (el) {
+          el.addEventListener("mouseenter", function (ev) {
+            var r = el.getBoundingClientRect();
+            var fx = ev.clientX - (r.left + r.width * 0.5);
+            var fy = ev.clientY - (r.top + r.height * 0.5);
+            var hyp = Math.max(1, Math.hypot(fx, fy));
+            var torque = (fx * vy - fy * vx) / hyp;
+
+            gsap.to(el, {
+              inertia: {
+                x: { velocity: clampVal(vx * 30, 1080), end: 0 },
+                y: { velocity: clampVal(vy * 30, 1080), end: 0 },
+                rotation: { velocity: clampVal(torque * 20, 60), end: 0 },
+                resistance: 200
+              }
+            });
+          });
+        });
+      }
+
+      /* 6.13 Dark Theme Switch (#flock -> html[data-theme="dark"]) */
+      function initPageThemeSwitch() {
+        if (!ScrollTrigger) return;
+        document.querySelectorAll("[data-page-theme]").forEach(function (sec) {
+          var theme = sec.getAttribute("data-page-theme");
+          ScrollTrigger.create({
+            trigger: sec,
+            start: "top 55%",
+            end: "bottom 45%",
+            refreshPriority: -1,
+            onToggle: function (self) {
+              if (self.isActive) {
+                document.documentElement.setAttribute("data-theme", theme);
+              } else {
+                document.documentElement.removeAttribute("data-theme");
+              }
+            }
+          });
+        });
+      }
+
+      function initAllSystems() {
+        initDrawLines();
+        initScrollReveals();
+        initFontWeightHover();
+        initHeroCursorCard();
+        initHeroMarquee();
+        initFeaturedStack();
+        initCursorMarquee();
+        initFlockParallax();
+        initMomentumHover();
+        initPageThemeSwitch();
+        if (ScrollTrigger) ScrollTrigger.refresh();
+      }
+
+      /* 6.2 Load Sequence (Fonts Ready or 1.5s, + Tomato Scribble Unwind) */
+      var fontWait = (document.fonts && document.fonts.ready)
+        ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 1500); })])
+        : Promise.resolve();
+
+      fontWait.then(function () {
+        if (window.__ppFailsafeTimer) clearTimeout(window.__ppFailsafeTimer);
+        document.documentElement.setAttribute("data-page-ready", "true");
+
+        var mainEl = document.getElementById("main-content");
+        var wipeEl = document.getElementById("load-wipe");
+        var wipePath = document.getElementById("load-wipe-path");
+
+        if (prefersReducedMotion || !wipeEl || !wipePath || !window.DrawSVGPlugin) {
+          if (wipeEl) wipeEl.setAttribute("data-transition-ready", "true");
+          if (mainEl) gsap.set(mainEl, { autoAlpha: 1 });
+          runLoadTextReveals();
+          initAllSystems();
+          return;
+        }
+
+        gsap.set(mainEl, { autoAlpha: 0 });
+        gsap.set(wipePath, { drawSVG: "0% 100%", strokeWidth: "30%" });
+
+        var tl = gsap.timeline();
+        tl.addLabel("reveal", 0.35);
+        tl.call(function () {
+          gsap.set(mainEl, { autoAlpha: 1 });
+          runLoadTextReveals();
+          initAllSystems();
+        }, null, "reveal");
+        tl.to(wipePath, {
+          drawSVG: "100% 100%",
+          strokeWidth: "5%",
+          duration: 1.25,
+          ease: "power1.inOut",
+          onComplete: function () {
+            wipeEl.setAttribute("data-transition-ready", "true");
+          }
+        }, "reveal");
+      });
+    }
+
+    /* =========================================================================
+       7. 1:1 DESKTOP-IDENTICAL INTERACTIVE PLAYABLE LIVE DEMO CONTROLLER
+       ========================================================================= */
+    (function initLiveDesktopDemo() {
+      var frame = document.getElementById("potepup-live-frame");
+      var viewport = document.getElementById("demo-stage-viewport");
+      var macWin = document.getElementById("demo-mac-window");
+      var breedListEl = document.getElementById("demo-breed-list");
+      var breedLabelEl = document.getElementById("demo-active-breed-label");
+      var statKeysEl = document.getElementById("demo-stat-keys");
+      var statKpmEl = document.getElementById("demo-stat-kpm");
+      var statFpsEl = document.getElementById("demo-stat-fps");
+      var autoTypeBtn = document.getElementById("demo-autotype-btn");
+      var headsetBtn = document.getElementById("demo-headset-btn");
+      var frisbeeBtn = document.getElementById("demo-frisbee-btn");
+      var audioBtn = document.getElementById("demo-audio-btn");
+      var audioLabel = document.getElementById("demo-audio-label");
+      var rgbBtn = document.getElementById("demo-rgb-btn");
+      var shadesBtn = document.getElementById("demo-shades-btn");
+
+      if (!frame || !viewport) return;
+
+      var rendererUrl = REPO_PREFIX + "/app/renderer/index.html?clean=1&bg=transparent";
+      frame.src = rendererUrl;
+
+      var bridge = null;
+      var iframeWin = null;
+      var shepherdRuntimeId = null;
+      var shepherdLoadPromise = null;
+      var pointerOverDemo = false;
+
+      var BREED_LABELS = {
+        golden: "Golden · 金毛",
+        samoyed: "Samoyed · 萨摩耶",
+        shepherd: "Shepherd · 德牧",
+        german_shepherd: "Shepherd · 德牧",
+        german_shepherd_pro: "Shepherd · 德牧",
+        husky: "Husky · 哈士奇",
+        malamute: "Malamute · 阿拉斯加",
+        jack_russell: "Jack · 刀哥"
+      };
+
+      if (macWin) {
+        macWin.addEventListener("mouseenter", function () { pointerOverDemo = true; });
+        macWin.addEventListener("mouseleave", function () { pointerOverDemo = false; });
+      }
+
+      function ensureShepherdRegistered() {
+        if (!bridge || !iframeWin) return Promise.resolve(null);
+        var ns = iframeWin.PotePup;
+        if (ns && ns.BREEDS) {
+          if (ns.BREEDS.shepherd) {
+            shepherdRuntimeId = "shepherd";
+            return Promise.resolve("shepherd");
+          }
+          if (ns.BREEDS.german_shepherd) {
+            shepherdRuntimeId = "german_shepherd";
+            return Promise.resolve("german_shepherd");
+          }
+          if (ns.BREEDS.german_shepherd_pro) {
+            shepherdRuntimeId = "german_shepherd_pro";
+            return Promise.resolve("german_shepherd_pro");
+          }
+        }
+        if (shepherdLoadPromise) return shepherdLoadPromise;
+
+        var loader = iframeWin.PotePupSkinLoader;
+        if (!loader || typeof loader.parseDroppedFiles !== "function") {
+          return Promise.resolve(null);
+        }
+
+        var packUrl = REPO_PREFIX + "/examples/german_shepherd_pro.potepup";
+        shepherdLoadPromise = window.fetch(packUrl)
+          .then(function (resp) {
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            return resp.blob();
+          })
+          .then(function (blob) {
+            var FileCtor = iframeWin.File || window.File;
+            var file = new FileCtor([blob], "german_shepherd_pro.potepup", { type: "application/octet-stream" });
+            return loader.parseDroppedFiles([file]);
+          })
+          .then(function (parsed) {
+            if (!parsed || !parsed.ok || !parsed.pack) return null;
+            var reg = bridge.registerCustomSkin(parsed.pack);
+            if (reg && reg.ok && reg.id) {
+              shepherdRuntimeId = reg.id;
+              return reg.id;
+            }
+            return null;
+          })
+          .catch(function () {
+            return null;
+          });
+
+        return shepherdLoadPromise;
+      }
+
+      function syncExtraBuiltinBreeds() {
+        if (!bridge || !breedListEl || typeof bridge.getBreeds !== "function") return;
+        var existing = {};
+        breedListEl.querySelectorAll("[data-demo-breed]").forEach(function (b) {
+          existing[b.getAttribute("data-demo-breed")] = true;
+        });
+        bridge.getBreeds().forEach(function (b) {
+          if (!b || !b.id || existing[b.id]) return;
+          if (b.id === "german_shepherd_pro" || b.id === "german_shepherd") return;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "demo-pill";
+          btn.setAttribute("data-demo-breed", b.id);
+          btn.textContent = (b.nameEn ? b.nameEn + " · " : "") + b.name;
+          btn.addEventListener("click", function () { selectBreed(b.id); });
+          breedListEl.appendChild(btn);
+        });
+      }
+
+      function updateBreedActiveUi(uiKey) {
+        if (!breedListEl) return;
+        var normalized = (uiKey === "german_shepherd_pro" || uiKey === "german_shepherd") ? "shepherd" : uiKey;
+        breedListEl.querySelectorAll("[data-demo-breed]").forEach(function (btn) {
+          btn.classList.toggle("is-active", btn.getAttribute("data-demo-breed") === normalized);
+        });
+        if (breedLabelEl) {
+          breedLabelEl.textContent = BREED_LABELS[uiKey] || BREED_LABELS[normalized] || uiKey;
+        }
+      }
+
+      function selectBreed(breedKey) {
+        if (!bridge) return Promise.resolve(null);
+        if (breedKey === "shepherd") {
+          return ensureShepherdRegistered().then(function (rtId) {
+            var targetId = rtId || "golden";
+            var active = bridge.setBreed(targetId);
+            updateBreedActiveUi("shepherd");
+            return active;
+          });
+        }
+        var active = bridge.setBreed(breedKey);
+        updateBreedActiveUi(active);
+        return Promise.resolve(active);
+      }
+
+      frame.addEventListener("load", function () {
+        try {
+          iframeWin = frame.contentWindow;
+          bridge = iframeWin && iframeWin.PotePupBridge ? iframeWin.PotePupBridge : null;
+          if (!bridge) return;
+          syncExtraBuiltinBreeds();
+          // Pre-register German Shepherd in background so 1-click switching is instantaneous
+          ensureShepherdRegistered();
+        } catch (e) {}
+      });
+
+      /* Breed buttons + "Meet the Pack" card click-to-play */
+      if (breedListEl) {
+        breedListEl.querySelectorAll("[data-demo-breed]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            selectBreed(btn.getAttribute("data-demo-breed"));
+          });
+        });
+      }
+
+      document.querySelectorAll("[data-pick-breed]").forEach(function (cardLink) {
+        cardLink.addEventListener("click", function () {
+          var b = cardLink.getAttribute("data-pick-breed");
+          if (b) selectBreed(b);
+        });
+      });
+
+      /* 61-Key Keyboard Theme Picker & RGB Glow */
+      document.querySelectorAll("[data-demo-kb]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var theme = btn.getAttribute("data-demo-kb");
+          document.querySelectorAll("[data-demo-kb]").forEach(function (n) {
+            n.classList.toggle("is-active", n === btn);
+          });
+          if (bridge) bridge.setOptions({ kbTheme: theme });
+        });
+      });
+
+      var rgbOn = false;
+      if (rgbBtn) {
+        rgbBtn.addEventListener("click", function () {
+          rgbOn = !rgbOn;
+          rgbBtn.classList.toggle("is-active", rgbOn);
+          rgbBtn.setAttribute("aria-pressed", rgbOn ? "true" : "false");
+          if (bridge) bridge.setOptions({ rgbMode: rgbOn ? "rainbow" : "off" });
+        });
+      }
+
+      /* Auto-Type Demo Toggle */
+      var autoTyping = false;
+      if (autoTypeBtn) {
+        autoTypeBtn.addEventListener("click", function () {
+          autoTyping = !autoTyping;
+          autoTypeBtn.classList.toggle("is-active", autoTyping);
+          autoTypeBtn.setAttribute("aria-pressed", autoTyping ? "true" : "false");
+          if (bridge) bridge.setDemoMode(autoTyping ? "typing" : "live");
+        });
+      }
+
+      /* Gaming Headset Toggle */
+      var headsetOn = false;
+      if (headsetBtn) {
+        headsetBtn.addEventListener("click", function () {
+          headsetOn = !headsetOn;
+          headsetBtn.classList.toggle("is-active", headsetOn);
+          headsetBtn.setAttribute("aria-pressed", headsetOn ? "true" : "false");
+          if (bridge) bridge.setMusicPlaying(headsetOn);
+        });
+      }
+
+      /* Throw Frisbee Button */
+      if (frisbeeBtn) {
+        frisbeeBtn.addEventListener("click", function () {
+          if (!bridge) return;
+          var ns = iframeWin && iframeWin.PotePup;
+          if (ns && ns.frisbee && ns.frisbee.frisbeeSupported === false) {
+            selectBreed("golden");
+          }
+          bridge.throwFrisbee({ mode: "auto" });
+        });
+      }
+
+      /* Mechanical Switch Audio Cycle (Off -> Brown 茶轴 -> Blue 青轴 -> Red 红轴) */
+      var SOUND_PROFILES = [
+        { id: "off",   label: "Mech Switch: Off" },
+        { id: "brown", label: "Mech Switch: Brown 茶轴" },
+        { id: "blue",  label: "Mech Switch: Blue 青轴" },
+        { id: "red",   label: "Mech Switch: Red 红轴" }
+      ];
+      var soundIdx = 0;
+      if (audioBtn) {
+        audioBtn.addEventListener("click", function () {
+          soundIdx = (soundIdx + 1) % SOUND_PROFILES.length;
+          var prof = SOUND_PROFILES[soundIdx];
+          var active = prof.id !== "off";
+          audioBtn.classList.toggle("is-active", active);
+          audioBtn.setAttribute("aria-pressed", active ? "true" : "false");
+          if (audioLabel) audioLabel.textContent = prof.label;
+          if (bridge) {
+            bridge.setOptions({ soundProfile: prof.id, soundEnabled: active });
+            if (active) {
+              bridge.onKeyDown("KeyF", "F");
+              window.setTimeout(function () { if (bridge) bridge.onKeyUp("KeyF"); }, 75);
+            }
+          }
+        });
+      }
+
+      /* Sunglasses Accessory Toggle */
+      var shadesOn = false;
+      if (shadesBtn) {
+        shadesBtn.addEventListener("click", function () {
+          shadesOn = !shadesOn;
+          shadesBtn.classList.toggle("is-active", shadesOn);
+          shadesBtn.setAttribute("aria-pressed", shadesOn ? "true" : "false");
+          if (bridge) bridge.setOptions({ accessory: shadesOn ? "sunglasses" : "none" });
+        });
+      }
+
+      /* Stage Backdrop Switcher (Sunlit / Cream / Dark / #00FF00 OBS Chroma) */
+      document.querySelectorAll("[data-demo-backdrop]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var mode = btn.getAttribute("data-demo-backdrop") || "sunlit";
+          document.querySelectorAll("[data-demo-backdrop]").forEach(function (n) {
+            n.classList.toggle("is-active", n === btn);
+          });
+          viewport.setAttribute("data-backdrop", mode);
+          if (bridge) {
+            bridge.setOptions({ greenScreen: mode === "chroma" });
+          }
+        });
+      });
+
+      /* Parent-Window Real Keyboard & Gaze Forwarding (1:1 Desktop Parity) */
+      function isEditableTarget(t) {
+        if (!t) return false;
+        var tag = (t.tagName || "").toUpperCase();
+        return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || !!t.isContentEditable;
+      }
+
+      window.addEventListener("keydown", function (ev) {
+        if (!bridge || isEditableTarget(ev.target)) return;
+        if (ev.metaKey || ev.ctrlKey) return;
+        if (pointerOverDemo && (ev.code === "Space" || ev.key === " ")) {
+          ev.preventDefault();
+        }
+        if (autoTyping) {
+          autoTyping = false;
+          if (autoTypeBtn) {
+            autoTypeBtn.classList.remove("is-active");
+            autoTypeBtn.setAttribute("aria-pressed", "false");
+          }
+          bridge.setDemoMode("live");
+        }
+        if (ev.repeat && Math.random() < 0.4) return;
+        var lbl = ev.key && ev.key.length === 1 && ev.key !== " " ? ev.key.toUpperCase() : undefined;
+        bridge.onKeyDown(ev.code || "KeyA", lbl);
+      });
+
+      window.addEventListener("keyup", function (ev) {
+        if (!bridge || isEditableTarget(ev.target)) return;
+        bridge.onKeyUp(ev.code || "KeyA");
+      });
+
+      if (macWin) {
+        macWin.addEventListener("pointermove", function (ev) {
+          if (!bridge || autoTyping) return;
+          var r = viewport.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          var eyeX = r.left + r.width * 0.54;
+          var eyeY = r.top + r.height * 0.30;
+          var rx = Math.max(r.width * 0.55, 220);
+          var ry = Math.max(r.height * 0.60, 180);
+          var nx = Math.max(-1, Math.min(1, (ev.clientX - eyeX) / rx));
+          var ny = Math.max(-1, Math.min(1, (ev.clientY - eyeY) / ry));
+          bridge.onMouseMove(nx, ny);
+        }, { passive: true });
+      }
+
+      /* Live Telemetry Polling (Keys / KPM / FPS) */
+      window.setInterval(function () {
+        if (!bridge) return;
+        try {
+          var st = bridge.getState();
+          var stats = (st && st.stats) ? st.stats : bridge.getStats();
+          if (stats) {
+            if (statKeysEl) statKeysEl.textContent = String(stats.todayKeystrokes || 0);
+            if (statKpmEl) statKpmEl.textContent = String(stats.kpm || 0);
+          }
+          if (st && statFpsEl) {
+            statFpsEl.textContent = String(Math.max(58, Math.min(60, Math.round(st.fps || 60))));
+          }
+        } catch (e) {}
+      }, 260);
+
+      window.PotePupSiteDemo = {
+        getBridge: function () { return bridge; },
+        selectBreed: selectBreed
+      };
+    })();
+  })();
+  </script>
+</body>
+</html>

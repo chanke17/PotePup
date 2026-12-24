@@ -1,0 +1,52 @@
+# PotePup Official Website — Search & Generative Engine Crawler Policy (SEO + GEO)
+# Canonical URL: https://chanke17.github.io/PotePup/
+# Repository: https://github.com/chanke17/PotePup
+# AI Summary: https://chanke17.github.io/PotePup/llms.txt
+# Full AI Reference: https://chanke17.github.io/PotePup/llms-full.txt
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://chanke17.github.io/PotePup/sitemap.xml
