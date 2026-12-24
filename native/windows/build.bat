@@ -2,7 +2,7 @@
 setlocal enabledelayedexpansion
 
 REM ===========================================================================
-REM PotePup Windows x64 Release Build & Packaging Script
+REM PotePup Windows x64 Release Build and Packaging Script
 REM Builds PotePup.exe (MSVC x64 Release), runs C++17 unit tests, stages
 REM dist-win\PotePup\ (PotePup.exe, renderer\, workshop\, LICENSE), and builds:
 REM   - dist-win\PotePup-Windows-x64-portable.zip
@@ -22,7 +22,7 @@ set "BUILD_DIR=%ROOT%\build"
 set "DIST_ROOT=%ROOT%\dist-win"
 set "STAGE_DIR=%DIST_ROOT%\PotePup"
 
-echo ==> [1/6] Running copyright isolation scan...
+echo --- [1/6] Running copyright isolation scan...
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$ErrorActionPreference='Stop';" ^
   "$pat=('source'+'_original')+'|'+('dog'+'_svg')+'|'+('dog'+'_assets')+'|'+('8906'+'294')+'|'+('png'+'tree')+'|'+('588'+'ku');" ^
@@ -33,7 +33,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "}}; Write-Host '    Copyright isolation scan passed (0 hits).'"
 if errorlevel 1 exit /b 1
 
-echo ==> [2/6] Ensuring Microsoft.Web.WebView2 SDK (%WEBVIEW2_VER%)...
+echo --- [2/6] Ensuring Microsoft.Web.WebView2 SDK %WEBVIEW2_VER%...
 if not exist "%WV2_DIR%\build\native\include\WebView2.h" (
     mkdir "%WV2_DIR%" 2>nul
     powershell -NoProfile -ExecutionPolicy Bypass -Command ^
@@ -45,7 +45,7 @@ if not exist "%WV2_DIR%\build\native\include\WebView2.h" (
     if errorlevel 1 exit /b 1
 )
 
-echo ==> [3/6] Configuring and building PotePup x64 Release (CMake + MSVC)...
+echo --- [3/6] Configuring and building PotePup x64 Release (CMake + MSVC)...
 cmake -S "%ROOT%" -B "%BUILD_DIR%" -A x64 ^
     "-DWEBVIEW2_SDK_DIR=%WV2_DIR%" ^
     "-DPOTEPUP_BUILD_TESTS=ON"
@@ -54,7 +54,7 @@ if errorlevel 1 exit /b 1
 cmake --build "%BUILD_DIR%" --config Release --parallel
 if errorlevel 1 exit /b 1
 
-echo ==> [4/6] Running Windows C++17 unit tests...
+echo --- [4/6] Running Windows C++17 unit tests...
 if exist "%BUILD_DIR%\Release\potepup_win_core_tests.exe" (
     "%BUILD_DIR%\Release\potepup_win_core_tests.exe"
 ) else (
@@ -62,7 +62,7 @@ if exist "%BUILD_DIR%\Release\potepup_win_core_tests.exe" (
 )
 if errorlevel 1 exit /b 1
 
-echo ==> [5/6] Staging %STAGE_DIR% (PotePup.exe + renderer + workshop + LICENSE)...
+echo --- [5/6] Staging %STAGE_DIR% (PotePup.exe + renderer + workshop + LICENSE)...
 if exist "%STAGE_DIR%" rmdir /s /q "%STAGE_DIR%"
 mkdir "%STAGE_DIR%"
 
@@ -100,7 +100,7 @@ if exist "%REPO_ROOT%\workshop\index.html" (
       "[System.IO.File]::WriteAllText($p,$c,[System.Text.UTF8Encoding]::new($false))"
 )
 
-echo ==> [6/6] Packaging Portable ZIP & Inno Setup Installer...
+echo --- [6/6] Packaging Portable ZIP and Inno Setup Installer...
 set "ZIP_OUT=%DIST_ROOT%\PotePup-Windows-x64-portable.zip"
 if exist "%ZIP_OUT%" del /q "%ZIP_OUT%"
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
@@ -113,18 +113,20 @@ where iscc >nul 2>&1
 if not errorlevel 1 (
     for /f "delims=" %%P in ('where iscc') do set "ISCC_EXE=%%P"
 )
-if "%ISCC_EXE%"=="" if exist "%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe" set "ISCC_EXE=%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe"
-if "%ISCC_EXE%"=="" if exist "%ProgramFiles%\Inno Setup 6\ISCC.exe" set "ISCC_EXE=%ProgramFiles%\Inno Setup 6\ISCC.exe"
+if not defined ISCC_EXE if exist "%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe" set "ISCC_EXE=%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe"
+if not defined ISCC_EXE if exist "%ProgramFiles%\Inno Setup 6\ISCC.exe" set "ISCC_EXE=%ProgramFiles%\Inno Setup 6\ISCC.exe"
 
-if not "%ISCC_EXE%"=="" (
-    echo     Compiling Inno Setup 6 installer with %ISCC_EXE%...
-    "%ISCC_EXE%" /DAppVersion="%APP_VERSION%" /DSourceDir="%STAGE_DIR%" /DOutputDir="%DIST_ROOT%" "%ROOT%\installer.iss"
-    if errorlevel 1 exit /b 1
-    echo     Built Setup installer: %DIST_ROOT%\PotePup-Windows-x64-Setup.exe
-) else (
-    echo     [INFO] ISCC.exe not found on PATH; skipping Setup.exe (install Inno Setup 6 to build installer).
-)
+if not defined ISCC_EXE goto :skip_iscc
+echo     Compiling Inno Setup 6 installer with !ISCC_EXE!...
+"!ISCC_EXE!" /DAppVersion="%APP_VERSION%" /DSourceDir="%STAGE_DIR%" /DOutputDir="%DIST_ROOT%" "%ROOT%\installer.iss"
+if errorlevel 1 exit /b 1
+echo     Built Setup installer: %DIST_ROOT%\PotePup-Windows-x64-Setup.exe
+goto :build_done
 
-echo ==> Windows build and packaging complete!
+:skip_iscc
+echo     [INFO] ISCC.exe not found on PATH; skipping Setup.exe.
+
+:build_done
+echo --- Windows build and packaging complete!
 endlocal
 exit /b 0

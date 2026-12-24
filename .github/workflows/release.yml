@@ -210,9 +210,11 @@ jobs:
               native/linux/build_uos_deb.sh "$APP_VERSION" "$DEB_ARCH"
 
               # Verify glibc <= 2.28 and runtime dlopen WebKit2GTK (zero hard DT_NEEDED)
-              MAX_GLIBC="$(objdump -T native/linux/build/potepup | grep -o "GLIBC_[0-9][0-9.]*" | sort -uV | tail -1 || true)"
+              OBJDUMP_T="$(objdump -T native/linux/build/potepup)"
+              MAX_GLIBC="$(grep -o "GLIBC_[0-9][0-9.]*" <<< "$OBJDUMP_T" | sort -uV | tail -1 || true)"
               echo "Max GLIBC symbol required: ${MAX_GLIBC:-none}"
-              if objdump -p native/linux/build/potepup | grep -q "NEEDED.*libwebkit2gtk"; then
+              OBJDUMP_P="$(objdump -p native/linux/build/potepup)"
+              if grep -q "NEEDED.*libwebkit2gtk" <<< "$OBJDUMP_P"; then
                 echo "[ERROR] Binary must not directly link libwebkit2gtk!" >&2
                 exit 1
               fi
@@ -221,28 +223,30 @@ jobs:
               STD_DEB="native/linux/dist/PotePup-Linux-${DEB_ARCH}.deb"
               dpkg-deb --info "$STD_DEB"
               STD_CONTENTS="$(dpkg-deb --contents "$STD_DEB")"
-              echo "$STD_CONTENTS" | grep -q "./usr/bin/potepup"
-              echo "$STD_CONTENTS" | grep -q "./usr/share/potepup/renderer/index.html"
-              echo "$STD_CONTENTS" | grep -q "./usr/share/potepup/workshop/index.html"
-              echo "$STD_CONTENTS" | grep -q "./lib/udev/rules.d/99-potepup-input-uaccess.rules"
+              grep -Fq "./usr/bin/potepup" <<< "$STD_CONTENTS"
+              grep -Fq "./usr/share/potepup/renderer/index.html" <<< "$STD_CONTENTS"
+              grep -Fq "./usr/share/potepup/workshop/index.html" <<< "$STD_CONTENTS"
+              grep -Fq "./lib/udev/rules.d/99-potepup-input-uaccess.rules" <<< "$STD_CONTENTS"
 
               # Verify UnionTech UOS / Kylin /opt/apps/com.chanke.potepup .deb
               UOS_DEB="native/linux/dist/PotePup-UOS-${DEB_ARCH}.deb"
-              dpkg-deb --info "$UOS_DEB" | grep -q "Package: com.chanke.potepup"
+              UOS_INFO="$(dpkg-deb --info "$UOS_DEB")"
+              grep -Fq "Package: com.chanke.potepup" <<< "$UOS_INFO"
               UOS_CONTENTS="$(dpkg-deb --contents "$UOS_DEB")"
-              echo "$UOS_CONTENTS" | grep -q "./opt/apps/com.chanke.potepup/info"
-              echo "$UOS_CONTENTS" | grep -q "./opt/apps/com.chanke.potepup/entries/applications/com.chanke.potepup.desktop"
-              echo "$UOS_CONTENTS" | grep -q "./opt/apps/com.chanke.potepup/entries/icons/hicolor/256x256/apps/com.chanke.potepup.png"
-              echo "$UOS_CONTENTS" | grep -q "./opt/apps/com.chanke.potepup/files/bin/potepup"
-              echo "$UOS_CONTENTS" | grep -q "./opt/apps/com.chanke.potepup/files/share/potepup/renderer/index.html"
-              echo "$UOS_CONTENTS" | grep -q "./opt/apps/com.chanke.potepup/files/share/potepup/workshop/index.html"
-              echo "$UOS_CONTENTS" | grep -q "./lib/udev/rules.d/99-potepup-input-uaccess.rules"
+              grep -Fq "./opt/apps/com.chanke.potepup/info" <<< "$UOS_CONTENTS"
+              grep -Fq "./opt/apps/com.chanke.potepup/entries/applications/com.chanke.potepup.desktop" <<< "$UOS_CONTENTS"
+              grep -Fq "./opt/apps/com.chanke.potepup/entries/icons/hicolor/256x256/apps/com.chanke.potepup.png" <<< "$UOS_CONTENTS"
+              grep -Fq "./opt/apps/com.chanke.potepup/files/bin/potepup" <<< "$UOS_CONTENTS"
+              grep -Fq "./opt/apps/com.chanke.potepup/files/share/potepup/renderer/index.html" <<< "$UOS_CONTENTS"
+              grep -Fq "./opt/apps/com.chanke.potepup/files/share/potepup/workshop/index.html" <<< "$UOS_CONTENTS"
+              grep -Fq "./lib/udev/rules.d/99-potepup-input-uaccess.rules" <<< "$UOS_CONTENTS"
 
               # Verify portable tarball
               TAR_PKG="native/linux/dist/PotePup-Linux-${TAR_ARCH}.tar.gz"
-              tar -tzf "$TAR_PKG" | grep -q "bin/potepup"
-              tar -tzf "$TAR_PKG" | grep -q "share/potepup/renderer/index.html"
-              tar -tzf "$TAR_PKG" | grep -q "share/potepup/workshop/index.html"
+              TAR_CONTENTS="$(tar -tzf "$TAR_PKG")"
+              grep -Fq "bin/potepup" <<< "$TAR_CONTENTS"
+              grep -Fq "share/potepup/renderer/index.html" <<< "$TAR_CONTENTS"
+              grep -Fq "share/potepup/workshop/index.html" <<< "$TAR_CONTENTS"
               ls -lh "$STD_DEB" "$UOS_DEB" "$TAR_PKG"
             '
 

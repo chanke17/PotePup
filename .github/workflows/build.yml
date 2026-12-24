@@ -3,7 +3,6 @@ name: Build & Release PotePup (macOS Universal, Windows & Linux)
 on:
   push:
     branches: [ main ]
-    tags: [ 'v*' ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
