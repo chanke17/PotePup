@@ -48,8 +48,8 @@
       typeof global.webkit.messageHandlers.potepup.postMessage === "function"
     );
     var isNative = query.native === "1" || hasNativeHandler;
-    var isClean = query.clean === "1" || query.hud === "0";
-    // Show clean web playable dock by default in browser when NOT ?native=1 and NOT ?clean=1
+    var isClean = query.clean === "1" || query.hud === "0" || query.demo === "1";
+    // Show sleek floating bottom pill dock by default in standalone browser when NOT ?native=1 / ?clean=1 / ?demo=1
     var isPreview = !isNative && !isClean;
 
     document.body.setAttribute("data-native", isNative ? "1" : "0");
@@ -626,9 +626,88 @@
       controller.setMoodDemo(query.mood);
     }
 
-    // Bind Web Playable Control Dock when NOT native and NOT clean
+    // Bind sleek floating bottom pill + frosted-glass 4-tab Settings modal when NOT native and NOT clean/demo
     if (isPreview && previewHud) {
       previewHud.hidden = false;
+
+      var settingsModal = document.getElementById("pp-settings-modal");
+      var settingsBackdrop = document.getElementById("pp-settings-backdrop");
+      var btnOpenSettings = document.getElementById("btn-hud-settings");
+      var btnCloseSettings = document.getElementById("btn-close-settings");
+      var btnBreedMenu = document.getElementById("btn-hud-breed-menu");
+      var breedBtnLabel = document.getElementById("hud-breed-btn-label");
+      var breedPopover = document.getElementById("hud-breed-popover");
+      var quickBreedList = document.getElementById("hud-quick-breed-list");
+
+      var hudContainers = [previewHud];
+      if (settingsModal) hudContainers.push(settingsModal);
+
+      function queryAllHud(selector) {
+        var out = [];
+        for (var cIdx = 0; cIdx < hudContainers.length; cIdx++) {
+          var list = hudContainers[cIdx].querySelectorAll(selector);
+          for (var nIdx = 0; nIdx < list.length; nIdx++) {
+            out.push(list[nIdx]);
+          }
+        }
+        return out;
+      }
+
+      function setBreedPopoverOpen(open) {
+        if (!breedPopover || !btnBreedMenu) return;
+        breedPopover.hidden = !open;
+        btnBreedMenu.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      function setSettingsModalOpen(open) {
+        if (!settingsModal || !btnOpenSettings) return;
+        if (open) setBreedPopoverOpen(false);
+        settingsModal.hidden = !open;
+        btnOpenSettings.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      if (btnBreedMenu) {
+        btnBreedMenu.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          var willOpen = breedPopover ? breedPopover.hidden : false;
+          setBreedPopoverOpen(willOpen);
+        });
+      }
+
+      if (btnOpenSettings) {
+        btnOpenSettings.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          var willOpen = settingsModal ? settingsModal.hidden : false;
+          setSettingsModalOpen(willOpen);
+        });
+      }
+
+      if (btnCloseSettings) {
+        btnCloseSettings.addEventListener("click", function () {
+          setSettingsModalOpen(false);
+        });
+      }
+
+      if (settingsBackdrop) {
+        settingsBackdrop.addEventListener("click", function () {
+          setSettingsModalOpen(false);
+        });
+      }
+
+      document.addEventListener("click", function (ev) {
+        if (breedPopover && !breedPopover.hidden) {
+          if (!ev.target || !ev.target.closest || (!ev.target.closest("#hud-breed-popover") && !ev.target.closest("#btn-hud-breed-menu"))) {
+            setBreedPopoverOpen(false);
+          }
+        }
+      });
+
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape") {
+          if (settingsModal && !settingsModal.hidden) setSettingsModalOpen(false);
+          if (breedPopover && !breedPopover.hidden) setBreedPopoverOpen(false);
+        }
+      });
 
       var breedBadge = document.getElementById("hud-breed-badge");
       var statsPill = document.getElementById("hud-stats-pill");
@@ -677,6 +756,25 @@
 
       rebuildCustomHudPills = function () {
         var loader = global.PotePupSkinLoader;
+        if (quickBreedList) {
+          quickBreedList.querySelectorAll("[data-custom-pill='1']").forEach(function (n) { n.remove(); });
+          for (var qi = 0; qi < customSkinOrder.length; qi++) {
+            (function (skin) {
+              var qbtn = document.createElement("button");
+              qbtn.className = "hud-popover-item";
+              qbtn.type = "button";
+              qbtn.setAttribute("data-custom-pill", "1");
+              qbtn.setAttribute("data-breed", skin.id);
+              qbtn.textContent = skin.name;
+              qbtn.addEventListener("click", function () {
+                bridge.setBreed(skin.id);
+                setBreedPopoverOpen(false);
+              });
+              quickBreedList.appendChild(qbtn);
+            })(customSkins[customSkinOrder[qi]]);
+          }
+        }
+
         if (breedPillsGroup) {
           breedPillsGroup.querySelectorAll("[data-custom-pill='1']").forEach(function (n) { n.remove(); });
           for (var si = 0; si < customSkinOrder.length; si++) {
@@ -841,18 +939,20 @@
         });
       }
 
-      var activeHudTab = "basic";
+      var activeHudTab = "appearance";
       function setHudTab(tabName) {
-        activeHudTab = tabName || "basic";
-        previewHud.querySelectorAll("[data-hud-tab]").forEach(function (t) {
-          t.classList.toggle("active", t.getAttribute("data-hud-tab") === activeHudTab);
+        activeHudTab = tabName || "appearance";
+        queryAllHud("[data-hud-tab]").forEach(function (t) {
+          var isAct = t.getAttribute("data-hud-tab") === activeHudTab;
+          t.classList.toggle("active", isAct);
+          t.setAttribute("aria-selected", isAct ? "true" : "false");
         });
-        previewHud.querySelectorAll("[data-hud-panel]").forEach(function (p) {
+        queryAllHud("[data-hud-panel]").forEach(function (p) {
           p.hidden = p.getAttribute("data-hud-panel") !== activeHudTab;
         });
       }
 
-      previewHud.querySelectorAll("[data-hud-tab]").forEach(function (tabBtn) {
+      queryAllHud("[data-hud-tab]").forEach(function (tabBtn) {
         tabBtn.addEventListener("click", function () {
           setHudTab(tabBtn.getAttribute("data-hud-tab"));
         });
@@ -863,6 +963,9 @@
         var curBg = document.body.getAttribute("data-bg") || "warm";
         var stats = st.stats || bridge.getStats();
 
+        if (breedBtnLabel) {
+          breedBtnLabel.textContent = st.breedName;
+        }
         if (breedBadge) {
           breedBadge.textContent = st.breedName + " · " + st.sizeClass;
         }
@@ -903,7 +1006,7 @@
         if (lblVolume) lblVolume.textContent = volPct + "%";
 
         var setActiveAttr = function (sel, attr, val) {
-          var nodes = previewHud.querySelectorAll(sel);
+          var nodes = queryAllHud(sel);
           for (var i = 0; i < nodes.length; i++) {
             nodes[i].classList.toggle("active", nodes[i].getAttribute(attr) === val);
           }
@@ -922,26 +1025,27 @@
           st.mouthOverride === "panting" ? "pant" : "auto";
         setActiveAttr("[data-mouth]", "data-mouth", mouthBtnVal);
 
-        var eyeBtns = previewHud.querySelectorAll("[data-eye-scale]");
+        var eyeBtns = queryAllHud("[data-eye-scale]");
         for (var ei = 0; ei < eyeBtns.length; ei++) {
           var targetScale = parseFloat(eyeBtns[ei].getAttribute("data-eye-scale"));
           eyeBtns[ei].classList.toggle("active", Math.abs(targetScale - st.options.eyeScale) < 0.015);
         }
 
         var frisbeeOk = !frisbee || !!frisbee.frisbeeSupported;
-        previewHud.querySelectorAll("[data-frisbee]").forEach(function (fb) {
+        queryAllHud("[data-frisbee]").forEach(function (fb) {
           fb.disabled = !frisbeeOk;
           fb.title = frisbeeOk ? "" : "当前自定义皮肤未包含飞盘动作贴图";
         });
       };
 
-      previewHud.querySelectorAll("[data-breed]").forEach(function (btn) {
+      queryAllHud("[data-breed]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           bridge.setBreed(btn.getAttribute("data-breed"));
+          setBreedPopoverOpen(false);
         });
       });
 
-      previewHud.querySelectorAll("[data-bg-btn]").forEach(function (btn) {
+      queryAllHud("[data-bg-btn]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           if (controller.options.greenScreen) {
             bridge.setOptions({ greenScreen: false });
@@ -950,19 +1054,19 @@
         });
       });
 
-      previewHud.querySelectorAll("[data-demo]").forEach(function (btn) {
+      queryAllHud("[data-demo]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           bridge.setDemoMode(btn.getAttribute("data-demo"));
         });
       });
 
-      previewHud.querySelectorAll("[data-mouth]").forEach(function (btn) {
+      queryAllHud("[data-mouth]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           bridge.setMouthMode(btn.getAttribute("data-mouth"));
         });
       });
 
-      previewHud.querySelectorAll("[data-eye-scale]").forEach(function (btn) {
+      queryAllHud("[data-eye-scale]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var nextScale = parseFloat(btn.getAttribute("data-eye-scale"));
           if (Number.isFinite(nextScale)) {
@@ -971,32 +1075,32 @@
         });
       });
 
-      previewHud.querySelectorAll("[data-frisbee]").forEach(function (btn) {
+      queryAllHud("[data-frisbee]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var mode = btn.getAttribute("data-frisbee") || "auto";
           bridge.throwFrisbee({ mode: mode });
         });
       });
 
-      previewHud.querySelectorAll("[data-kb-theme]").forEach(function (btn) {
+      queryAllHud("[data-kb-theme]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           bridge.setOptions({ kbTheme: btn.getAttribute("data-kb-theme") });
         });
       });
 
-      previewHud.querySelectorAll("[data-rgb-mode]").forEach(function (btn) {
+      queryAllHud("[data-rgb-mode]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           bridge.setOptions({ rgbMode: btn.getAttribute("data-rgb-mode") });
         });
       });
 
-      previewHud.querySelectorAll("[data-accessory]").forEach(function (btn) {
+      queryAllHud("[data-accessory]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           bridge.setOptions({ accessory: btn.getAttribute("data-accessory") });
         });
       });
 
-      previewHud.querySelectorAll("[data-sound-profile]").forEach(function (btn) {
+      queryAllHud("[data-sound-profile]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var prof = btn.getAttribute("data-sound-profile");
           bridge.setOptions({ soundProfile: prof });
@@ -1006,7 +1110,7 @@
         });
       });
 
-      previewHud.querySelectorAll("[data-mood-demo]").forEach(function (btn) {
+      queryAllHud("[data-mood-demo]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           bridge.setMoodDemo(btn.getAttribute("data-mood-demo"));
         });
@@ -1160,7 +1264,7 @@
       });
 
       global.addEventListener("mousedown", function (ev) {
-        if (ev.target && ev.target.closest && (ev.target.closest("#preview-hud") || ev.target.closest(".svg-keycap") || ev.target.closest("#svg-mouse") || ev.target.closest(".desk-frisbee-hit"))) {
+        if (ev.target && ev.target.closest && (ev.target.closest("#preview-hud") || ev.target.closest("#pp-settings-modal") || ev.target.closest("#hud-breed-popover") || ev.target.closest(".svg-keycap") || ev.target.closest("#svg-mouse") || ev.target.closest(".desk-frisbee-hit"))) {
           return;
         }
         bridge.onMouseDown(ev.button);

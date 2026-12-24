@@ -298,7 +298,7 @@ final class PetOverlayPanel: NSPanel {
 
     init(webViewConfiguration: WKWebViewConfiguration, preferences: PreferencesStore = .shared) {
         self.preferences = preferences
-        let initialScale = WindowSizePreset.clampScale(preferences.scale)
+        let initialScale = WindowSizePreset.clampSliderScale(preferences.scale)
         self.currentScale = initialScale
 
         let envelopeSize = WindowSizePreset.envelopeSize
@@ -341,7 +341,8 @@ final class PetOverlayPanel: NSPanel {
         acceptsMouseMovedEvents = true
 
         // Fixed 1.5× max-envelope window size (540 × 472 pt) — never resized during scaling!
-        level = .floating
+        level = preferences.alwaysOnTop ? .floating : .normal
+        alphaValue = CGFloat(preferences.windowOpacity)
         contentAspectRatio = WindowSizePreset.logicalCanvasSize
         contentMinSize = envelopeSize
         contentMaxSize = envelopeSize
@@ -402,7 +403,7 @@ final class PetOverlayPanel: NSPanel {
         }
         webView.onScrollZoomDelta = { [weak self] factor in
             guard let self else { return }
-            let nextScale = WindowSizePreset.clampScale(self.currentScale * factor)
+            let nextScale = WindowSizePreset.clampSliderScale(self.currentScale * factor)
             self.applyScale(nextScale, persistImmediately: false, notifyPreferencesUI: true)
         }
         contentView = webView
@@ -489,6 +490,23 @@ final class PetOverlayPanel: NSPanel {
         refreshMousePassThrough()
     }
 
+    func setAlwaysOnTop(_ enabled: Bool) {
+        preferences.alwaysOnTop = enabled
+        syncAlwaysOnTopLevel()
+    }
+
+    func syncAlwaysOnTopLevel() {
+        level = preferences.alwaysOnTop ? .floating : .normal
+    }
+
+    func setWindowOpacity(_ opacity: Double, isCurrentlyVisible: Bool) {
+        let clamped = min(1.0, max(0.30, opacity))
+        preferences.windowOpacity = clamped
+        if isCurrentlyVisible {
+            alphaValue = CGFloat(clamped)
+        }
+    }
+
     func setOptionKeyHeld(_ held: Bool) {
         guard optionKeyHeld != held else { return }
         optionKeyHeld = held
@@ -563,7 +581,7 @@ final class PetOverlayPanel: NSPanel {
         persistImmediately: Bool = false,
         notifyPreferencesUI: Bool = true
     ) {
-        let clamped = WindowSizePreset.clampScale(rawScale)
+        let clamped = WindowSizePreset.clampSliderScale(rawScale)
         currentScale = clamped
 
         if frisbeeArenaActive {

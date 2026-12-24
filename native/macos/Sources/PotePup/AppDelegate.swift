@@ -3,6 +3,7 @@ import AppKit
 import WebKit
 import UniformTypeIdentifiers
 import PotePupCore
+import PotePupUI
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let options: LaunchOptions
@@ -390,12 +391,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self?.applyObsGreenScreenToRenderer(enabled: hex != nil)
         }
         obsCaptureController.onRestoreNormalWindowBehavior = { [weak self] in
+            self?.overlayPanel.syncAlwaysOnTopLevel()
             self?.overlayPanel.syncInteractivePassThroughAfterReveal()
         }
         obsCaptureController.onModeChanged = { [weak self] _, _ in
             self?.refreshAllUI()
         }
 
+        petVisibilityController.targetVisibleAlpha = CGFloat(preferences.windowOpacity)
         fullscreenAutoHideController.isEnabled = petVisibilityController.autoHideFullscreenEnabled
         fullscreenAutoHideController.isSuppressedForObsBackgroundCapture = obsCaptureController.isDesktopTuckActive
         fullscreenAutoHideController.petWindowFrameProvider = { [weak self] in
@@ -408,6 +411,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if !isAutomatedRun {
             petVisibilityController.attach(window: overlayPanel)
             obsCaptureController.attach(window: overlayPanel, webView: overlayPanel.webView)
+            if preferences.backdropMode != .transparent {
+                obsCaptureController.applyBackdropMode(preferences.backdropMode)
+            }
             fullscreenAutoHideController.start()
         }
     }
@@ -563,89 +569,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func setupStatusBar() {
         let actions = StatusBarController.Actions(
-            throwFrisbee: { [weak self] mode in
-                self?.triggerFrisbeeThrow(mode: mode)
-            },
-            selectBreedID: { [weak self] breedID in
-                self?.applyBreedID(breedID, persist: true)
-            },
-            importCustomPack: { [weak self] in
-                self?.presentImportPackPanel()
-            },
-            openSkinWorkshop: { [weak self] in
-                self?.openSkinWorkshop()
-            },
-            selectSizePreset: { [weak self] preset in
-                self?.overlayPanel.applySizePreset(preset)
-                self?.refreshAllUI()
-            },
-            resetWindowPosition: { [weak self] in
-                self?.resetWindowPosition()
-            },
             togglePetVisibility: { [weak self] in
                 self?.petVisibilityController.toggleManualVisibility(overrideCurrentFullscreen: false, animated: true)
-            },
-            toggleAutoHideFullscreen: { [weak self] in
-                guard let self else { return }
-                self.setAutoHideFullscreen(!self.petVisibilityController.autoHideFullscreenEnabled)
-            },
-            selectObsMode: { [weak self] mode in
-                self?.setObsCaptureMode(mode)
-            },
-            toggleObsHideDesktop: { [weak self] in
-                self?.obsCaptureController.toggleHideDesktop()
-                self?.refreshAllUI()
-            },
-            selectLanguage: { [weak self] lang in
-                self?.l10n.language = lang
             },
             toggleClickThrough: { [weak self] in
                 guard let self else { return }
                 self.setClickThrough(!self.preferences.clickThrough)
             },
-            toggleShowBubbles: { [weak self] in
-                guard let self else { return }
-                self.setShowBubbles(!self.preferences.showBubbles)
+            selectBreedID: { [weak self] breedID in
+                self?.applyBreedID(breedID, persist: true)
             },
-            toggleShowMouseBubbles: { [weak self] in
-                guard let self else { return }
-                self.setMouseClickBubbles(!self.preferences.mouseClickBubbles)
-            },
-            toggleShowPeripherals: { [weak self] in
-                guard let self else { return }
-                self.setShowPeripherals(!self.preferences.showPeripherals)
-            },
-            toggleAutoHeadphonesOnMusic: { [weak self] in
-                guard let self else { return }
-                self.setAutoHeadphonesOnMusic(!self.preferences.autoHeadphonesOnMusic)
-            },
-            toggleLaunchAtLogin: { [weak self] in
-                guard let self else { return }
-                self.setLaunchAtLogin(!self.loginManager.isEnabled)
+            throwFrisbee: { [weak self] mode in
+                self?.triggerFrisbeeThrow(mode: mode)
             },
             openPreferences: { [weak self] in
                 self?.openPreferencesWindow()
             },
-            openPermissionAction: { [weak self] in
-                self?.handlePermissionAction()
-            },
-            checkForUpdates: {
-                UpdaterController.shared.checkForUpdates(manual: true)
-            },
-            installAvailableUpdate: {
-                UpdaterController.shared.installAvailableUpdate()
-            },
-            openWhatsNew: { [weak self] in
-                self?.openWhatsNewWindow()
-            },
-            copyDiagnostics: { [weak self] in
-                self?.copyDiagnosticsToPasteboard()
-            },
-            openAbout: { [weak self] in
-                self?.openAboutWindow()
-            },
-            relaunchApp: { [weak self] in
-                self?.relaunchApp()
+            openSkinWorkshop: { [weak self] in
+                self?.openSkinWorkshop()
             },
             quitApp: {
                 NSApp.terminate(nil)
@@ -657,31 +598,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             currentBreedDisplayName: { [weak self] in self?.currentBreedDisplayName ?? Breed.golden.displayName },
             customSkins: { [weak self] in self?.customSkinStore.listSkins() ?? [] },
             isFrisbeeSupported: { [weak self] in self?.isCurrentBreedFrisbeeSupported ?? true },
-            currentScale: { [weak self] in self?.preferences.scale ?? 1.0 },
+            isFrisbeeEnabled: { [weak self] in self?.preferences.frisbeeEnabled ?? true },
             isManuallyHidden: { [weak self] in self?.petVisibilityController.isManuallyHidden ?? false },
-            isHiddenByFullscreen: { [weak self] in self?.petVisibilityController.isHiddenByFullscreen ?? false },
-            isAutoHideFullscreen: { [weak self] in self?.petVisibilityController.autoHideFullscreenEnabled ?? true },
-            obsMode: { [weak self] in self?.obsCaptureController.mode ?? .off },
-            isObsHideDesktop: { [weak self] in self?.obsCaptureController.hideDesktop ?? false },
-            currentLanguage: { [weak self] in self?.l10n.language ?? .system },
-            isClickThrough: { [weak self] in self?.preferences.clickThrough ?? false },
-            isShowBubbles: { [weak self] in self?.preferences.showBubbles ?? true },
-            isShowMouseBubbles: { [weak self] in self?.preferences.mouseClickBubbles ?? true },
-            isShowPeripherals: { [weak self] in self?.preferences.showPeripherals ?? true },
-            isAutoHeadphonesOnMusic: { [weak self] in self?.preferences.autoHeadphonesOnMusic ?? true },
-            isLaunchAtLogin: { [weak self] in self?.loginManager.isEnabled ?? false },
-            launchAtLoginNote: { [weak self] in self?.loginManager.statusNote },
-            permissionSnapshot: { [weak self] in
-                self?.inputMonitor.permissionSnapshot
-                    ?? InputPermissionSnapshot(inputMonitoringGranted: false, accessibilityGranted: false, isHIDActive: false, isEventTapActive: false)
-            },
-            statsSnapshot: { [weak self] in
-                self?.statsStore.snapshot()
-                    ?? DailyStatsSnapshot(dayKey: "", todayKeystrokes: 0, currentKPM: 0, peakKPMToday: 0, todayPetCount: 0, totalPetCount: 0, totalKeystrokesAllTime: 0)
-            },
-            updaterState: {
-                UpdaterController.shared.state
-            }
+            isClickThrough: { [weak self] in self?.preferences.clickThrough ?? false }
         )
 
         statusBarController = StatusBarController(actions: actions, state: state)
@@ -985,6 +904,72 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         refreshAllUI()
     }
 
+    private func setSoundEnabled(_ enabled: Bool) {
+        let targetProfile: MechSoundProfile = enabled
+            ? (preferences.soundProfile == .off ? .soft : preferences.soundProfile)
+            : .off
+        setSoundProfile(targetProfile)
+    }
+
+    private func setWindowOpacity(_ opacity: Double) {
+        let clamped = min(1.0, max(0.30, opacity))
+        petVisibilityController.targetVisibleAlpha = CGFloat(clamped)
+        overlayPanel.setWindowOpacity(clamped, isCurrentlyVisible: petVisibilityController.shouldShowOnDesktop)
+    }
+
+    private func setFrisbeeEnabled(_ enabled: Bool) {
+        preferences.frisbeeEnabled = enabled
+        if !enabled {
+            cancelFrisbeeArenaIfNeeded(reason: .appTerminating)
+        }
+        refreshAllUI()
+    }
+
+    private func setAlwaysOnTop(_ enabled: Bool) {
+        overlayPanel.setAlwaysOnTop(enabled)
+        refreshAllUI()
+    }
+
+    private func setBackdropMode(_ mode: ObsBackdropMode) {
+        preferences.backdropMode = mode
+        obsCaptureController.applyBackdropMode(mode)
+        refreshAllUI()
+    }
+
+    private func openGitHubHomepage() {
+        guard let url = URL(string: "https://github.com/Chanke99/PotePup") else { return }
+        NSWorkspace.shared.open(url)
+    }
+
+    private func resetAllDefaults() {
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = l10n.string(.prefsResetConfirmTitle)
+        alert.informativeText = l10n.string(.prefsResetConfirmBody)
+        alert.addButton(withTitle: l10n.string(.prefsResetConfirmAction))
+        alert.addButton(withTitle: l10n.string(.commonCancel))
+        NSApp.activate(ignoringOtherApps: true)
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+
+        preferences.resetToDefaults()
+        activeBreedSessionOverride = nil
+        petVisibilityController.targetVisibleAlpha = CGFloat(preferences.windowOpacity)
+        petVisibilityController.setAutoHideFullscreenEnabled(true, animated: false)
+        fullscreenAutoHideController.isEnabled = true
+        obsCaptureController.applyBackdropMode(.transparent)
+        overlayPanel.setAlwaysOnTop(true)
+        overlayPanel.setClickThroughLocked(false)
+        overlayPanel.setWindowOpacity(1.0, isCurrentlyVisible: petVisibilityController.shouldShowOnDesktop)
+        overlayPanel.applyScale(1.0, persistImmediately: true, notifyPreferencesUI: true)
+        overlayPanel.resetPosition()
+        inputMonitor.mouseBubblePolicy.showBubbles = preferences.showBubbles
+        inputMonitor.mouseBubblePolicy.showMouseClickBubbles = preferences.mouseClickBubbles
+        musicMonitor.setEnabled(preferences.autoHeadphonesOnMusic)
+        bridgeController?.sendBreedID(currentBreedID, updatedState: buildHostState())
+        bridgeController?.sendOptions(buildHostState().optionsPatch, updatedState: buildHostState())
+        refreshAllUI()
+    }
+
     private func setAutoHideFullscreen(_ enabled: Bool) {
         petVisibilityController.setAutoHideFullscreenEnabled(enabled)
         fullscreenAutoHideController.isEnabled = enabled
@@ -1083,7 +1068,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Stage 2 (Direct Menu / Legacy `requestFrisbeeThrow`): expands directly into `.chasing`
     /// (`ignoresMouseEvents = true`) with a fresh `18.0s` chase watchdog and dispatches `throwFrisbee`.
     private func triggerFrisbeeThrow(mode: FrisbeeThrowMode, vx: Double? = nil, vy: Double? = nil) {
-        guard bridgeController.isBridgeReady, isCurrentBreedFrisbeeSupported else { return }
+        guard bridgeController.isBridgeReady, preferences.frisbeeEnabled, isCurrentBreedFrisbeeSupported else { return }
         let now = ProcessInfo.processInfo.systemUptime
         let visualRatio = WindowSizePreset.visualRatio(forScale: overlayPanel.currentScale)
         let currentHomeFrame = overlayPanel.frame
@@ -1193,90 +1178,59 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let ctrl = PreferencesWindowController(
             actions: PreferencesWindowController.Actions(
                 selectBreedID: { [weak self] breedID in self?.applyBreedID(breedID, persist: true) },
-                setScale: { [weak self] scale in
-                    self?.overlayPanel.applyScale(scale, persistImmediately: false, notifyPreferencesUI: false)
-                },
-                flushScalePersistence: { [weak self] in self?.preferences.flushPendingScalePersistence() },
-                resetWindowPosition: { [weak self] in self?.resetWindowPosition() },
-                selectKbThemeID: { [weak self] themeID in self?.setKbThemeID(themeID) },
-                selectRgbMode: { [weak self] mode in self?.setRgbMode(mode) },
-                selectAccessory: { [weak self] acc in self?.setAccessory(acc) },
                 importCustomPackPanel: { [weak self] in self?.presentImportPackPanel() },
                 importPackURLs: { [weak self] urls in
                     self?.importCustomPacks(from: urls, showSuccessAlert: true, showErrorAlert: true)
                 },
-                deleteActiveCustomPack: { [weak self] in self?.deleteActiveCustomPack() },
+                deleteActiveCustomSkin: { [weak self] in self?.deleteActiveCustomPack() },
                 openSkinWorkshop: { [weak self] in self?.openSkinWorkshop() },
                 setShowPeripherals: { [weak self] on in self?.setShowPeripherals(on) },
-                setHorizontalFlip: { [weak self] on in self?.setHorizontalFlip(on) },
-                setStickerOutline: { [weak self] on in self?.setStickerOutline(on) },
-                selectObsMode: { [weak self] mode in self?.setObsCaptureMode(mode) },
-                setObsHideDesktop: { [weak self] on in
-                    self?.obsCaptureController.setHideDesktop(on)
-                    self?.refreshAllUI()
+                selectKbThemeID: { [weak self] themeID in self?.setKbThemeID(themeID) },
+                setScale: { [weak self] scale in
+                    self?.overlayPanel.applyScale(scale, persistImmediately: false, notifyPreferencesUI: false)
                 },
+                resetScaleTo100: { [weak self] in
+                    self?.overlayPanel.applyScale(1.0, persistImmediately: true, notifyPreferencesUI: true)
+                },
+                flushScalePersistence: { [weak self] in self?.preferences.flushPendingScalePersistence() },
+                setWindowOpacity: { [weak self] opacity in self?.setWindowOpacity(opacity) },
+                setHorizontalFlip: { [weak self] on in self?.setHorizontalFlip(on) },
                 setShowBubbles: { [weak self] on in self?.setShowBubbles(on) },
-                setDynamicKeyLayout: { [weak self] on in self?.setDynamicKeyLayout(on) },
                 setMouseClickBubbles: { [weak self] on in self?.setMouseClickBubbles(on) },
+                setSoundEnabled: { [weak self] on in self?.setSoundEnabled(on) },
                 setAutoHeadphonesOnMusic: { [weak self] on in self?.setAutoHeadphonesOnMusic(on) },
-                setIdleAutoPant: { [weak self] on in self?.setIdleAutoPant(on) },
-                selectSoundProfile: { [weak self] prof in self?.setSoundProfile(prof) },
-                setSoundVolume: { [weak self] vol in self?.setSoundVolume(vol) },
-                setEnableHeadPat: { [weak self] on in self?.setEnableHeadPat(on) },
-                setEnableLiftReaction: { [weak self] on in self?.setEnableLiftReaction(on) },
-                setEnableIdleNap: { [weak self] on in self?.setEnableIdleNap(on) },
-                setEnableFastTypingMood: { [weak self] on in self?.setEnableFastTypingMood(on) },
-                resetTodayStats: { [weak self] in self?.resetTodayStats() },
+                setFrisbeeEnabled: { [weak self] on in self?.setFrisbeeEnabled(on) },
+                throwFrisbeeNow: { [weak self] in self?.triggerFrisbeeThrow(mode: .auto) },
+                setAlwaysOnTop: { [weak self] on in self?.setAlwaysOnTop(on) },
                 setClickThrough: { [weak self] on in self?.setClickThrough(on) },
                 setAutoHideFullscreen: { [weak self] on in self?.setAutoHideFullscreen(on) },
-                setManuallyHidden: { [weak self] hidden in
-                    self?.petVisibilityController.setManuallyHidden(hidden, overrideCurrentFullscreen: false, animated: true)
-                },
+                selectBackdropMode: { [weak self] mode in self?.setBackdropMode(mode) },
                 setLaunchAtLogin: { [weak self] on in self?.setLaunchAtLogin(on) },
                 selectLanguage: { [weak self] lang in self?.l10n.language = lang },
                 openPermissionSettings: { [weak self] in self?.handlePermissionAction() },
-                setAutoCheckUpdates: { [weak self] on in
-                    self?.preferences.autoCheckUpdates = on
-                    self?.refreshAllUI()
-                },
-                checkForUpdates: {
-                    UpdaterController.shared.checkForUpdates(manual: true)
-                },
-                openWhatsNew: { [weak self] in self?.openWhatsNewWindow() },
-                copyDiagnostics: { [weak self] in self?.copyDiagnosticsToPasteboard() }
+                openGitHubHomepage: { [weak self] in self?.openGitHubHomepage() },
+                resetAllDefaults: { [weak self] in self?.resetAllDefaults() }
             ),
             state: PreferencesWindowController.StateProvider(
                 currentBreedID: { [weak self] in self?.currentBreedID ?? Breed.golden.rawValue },
+                currentBreedDisplayName: { [weak self] in self?.currentBreedDisplayName ?? Breed.golden.displayName },
                 customSkins: { [weak self] in self?.customSkinStore.listSkins() ?? [] },
-                currentScale: { [weak self] in self?.preferences.scale ?? 1.0 },
+                isShowPeripherals: { [weak self] in self?.preferences.showPeripherals ?? true },
                 currentKbThemeID: { [weak self] in self?.currentKbThemeID ?? KeyboardTheme.cream.rawValue },
                 customKbThemes: { [weak self] in self?.customSkinStore.listKbThemes() ?? [] },
-                canDeleteActiveCustom: { [weak self] in self?.canDeleteActiveCustom ?? false },
-                currentRgbMode: { [weak self] in self?.preferences.rgbMode ?? .off },
-                currentAccessory: { [weak self] in self?.preferences.accessory ?? .none },
-                isShowPeripherals: { [weak self] in self?.preferences.showPeripherals ?? true },
+                currentScale: { [weak self] in self?.preferences.scale ?? 1.0 },
+                currentWindowOpacity: { [weak self] in self?.preferences.windowOpacity ?? 1.0 },
                 isHorizontalFlip: { [weak self] in self?.preferences.horizontalFlip ?? false },
-                isStickerOutline: { [weak self] in self?.preferences.stickerOutline ?? false },
-                obsMode: { [weak self] in self?.obsCaptureController.mode ?? .off },
-                isObsHideDesktop: { [weak self] in self?.obsCaptureController.hideDesktop ?? false },
                 isShowBubbles: { [weak self] in self?.preferences.showBubbles ?? true },
-                isDynamicKeyLayout: { [weak self] in self?.preferences.dynamicKeyLayout ?? true },
                 isMouseClickBubbles: { [weak self] in self?.preferences.mouseClickBubbles ?? true },
+                isSoundEnabled: { [weak self] in self?.preferences.soundEnabled ?? false },
                 isAutoHeadphonesOnMusic: { [weak self] in self?.preferences.autoHeadphonesOnMusic ?? true },
-                isIdleAutoPant: { [weak self] in self?.preferences.idleAutoPant ?? true },
-                currentSoundProfile: { [weak self] in self?.preferences.soundProfile ?? .off },
-                currentSoundVolume: { [weak self] in self?.preferences.soundVolume ?? 0.65 },
-                isEnableHeadPat: { [weak self] in self?.preferences.enableHeadPat ?? true },
-                isEnableLiftReaction: { [weak self] in self?.preferences.enableLiftReaction ?? true },
-                isEnableIdleNap: { [weak self] in self?.preferences.enableIdleNap ?? true },
-                isEnableFastTypingMood: { [weak self] in self?.preferences.enableFastTypingMood ?? true },
-                statsSnapshot: { [weak self] in
-                    self?.statsStore.snapshot()
-                        ?? DailyStatsSnapshot(dayKey: "", todayKeystrokes: 0, currentKPM: 0, peakKPMToday: 0, todayPetCount: 0, totalPetCount: 0, totalKeystrokesAllTime: 0)
-                },
+                isFrisbeeEnabled: { [weak self] in self?.preferences.frisbeeEnabled ?? true },
+                isFrisbeeSupported: { [weak self] in self?.isCurrentBreedFrisbeeSupported ?? true },
+                isAlwaysOnTop: { [weak self] in self?.preferences.alwaysOnTop ?? true },
                 isClickThrough: { [weak self] in self?.preferences.clickThrough ?? false },
                 isAutoHideFullscreen: { [weak self] in self?.petVisibilityController.autoHideFullscreenEnabled ?? true },
-                isManuallyHidden: { [weak self] in self?.petVisibilityController.isManuallyHidden ?? false },
+                currentBackdropMode: { [weak self] in self?.preferences.backdropMode ?? .transparent },
                 isLaunchAtLogin: { [weak self] in self?.loginManager.isEnabled ?? false },
                 launchAtLoginNote: { [weak self] in self?.loginManager.statusNote },
                 currentLanguage: { [weak self] in self?.l10n.language ?? .system },
@@ -1284,7 +1238,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     self?.inputMonitor.permissionSnapshot
                         ?? InputPermissionSnapshot(inputMonitoringGranted: false, accessibilityGranted: false, isHIDActive: false, isEventTapActive: false)
                 },
-                isAutoCheckUpdates: { [weak self] in self?.preferences.autoCheckUpdates ?? true }
+                appVersionString: { [weak self] in self?.currentAppVersion ?? "1.0.0" }
             )
         )
         preferencesWindowController = ctrl

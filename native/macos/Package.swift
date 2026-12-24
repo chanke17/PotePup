@@ -11,6 +11,10 @@ let package = Package(
             name: "PotePupCore",
             targets: ["PotePupCore"]
         ),
+        .library(
+            name: "PotePupUI",
+            targets: ["PotePupUI"]
+        ),
         .executable(
             name: "PotePup",
             targets: ["PotePup"]
@@ -21,9 +25,17 @@ let package = Package(
             name: "PotePupCore",
             path: "Sources/PotePupCore"
         ),
+        .target(
+            name: "PotePupUI",
+            dependencies: ["PotePupCore"],
+            path: "Sources/PotePupUI",
+            linkerSettings: [
+                .linkedFramework("AppKit")
+            ]
+        ),
         .executableTarget(
             name: "PotePup",
-            dependencies: ["PotePupCore"],
+            dependencies: ["PotePupCore", "PotePupUI"],
             path: "Sources/PotePup",
             linkerSettings: [
                 .linkedFramework("AppKit"),
@@ -37,7 +49,7 @@ let package = Package(
         ),
         .testTarget(
             name: "PotePupCoreTests",
-            dependencies: ["PotePupCore"],
+            dependencies: ["PotePupCore", "PotePupUI"],
             path: "Tests/PotePupCoreTests"
         )
     ]

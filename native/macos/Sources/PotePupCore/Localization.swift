@@ -271,6 +271,75 @@ public enum L10nKey: String, CaseIterable, Equatable, Hashable, Sendable {
     case deleteCustomConfirmAction = "customPack.deleteConfirmAction"
     case workshopNotFoundTitle = "customPack.workshopNotFoundTitle"
     case workshopNotFoundBody = "customPack.workshopNotFoundBody"
+
+    // MARK: Streamlined Menu & Modern 4-Tab Grouped Card Preferences
+    case menuQuickSwitchBreed = "menu.quickSwitchBreed"
+    case menuLockPosition = "menu.lockPosition"
+    case menuThrowFrisbeeQuick = "menu.throwFrisbeeQuick"
+    case menuPreferencesEllipsis = "menu.preferencesEllipsis"
+    case menuOpenDiyWorkshop = "menu.openDiyWorkshop"
+
+    case prefsTabWindowObs = "prefs.tab.windowObs"
+    case prefsTabGeneral = "prefs.tab.general"
+    case prefsBrandWorkshopButton = "prefs.brand.workshopButton"
+    case prefsCardDogSkin = "prefs.card.dogSkin"
+    case prefsRowCurrentSkin = "prefs.row.currentSkin"
+    case prefsRowCurrentSkinSubtitle = "prefs.row.currentSkinSub"
+    case prefsImportShort = "prefs.action.importShort"
+    case prefsDeleteShort = "prefs.action.deleteShort"
+    case prefsCardKeyboard = "prefs.card.keyboard"
+    case prefsRowShowKbMouse = "prefs.row.showKbMouse"
+    case prefsRowKbTheme = "prefs.row.kbTheme"
+    case prefsImportKbPack = "prefs.action.importKbPack"
+    case prefsCardSizeOrientation = "prefs.card.sizeOrientation"
+    case prefsRowPetScale = "prefs.row.petScale"
+    case prefsRowOpacity = "prefs.row.opacity"
+    case prefsRowMirrorFlip = "prefs.row.mirrorFlip"
+
+    case prefsCardKeyMouseFeedback = "prefs.card.keyMouseFeedback"
+    case prefsRowKeyBubbles = "prefs.row.keyBubbles"
+    case prefsRowKeyBubblesSub = "prefs.row.keyBubblesSub"
+    case prefsRowMouseBubbles = "prefs.row.mouseBubbles"
+    case prefsRowMouseBubblesSub = "prefs.row.mouseBubblesSub"
+    case prefsRowMechAudio = "prefs.row.mechAudio"
+    case prefsRowMechAudioSub = "prefs.row.mechAudioSub"
+    case prefsCardSmartCompanion = "prefs.card.smartCompanion"
+    case prefsRowAutoHeadphones = "prefs.row.autoHeadphones"
+    case prefsRowAutoHeadphonesSub = "prefs.row.autoHeadphonesSub"
+    case prefsRowFrisbee = "prefs.row.frisbee"
+    case prefsRowFrisbeeSub = "prefs.row.frisbeeSub"
+    case prefsThrowNowButton = "prefs.action.throwNow"
+
+    case prefsCardWindowBehavior = "prefs.card.windowBehavior"
+    case prefsRowAlwaysOnTop = "prefs.row.alwaysOnTop"
+    case prefsRowAlwaysOnTopSub = "prefs.row.alwaysOnTopSub"
+    case prefsRowLockClickThrough = "prefs.row.lockClickThrough"
+    case prefsRowLockClickThroughSub = "prefs.row.lockClickThroughSub"
+    case prefsRowEdgeDodge = "prefs.row.edgeDodge"
+    case prefsRowEdgeDodgeSub = "prefs.row.edgeDodgeSub"
+    case prefsCardObsChroma = "prefs.card.obsChroma"
+    case prefsRowBackdropMode = "prefs.row.backdropMode"
+    case prefsBackdropTransparent = "prefs.backdrop.transparent"
+    case prefsBackdropGreenScreen = "prefs.backdrop.greenScreen"
+    case prefsBackdropWarmCream = "prefs.backdrop.warmCream"
+    case prefsBackdropPureWhite = "prefs.backdrop.pureWhite"
+    case prefsObsHintLine = "prefs.obs.hintLine"
+
+    case prefsCardSystemLang = "prefs.card.systemLang"
+    case prefsRowLaunchAtLogin = "prefs.row.launchAtLogin"
+    case prefsRowLaunchAtLoginSub = "prefs.row.launchAtLoginSub"
+    case prefsRowLanguage = "prefs.row.language"
+    case prefsRowLanguageSub = "prefs.row.languageSub"
+    case prefsCardPermissions = "prefs.card.permissions"
+    case prefsPermRowGranted = "prefs.perm.granted"
+    case prefsPermRowNeedsAuth = "prefs.perm.needsAuth"
+    case prefsPermRowNeedsRestart = "prefs.perm.needsRestart"
+    case prefsPermOpenSettingsEllipsis = "prefs.perm.openSettingsEllipsis"
+    case prefsGithubHomepage = "prefs.footer.githubHomepage"
+    case prefsResetDefaultsButton = "prefs.footer.resetDefaults"
+    case prefsResetConfirmTitle = "prefs.reset.confirmTitle"
+    case prefsResetConfirmBody = "prefs.reset.confirmBody"
+    case prefsResetConfirmAction = "prefs.reset.confirmAction"
 }
 
 /// Centralized, thread-safe trilingual localization manager (`zh-Hans` / `en` / `ru`).
@@ -630,7 +699,76 @@ public final class LocalizationManager {
         .deleteCustomConfirmBody: "确定要移除「%@」吗？移除后将自动切回内置默认外观。",
         .deleteCustomConfirmAction: "删除",
         .workshopNotFoundTitle: "未找到本地皮肤工坊",
-        .workshopNotFoundBody: "未在应用资源目录或仓库中找到 workshop/index.html。"
+        .workshopNotFoundBody: "未在应用资源目录或仓库中找到 workshop/index.html。",
+
+        // Streamlined Menu & Modern 4-Tab Grouped Card Preferences
+        .menuQuickSwitchBreed: "快速切换犬种",
+        .menuLockPosition: "锁定位置（鼠标穿透）",
+        .menuThrowFrisbeeQuick: "扔个飞盘",
+        .menuPreferencesEllipsis: "偏好设置…",
+        .menuOpenDiyWorkshop: "打开 DIY 皮肤工坊…",
+
+        .prefsTabWindowObs: "窗口与直播",
+        .prefsTabGeneral: "通用",
+        .prefsBrandWorkshopButton: "打开 DIY 皮肤工坊…",
+        .prefsCardDogSkin: "狗狗皮肤",
+        .prefsRowCurrentSkin: "当前皮肤",
+        .prefsRowCurrentSkinSubtitle: "支持拖入 .potepup / .potepup-kb 导入",
+        .prefsImportShort: "导入…",
+        .prefsDeleteShort: "删除",
+        .prefsCardKeyboard: "机械键盘与外设",
+        .prefsRowShowKbMouse: "显示 61 键机械键盘与 3D 鼠标",
+        .prefsRowKbTheme: "键盘配色主题",
+        .prefsImportKbPack: "导入键盘包…",
+        .prefsCardSizeOrientation: "尺寸与朝向",
+        .prefsRowPetScale: "桌宠缩放",
+        .prefsRowOpacity: "不透明度",
+        .prefsRowMirrorFlip: "左右镜像翻转",
+
+        .prefsCardKeyMouseFeedback: "键鼠反馈",
+        .prefsRowKeyBubbles: "按键计数气泡",
+        .prefsRowKeyBubblesSub: "敲击键盘时在键帽上方弹出轻量气泡",
+        .prefsRowMouseBubbles: "鼠标点击气泡",
+        .prefsRowMouseBubblesSub: "点击左 / 右 / 中键时实时弹出提示",
+        .prefsRowMechAudio: "机械轴打字音效",
+        .prefsRowMechAudioSub: "本地 WebAudio 实时合成清脆轴体触感",
+        .prefsCardSmartCompanion: "智能陪伴",
+        .prefsRowAutoHeadphones: "听歌自动戴电竞耳机 (CoreAudio)",
+        .prefsRowAutoHeadphonesSub: "检测到系统持续播放音视频时自动佩戴",
+        .prefsRowFrisbee: "桌面飞盘互动",
+        .prefsRowFrisbeeSub: "在桌面抛接飞盘，小狗全屏飞扑接回",
+        .prefsThrowNowButton: "立即扔一个",
+
+        .prefsCardWindowBehavior: "浮窗行为",
+        .prefsRowAlwaysOnTop: "始终置顶",
+        .prefsRowAlwaysOnTopSub: "保持桌宠悬浮在其他应用窗口之上",
+        .prefsRowLockClickThrough: "锁定位置与点击穿透",
+        .prefsRowLockClickThroughSub: "点击穿透下方窗口，按住 ⌥ 可临时拖动",
+        .prefsRowEdgeDodge: "贴边自动躲避",
+        .prefsRowEdgeDodgeSub: "全屏应用覆盖屏幕时自动柔和收起",
+        .prefsCardObsChroma: "OBS 直播抠像",
+        .prefsRowBackdropMode: "背景模式",
+        .prefsBackdropTransparent: "透明桌面浮窗",
+        .prefsBackdropGreenScreen: "#00FF00 绿幕抠像",
+        .prefsBackdropWarmCream: "柔和暖米底",
+        .prefsBackdropPureWhite: "纯净白底",
+        .prefsObsHintLine: "OBS 添加「窗口捕获」选择 PotePup，绿幕模式配合色度键即可透明抠像。",
+
+        .prefsCardSystemLang: "系统与语言",
+        .prefsRowLaunchAtLogin: "开机自动启动",
+        .prefsRowLaunchAtLoginSub: "登录 macOS 时自动在菜单栏唤醒小狗",
+        .prefsRowLanguage: "界面语言",
+        .prefsRowLanguageSub: "立即应用至菜单栏与偏好设置窗口",
+        .prefsCardPermissions: "系统权限",
+        .prefsPermRowGranted: "输入监控权限：已开启",
+        .prefsPermRowNeedsAuth: "输入监控权限：需要授权",
+        .prefsPermRowNeedsRestart: "输入监控权限：已授权，重启生效",
+        .prefsPermOpenSettingsEllipsis: "前往系统设置…",
+        .prefsGithubHomepage: "GitHub 开源主页",
+        .prefsResetDefaultsButton: "恢复默认设置…",
+        .prefsResetConfirmTitle: "恢复默认设置",
+        .prefsResetConfirmBody: "确定将所有外观、互动与窗口设置恢复为初始默认值吗？已导入的自定义皮肤包不会被删除。",
+        .prefsResetConfirmAction: "恢复默认"
     ]
 
     public static let enTable: [L10nKey: String] = [
@@ -855,7 +993,76 @@ public final class LocalizationManager {
         .deleteCustomConfirmBody: "Remove \"%@\"? PotePup will switch back to the built-in default.",
         .deleteCustomConfirmAction: "Delete",
         .workshopNotFoundTitle: "Skin Workshop Not Found",
-        .workshopNotFoundBody: "Could not locate workshop/index.html in the app bundle or repository."
+        .workshopNotFoundBody: "Could not locate workshop/index.html in the app bundle or repository.",
+
+        // Streamlined Menu & Modern 4-Tab Grouped Card Preferences
+        .menuQuickSwitchBreed: "Quick Switch Breed",
+        .menuLockPosition: "Lock Position (Click-Through)",
+        .menuThrowFrisbeeQuick: "Throw Frisbee",
+        .menuPreferencesEllipsis: "Preferences…",
+        .menuOpenDiyWorkshop: "Open DIY Skin Workshop…",
+
+        .prefsTabWindowObs: "Window & OBS",
+        .prefsTabGeneral: "General",
+        .prefsBrandWorkshopButton: "Open DIY Workshop…",
+        .prefsCardDogSkin: "Dog Skin",
+        .prefsRowCurrentSkin: "Current Skin",
+        .prefsRowCurrentSkinSubtitle: "Drop .potepup or .potepup-kb packs to import",
+        .prefsImportShort: "Import…",
+        .prefsDeleteShort: "Delete",
+        .prefsCardKeyboard: "Keyboard & Peripherals",
+        .prefsRowShowKbMouse: "Show 61-Key Keyboard & 3D Mouse",
+        .prefsRowKbTheme: "Keyboard Theme",
+        .prefsImportKbPack: "Import Pack…",
+        .prefsCardSizeOrientation: "Size & Orientation",
+        .prefsRowPetScale: "Pet Scale",
+        .prefsRowOpacity: "Opacity",
+        .prefsRowMirrorFlip: "Mirror Flip Horizontally",
+
+        .prefsCardKeyMouseFeedback: "Keyboard & Mouse Feedback",
+        .prefsRowKeyBubbles: "Key Press Bubbles",
+        .prefsRowKeyBubblesSub: "Pop lightweight badges above pressed keycaps",
+        .prefsRowMouseBubbles: "Mouse Click Bubbles",
+        .prefsRowMouseBubblesSub: "Show floating badges on LMB, RMB, and MMB clicks",
+        .prefsRowMechAudio: "Mechanical Typing Sound",
+        .prefsRowMechAudioSub: "Synthesize soft mechanical switch audio locally",
+        .prefsCardSmartCompanion: "Smart Companion",
+        .prefsRowAutoHeadphones: "Auto Gaming Headset (CoreAudio)",
+        .prefsRowAutoHeadphonesSub: "Automatically equips headset while system audio plays",
+        .prefsRowFrisbee: "Desktop Frisbee Fetch",
+        .prefsRowFrisbeeSub: "Toss a frisbee across your screen for your pup",
+        .prefsThrowNowButton: "Throw Now",
+
+        .prefsCardWindowBehavior: "Overlay Window",
+        .prefsRowAlwaysOnTop: "Always on Top",
+        .prefsRowAlwaysOnTopSub: "Keep your pup floating above regular app windows",
+        .prefsRowLockClickThrough: "Lock Position & Click-Through",
+        .prefsRowLockClickThroughSub: "Clicks pass through; hold ⌥ Option to drag",
+        .prefsRowEdgeDodge: "Auto-Dodge Fullscreen",
+        .prefsRowEdgeDodgeSub: "Gently hides when fullscreen apps cover the screen",
+        .prefsCardObsChroma: "OBS Streaming & Chroma Key",
+        .prefsRowBackdropMode: "Backdrop Mode",
+        .prefsBackdropTransparent: "Transparent Desktop Overlay",
+        .prefsBackdropGreenScreen: "#00FF00 Green Screen",
+        .prefsBackdropWarmCream: "Warm Cream Backdrop",
+        .prefsBackdropPureWhite: "Pure White Backdrop",
+        .prefsObsHintLine: "In OBS, add Window Capture → PotePup and apply Chroma Key for green screen.",
+
+        .prefsCardSystemLang: "System & Language",
+        .prefsRowLaunchAtLogin: "Launch at Login",
+        .prefsRowLaunchAtLoginSub: "Automatically start PotePup in the menu bar",
+        .prefsRowLanguage: "Interface Language",
+        .prefsRowLanguageSub: "Applies immediately across menus and preferences",
+        .prefsCardPermissions: "System Permissions",
+        .prefsPermRowGranted: "Input Monitoring: Enabled",
+        .prefsPermRowNeedsAuth: "Input Monitoring: Authorization Needed",
+        .prefsPermRowNeedsRestart: "Input Monitoring: Restart Required",
+        .prefsPermOpenSettingsEllipsis: "Open System Settings…",
+        .prefsGithubHomepage: "GitHub Repository",
+        .prefsResetDefaultsButton: "Reset to Defaults…",
+        .prefsResetConfirmTitle: "Reset to Defaults",
+        .prefsResetConfirmBody: "Restore all appearance, interaction, and window settings to factory defaults? Imported custom packs are kept.",
+        .prefsResetConfirmAction: "Reset"
     ]
 
     public static let ruTable: [L10nKey: String] = [
@@ -1080,6 +1287,75 @@ public final class LocalizationManager {
         .deleteCustomConfirmBody: "Удалить «%@»? PotePup вернётся к встроенному оформлению.",
         .deleteCustomConfirmAction: "Удалить",
         .workshopNotFoundTitle: "Мастерская скинов не найдена",
-        .workshopNotFoundBody: "Не удалось найти workshop/index.html в пакете приложения или репозитории."
+        .workshopNotFoundBody: "Не удалось найти workshop/index.html в пакете приложения или репозитории.",
+
+        // Streamlined Menu & Modern 4-Tab Grouped Card Preferences
+        .menuQuickSwitchBreed: "Сменить породу",
+        .menuLockPosition: "Закрепить (пропуск кликов)",
+        .menuThrowFrisbeeQuick: "Бросить фрисби",
+        .menuPreferencesEllipsis: "Настройки…",
+        .menuOpenDiyWorkshop: "Открыть DIY мастерскую…",
+
+        .prefsTabWindowObs: "Окно и OBS",
+        .prefsTabGeneral: "Общие",
+        .prefsBrandWorkshopButton: "DIY Мастерская…",
+        .prefsCardDogSkin: "Скин питомца",
+        .prefsRowCurrentSkin: "Текущий скин",
+        .prefsRowCurrentSkinSubtitle: "Перетащите .potepup или .potepup-kb для импорта",
+        .prefsImportShort: "Импорт…",
+        .prefsDeleteShort: "Удалить",
+        .prefsCardKeyboard: "Клавиатура и мышь",
+        .prefsRowShowKbMouse: "Показать 61-кл. клавиатуру и 3D-мышь",
+        .prefsRowKbTheme: "Тема клавиатуры",
+        .prefsImportKbPack: "Импорт темы…",
+        .prefsCardSizeOrientation: "Размер и отражение",
+        .prefsRowPetScale: "Масштаб питомца",
+        .prefsRowOpacity: "Непрозрачность",
+        .prefsRowMirrorFlip: "Отразить по горизонтали",
+
+        .prefsCardKeyMouseFeedback: "Отклик клавиатуры и мыши",
+        .prefsRowKeyBubbles: "Пузырьки клавиш",
+        .prefsRowKeyBubblesSub: "Всплывающие метки над нажатыми клавишами",
+        .prefsRowMouseBubbles: "Пузырьки кликов мыши",
+        .prefsRowMouseBubblesSub: "Показывать клики ЛКМ, ПКМ и СКМ",
+        .prefsRowMechAudio: "Звук механических клавиш",
+        .prefsRowMechAudioSub: "Локальный синтез звука нажатий через WebAudio",
+        .prefsCardSmartCompanion: "Умный компаньон",
+        .prefsRowAutoHeadphones: "Авто-наушники при музыке (CoreAudio)",
+        .prefsRowAutoHeadphonesSub: "Надевает наушники при воспроизведении аудио",
+        .prefsRowFrisbee: "Интерактивный фрисби",
+        .prefsRowFrisbeeSub: "Бросьте фрисби — пёсик поймает его на экране",
+        .prefsThrowNowButton: "Бросить",
+
+        .prefsCardWindowBehavior: "Поведение окна",
+        .prefsRowAlwaysOnTop: "Поверх всех окон",
+        .prefsRowAlwaysOnTopSub: "Держать питомца поверх обычных окон приложений",
+        .prefsRowLockClickThrough: "Закрепить и пропускать клики",
+        .prefsRowLockClickThroughSub: "Клики проходят сквозь окно; ⌥ для переноса",
+        .prefsRowEdgeDodge: "Автоскрытие в полном экране",
+        .prefsRowEdgeDodgeSub: "Скрывает питомца при полноэкранном приложении",
+        .prefsCardObsChroma: "OBS и хромакей",
+        .prefsRowBackdropMode: "Режим фона",
+        .prefsBackdropTransparent: "Прозрачный оверлей",
+        .prefsBackdropGreenScreen: "Зелёный экран #00FF00",
+        .prefsBackdropWarmCream: "Тёплый кремовый фон",
+        .prefsBackdropPureWhite: "Чистый белый фон",
+        .prefsObsHintLine: "В OBS добавьте «Захват окна» → PotePup и фильтр хромакея для зелёного фона.",
+
+        .prefsCardSystemLang: "Система и язык",
+        .prefsRowLaunchAtLogin: "Запускать при входе",
+        .prefsRowLaunchAtLoginSub: "Автоматически запускать PotePup в строке меню",
+        .prefsRowLanguage: "Язык интерфейса",
+        .prefsRowLanguageSub: "Применяется сразу к меню и окну настроек",
+        .prefsCardPermissions: "Системные права",
+        .prefsPermRowGranted: "Мониторинг ввода: включён",
+        .prefsPermRowNeedsAuth: "Мониторинг ввода: требуется доступ",
+        .prefsPermRowNeedsRestart: "Мониторинг ввода: нужен перезапуск",
+        .prefsPermOpenSettingsEllipsis: "Системные настройки…",
+        .prefsGithubHomepage: "GitHub",
+        .prefsResetDefaultsButton: "Сбросить настройки…",
+        .prefsResetConfirmTitle: "Сбросить настройки",
+        .prefsResetConfirmBody: "Восстановить настройки внешнего вида, интерактива и окна по умолчанию? Импортированные скины сохранятся.",
+        .prefsResetConfirmAction: "Сбросить"
     ]
 }

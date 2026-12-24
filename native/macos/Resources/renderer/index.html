@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PotePup · 五犬种无缝分层伪 3D 桌宠试玩版</title>
+  <title>PotePup · 桌面萌犬桌宠在线试玩</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23FEE3C4' stroke='%234A3424' stroke-width='2.4'/%3E%3Ccircle cx='11.5' cy='13.2' r='2.3' fill='%2316110D'/%3E%3Ccircle cx='20.5' cy='13.2' r='2.3' fill='%2316110D'/%3E%3Cpath d='M11.8 19.6c1.6 2.1 6.8 2.1 8.4 0' fill='none' stroke='%234A3424' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -12,7 +12,7 @@
   <svg class="svg-defs-hidden" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <filter id="pp-sticker-outline" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
-        <!-- Discard stray <35% semi-transparent edge residue so sticker border stays 100% spotless on all 5 breeds -->
+        <!-- Discard stray <35% semi-transparent edge residue so sticker border stays 100% spotless on all breeds -->
         <feComponentTransfer in="SourceAlpha" result="cleanAlpha">
           <feFuncA type="discrete" tableValues="0 0 0 0 1 1 1 1 1 1" />
         </feComponentTransfer>
@@ -34,13 +34,13 @@
   </svg>
   <main id="viewport" class="viewport">
     <div id="pet-scale-box" class="pet-scale-box">
-      <div id="pet-stage" class="pet-stage" aria-label="PotePup 五犬种无缝分层伪 3D 桌宠舞台">
+      <div id="pet-stage" class="pet-stage" aria-label="PotePup 无缝分层伪 3D 桌宠舞台">
         <div id="pet-visual-wrap" class="pet-visual-wrap">
           <svg id="pet-peripherals" class="stage-layer periph-svg" viewBox="0 0 540 472" aria-label="61 键立体机械键盘与无线鼠标"></svg>
           <div id="pet-dog-wrap" class="pet-dog-wrap">
             <svg id="pet-dog-back" class="stage-layer dog-back-svg" viewBox="0 0 540 472" aria-hidden="true"></svg>
             <canvas id="pet-dog-core" class="stage-layer dog-core-canvas" aria-hidden="true"></canvas>
-            <svg id="pet-dog-svg" class="stage-layer dog-svg" viewBox="0 0 540 472" aria-label="五犬种无缝分层伪 3D 犬体"></svg>
+            <svg id="pet-dog-svg" class="stage-layer dog-svg" viewBox="0 0 540 472" aria-label="无缝分层伪 3D 犬体"></svg>
           </div>
         </div>
         <svg id="pet-bubbles" class="stage-layer bubbles-svg" viewBox="0 0 540 472" aria-hidden="true"></svg>
@@ -57,202 +57,303 @@
     <div class="pp-drop-card">松手导入 .potepup 自定义皮肤或 .potepup-kb 键盘主题</div>
   </div>
 
-  <!-- Web Playable Control Dock (automatically hidden when ?native=1 or WKWebView bridge present) -->
-  <aside id="preview-hud" class="preview-hud" aria-label="五犬种试玩控制栏" hidden>
-    <div class="hud-header">
-      <div class="hud-brand">
+  <!-- Sleek Minimal Floating Bottom Pill Dock (automatically hidden when ?native=1, ?clean=1, ?demo=1, or WKWebView bridge present) -->
+  <aside id="preview-hud" class="preview-hud" aria-label="快捷控制浮条" hidden>
+    <span id="hud-custom-toast" class="hud-custom-toast" hidden></span>
+
+    <!-- Compact floating quick-switch breed popover -->
+    <div id="hud-breed-popover" class="hud-breed-popover" role="menu" aria-label="快速切换犬种" hidden>
+      <div id="hud-quick-breed-list" class="hud-quick-breed-list">
+        <button class="hud-popover-item active" type="button" data-breed="golden">金毛</button>
+        <button class="hud-popover-item" type="button" data-breed="samoyed">萨摩耶</button>
+        <button class="hud-popover-item" type="button" data-breed="husky">哈士奇</button>
+        <button class="hud-popover-item" type="button" data-breed="malamute">阿拉斯加</button>
+        <button class="hud-popover-item" type="button" data-breed="jack_russell">杰克罗素梗</button>
+        <button class="hud-popover-item" type="button" data-breed="shepherd">德牧</button>
+      </div>
+    </div>
+
+    <div class="hud-pill-bar">
+      <button id="btn-hud-breed-menu" class="hud-bar-btn hud-bar-breed" type="button" aria-haspopup="true" aria-expanded="false">
         <span class="hud-dot" aria-hidden="true"></span>
-        <span class="hud-title">PotePup</span>
-        <span id="hud-breed-badge" class="hud-badge">金毛 · M</span>
-        <span id="hud-stats-pill" class="hud-stats-pill" title="今日击键 / 实时 KPM / 摸头次数">今日 0 键 · 0 KPM · 摸头 0</span>
-        <span id="hud-custom-toast" class="hud-custom-toast" hidden></span>
-      </div>
-      <div class="hud-meta-right">
-        <div class="hud-custom-actions">
-          <button id="btn-import-pack" class="hud-action-chip" type="button" title="导入 .potepup 自定义皮肤或 .potepup-kb 键盘主题">导入皮肤</button>
-          <a id="link-skin-workshop" class="hud-action-chip" href="../../workshop/index.html" target="_blank" rel="noopener">皮肤工坊</a>
-          <input id="input-custom-pack" type="file" accept=".potepup,.potepup-kb,.json,.zip,image/png,image/webp" multiple hidden />
-        </div>
-        <div class="hud-tabs" role="tablist" aria-label="控制分组">
-          <button class="hud-tab active" type="button" role="tab" data-hud-tab="basic">基础</button>
-          <button class="hud-tab" type="button" role="tab" data-hud-tab="style">装扮</button>
-          <button class="hud-tab" type="button" role="tab" data-hud-tab="mood">互动</button>
-        </div>
-        <span id="hud-status-line" class="hud-status">idle · 60fps</span>
-      </div>
+        <span id="hud-breed-btn-label">金毛</span>
+        <span class="hud-chevron" aria-hidden="true">▾</span>
+      </button>
+      <span class="hud-bar-sep" aria-hidden="true"></span>
+      <button id="btn-hud-frisbee" class="hud-bar-btn hud-bar-frisbee" type="button" data-frisbee="auto">🥏 扔飞盘</button>
+      <a id="link-skin-workshop" class="hud-bar-btn" href="../../workshop/index.html" target="_blank" rel="noopener">🎨 皮肤工坊</a>
+      <span class="hud-bar-sep" aria-hidden="true"></span>
+      <button id="btn-hud-settings" class="hud-bar-btn hud-bar-settings" type="button" aria-haspopup="dialog" aria-expanded="false">⚙️ 设置</button>
     </div>
 
-    <!-- Tab 1: Basic (Breeds, Background, Demo, Frisbee, Quick Visual Toggles) -->
-    <div class="hud-panel" data-hud-panel="basic">
-      <div class="hud-grid">
-        <div class="hud-row">
-          <span class="hud-label">犬种</span>
-          <div id="hud-breed-pills" class="hud-pills hud-pills-wrap" role="group" aria-label="切换犬种">
-            <button class="hud-pill active" type="button" data-breed="golden">金毛</button>
-            <button class="hud-pill" type="button" data-breed="samoyed">萨摩耶</button>
-            <button class="hud-pill" type="button" data-breed="husky">哈士奇</button>
-            <button class="hud-pill" type="button" data-breed="malamute">阿拉斯加</button>
-            <button class="hud-pill" type="button" data-breed="jack_russell">杰克罗素梗</button>
-            <button class="hud-pill" type="button" data-breed="shepherd">德牧</button>
-          </div>
-        </div>
-
-        <div class="hud-row">
-          <span class="hud-label">背景</span>
-          <div class="hud-pills" role="group" aria-label="切换背景验抠边">
-            <button class="hud-pill hud-pill-checker" type="button" data-bg-btn="checker">棋盘格</button>
-            <button class="hud-pill active" type="button" data-bg-btn="warm">暖米底</button>
-            <button class="hud-pill" type="button" data-bg-btn="light">纯净白</button>
-            <button class="hud-pill" type="button" data-bg-btn="dark">深色桌面</button>
-          </div>
-        </div>
-
-        <div class="hud-row">
-          <span class="hud-label">嘴型</span>
-          <div class="hud-pills" role="group" aria-label="口腔微笑与吐舌状态">
-            <button class="hud-pill active" type="button" data-mouth="auto">自动</button>
-            <button class="hud-pill" type="button" data-mouth="smile">闭嘴微笑</button>
-            <button class="hud-pill" type="button" data-mouth="pant">吐舌哈气</button>
-          </div>
-        </div>
-
-        <div class="hud-row">
-          <span class="hud-label">演示</span>
-          <div class="hud-pills" role="group" aria-label="互动模式">
-            <button class="hud-pill active" type="button" data-demo="live">实时键鼠</button>
-            <button class="hud-pill" type="button" data-demo="typing">模拟打字</button>
-            <button class="hud-pill" type="button" data-demo="mouse">鼠标追踪</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="hud-row hud-row-frisbee">
-        <div class="hud-row hud-row-inline">
-          <span class="hud-label">飞盘</span>
-          <div class="hud-pills hud-pills-frisbee" role="group" aria-label="桌面扔飞盘互动">
-            <button class="hud-pill hud-pill-frisbee" type="button" data-frisbee="auto">扔飞盘</button>
-            <button class="hud-pill hud-pill-frisbee" type="button" data-frisbee="midair">半途截胡</button>
-            <button class="hud-pill hud-pill-frisbee" type="button" data-frisbee="ground">滑停捡回</button>
-          </div>
-        </div>
-        <label class="hud-slider">
-          <span>缩放 <strong id="lbl-scale">1.00×</strong></span>
-          <input id="rng-scale" type="range" min="0.60" max="1.50" step="0.01" value="1.00" />
-        </label>
-      </div>
-
-      <div class="hud-row hud-controls">
-        <div class="hud-toggles">
-          <label class="hud-toggle"><input id="chk-bubbles" type="checkbox" checked /><span>按键气泡</span></label>
-          <label class="hud-toggle"><input id="chk-mouse-bubbles" type="checkbox" checked /><span>鼠标气泡</span></label>
-          <label class="hud-toggle"><input id="chk-peripherals" type="checkbox" checked /><span>机械键鼠</span></label>
-          <label class="hud-toggle"><input id="chk-music" type="checkbox" /><span>听歌耳机</span></label>
-          <label class="hud-toggle"><input id="chk-flip" type="checkbox" /><span>水平翻转</span></label>
-          <label class="hud-toggle"><input id="chk-sticker" type="checkbox" /><span>贴纸描边</span></label>
-          <label class="hud-toggle"><input id="chk-greenscreen" type="checkbox" /><span>绿幕模式</span></label>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tab 2: Style (Keyboard Theme, RGB, Accessories, Mechanical Sound, Eye Scale) -->
-    <div class="hud-panel" data-hud-panel="style" hidden>
-      <div class="hud-grid">
-        <div class="hud-row">
-          <span class="hud-label">键盘</span>
-          <div id="hud-kb-theme-pills" class="hud-pills hud-pills-wrap" role="group" aria-label="键盘配色主题">
-            <button class="hud-pill active" type="button" data-kb-theme="cream">暖奶油</button>
-            <button class="hud-pill" type="button" data-kb-theme="espresso">胡桃黑</button>
-            <button class="hud-pill" type="button" data-kb-theme="sakura">樱粉奶</button>
-            <button class="hud-pill" type="button" data-kb-theme="mint">薄荷青</button>
-          </div>
-        </div>
-
-        <div class="hud-row">
-          <span class="hud-label">背光</span>
-          <div class="hud-pills" role="group" aria-label="键盘 RGB 灯效">
-            <button class="hud-pill active" type="button" data-rgb-mode="off">关闭</button>
-            <button class="hud-pill" type="button" data-rgb-mode="breathing">呼吸灯</button>
-            <button class="hud-pill" type="button" data-rgb-mode="rainbow">彩虹流光</button>
-          </div>
-        </div>
-
-        <div class="hud-row">
-          <span class="hud-label">配饰</span>
-          <div class="hud-pills" role="group" aria-label="狗狗轻量配饰">
-            <button class="hud-pill active" type="button" data-accessory="none">无配饰</button>
-            <button class="hud-pill" type="button" data-accessory="sunglasses">酷墨镜</button>
-            <button class="hud-pill" type="button" data-accessory="bowtie">小领结</button>
-            <button class="hud-pill" type="button" data-accessory="collar">红项圈</button>
-          </div>
-        </div>
-
-        <div class="hud-row">
-          <span class="hud-label">眼径</span>
-          <div class="hud-pills" role="group" aria-label="眼径对比快捷切换">
-            <button class="hud-pill" type="button" data-eye-scale="1.0">1.0x</button>
-            <button class="hud-pill active" type="button" data-eye-scale="1.28">1.28x</button>
-            <button class="hud-pill" type="button" data-eye-scale="1.45">1.45x</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="hud-row hud-row-eye-scale hud-controls">
-        <div class="hud-row hud-row-inline">
-          <span class="hud-label">轴音</span>
-          <div class="hud-pills" role="group" aria-label="机械轴实时合成音效">
-            <button class="hud-pill active" type="button" data-sound-profile="off">静音</button>
-            <button class="hud-pill" type="button" data-sound-profile="soft">轻触</button>
-            <button class="hud-pill" type="button" data-sound-profile="red">红轴</button>
-            <button class="hud-pill" type="button" data-sound-profile="brown">茶轴</button>
-            <button class="hud-pill" type="button" data-sound-profile="blue">青轴</button>
-          </div>
-        </div>
-        <label class="hud-slider">
-          <span>音量 <strong id="lbl-volume">65%</strong></span>
-          <input id="rng-volume" type="range" min="0" max="100" step="1" value="65" />
-        </label>
-      </div>
-    </div>
-
-    <!-- Tab 3: Mood & Stats (Everyday Micro-Interactions & Daily Telemetry) -->
-    <div class="hud-panel" data-hud-panel="mood" hidden>
-      <div class="hud-row hud-row-eye-scale">
-        <div class="hud-row hud-row-inline">
-          <span class="hud-label">情绪</span>
-          <div class="hud-pills" role="group" aria-label="日常情绪状态演示">
-            <button class="hud-pill active" type="button" data-mood-demo="auto">自动</button>
-            <button class="hud-pill" type="button" data-mood-demo="pet">摸头眯眼</button>
-            <button class="hud-pill" type="button" data-mood-demo="yawn">打哈欠</button>
-            <button class="hud-pill" type="button" data-mood-demo="nap">趴睡 zZ</button>
-            <button class="hud-pill" type="button" data-mood-demo="excited">快打兴奋</button>
-          </div>
-        </div>
-        <div class="hud-pills">
-          <button id="btn-lift-demo" class="hud-pill" type="button">拎起弹性</button>
-          <button id="btn-reset-stats" class="hud-pill" type="button">清零统计</button>
-        </div>
-      </div>
-
-      <div class="hud-row hud-stats-detail" id="hud-stats-detail">
-        <span>今日击键 <strong id="st-keys">0</strong></span>
-        <span>实时 <strong id="st-kpm">0</strong> KPM</span>
-        <span>峰值 <strong id="st-peak">0</strong> KPM</span>
-        <span>摸头 <strong id="st-pats">0</strong></span>
-        <span>飞盘 <strong id="st-frisbee">0</strong></span>
-      </div>
-
-      <div class="hud-row hud-controls">
-        <div class="hud-toggles">
-          <label class="hud-toggle"><input id="chk-headpat" type="checkbox" checked /><span>摸头互动</span></label>
-          <label class="hud-toggle"><input id="chk-lift" type="checkbox" checked /><span>拎起反应</span></label>
-          <label class="hud-toggle"><input id="chk-idlenap" type="checkbox" checked /><span>闲置趴睡</span></label>
-          <label class="hud-toggle"><input id="chk-fastmood" type="checkbox" checked /><span>快打情绪</span></label>
-          <label class="hud-toggle"><input id="chk-autopant" type="checkbox" checked /><span>空闲吐舌</span></label>
-          <label class="hud-toggle"><input id="chk-reduced" type="checkbox" /><span>省电降帧</span></label>
-        </div>
-      </div>
-    </div>
+    <input id="input-custom-pack" type="file" accept=".potepup,.potepup-kb,.json,.zip,image/png,image/webp" multiple hidden />
   </aside>
+
+  <!-- Beautified Frosted-Glass 4-Tab Settings Modal (外观 / 互动 / 舞台与绿幕 / 演示) -->
+  <div id="pp-settings-modal" class="pp-settings-modal" role="dialog" aria-modal="true" aria-labelledby="pp-settings-title" hidden>
+    <div id="pp-settings-backdrop" class="pp-settings-backdrop"></div>
+    <div class="pp-settings-sheet">
+      <header class="pp-settings-header">
+        <div class="pp-settings-brand">
+          <span class="hud-dot" aria-hidden="true"></span>
+          <h2 id="pp-settings-title" class="pp-settings-title">PotePup 偏好设置</h2>
+          <span id="hud-breed-badge" class="hud-badge">金毛 · M</span>
+        </div>
+        <button id="btn-close-settings" class="pp-settings-close" type="button" aria-label="关闭设置">✕</button>
+      </header>
+
+      <nav class="pp-settings-tabs" role="tablist" aria-label="设置分类">
+        <button class="pp-settings-tab active" type="button" role="tab" aria-selected="true" data-hud-tab="appearance">外观</button>
+        <button class="pp-settings-tab" type="button" role="tab" aria-selected="false" data-hud-tab="interaction">互动</button>
+        <button class="pp-settings-tab" type="button" role="tab" aria-selected="false" data-hud-tab="stage">舞台与绿幕</button>
+        <button class="pp-settings-tab" type="button" role="tab" aria-selected="false" data-hud-tab="demo">演示</button>
+      </nav>
+
+      <div class="pp-settings-body">
+        <!-- Tab 1: 外观 -->
+        <section class="pp-settings-panel" data-hud-panel="appearance">
+          <div class="pp-card">
+            <div class="pp-card-head">
+              <span class="pp-card-title">狗狗皮肤</span>
+              <button id="btn-import-pack" class="hud-action-chip" type="button" title="导入 .potepup 自定义皮肤或 .potepup-kb 键盘主题">导入皮肤包…</button>
+            </div>
+            <div id="hud-breed-pills" class="hud-pills hud-pills-wrap" role="group" aria-label="切换犬种">
+              <button class="hud-pill active" type="button" data-breed="golden">金毛</button>
+              <button class="hud-pill" type="button" data-breed="samoyed">萨摩耶</button>
+              <button class="hud-pill" type="button" data-breed="husky">哈士奇</button>
+              <button class="hud-pill" type="button" data-breed="malamute">阿拉斯加</button>
+              <button class="hud-pill" type="button" data-breed="jack_russell">杰克罗素梗</button>
+              <button class="hud-pill" type="button" data-breed="shepherd">德牧</button>
+            </div>
+          </div>
+
+          <div class="pp-card">
+            <div class="pp-card-row">
+              <div class="pp-row-copy">
+                <span class="pp-row-title">机械键盘与 3D 鼠标</span>
+                <span class="pp-row-sub">显示 61 键立体键盘与无线鼠标外设</span>
+              </div>
+              <label class="pp-switch"><input id="chk-peripherals" type="checkbox" checked /><span class="pp-switch-track"></span></label>
+            </div>
+            <div class="pp-card-row pp-card-row-stack">
+              <span class="pp-row-title">键盘配色主题</span>
+              <div id="hud-kb-theme-pills" class="hud-pills hud-pills-wrap" role="group" aria-label="键盘配色主题">
+                <button class="hud-pill active" type="button" data-kb-theme="cream">暖奶油</button>
+                <button class="hud-pill" type="button" data-kb-theme="espresso">胡桃黑</button>
+                <button class="hud-pill" type="button" data-kb-theme="sakura">樱粉奶</button>
+                <button class="hud-pill" type="button" data-kb-theme="mint">薄荷青</button>
+              </div>
+            </div>
+            <div class="pp-card-row">
+              <span class="pp-row-title">RGB 缝隙背光</span>
+              <div class="hud-pills" role="group" aria-label="键盘 RGB 灯效">
+                <button class="hud-pill active" type="button" data-rgb-mode="off">关闭</button>
+                <button class="hud-pill" type="button" data-rgb-mode="breathing">呼吸灯</button>
+                <button class="hud-pill" type="button" data-rgb-mode="rainbow">彩虹流光</button>
+              </div>
+            </div>
+            <div class="pp-card-row">
+              <span class="pp-row-title">轻配饰</span>
+              <div class="hud-pills" role="group" aria-label="狗狗轻量配饰">
+                <button class="hud-pill active" type="button" data-accessory="none">无配饰</button>
+                <button class="hud-pill" type="button" data-accessory="sunglasses">酷墨镜</button>
+                <button class="hud-pill" type="button" data-accessory="bowtie">小领结</button>
+                <button class="hud-pill" type="button" data-accessory="collar">红项圈</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pp-card">
+            <div class="pp-card-row">
+              <span class="pp-row-title">舞台缩放</span>
+              <label class="hud-slider">
+                <input id="rng-scale" type="range" min="0.60" max="1.50" step="0.01" value="1.00" />
+                <strong id="lbl-scale">1.00×</strong>
+              </label>
+            </div>
+            <div class="pp-card-row">
+              <span class="pp-row-title">眼径比例</span>
+              <div class="hud-pills" role="group" aria-label="眼径对比快捷切换">
+                <button class="hud-pill" type="button" data-eye-scale="1.0">1.0x</button>
+                <button class="hud-pill active" type="button" data-eye-scale="1.28">1.28x</button>
+                <button class="hud-pill" type="button" data-eye-scale="1.45">1.45x</button>
+              </div>
+            </div>
+            <div class="pp-card-row">
+              <span class="pp-row-title">左右镜像翻转</span>
+              <label class="pp-switch"><input id="chk-flip" type="checkbox" /><span class="pp-switch-track"></span></label>
+            </div>
+            <div class="pp-card-row">
+              <span class="pp-row-title">贴纸白色外描边</span>
+              <label class="pp-switch"><input id="chk-sticker" type="checkbox" /><span class="pp-switch-track"></span></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: 互动 -->
+        <section class="pp-settings-panel" data-hud-panel="interaction" hidden>
+          <div class="pp-card">
+            <div class="pp-card-row">
+              <div class="pp-row-copy">
+                <span class="pp-row-title">按键计数气泡</span>
+                <span class="pp-row-sub">敲击按键时在键帽上方弹出轻量气泡</span>
+              </div>
+              <label class="pp-switch"><input id="chk-bubbles" type="checkbox" checked /><span class="pp-switch-track"></span></label>
+            </div>
+            <div class="pp-card-row">
+              <div class="pp-row-copy">
+                <span class="pp-row-title">鼠标点击气泡</span>
+                <span class="pp-row-sub">点击左 / 右 / 中键时同步弹出气泡</span>
+              </div>
+              <label class="pp-switch"><input id="chk-mouse-bubbles" type="checkbox" checked /><span class="pp-switch-track"></span></label>
+            </div>
+            <div class="pp-card-row pp-card-row-stack">
+              <div class="pp-card-head">
+                <span class="pp-row-title">机械轴打字音效</span>
+                <label class="hud-slider">
+                  <input id="rng-volume" type="range" min="0" max="100" step="1" value="65" />
+                  <strong id="lbl-volume">65%</strong>
+                </label>
+              </div>
+              <div class="hud-pills" role="group" aria-label="机械轴实时合成音效">
+                <button class="hud-pill active" type="button" data-sound-profile="off">静音</button>
+                <button class="hud-pill" type="button" data-sound-profile="soft">轻触</button>
+                <button class="hud-pill" type="button" data-sound-profile="red">红轴</button>
+                <button class="hud-pill" type="button" data-sound-profile="brown">茶轴</button>
+                <button class="hud-pill" type="button" data-sound-profile="blue">青轴</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pp-card">
+            <div class="pp-card-row">
+              <span class="pp-row-title">听歌自动戴电竞耳机</span>
+              <label class="pp-switch"><input id="chk-music" type="checkbox" /><span class="pp-switch-track"></span></label>
+            </div>
+            <div class="pp-card-row">
+              <span class="pp-row-title">摸头眯眼互动</span>
+              <label class="pp-switch"><input id="chk-headpat" type="checkbox" checked /><span class="pp-switch-track"></span></label>
+            </div>
+            <div class="pp-card-row">
+              <span class="pp-row-title">拎起弹性反应</span>
+              <label class="pp-switch"><input id="chk-lift" type="checkbox" checked /><span class="pp-switch-track"></span></label>
+            </div>
+            <div class="pp-card-row">
+              <span class="pp-row-title">闲置打瞌睡（趴睡）</span>
+              <label class="pp-switch"><input id="chk-idlenap" type="checkbox" checked /><span class="pp-switch-track"></span></label>
+            </div>
+            <div class="pp-card-row">
+              <span class="pp-row-title">快打兴奋情绪</span>
+              <label class="pp-switch"><input id="chk-fastmood" type="checkbox" checked /><span class="pp-switch-track"></span></label>
+            </div>
+            <div class="pp-card-row">
+              <span class="pp-row-title">空闲自动吐舌哈气</span>
+              <label class="pp-switch"><input id="chk-autopant" type="checkbox" checked /><span class="pp-switch-track"></span></label>
+            </div>
+          </div>
+
+          <div class="pp-card">
+            <div class="pp-card-head">
+              <span id="hud-stats-pill" class="hud-stats-pill" title="今日击键 / 实时 KPM / 摸头次数">今日 0 键 · 0 KPM · 摸头 0</span>
+              <button id="btn-reset-stats" class="hud-action-chip" type="button">清零统计</button>
+            </div>
+            <div class="hud-stats-detail" id="hud-stats-detail">
+              <span>今日击键 <strong id="st-keys">0</strong></span>
+              <span>实时 <strong id="st-kpm">0</strong> KPM</span>
+              <span>峰值 <strong id="st-peak">0</strong> KPM</span>
+              <span>摸头 <strong id="st-pats">0</strong></span>
+              <span>飞盘 <strong id="st-frisbee">0</strong></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 3: 舞台与绿幕 -->
+        <section class="pp-settings-panel" data-hud-panel="stage" hidden>
+          <div class="pp-card">
+            <div class="pp-card-row pp-card-row-stack">
+              <div class="pp-row-copy">
+                <span class="pp-row-title">舞台背景预设</span>
+                <span class="pp-row-sub">快速切换桌面色调或棋盘格检验透明边缘</span>
+              </div>
+              <div class="hud-pills hud-pills-wrap" role="group" aria-label="切换背景验抠边">
+                <button class="hud-pill active" type="button" data-bg-btn="warm">柔和暖米底</button>
+                <button class="hud-pill" type="button" data-bg-btn="light">纯净白底</button>
+                <button class="hud-pill" type="button" data-bg-btn="dark">深色桌面</button>
+                <button class="hud-pill hud-pill-checker" type="button" data-bg-btn="checker">透明棋盘格</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pp-card">
+            <div class="pp-card-row">
+              <div class="pp-row-copy">
+                <span class="pp-row-title">#00FF00 绿幕抠像模式</span>
+                <span class="pp-row-sub">OBS 窗口捕获配合「色度键」即可一键透明直播</span>
+              </div>
+              <label class="pp-switch"><input id="chk-greenscreen" type="checkbox" /><span class="pp-switch-track"></span></label>
+            </div>
+            <div class="pp-card-row">
+              <div class="pp-row-copy">
+                <span class="pp-row-title">省电降帧模式</span>
+                <span class="pp-row-sub">减少待机动画频率以降低浏览器功耗</span>
+              </div>
+              <label class="pp-switch"><input id="chk-reduced" type="checkbox" /><span class="pp-switch-track"></span></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 4: 演示 -->
+        <section class="pp-settings-panel" data-hud-panel="demo" hidden>
+          <div class="pp-card">
+            <div class="pp-card-row">
+              <span class="pp-row-title">键鼠驱动模式</span>
+              <div class="hud-pills" role="group" aria-label="互动模式">
+                <button class="hud-pill active" type="button" data-demo="live">实时键鼠</button>
+                <button class="hud-pill" type="button" data-demo="typing">模拟打字</button>
+                <button class="hud-pill" type="button" data-demo="mouse">鼠标追踪</button>
+              </div>
+            </div>
+            <div class="pp-card-row">
+              <span class="pp-row-title">飞盘抛接演示</span>
+              <div class="hud-pills hud-pills-frisbee" role="group" aria-label="桌面扔飞盘互动">
+                <button class="hud-pill hud-pill-frisbee" type="button" data-frisbee="auto">随机扔</button>
+                <button class="hud-pill hud-pill-frisbee" type="button" data-frisbee="midair">半途截胡</button>
+                <button class="hud-pill hud-pill-frisbee" type="button" data-frisbee="ground">滑停捡回</button>
+              </div>
+            </div>
+            <div class="pp-card-row">
+              <span class="pp-row-title">嘴型状态</span>
+              <div class="hud-pills" role="group" aria-label="口腔微笑与吐舌状态">
+                <button class="hud-pill active" type="button" data-mouth="auto">自动</button>
+                <button class="hud-pill" type="button" data-mouth="smile">闭嘴微笑</button>
+                <button class="hud-pill" type="button" data-mouth="pant">吐舌哈气</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pp-card">
+            <div class="pp-card-row pp-card-row-stack">
+              <div class="pp-card-head">
+                <span class="pp-row-title">情绪与弹性演示</span>
+                <button id="btn-lift-demo" class="hud-action-chip" type="button">拎起弹性</button>
+              </div>
+              <div class="hud-pills hud-pills-wrap" role="group" aria-label="日常情绪状态演示">
+                <button class="hud-pill active" type="button" data-mood-demo="auto">自动</button>
+                <button class="hud-pill" type="button" data-mood-demo="pet">摸头眯眼</button>
+                <button class="hud-pill" type="button" data-mood-demo="yawn">打哈欠</button>
+                <button class="hud-pill" type="button" data-mood-demo="nap">趴睡 zZ</button>
+                <button class="hud-pill" type="button" data-mood-demo="excited">快打兴奋</button>
+              </div>
+            </div>
+            <div class="pp-card-row">
+              <span class="pp-row-title">实时引擎状态</span>
+              <span id="hud-status-line" class="hud-status">idle · 60fps</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
 
   <script defer src="./js/breeds.js"></script>
   <script defer src="./js/breed_assets.js"></script>

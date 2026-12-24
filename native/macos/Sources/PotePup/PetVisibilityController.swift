@@ -30,6 +30,8 @@ final class PetVisibilityController {
     /// Optional global shortcut (`⌥⌘H` by default) to hide or recall the pet without opening menus.
     var toggleShortcut: GlobalVisibilityShortcut = .defaultToggle
     var isGlobalShortcutEnabled: Bool = true
+    /// Desired alpha when the pet overlay is visible (`0.30...1.00`).
+    var targetVisibleAlpha: CGFloat = 1.0
 
     /// Invoked whenever the effective visibility state changes (update menus & preferences).
     var onVisibilityChanged: ((PetVisibilityTransition) -> Void)?
@@ -171,16 +173,17 @@ final class PetVisibilityController {
             if !stateMachine.isObsDesktopTuckActive {
                 window.orderFrontRegardless()
             }
+            let visibleAlpha = min(1.0, max(0.30, targetVisibleAlpha))
             if effectiveAnimated {
                 NSAnimationContext.runAnimationGroup { ctx in
                     ctx.duration = fadeDuration
                     ctx.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
-                    window.animator().alphaValue = 1.0
+                    window.animator().alphaValue = visibleAlpha
                 } completionHandler: { [weak self] in
                     self?.onRestoreInteractiveState?()
                 }
             } else {
-                window.alphaValue = 1.0
+                window.alphaValue = visibleAlpha
                 onRestoreInteractiveState?()
             }
         } else {

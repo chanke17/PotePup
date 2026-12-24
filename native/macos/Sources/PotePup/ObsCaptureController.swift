@@ -14,6 +14,8 @@ final class ObsCaptureController {
     /// Standard chroma-key green (`#00FF00`) for OBS Chroma Key filter.
     static let chromaKeyGreenHex = "#00FF00"
     static let chromaKeyGreenColor = NSColor(srgbRed: 0.0, green: 1.0, blue: 0.0, alpha: 1.0)
+    static let warmCreamBackdropColor = NSColor(srgbRed: 0.980, green: 0.953, blue: 0.906, alpha: 1.0)
+    static let pureWhiteBackdropColor = NSColor.white
 
     private struct SavedWindowAppearance {
         let frame: CGRect
@@ -55,6 +57,7 @@ final class ObsCaptureController {
 
     private(set) var mode: ObsCaptureMode
     private(set) var hideDesktop: Bool
+    private(set) var solidBackdropColor: NSColor?
 
     /// `true` when OBS capture is active and tucked behind desktop icons so it stays live for OBS
     /// without occupying visible desktop space.
@@ -84,8 +87,31 @@ final class ObsCaptureController {
     func setMode(_ newMode: ObsCaptureMode) {
         let prevTuck = isDesktopTuckActive
         mode = newMode
+        solidBackdropColor = nil
         if !newMode.isActive {
             hideDesktop = false
+        }
+        persist()
+        applyCurrentMode()
+        notifyTransitions(previousTuck: prevTuck)
+    }
+
+    func applyBackdropMode(_ backdrop: ObsBackdropMode) {
+        let prevTuck = isDesktopTuckActive
+        switch backdrop {
+        case .transparent:
+            mode = .off
+            hideDesktop = false
+            solidBackdropColor = nil
+        case .greenScreen:
+            mode = .greenScreen
+            solidBackdropColor = nil
+        case .warmCream:
+            mode = .transparentWindow
+            solidBackdropColor = Self.warmCreamBackdropColor
+        case .pureWhite:
+            mode = .transparentWindow
+            solidBackdropColor = Self.pureWhiteBackdropColor
         }
         persist()
         applyCurrentMode()
@@ -125,12 +151,17 @@ final class ObsCaptureController {
         if mode == .greenScreen {
             window.isOpaque = true
             window.backgroundColor = Self.chromaKeyGreenColor
-            applyWebViewGreenScreen(enabled: true)
+            applyWebViewSolidBackground(Self.chromaKeyGreenColor)
             onBackgroundCSSHexChanged?(Self.chromaKeyGreenHex)
+        } else if let solidColor = solidBackdropColor {
+            window.isOpaque = true
+            window.backgroundColor = solidColor
+            applyWebViewSolidBackground(solidColor)
+            onBackgroundCSSHexChanged?(nil)
         } else {
             window.isOpaque = false
             window.backgroundColor = .clear
-            applyWebViewGreenScreen(enabled: false)
+            applyWebViewSolidBackground(nil)
             onBackgroundCSSHexChanged?(nil)
         }
 
@@ -180,7 +211,7 @@ final class ObsCaptureController {
 
     private func restoreSavedAppearance(on window: NSWindow) {
         defer { savedAppearance = nil }
-        applyWebViewGreenScreen(enabled: false)
+        applyWebViewSolidBackground(nil)
 
         guard let saved = savedAppearance else {
             window.isOpaque = false
@@ -220,15 +251,15 @@ final class ObsCaptureController {
         window.contentView?.needsDisplay = true
     }
 
-    private func applyWebViewGreenScreen(enabled: Bool) {
+    private func applyWebViewSolidBackground(_ color: NSColor?) {
         guard let webView else { return }
         webView.wantsLayer = true
-        if enabled {
+        if let color {
             webView.setValue(false, forKey: "drawsBackground")
             if #available(macOS 12.0, *) {
-                webView.underPageBackgroundColor = Self.chromaKeyGreenColor
+                webView.underPageBackgroundColor = color
             }
-            webView.layer?.backgroundColor = Self.chromaKeyGreenColor.cgColor
+            webView.layer?.backgroundColor = color.cgColor
             webView.layer?.isOpaque = true
         } else {
             webView.setValue(false, forKey: "drawsBackground")

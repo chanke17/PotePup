@@ -69,7 +69,7 @@ public final class PreferencesStore {
             let resolved: CGFloat
             if defaults.object(forKey: PotePupDefaultsKey.scale) != nil {
                 let raw = defaults.double(forKey: PotePupDefaultsKey.scale)
-                resolved = WindowSizePreset.clampScale(CGFloat(raw))
+                resolved = WindowSizePreset.clampSliderScale(CGFloat(raw))
             } else if let presetRaw = defaults.string(forKey: PotePupDefaultsKey.windowSizePreset),
                       let preset = WindowSizePreset(rawValue: presetRaw) {
                 resolved = preset.scale
@@ -80,7 +80,7 @@ public final class PreferencesStore {
             return resolved
         }
         set {
-            let clamped = WindowSizePreset.clampScale(newValue)
+            let clamped = WindowSizePreset.clampSliderScale(newValue)
             cachedScale = clamped
             scalePersistTimer?.invalidate()
             scalePersistTimer = nil
@@ -96,7 +96,7 @@ public final class PreferencesStore {
         visibleOrigin: CGPoint? = nil,
         delay: TimeInterval = ScalePersistenceDebouncer.defaultDelay
     ) {
-        let clamped = WindowSizePreset.clampScale(newScale)
+        let clamped = WindowSizePreset.clampSliderScale(newScale)
         cachedScale = clamped
         if let visibleOrigin {
             cachedWindowOrigin = visibleOrigin
@@ -349,5 +349,88 @@ public final class PreferencesStore {
     public var hasPromptedAccessibility: Bool {
         get { defaults.bool(forKey: PotePupDefaultsKey.hasPromptedAccessibility) }
         set { defaults.set(newValue, forKey: PotePupDefaultsKey.hasPromptedAccessibility) }
+    }
+
+    /// Floating pet window opacity (`0.30...1.00`, default `1.00`).
+    public var windowOpacity: Double {
+        get {
+            guard defaults.object(forKey: PotePupDefaultsKey.windowOpacity) != nil else { return 1.0 }
+            return min(1.0, max(0.30, defaults.double(forKey: PotePupDefaultsKey.windowOpacity)))
+        }
+        set {
+            defaults.set(min(1.0, max(0.30, newValue)), forKey: PotePupDefaultsKey.windowOpacity)
+        }
+    }
+
+    /// Enables interactive desktop frisbee throwing (default `true`).
+    public var frisbeeEnabled: Bool {
+        get { defaults.object(forKey: PotePupDefaultsKey.frisbeeEnabled) as? Bool ?? true }
+        set { defaults.set(newValue, forKey: PotePupDefaultsKey.frisbeeEnabled) }
+    }
+
+    /// Keeps the floating pet window pinned above standard app windows (default `true`).
+    public var alwaysOnTop: Bool {
+        get { defaults.object(forKey: PotePupDefaultsKey.alwaysOnTop) as? Bool ?? true }
+        set { defaults.set(newValue, forKey: PotePupDefaultsKey.alwaysOnTop) }
+    }
+
+    /// Studio / OBS capture backdrop preset persisted under `PotePup.BackdropMode`.
+    public var backdropMode: ObsBackdropMode {
+        get {
+            if let raw = defaults.string(forKey: PotePupDefaultsKey.backdropMode),
+               let parsed = ObsBackdropMode(rawValue: raw) {
+                return parsed
+            }
+            return greenScreen ? .greenScreen : .transparent
+        }
+        set {
+            defaults.set(newValue.rawValue, forKey: PotePupDefaultsKey.backdropMode)
+            defaults.set(newValue == .greenScreen, forKey: PotePupDefaultsKey.greenScreen)
+        }
+    }
+
+    /// Resets user-facing preferences back to factory defaults without removing installed custom packs.
+    public func resetToDefaults() {
+        scalePersistTimer?.invalidate()
+        scalePersistTimer = nil
+        scaleDebouncer.cancelPending()
+        cachedScale = nil
+        cachedWindowOrigin = nil
+        hasCachedWindowOrigin = false
+
+        let keys: [String] = [
+            PotePupDefaultsKey.breed,
+            PotePupDefaultsKey.windowSizePreset,
+            PotePupDefaultsKey.scale,
+            PotePupDefaultsKey.windowOriginX,
+            PotePupDefaultsKey.windowOriginY,
+            PotePupDefaultsKey.clickThrough,
+            PotePupDefaultsKey.showBubbles,
+            PotePupDefaultsKey.idleAutoPant,
+            PotePupDefaultsKey.showPeripherals,
+            PotePupDefaultsKey.soundEnabled,
+            PotePupDefaultsKey.soundProfile,
+            PotePupDefaultsKey.soundVolume,
+            PotePupDefaultsKey.mouseClickBubbles,
+            PotePupDefaultsKey.horizontalFlip,
+            PotePupDefaultsKey.stickerOutline,
+            PotePupDefaultsKey.greenScreen,
+            PotePupDefaultsKey.kbTheme,
+            PotePupDefaultsKey.rgbMode,
+            PotePupDefaultsKey.accessory,
+            PotePupDefaultsKey.enableHeadPat,
+            PotePupDefaultsKey.enableLiftReaction,
+            PotePupDefaultsKey.enableIdleNap,
+            PotePupDefaultsKey.enableFastTypingMood,
+            PotePupDefaultsKey.dynamicKeyLayout,
+            PotePupDefaultsKey.autoHeadphonesOnMusic,
+            PotePupDefaultsKey.windowOpacity,
+            PotePupDefaultsKey.frisbeeEnabled,
+            PotePupDefaultsKey.alwaysOnTop,
+            PotePupDefaultsKey.backdropMode
+        ]
+        for key in keys {
+            defaults.removeObject(forKey: key)
+        }
     }
 }

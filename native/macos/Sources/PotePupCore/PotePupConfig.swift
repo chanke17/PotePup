@@ -70,6 +70,8 @@ public enum WindowSizePreset: String, CaseIterable, Equatable, Sendable {
     public static let stageAspectRatio: CGFloat = logicalCanvasSize.height / logicalCanvasSize.width
     public static let minScale: CGFloat = 0.50
     public static let maxScale: CGFloat = 1.50
+    /// Extended interactive slider range (`50%–180%`) exposed in the macOS Preferences window.
+    public static let sliderMaxScale: CGFloat = 1.80
     /// Fixed host panel & WKWebView envelope scale (`1.5×`, `540 × 472 pt`) for zero-IOSurface-reallocation GPU scaling.
     public static let envelopeScale: CGFloat = maxScale
     /// Fixed host panel & WKWebView envelope size (`540 × 472 pt`).
@@ -101,6 +103,10 @@ public enum WindowSizePreset: String, CaseIterable, Equatable, Sendable {
 
     public static func clampScale(_ scale: CGFloat) -> CGFloat {
         min(maxScale, max(minScale, scale))
+    }
+
+    public static func clampSliderScale(_ scale: CGFloat) -> CGFloat {
+        min(sliderMaxScale, max(minScale, scale))
     }
 
     /// Visual GPU scale ratio (`currentScale / envelopeScale`, strictly in `(0, 1.0]`) applied inside the fixed `1.5×` canvas.
@@ -168,6 +174,18 @@ public enum PotePupDefaultsKey {
     public static let autoHeadphonesOnMusic = "PotePup.AutoHeadphonesOnMusic"
     public static let launchAtLogin = "PotePup.LaunchAtLogin"
     public static let hasPromptedAccessibility = "PotePup.HasPromptedAccessibility"
+    public static let windowOpacity = "PotePup.WindowOpacity"
+    public static let frisbeeEnabled = "PotePup.FrisbeeEnabled"
+    public static let alwaysOnTop = "PotePup.AlwaysOnTop"
+    public static let backdropMode = "PotePup.BackdropMode"
+}
+
+/// Studio / OBS capture backdrop presets for the floating pet overlay.
+public enum ObsBackdropMode: String, CaseIterable, Codable, Equatable, Hashable, Sendable {
+    case transparent = "transparent"
+    case greenScreen = "greenScreen"
+    case warmCream = "warmCream"
+    case pureWhite = "pureWhite"
 }
 
 /// Mechanical keyboard + wireless mouse colorway themes (`app/renderer/js/customization.js`).
