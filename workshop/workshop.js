@@ -1,5 +1,5 @@
-/* PotePup Workshop — 100% Offline Visual Skin (.potepup) & Keyboard Theme (.potepup-kb) Studio
- * Zero external CDN dependencies · Works identically offline & over static HTTP
+/* PotePup Workshop — 100% Offline Simple-First Visual Skin (.potepup) & Keyboard Theme (.potepup-kb) Studio
+ * Zero external CDN dependencies · Works identically on file:// & static HTTP
  */
 (function (global) {
 "use strict";
@@ -39,109 +39,300 @@ malamute:["my_malamute","我的阿拉斯加","My Malamute Pup"],
 jack_russell:["my_daoge","我的刀哥修勾","My Terrier Pup"],
 shepherd:["my_shepherd","我的铁包金德牧","My German Shepherd"]
 };
-const I18N_ROWS=[
-["offlineBadge","100% 离线工坊","100% OFFLINE STUDIO"],
-["tabDog","狗狗皮肤工坊","Dog Skin Studio"],
-["tabKb","机械键盘工坊","Keyboard Studio"],
-["tabGallery","预设模板画廊","Starter Gallery"],
-["btnImport","导入皮肤/键盘包","Import Pack"],
-["secStarter","起点模板与身份","Starter & Identity"],
-["dropTip","拖入 .potepup 回炉","Drop .potepup to re-edit"],
-["breedGolden","金毛","Golden"],["breedSamoyed","萨摩耶","Samoyed"],["breedHusky","哈士奇","Husky"],
-["breedMalamute","阿拉斯加","Malamute"],["breedJrt","刀哥","Terrier"],["breedShepherd","德牧","Shepherd"],["breedBlank","空白模板","Blank"],
-["lblSkinId","皮肤 ID","Skin ID"],["lblSkinName","显示名称","Name"],["lblSkinNameEn","英文名","English Name"],
-["lblSizeClass","体型","Size"],["lblEyeStyle","眼型","Eye Style"],["lblIrisColor","虹膜","Iris"],["lblBadge","徽章","Badge"],
-["optBean","bean · 豆豆眼","bean · Bean Eye"],["optAlmondAmber","almond · 杏仁琥珀眼","almond · Almond Amber"],["optAlmond","almond_whale · 斜视","almond_whale · Side-Eye"],
-["secParts","4 部件透明 PNG 管理","4-Part Transparent PNGs"],["btnResetPlace","重置","Reset"],
-["secPalette","毛色吸管与配色","Fur Eyedropper & Palette"],["btnAutoSample","一键吸取毛色","Auto-Sample Fur"],
-["lblManualPick","画布取色：","Pick:"],["pickLeg1","前腿主色","Leg Primary"],["pickLeg2","前腿阴影","Leg Shade"],["pickLip","上唇三色","Lip 3-Tone"],
-["secAnchorCanvas","416×416 交互式锚点校准画布","416×416 Interactive Anchor Canvas"],
-["anchorDragHint","直接拖拽彩色手柄校准眼、鼻、嘴、耳根、尾根、肩爪与颈部变形区","Drag colored handles to align eyes, nose, mouth, pivots, paws & neckWarp"],
-["btnGuides","辅助线","Guides"],["btnHpGuide","耳机对齐","Headset Guide"],
-["lgEye","眼/鼻","Eye/Nose"],["lgMouth","微笑/舌","Mouth/Tongue"],["lgPivot","耳/尾/颈","Ear/Tail/Neck"],
-["lgPaw","肩/落爪","Shoulder/Rest"],["lgWarp","neckWarp","neckWarp"],["lgMuzzle","2.5D 嘴筒","2.5D Snout"],
-["secDiyZones","🎨 全身色块与 2.5D 嘴筒 DIY","🎨 Body Zones & 2.5D Snout DIY"],
-["btnDiyEnabled","DIY 已启用","DIY Enabled"],["btnDiyDisabled","DIY 已暂停","DIY Paused"],
-["diyCountBadge","{n} 分区启用","{n} Zone(s) On"],
-["lblDiyPresets","一键花色配方：","Coat Presets:"],
-["preGsSaddle","德牧黑口套·铁包金","GS Black Muzzle & Tan"],
-["preShibaSocks","柯基/柴犬白嘴套·白手套","Shiba White Snout & Socks"],
-["preIceSmoke","冰蓝鸳鸯眼·烟灰挑染","Ice Heterochromia & Smoke"],
-["preResetDiy","重置分区染色","Reset DIY Zones"],
-["diyTabMuzzle","2.5D 伪立体嘴筒","2.5D Snout & Mask"],
-["diyTabFace","面部特征色块","Facial Markings"],
-["diyTabFur","全身 9 区毛色","9-Zone Body Fur"],
-["diyTabLimbs","四肢与勾线","Limbs, Socks & Ink"],
-["znMuzzle","2.5D 嘴筒","2.5D Muzzle"],["znBrows","四眼豆眉","Brows"],["znCheeks","脸颊腮红","Cheeks"],["znEyes","鸳鸯异色瞳","Eyes"],
-["znCrown","头顶脑门","Crown"],["znFaceBase","脸颊底色","Face Base"],["znBackSaddle","背鞍披肩","Back Saddle"],
-["znChestBelly","前胸腹部","Chest/Belly"],["znHindLeg","后腿臀部","Hind Leg"],
-["znEarsOuter","耳外廓","Outer Ears"],["znEarsInner","耳内绒","Inner Ears"],
-["znTailBase","尾巴主色","Tail Base"],["znTailTip","尾尖挑染","Tail Tip"],
-["znPawSocks","前爪袜套","Paw Socks"],["znLimbsInk","前腿与描边","Forelegs & Ink"],
-["mzNone","无口套","None"],["mzSoft","德牧渐变黑口套","Soft Mask"],["mzSnout","立体圆吻块","Snout Patch"],["mzBridge","连鼻梁面罩","Bridge Mask"],
-["mzColor","口套主色","Muzzle Color"],["mzBridgeCol","鼻梁高光色","Bridge Highlight"],
-["mzSyncLip","自动同步微笑唇罩色","Sync Smile Lip Cover"],
-["mzFeather","水彩柔化 feather","Feather"],["mzParallax","2.5D 视差 parallax","2.5D Parallax"],["mzOpacity","浓度 opacity","Opacity"],
-["mzCanvasTip","提示：开启口套后可直接在上方 416×416 画布拖拽橙色手柄微调位置与大小","Tip: Drag orange handles on the 416×416 canvas above to adjust snout position & size"],
-["brNone","无眉斑","None"],["brPips","四眼豆眉","Pip Dots"],["brArch","灵动弧眉","Arch Brows"],
-["ckNone","无脸颊斑","None"],["ckBlush","柔和腮红","Soft Blush"],["ckPatch","水彩色斑","Cheek Patch"],
-["lblSize","大小 size","Size"],["lblStrength","染色强度","Strength"],["lblDepth","背鞍深度","Saddle Depth"],["lblRatio","尾尖比例","Tip Ratio"],
-["lblHetero","启用左右独立瞳色（鸳鸯眼）","Custom Left/Right Eye Colors (Heterochromia)"],
-["lblEyeL","左眼瞳色","Left Eye"],["lblEyeR","右眼瞳色","Right Eye"],["lblEyeBase","基础瞳色","Base Eye"],["lblIrisAmber","虹膜琥珀色","Iris Color"],
-["lblNoseCol","鼻头颜色","Nose Color"],["lblTongueCol","舌头主色","Tongue Color"],
-["lblSockOn","启用前爪袜套 / 白手套 / 黑爪尖","Enable Foreleg Paw Socks / Toe Tips"],
-["lblSockCol","袜套颜色","Sock Color"],["lblSockLen","袜套长度","Sock Length"],
-["toastPresetApplied","已应用花色配方：{name}","Applied coat preset: {name}"],
-["toastDiyReset","已无损还原原图天然毛色与默认分区","Restored original untinted fur & reset DIY zones"],
-["inspFace","面部眼鼻嘴","Face & Mouth"],["inspLimbs","耳尾肩爪","Ears & Paws"],["inspWarp","变形与耳机","Warp & Headset"],["inspPhys","物理参数","Physics"],
-["secKbIdentity","机械键盘主题信息与预设起点","Keyboard Theme Identity & Presets"],["kbDropTip","支持拖入 .potepup-kb 回炉","Drop .potepup-kb to re-edit"],
-["kbCream","暖奶油","Cream"],["kbEspresso","胡桃黑","Espresso"],["kbSakura","樱粉奶","Sakura"],["kbMint","薄荷青","Mint"],
-["kbCyber","赛博薄荷","Cyber Mint"],["kbSunset","落日琥珀","Sunset Amber"],["kbGold","暗夜黑金","Obsidian Gold"],
-["lblKbId","主题 ID","Theme ID"],["lblKbName","主题名称","Display Name"],["lblKbNameEn","英文名","English Name"],
-["secKbCase","外壳与定位板","Case & Switch Plate"],["secKbAlpha","字母键帽 (Alpha)","Alpha Keycaps"],
-["secKbMod","修饰键帽 (Mod)","Modifier Keycaps"],["secKbAccent","强调键帽 (Esc / Enter)","Accent Keycaps"],
-["secKbMouse","3D 无线鼠标","3D Wireless Mouse"],["secKbRgb","默认 RGB 背光模式","Default RGB Backlight"],
-["rgbOff","关闭","Off"],["rgbBreathe","呼吸灯","Breathe"],["rgbRainbow","彩虹流光","Rainbow"],
-["lblRgbColor","呼吸主色","Glow Color"],["lblRgbBright","亮度","Bright"],["lblRgbSpeed","速度","Speed"],
-["secLiveStage","60FPS 真引擎实时舞台","60FPS Live Engine Stage"],
-["bgChecker","棋盘格","Checker"],["bgWarm","暖米底","Warm"],["bgDark","深色","Dark"],
-["actTyping","敲键打字","Typing"],["actMouse","移动握鼠","Mouse Grip"],["actHeadset","戴电竞耳机","Headset"],
-["actPet","摸头眯眼","Head Pat"],["actNap","打哈欠/趴睡","Yawn / Nap"],
-["secValidateExport","实时安全校验与打包导出","Live Security Check & Export"],
-["btnExportZip","导出 .potepup (ZIP)","Export .potepup (ZIP)"],["btnExportJson","导出 .potepup.json","Export .potepup.json"],
-["btnExportKb","导出 .potepup-kb","Export .potepup-kb"],
-["exportNote","导出后可直接拖入 PotePup 桌面端窗口换肤，或使用 validate.mjs 复检。","Drop exported files into PotePup desktop app, or check via validate.mjs."],
-["galTitle","预设模板画廊 · Starter Gallery","Starter Gallery · Ready-to-Use Packs"],
-["galSub","7 款 100% 离线原创衍生皮肤与精品机械键盘主题，支持一键载入工坊二次微调，或直接下载成品包体验换肤。","7 offline derivative dog skins & mechanical keyboard themes. Load in Studio to tweak, or download straight into PotePup."],
-["galBadge1","零外链 · 100% 本地合成","Zero External URLs · Offline"],["galBadge2","自动通过 validate.mjs 校验","100% validate.mjs Compliant"],
-["galDogsHead","🐾 原创衍生狗狗皮肤包 (.potepup)","🐾 Original Derivative Dog Skins (.potepup)"],
-["galKbsHead","⌨️ 精品机械键盘主题 (.potepup-kb)","⌨️ Boutique Mechanical Keyboard Themes (.potepup-kb)"],
-["dropTitle","松手导入皮肤包或键盘主题","Drop Skin Pack or Keyboard Theme"],
-["dropDesc","支持 .potepup (ZIP)、.potepup.json、.potepup-kb 或 manifest.json + PNG 文件","Accepts .potepup (ZIP), .potepup.json, .potepup-kb, or manifest.json + PNGs"],
-["validOkShort","校验通过","Valid Pack"],["validErrShort","{n} 项错误","{n} Error(s)"],
-["validOkFull","校验通过：符合 PotePup v1 安全与结构规范","Valid: passes PotePup v1 security & schema checks"],
-["validErrFull","发现 {n} 项规范错误，请修正后再导出","{n} validation issue(s) found — fix before export"],
-["partCore","core 主体","core Body"],["partTail","tail 尾巴","tail"],["partEarL","earLeft 左耳","earLeft"],["partEarR","earRight 右耳","earRight"],
-["btnUpload","替换","Replace"],["btnClear","清空","Clear"],["emptyEar","无独立耳 (null)","None (null)"],
-["btnLoadStudio","载入工坊微调","Load in Studio"],["btnDownload","一键下载","Download"],
-["toastSampled","已自动吸取前腿毛色与上唇三色","Sampled leg fur & 3-tone upper lip colors from core"],
-["toastImportedSkin","已导入皮肤包：{name}","Imported skin pack: {name}"],["toastImportedKb","已导入键盘主题：{name}","Imported keyboard theme: {name}"],
-["toastExported","已生成下载：{file}","Exported: {file}"],["toastLoaded","已载入工坊：{name}","Loaded into studio: {name}"],
-["idBuiltinWarn","ID \"{id}\" 与内置名称冲突，请改为自定义 ID。","ID \"{id}\" collides with a built-in ID."],
-["idRegexWarn","ID 需为 2–32 位小写字母、数字、_ 或 -。","ID must match 2–32 chars of a-z, 0-9, _ or -."],
-["pickPrompt","点击画布吸取「{label}」（Esc 取消）","Click canvas to pick {label} (Esc cancels)"],
-["corePropsTitle","core · 主体比例与偏移","core · Body Proportions"],["partPlaceTitle","{part} · 位置与旋转","{part} · Placement & Rotation"],
-["btnSponsor","赞赏支持","Sponsor"],
-["galSponsorTitle","喜欢 PotePup 离线工坊？请作者喝杯咖啡 ☕","Enjoying PotePup Offline Workshop? Buy the author a coffee ☕"],
-["galSponsorDesc","完全免费、100% 离线开源。你的每一份支持，都会化作更多原创犬种与贴心更新。","100% free, offline, and open source. Your support fuels new dog breeds and updates."],
-["btnSponsorCard","查看微信赞赏码","WeChat Tip QR"],
-["sponsorPill","♥ 微信赞赏","♥ WeChat Tip"],
-["sponsorTitle","请作者喝杯咖啡","Buy the Author a Coffee"],
-["sponsorDesc","PotePup 与离线皮肤工坊持续免费开源维护，欢迎扫码请作者喝杯咖啡。","PotePup & Workshop are maintained free and open source. Scan to support ongoing updates."],
-["sponsorNote","微信扫一扫 · 感谢每一份心意 🐾","Scan with WeChat · Thank you for your support 🐾"]
+const PAINT_SWATCHES=[
+["#1E1D1B","墨黑","Charcoal"],["#FAF7F2","奶白","Cream White"],["#D89C56","金黄","Golden"],
+["#B66A36","焦糖","Caramel"],["#6E4B32","栗棕","Chestnut"],["#8D949E","灰蓝","Blue Gray"],
+["#E8C49B","浅杏","Apricot"],["#F4A7A7","腮红粉","Blush Pink"],["#8B2D25","项圈红","Collar Red"],
+["#3988C4","蓝眼","Ice Blue"],["#9E531D","琥珀","Amber"]
 ];
+const EYE_SWATCHES=[
+["#16110D","墨黑"],["#9E531D","琥珀"],["#6E3714","深栗"],["#3988C4","冰蓝"],["#3D7A5A","翡翠"]
+];
+const SLUG_DICT=[
+["边牧","border_collie"],["柯基","corgi"],["柴犬","shiba"],["比熊","bichon"],["泰迪","teddy"],
+["萨摩耶","samoyed_pup"],["金毛","golden_pup"],["德牧","shepherd_pup"],["哈士奇","husky_pup"],
+["阿拉斯加","malamute_pup"],["刀哥","terrier_pup"],["纯白","white_pup"],["棉花糖","marshmallow"],
+["奶茶","milktea"],["焦糖","caramel"],["摩卡","mocha"],["斑点","dalmatian"],["小黑","black_pup"],
+["小白","white_pup"],["修勾","pup"],["小狗","pup"]
+];
+const I18N_RAW=`offlineBadge|100% 离线工坊|100% OFFLINE
+tabDog|做小狗|Dog Skin
+tabKb|做键盘|Keyboard
+tabGallery|预设模板|Templates
+btnImport|导入|Import
+btnSponsor|赞赏|Tip
+step1Lbl|选择怎么做|Choose Style
+step2Lbl|画一画 / 传图片|Paint / Upload
+step2PaintLbl|网页直接画|Paint Dog
+step2UploadLbl|上传我的图|Upload Images
+step3Lbl|起名并下载|Name & Export
+s1Title|3 步做出你的专属桌宠小狗|Make Your Custom Pup in 3 Steps
+s1Sub|不用懂任何复杂参数，选一种喜欢的方式开始，右边随时看小狗敲键盘！|Pick a mode and watch your pup type live on the right!
+pathPaintTitle|网页直接画|Paint in Browser
+pathPaintBadge|不会画画也能涂色 · 推荐|Beginner Friendly · Top Pick
+pathPaintDesc|选一只喜欢的底稿，直接用画笔涂花色。笔触自动锁在轮廓里，怎么涂都不出界！|Pick a dog silhouette and color right on it. Alpha-Lock keeps strokes inside!
+lblPickBase|先选一只底稿小狗：|Pick a base silhouette:
+baseWhitePup|纯白小狗|White Pup
+btnStartPaint|开始直接画 →|Start Painting →
+pathUploadTitle|上传我的图|Upload My Art
+pathUploadBadge|手绘 / 照片 / PNG|Drawings / Photos / PNG
+pathUploadDesc|自己画好或准备好的图片直接拖进来，支持一键去白底、拖动圆点对齐！|Drop PNG/WebP/JPG art. Remove white backgrounds in 1 click and drag pins to align!
+hlCutout|一键去白底|1-Click Cutout
+hlAlign|拖圆点对齐|Drag Pins
+hlPaws|60FPS 动效前爪|60FPS Paws
+btnStartUpload|去上传我的图片 →|Upload My Images →
+lblQuickCoat|✨ 一键套用热门花色：|✨ Quick Coat Presets:
+preBorderCollie|边牧黑白|Border Collie
+preGsShort|德牧黑口套|Shepherd Mask
+preCorgiShort|柯基白手套|Corgi Socks
+preIceShort|冰蓝异瞳|Ice Heterochromia
+s2aTitle|🎨 在狗狗身上直接涂色|🎨 Paint Directly on Your Dog
+s2aSub|默认只涂在狗狗轮廓内，放心画不会出界，右侧实时同步！|Alpha-Lock keeps strokes inside the dog silhouette and syncs live!
+btnSwitchToUpload|改用传图|Switch to Upload
+btnSwitchToPaint|改用网页画|Switch to Paint
+btnNextStep3|下一步：起名下载 →|Next: Name & Export →
+ptBody|身体|Body
+ptEarL|左耳|Left Ear
+ptEarR|右耳|Right Ear
+ptTail|尾巴|Tail
+lblAlphaLockOn|只涂在狗狗身上|Stay Inside Dog
+lblAlphaLockOff|允许画到外面|Draw Outside OK
+lblMirror|左右涂色同步|Mirror Paint
+btnUndo|撤销|Undo
+btnRedo|重做|Redo
+btnResetPart|重置这张|Reset Part
+lblTools|画笔工具|Tools
+toolBrush|画笔|Brush
+toolBucket|油漆桶|Fill
+toolEraser|橡皮擦|Eraser
+toolDropper|吸管|Pick
+lblBrushSize|笔刷粗细|Brush Size
+szFine|细|Fine
+szMed|中|Med
+szThick|粗|Thick
+lblSwatches|宠物毛色色板|Pet Coat Palette
+lblSimpleEyes|眼睛风格|Eye Style
+eyeBeanSimple|圆圆豆豆眼|Round Bean
+eyeAlmondSimple|琥珀杏仁眼|Amber Almond
+lblSimplePaws|前爪 / 腿套|Paws & Socks
+pawMatchBody|跟身体走|Match Body
+pawAutoMatch|自动吸色匹配|Auto Match
+pawWhiteGlove|奶白手套|White Gloves
+pawBlackSock|墨黑爪套|Black Socks
+pawDarkLeg|炭黑腿套|Dark Legs
+pawGolden|金黄|Golden
+pawCaramel|焦糖|Caramel
+s2bTitle|📤 上传你画好的小狗图片|📤 Upload Custom Drawings
+s2bSub|支持 PNG / WebP / JPG，白底照片点一下「✨ 去白底」就能自动变透明！|PNG/WebP/JPG supported. Click ✨ Remove White BG for instant transparency!
+upDropTip|点击或拖图进来|Click or drop image
+btnMagicBg|✨ 去白底|✨ Remove White BG
+btnRestorePart|恢复默认|Restore
+alignTitle|🎯 拖动圆点调位置|🎯 Drag Pins to Align
+alignSub|拖一下就对齐耳朵、尾巴、眼睛和微笑，不用背数字|Drag pins to align ears, tail, eyes & smile — no numbers needed
+btnOpenAlign|打开对齐画布|Open Align Canvas
+btnCloseAlign|收起对齐画布|Hide Align Canvas
+alignDragTip|按住彩色圆点拖动，右边小狗实时跟着对齐|Drag any colored pin — live dog updates immediately
+pawCardTitle|🐾 前爪与腿部配色|🐾 Animated Typing Paws
+pawCardDesc|敲键盘的前爪是实时 60FPS 动画，选个颜色就能和身体无缝融合|Typing paws animate at 60FPS! Pick a color or socks to blend seamlessly.
+lblSockStyle|袜套长度：|Sock Length:
+sockNone|无|None
+sockShort|短袜|Short
+sockLong|长袜|Long
+s3Title|🎉 给小狗起个名字，带回家！|🎉 Name Your Pup & Download!
+s3Sub|起个好听的名字即可下载，系统会自动生成规范皮肤包。|Name your pup and download — auto-packaged & validated!
+btnBackEdit|← 返回继续改|← Back to Edit
+lblBigName|给小狗起个名字|Give Your Pup a Name
+chkPartsOk|4 部件透明图就绪|4 Parts Ready
+chkPawsOk|前爪 60FPS 动效融合|60FPS Paws Blended
+chkSafeOk|自动通过安全校验|Security Check Passed
+btnDownloadDog|下载小狗皮肤 (.potepup)|Download Dog Skin (.potepup)
+s3DropTip|下载后直接拖进 PotePup 桌宠窗口就能换肤|Drop the .potepup file onto PotePup desktop pet to equip!
+btnImportGuide|导入教程|How to Import
+guideStep1|1. 打开桌面上的 PotePup 小狗窗口。|1. Open the PotePup desktop pet window.
+guideStep2|2. 把刚下载好的 .potepup 文件直接拖到小狗身上松手，立刻换新皮肤！|2. Drag & drop the .potepup file onto the pup for instant swap!
+btnAdvDrawer|高级微调（老手选项：锚点数字 / 14 分区精调 / 2.5D 嘴筒 / JSON）|Advanced Controls (Numeric Anchors / 14-Zone DIY / 2.5D Snout / JSON)
+secStarter|起点模板与身份|Starter & Identity
+dropTip|拖入 .potepup 回炉|Drop .potepup
+breedGolden|金毛|Golden
+breedSamoyed|萨摩耶|Samoyed
+breedHusky|哈士奇|Husky
+breedMalamute|阿拉斯加|Malamute
+breedJrt|刀哥|Terrier
+breedShepherd|德牧|Shepherd
+breedBlank|空白模板|Blank
+lblSkinId|皮肤 ID|Skin ID
+lblSkinName|显示名称|Name
+lblSkinNameEn|英文名|English Name
+lblSizeClass|体型|Size
+lblEyeStyle|眼型|Eye Style
+lblIrisColor|虹膜|Iris
+lblBadge|徽章|Badge
+optBean|bean · 豆豆眼|bean · Bean Eye
+optAlmondAmber|almond · 杏仁琥珀眼|almond · Almond Amber
+optAlmond|almond_whale · 斜视|almond_whale · Side-Eye
+secParts|4 部件透明 PNG 管理|4-Part Transparent PNGs
+btnResetPlace|重置|Reset
+secPalette|毛色吸管与配色|Fur Eyedropper & Palette
+btnAutoSample|一键吸取毛色|Auto-Sample Fur
+lblManualPick|画布取色：|Pick:
+pickLeg1|前腿主色|Leg Primary
+pickLeg2|前腿阴影|Leg Shade
+pickLip|上唇三色|Lip 3-Tone
+secAnchorCanvas|416×416 交互式锚点校准画布|416×416 Anchor Canvas
+anchorDragHint|直接拖拽彩色手柄校准眼、鼻、嘴、耳根、尾根、肩爪与颈部变形区|Drag handles to align eyes, nose, mouth, pivots, paws & neckWarp
+btnGuides|辅助线|Guides
+btnHpGuide|耳机对齐|Headset Guide
+lgEye|眼/鼻|Eye/Nose
+lgMouth|微笑/舌|Mouth/Tongue
+lgPivot|耳/尾/颈|Ear/Tail/Neck
+lgPaw|肩/落爪|Shoulder/Rest
+lgWarp|neckWarp|neckWarp
+lgMuzzle|2.5D 嘴筒|2.5D Snout
+secDiyZones|🎨 全身色块与 2.5D 嘴筒 DIY|🎨 Body Zones & 2.5D Snout DIY
+btnDiyEnabled|DIY 已启用|DIY Enabled
+btnDiyDisabled|DIY 已暂停|DIY Paused
+diyCountBadge|{n} 分区启用|{n} Zone(s) On
+lblDiyPresets|一键花色配方：|Coat Presets:
+preGsSaddle|德牧黑口套·铁包金|GS Black Muzzle & Tan
+preShibaSocks|柯基/柴犬白嘴套·白手套|Shiba White Snout & Socks
+preIceSmoke|冰蓝鸳鸯眼·烟灰挑染|Ice Heterochromia & Smoke
+preResetDiy|重置分区染色|Reset DIY Zones
+diyTabMuzzle|2.5D 伪立体嘴筒|2.5D Snout & Mask
+diyTabFace|面部特征色块|Facial Markings
+diyTabFur|全身 9 区毛色|9-Zone Body Fur
+diyTabLimbs|四肢与勾线|Limbs, Socks & Ink
+znMuzzle|2.5D 嘴筒|2.5D Muzzle
+znBrows|四眼豆眉|Brows
+znCheeks|脸颊腮红|Cheeks
+znEyes|鸳鸯异色瞳|Eyes
+znCrown|头顶脑门|Crown
+znFaceBase|脸颊底色|Face Base
+znBackSaddle|背鞍披肩|Back Saddle
+znChestBelly|前胸腹部|Chest/Belly
+znHindLeg|后腿臀部|Hind Leg
+znEarsOuter|耳外廓|Outer Ears
+znEarsInner|耳内绒|Inner Ears
+znTailBase|尾巴主色|Tail Base
+znTailTip|尾尖挑染|Tail Tip
+znPawSocks|前爪袜套|Paw Socks
+znLimbsInk|前腿与描边|Forelegs & Ink
+mzNone|无口套|None
+mzSoft|德牧渐变黑口套|Soft Mask
+mzSnout|立体圆吻块|Snout Patch
+mzBridge|连鼻梁面罩|Bridge Mask
+mzColor|口套主色|Muzzle Color
+mzBridgeCol|鼻梁高光色|Bridge Highlight
+mzSyncLip|自动同步微笑唇罩色|Sync Smile Lip Cover
+mzFeather|水彩柔化 feather|Feather
+mzParallax|2.5D 视差 parallax|2.5D Parallax
+mzOpacity|浓度 opacity|Opacity
+mzCanvasTip|开启口套后可在上方画布拖拽橙色手柄微调位置与大小|Drag orange handles above to adjust snout
+brNone|无眉斑|None
+brPips|四眼豆眉|Pip Dots
+brArch|灵动弧眉|Arch Brows
+ckNone|无脸颊斑|None
+ckBlush|柔和腮红|Soft Blush
+ckPatch|水彩色斑|Cheek Patch
+lblSize|大小 size|Size
+lblStrength|染色强度|Strength
+lblDepth|背鞍深度|Saddle Depth
+lblRatio|尾尖比例|Tip Ratio
+lblHetero|启用左右独立瞳色（鸳鸯眼）|Heterochromia Eyes
+lblEyeL|左眼瞳色|Left Eye
+lblEyeR|右眼瞳色|Right Eye
+lblEyeBase|基础瞳色|Base Eye
+lblIrisAmber|虹膜琥珀色|Iris Color
+lblNoseCol|鼻头颜色|Nose Color
+lblTongueCol|舌头主色|Tongue Color
+lblSockOn|启用前爪袜套 / 白手套 / 黑爪尖|Enable Foreleg Paw Socks
+lblSockCol|袜套颜色|Sock Color
+lblSockLen|袜套长度|Sock Length
+toastPresetApplied|已套用花色：{name}|Applied coat: {name}
+toastDiyReset|已无损还原原图天然毛色与默认分区|Restored original fur & reset DIY zones
+toastCutoutOk|✨ 已自动去除白底，边缘透明自然！|✨ White background removed!
+toastCutoutNone|这张图已经是透明背景啦|Already transparent!
+toastJpgHint|已导入图片！如果是白底，点「✨ 去白底」一键变透明|Loaded! Click ✨ Remove White BG if needed.
+toastPartReset|已恢复「{part}」默认图|Restored default {part}
+toastExportSuccess|🎉 制作完成！拖进 PotePup 桌宠窗口就能用|🎉 Ready! Drop onto PotePup desktop pet!
+inspFace|面部眼鼻嘴|Face & Mouth
+inspLimbs|耳尾肩爪|Ears & Paws
+inspWarp|变形与耳机|Warp & Headset
+inspPhys|物理参数|Physics
+secKbIdentity|机械键盘主题信息与预设起点|Keyboard Theme Identity & Presets
+kbDropTip|支持拖入 .potepup-kb 回炉|Drop .potepup-kb to re-edit
+kbCream|暖奶油|Cream
+kbEspresso|胡桃黑|Espresso
+kbSakura|樱粉奶|Sakura
+kbMint|薄荷青|Mint
+kbCyber|赛博薄荷|Cyber Mint
+kbSunset|落日琥珀|Sunset Amber
+kbGold|暗夜黑金|Obsidian Gold
+lblKbId|主题 ID|Theme ID
+lblKbName|主题名称|Display Name
+lblKbNameEn|英文名|English Name
+secKbCase|外壳与定位板|Case & Switch Plate
+secKbAlpha|字母键帽 (Alpha)|Alpha Keycaps
+secKbMod|修饰键帽 (Mod)|Modifier Keycaps
+secKbAccent|强调键帽 (Esc / Enter)|Accent Keycaps
+secKbMouse|3D 无线鼠标|3D Wireless Mouse
+secKbRgb|默认 RGB 背光模式|Default RGB Backlight
+rgbOff|关闭|Off
+rgbBreathe|呼吸灯|Breathe
+rgbRainbow|彩虹流光|Rainbow
+lblRgbColor|呼吸主色|Glow Color
+lblRgbBright|亮度|Bright
+lblRgbSpeed|速度|Speed
+secLiveStage|实时桌宠预览|Live 60FPS Preview
+bgChecker|透明|Checker
+bgWarm|暖米|Warm
+bgDark|深色|Dark
+actTyping|敲键盘|Typing
+actHeadset|戴耳机|Headset
+actPet|摸摸头|Head Pat
+actTheme|换深浅底|Theme
+btnExportJson|导出 .potepup.json|Export .potepup.json
+btnExportKb|导出 .potepup-kb|Export .potepup-kb
+exportNote|下载后直接拖进 PotePup 桌面端窗口就能换肤！|Drop downloaded files into PotePup desktop pet!
+galTitle|预设模板画廊 · Starter Gallery|Starter Gallery · Ready-to-Use Packs
+galSub|7 款 100% 离线原创衍生皮肤与精品机械键盘主题，一键载入工坊或直接下载。|7 offline dog skins & keyboard themes. Edit in Studio or download directly.
+galBadge1|零外链 · 100% 本地合成|Zero External URLs · Offline
+galBadge2|自动通过 validate.mjs 校验|100% validate.mjs Compliant
+galDogsHead|🐾 原创衍生狗狗皮肤包 (.potepup)|🐾 Original Dog Skins (.potepup)
+galKbsHead|⌨️ 精品机械键盘主题 (.potepup-kb)|⌨️ Mechanical Keyboard Themes (.potepup-kb)
+dropTitle|松手导入皮肤包或键盘主题|Drop Skin Pack or Keyboard Theme
+dropDesc|支持 .potepup (ZIP)、.potepup.json、.potepup-kb 或 manifest.json + PNG|Accepts .potepup, .potepup.json, .potepup-kb, or manifest.json + PNGs
+validOkShort|校验通过|Valid Pack
+validErrShort|{n} 项错误|{n} Error(s)
+validOkFull|校验通过 · 随时可下载|Valid · Ready to Download
+validErrFull|发现 {n} 项问题，请展开高级微调修正|{n} issue(s) found
+partCore|身体 (core)|Body (core)
+partTail|尾巴 (tail)|Tail (tail)
+partEarL|左耳 (earLeft)|Left Ear
+partEarR|右耳 (earRight)|Right Ear
+btnUpload|替换|Replace
+btnClear|清空|Clear
+emptyEar|无独立耳|None
+btnLoadStudio|载入工坊编辑|Edit in Studio
+btnDownload|一键下载|Download
+toastSampled|已自动匹配身体毛色到前爪|Matched paw color to body coat
+toastImportedSkin|已导入皮肤包：{name}|Imported skin pack: {name}
+toastImportedKb|已导入键盘主题：{name}|Imported keyboard theme: {name}
+toastExported|已生成下载：{file}|Exported: {file}
+toastLoaded|已载入工坊：{name}|Loaded into studio: {name}
+idBuiltinWarn|ID "{id}" 与内置名称冲突，请改为自定义 ID。|ID "{id}" collides with a built-in ID.
+idRegexWarn|ID 需为 2–32 位小写字母、数字、_ 或 -。|ID must match 2–32 chars of a-z, 0-9, _ or -.
+pickPrompt|点击画布吸取「{label}」（Esc 取消）|Click canvas to pick {label} (Esc cancels)
+corePropsTitle|core · 主体比例与偏移|core · Body Proportions
+partPlaceTitle|{part} · 位置与旋转|{part} · Placement & Rotation
+galSponsorTitle|喜欢 PotePup 离线工坊？请作者喝杯咖啡 ☕|Enjoying PotePup Workshop? Buy the author a coffee ☕
+galSponsorDesc|完全免费、100% 离线开源。你的每一份支持，都会化作更多原创犬种与贴心更新。|100% free, offline, and open source. Your support fuels new dog breeds.
+btnSponsorCard|查看微信赞赏码|WeChat Tip QR
+sponsorPill|♥ 微信赞赏|♥ WeChat Tip
+sponsorTitle|请作者喝杯咖啡|Buy the Author a Coffee
+sponsorDesc|PotePup 与离线皮肤工坊持续免费开源维护，欢迎扫码请作者喝杯咖啡。|PotePup & Workshop are free and open source. Scan to support updates.
+sponsorNote|微信扫一扫 · 感谢每一份心意 🐾|Scan with WeChat · Thank you! 🐾`;
 const I18N={ zh:{},en:{} };
-I18N_ROWS.forEach((r)=>{ I18N.zh[r[0]]=r[1];I18N.en[r[0]]=r[2];});
+I18N_RAW.split("\n").forEach((line)=>{ const p=line.split("|");I18N.zh[p[0]]=p[1];I18N.en[p[0]]=p[2];});
 function rgbToHex(r,g,b) {
 return "#"+[r,g,b].map((n)=>clampB(n).toString(16).padStart(2,"0")).join("").toUpperCase();
 }
@@ -161,84 +352,34 @@ if (/^#[0-9a-fA-F]{3}$/.test(s)) return ("#"+s[1]+s[1]+s[2]+s[2]+s[3]+s[3]).toUp
 return (fb||"#CCCCCC").toUpperCase();
 }
 const smoothstep=(e0,e1,x)=>{ const u=clamp((x-e0)/Math.max(1e-5,e1-e0),0,1);return u*u*(3-2*u);};
+function slugifyDogName(raw) {
+const txt=String(raw||"").trim();
+if (!txt) return "my_custom_pup";
+let s=txt.toLowerCase();
+SLUG_DICT.forEach(([zh,en])=>{ if (s.includes(zh)) s=s.split(zh).join("_"+en+"_");});
+s=s.replace(/[^a-z0-9_-]+/g,"_").replace(/^[_-]+|[_-]+$/g,"").replace(/_+/g,"_").slice(0,28);
+if (s.length<2) {
+let h=5381;
+for (let i=0;i<txt.length;i++) h=((h<<5)+h+txt.charCodeAt(i))>>>0;
+s="my_pup_"+(h&0xffff).toString(16).padStart(4,"0");
+}
+const bl=(global.PotePupSkinLoader&&global.PotePupSkinLoader.LIMITS.builtinBreeds)||[];
+if (bl.indexOf(s)!==-1) s="my_"+s;
+return s.slice(0,32);
+}
 const FUR_KEYS=["crown","faceBase","backSaddle","chestBelly","hindLeg","earsOuter","earsInner","tailBase","tailTip"];
 const MUZZLE_STYLES=["none","soft_mask","snout_patch","bridge_mask"];
 const BROW_STYLES=["none","pip_dots","arch_brows"];
 const CHEEK_STYLES=["none","soft_blush","cheek_patch"];
 const fz=(e,c,s,x)=>Object.assign({ enabled:!!e,color:c,strength:s },x||{});
 function makeDefaultDiyZones() {
-return {
-enabled:true,furZonesBaked:false,
-muzzle:{ style:"none",color:"#2A221F",bridgeColor:"#463933",opacity:0.92,rx:28,ry:22,offsetX:0,offsetY:4,feather:0.45,parallax:1.18,syncLipCover:true },
-brows:{ style:"none",color:"#E8B474",size:1.0,offsetX:0,offsetY:0,opacity:0.92 },
-cheeks:{ style:"none",color:"#F29B9B",size:1.0,opacity:0.55 },
-eyes:{ leftColor:null,rightColor:null },
-pawSocks:{ enabled:false,color:"#FFFDF9",length:0.34 },
-furZones:{
-crown:fz(0,"#3B302B",0.85),faceBase:fz(0,"#E5B37A",0.85),backSaddle:fz(0,"#332925",0.90,{ depth:0.52 }),
-chestBelly:fz(0,"#ECC08B",0.85),hindLeg:fz(0,"#E4B278",0.85),earsOuter:fz(0,"#352B27",0.88),
-earsInner:fz(0,"#E6A98A",0.82),tailBase:fz(0,"#352B27",0.88),tailTip:fz(0,"#FFF9F0",0.88,{ ratio:0.38 })
-}
-};
+const zt=global.PotePupZoneTinter;
+return zt&&zt.cloneDefaultDiyZones?zt.cloneDefaultDiyZones():{ enabled:true,furZonesBaked:false,muzzle:{ style:"none",color:"#2A221F",bridgeColor:"#463933",opacity:0.92,rx:28,ry:22,offsetX:0,offsetY:4,feather:0.45,parallax:1.18,syncLipCover:true },brows:{ style:"none",color:"#E8B474",size:1,offsetX:0,offsetY:0,opacity:0.92 },cheeks:{ style:"none",color:"#F29B9B",size:1,opacity:0.55 },eyes:{ leftColor:null,rightColor:null },pawSocks:{ enabled:false,color:"#FFFDF9",length:0.34 },furZones:{ crown:fz(0,"#3B302B",0.85),faceBase:fz(0,"#E5B37A",0.85),backSaddle:fz(0,"#332925",0.9,{ depth:0.52 }),chestBelly:fz(0,"#ECC08B",0.85),hindLeg:fz(0,"#E4B278",0.85),earsOuter:fz(0,"#352B27",0.88),earsInner:fz(0,"#E6A98A",0.82),tailBase:fz(0,"#352B27",0.88),tailTip:fz(0,"#FFF9F0",0.88,{ ratio:0.38 }) } };
 }
 function normalizeDiyZones(raw) {
-const d=makeDefaultDiyZones();
-if (!raw||typeof raw!=="object") return d;
-d.enabled=raw.enabled!==false;
-d.furZonesBaked=Boolean(raw.furZonesBaked);
-if (raw.muzzle&&typeof raw.muzzle==="object") {
-const m=raw.muzzle;
-d.muzzle={
-style:MUZZLE_STYLES.includes(m.style)?m.style:"none",
-color:toHex6(m.color,d.muzzle.color),bridgeColor:toHex6(m.bridgeColor,d.muzzle.bridgeColor),
-opacity:clamp(Number(m.opacity ?? d.muzzle.opacity),0.05,1),
-rx:clamp(Number(m.rx ?? d.muzzle.rx),8,80),ry:clamp(Number(m.ry ?? d.muzzle.ry),6,70),
-offsetX:clamp(Number(m.offsetX ?? 0),-60,60),offsetY:clamp(Number(m.offsetY ?? 4),-60,60),
-feather:clamp(Number(m.feather ?? d.muzzle.feather),0.05,0.98),
-parallax:clamp(Number(m.parallax ?? d.muzzle.parallax),0.6,1.8),
-syncLipCover:m.syncLipCover!==false
-};
-}
-if (raw.brows&&typeof raw.brows==="object") {
-const b=raw.brows;
-d.brows={
-style:BROW_STYLES.includes(b.style)?b.style:"none",
-color:toHex6(b.color,d.brows.color),size:clamp(Number(b.size ?? 1),0.3,2.4),
-offsetX:clamp(Number(b.offsetX ?? 0),-40,40),offsetY:clamp(Number(b.offsetY ?? 0),-40,40),
-opacity:clamp(Number(b.opacity ?? d.brows.opacity),0.05,1)
-};
-}
-if (raw.cheeks&&typeof raw.cheeks==="object") {
-const c=raw.cheeks;
-d.cheeks={
-style:CHEEK_STYLES.includes(c.style)?c.style:"none",
-color:toHex6(c.color,d.cheeks.color),size:clamp(Number(c.size ?? 1),0.3,2.4),
-opacity:clamp(Number(c.opacity ?? d.cheeks.opacity),0.05,1)
-};
-}
-if (raw.eyes&&typeof raw.eyes==="object") {
-d.eyes={
-leftColor:raw.eyes.leftColor?toHex6(raw.eyes.leftColor,"#16110D"):null,
-rightColor:raw.eyes.rightColor?toHex6(raw.eyes.rightColor,"#16110D"):null
-};
-}
-if (raw.pawSocks&&typeof raw.pawSocks==="object") {
-d.pawSocks={
-enabled:Boolean(raw.pawSocks.enabled),color:toHex6(raw.pawSocks.color,d.pawSocks.color),
-length:clamp(Number(raw.pawSocks.length ?? d.pawSocks.length),0.1,0.85)
-};
-}
-if (raw.furZones&&typeof raw.furZones==="object") {
-FUR_KEYS.forEach((k)=>{
-const s=raw.furZones[k];
-if (!s||typeof s!=="object") return;
-const o={ enabled:Boolean(s.enabled),color:toHex6(s.color,d.furZones[k].color),strength:clamp(Number(s.strength ?? d.furZones[k].strength),0.05,1) };
-if (k==="backSaddle") o.depth=clamp(Number(s.depth ?? 0.52),0.15,0.9);
-if (k==="tailTip") o.ratio=clamp(Number(s.ratio ?? 0.38),0.1,0.85);
-d.furZones[k]=o;
-});
-}
-return d;
+const zt=global.PotePupZoneTinter;
+if (zt&&zt.normalizeDiyZones) return zt.normalizeDiyZones(raw);
+return Object.assign(makeDefaultDiyZones(),raw||{});
 }
 function hasActiveFurZones(dz,partKind) {
 if (!dz||dz.enabled===false||!dz.furZones) return false;
@@ -264,13 +405,24 @@ if (!hasActiveFurZones(dz,partKind)) return "raw";
 const f=dz.furZones;
 if (partKind==="core") {
 const np=(anc&&anc.neckPivot)||{ x:282,y:144 },sh=(anc&&anc.nearShoulder)||{ x:258,y:274 },le=(anc&&anc.leftEye)||{ cx:268,cy:74 },re=(anc&&anc.rightEye)||{ cx:309,cy:60 };
-return ["core",Math.round(np.y),Math.round(sh.x),Math.round(le.cy),Math.round(re.cy),...["crown","faceBase","backSaddle","chestBelly","hindLeg"].map((k)=>`${k}:${f[k].enabled ? 1 : 0}:${f[k].color}:${r2(f[k].strength)}:${r2(f[k].depth || 0)}`)].join("|");
+return ["core",Math.round(np.y),Math.round(sh.x),Math.round(le.cy),Math.round(re.cy),...["crown","faceBase","backSaddle","chestBelly","hindLeg"].map((k)=>`${k}:${f[k].enabled?1:0}:${f[k].color}:${r2(f[k].strength)}:${r2(f[k].depth||0)}`)].join("|");
 }
-if (partKind==="earLeft"||partKind==="earRight") return `${partKind}|${f.earsOuter.enabled ? 1 : 0}:${f.earsOuter.color}:${r2(f.earsOuter.strength)}|${f.earsInner.enabled ? 1 : 0}:${f.earsInner.color}:${r2(f.earsInner.strength)}`;
+if (partKind==="earLeft"||partKind==="earRight") return `${partKind}|${f.earsOuter.enabled?1:0}:${f.earsOuter.color}:${r2(f.earsOuter.strength)}|${f.earsInner.enabled?1:0}:${f.earsInner.color}:${r2(f.earsInner.strength)}`;
 const tp=(anc&&anc.tailPivot)||{ x:102,y:292 },tpl=pl||{ x:22,y:175,w:110,h:157 };
-return `tail|${Math.round(tp.x - tpl.x)}:${Math.round(tp.y - tpl.y)}|${f.tailBase.enabled ? 1 : 0}:${f.tailBase.color}:${r2(f.tailBase.strength)}|${f.tailTip.enabled ? 1 : 0}:${f.tailTip.color}:${r2(f.tailTip.strength)}:${r2(f.tailTip.ratio || 0.38)}`;
+return `tail|${Math.round(tp.x-tpl.x)}:${Math.round(tp.y-tpl.y)}|${f.tailBase.enabled?1:0}:${f.tailBase.color}:${r2(f.tailBase.strength)}|${f.tailTip.enabled?1:0}:${f.tailTip.color}:${r2(f.tailTip.strength)}:${r2(f.tailTip.ratio||0.38)}`;
 }
 const DIY_PRESETS={
+border_collie:{
+labelKey:"preBorderCollie",pal:{ legPrimary:"#221F1D",legShade:"#141210",ink:"#231F1D",nose:"#181513" },
+zones:{
+enabled:true,
+muzzle:{ style:"snout_patch",color:"#FAF8F5",bridgeColor:"#FFFFFF",opacity:0.95,rx:28,ry:22,offsetX:1,offsetY:4,feather:0.38,parallax:1.18,syncLipCover:true },
+brows:{ style:"none",color:"#FAF8F5",size:1.0,offsetX:0,offsetY:0,opacity:0.9 },
+cheeks:{ style:"none",color:"#F29B9B",size:1.0,opacity:0.5 },
+eyes:{ leftColor:null,rightColor:null },pawSocks:{ enabled:true,color:"#FAF8F5",length:0.48 },
+furZones:{ crown:fz(1,"#211E1C",0.90),faceBase:fz(0,"#FAF8F5",0.80),backSaddle:fz(1,"#1E1C1A",0.94,{ depth:0.62 }),chestBelly:fz(1,"#FAF8F5",0.94),hindLeg:fz(1,"#23201E",0.88),earsOuter:fz(1,"#211E1C",0.94),earsInner:fz(1,"#E8B8A8",0.76),tailBase:fz(1,"#211E1C",0.92),tailTip:fz(1,"#FAF8F5",0.95,{ ratio:0.42 }) }
+}
+},
 gs_saddle:{
 labelKey:"preGsSaddle",pal:{ legPrimary:"#E3AE74",legShade:"#C99259",ink:"#38261B",nose:"#18120F" },
 zones:{
@@ -355,36 +507,21 @@ id:"caramel_pup",base:"golden",name:"焦糖奶茶修勾",nameEn:"Caramel Milk-Te
 descZh:"暖烘焦糖奶茶毛色与蜜糖垂耳，温暖治愈。",descEn:"Toasted caramel milk-tea coat with honey floppy ears & matching paws.",
 badge:"#D68C4E",bg:"linear-gradient(135deg,#fff6ea 0%,#f5dfc4 100%)",
 pal:{ furPrimary:"#F0C594",furSecondary:"#E0A86F",furShade:"#C6864E",furHighlight:"#FCE6CA",legPrimary:"#EFC595",legShade:"#D9A06B",earInner:"#E4A478" },
-recolor:(r,g,b)=>{
-const lum=(0.299*r+0.587*g+0.114*b)/255;
-if (lum<0.24) return [r,g,b];
-const w=Math.min(1,(lum-0.24)/0.25);
-return [clampB(r*(1-0.04*w)),clampB(g*(1-0.13*w)),clampB(b*(1-0.25*w))];
-}
+recolor:(r,g,b)=>{ const lum=(0.299*r+0.587*g+0.114*b)/255;if (lum<0.24) return [r,g,b];const w=Math.min(1,(lum-0.24)/0.25);return [clampB(r*(1-0.04*w)),clampB(g*(1-0.13*w)),clampB(b*(1-0.25*w))];}
 },
 {
 id:"mocha_cloud",base:"samoyed",name:"奶油摩卡云朵",nameEn:"Mocha Cloud Pup",
 descZh:"蓬松云朵轮廓叠加燕麦摩卡奶泡色调，软糯可爱。",descEn:"Fluffy cloud silhouette tinted in warm oat-mocha cream.",
 badge:"#D8B99B",bg:"linear-gradient(135deg,#fdf8f2 0%,#efe1d1 100%)",
 pal:{ furPrimary:"#FBF0E2",furSecondary:"#EEDAC4",furShade:"#DCC0A3",furHighlight:"#FFF9F2",maskLight:"#FDF4E9",legPrimary:"#F9ECDC",legShade:"#E6CEB4" },
-recolor:(r,g,b)=>{
-const lum=(0.299*r+0.587*g+0.114*b)/255;
-if (lum<0.24) return [r,g,b];
-const w=Math.min(1,(lum-0.24)/0.25);
-return [clampB(r*(1-0.01*w)),clampB(g*(1-0.06*w)),clampB(b*(1-0.14*w))];
-}
+recolor:(r,g,b)=>{ const lum=(0.299*r+0.587*g+0.114*b)/255;if (lum<0.24) return [r,g,b];const w=Math.min(1,(lum-0.24)/0.25);return [clampB(r*(1-0.01*w)),clampB(g*(1-0.06*w)),clampB(b*(1-0.14*w))];}
 },
 {
 id:"cinnamon_fox",base:"husky",name:"肉桂雪霜犬",nameEn:"Cinnamon Frost Pup",
 descZh:"秋日肉桂红棕被毛搭配雪白面具与双爪，活力满满。",descEn:"Autumn cinnamon-ginger coat paired with crisp snow-white mask and paws.",
 badge:"#C27550",bg:"linear-gradient(135deg,#fdf4ed 0%,#f1d8c5 100%)",
 pal:{ furPrimary:"#B87252",furSecondary:"#CE8B69",furShade:"#935339",furHighlight:"#FEF9F4",maskLight:"#FEF9F4",legPrimary:"#FEF9F4",legShade:"#EBE0D6" },
-recolor:(r,g,b)=>{
-const lum=(0.299*r+0.587*g+0.114*b)/255;
-if (lum<0.23||lum>0.86||(Math.max(r,g,b)-Math.min(r,g,b))>64) return [r,g,b];
-const mid=Math.sin(clamp((lum-0.23)/0.63,0,1)*Math.PI);
-return [clampB(r*(1+0.28*mid)),clampB(g*(1-0.04*mid)),clampB(b*(1-0.24*mid))];
-}
+recolor:(r,g,b)=>{ const lum=(0.299*r+0.587*g+0.114*b)/255;if (lum<0.23||lum>0.86||(Math.max(r,g,b)-Math.min(r,g,b))>64) return [r,g,b];const mid=Math.sin(clamp((lum-0.23)/0.63,0,1)*Math.PI);return [clampB(r*(1+0.28*mid)),clampB(g*(1-0.04*mid)),clampB(b*(1-0.24*mid))];}
 },
 {
 id:"amber_k9_shepherd",base:"shepherd",name:"铁包金·琥珀德牧",nameEn:"Amber K9 German Shepherd",
@@ -395,18 +532,10 @@ recolor:(r,g,b)=>[clampB(r*1.01),clampB(g*0.99),clampB(b*0.96)]
 }
 ];
 const CRC_TBL=new Uint32Array(256);
-for (let i=0;i<256;i++) {
-let c=i;
-for (let k=0;k<8;k++) c=(c & 1)?(0xedb88320 ^ (c >>> 1)):(c >>> 1);
-CRC_TBL[i]=c >>> 0;
-}
-function crc32(u8) {
-let c=0xffffffff;
-for (let i=0;i<u8.length;i++) c=CRC_TBL[(c ^ u8[i]) & 0xff] ^ (c >>> 8);
-return (c ^ 0xffffffff) >>> 0;
-}
-const u16=(a,o,v)=>{ a[o]=v & 255;a[o+1]=(v >>> 8) & 255;};
-const u32=(a,o,v)=>{ a[o]=v & 255;a[o+1]=(v >>> 8) & 255;a[o+2]=(v >>> 16) & 255;a[o+3]=(v >>> 24) & 255;};
+for (let i=0;i<256;i++) { let c=i;for (let k=0;k<8;k++) c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);CRC_TBL[i]=c>>>0;}
+function crc32(u8) { let c=0xffffffff;for (let i=0;i<u8.length;i++) c=CRC_TBL[(c^u8[i])&0xff]^(c>>>8);return (c^0xffffffff)>>>0;}
+const u16=(a,o,v)=>{ a[o]=v&255;a[o+1]=(v>>>8)&255;};
+const u32=(a,o,v)=>{ a[o]=v&255;a[o+1]=(v>>>8)&255;a[o+2]=(v>>>16)&255;a[o+3]=(v>>>24)&255;};
 function buildZipStore(files) {
 const enc=new TextEncoder(),locals=[],cds=[];
 let off=0,cdLen=0;
@@ -416,14 +545,14 @@ const lh=new Uint8Array(30+nb.length);
 u32(lh,0,0x04034b50);u16(lh,4,20);u16(lh,6,0x0800);u32(lh,14,crc);u32(lh,18,db.length);u32(lh,22,db.length);u16(lh,26,nb.length);lh.set(nb,30);
 const cd=new Uint8Array(46+nb.length);
 u32(cd,0,0x02014b50);u16(cd,4,20);u16(cd,6,20);u16(cd,8,0x0800);u32(cd,16,crc);u32(cd,20,db.length);u32(cd,24,db.length);u16(cd,28,nb.length);u32(cd,42,off);cd.set(nb,46);
-locals.push(lh,db);cds.push(cd);off += lh.length+db.length;cdLen += cd.length;
+locals.push(lh,db);cds.push(cd);off+=lh.length+db.length;cdLen+=cd.length;
 }
 const eocd=new Uint8Array(22);
 u32(eocd,0,0x06054b50);u16(eocd,8,files.length);u16(eocd,10,files.length);u32(eocd,12,cdLen);u32(eocd,16,off);
 const out=new Uint8Array(off+cdLen+22);
 let p=0;
-locals.forEach((b)=>{ out.set(b,p);p += b.length;});
-cds.forEach((b)=>{ out.set(b,p);p += b.length;});
+locals.forEach((b)=>{ out.set(b,p);p+=b.length;});
+cds.forEach((b)=>{ out.set(b,p);p+=b.length;});
 out.set(eocd,p);
 return out;
 }
@@ -536,6 +665,25 @@ headphoneSpec:{ uCenter:hp.uCenter,vCup:hp.vCup,halfSpan:hp.halfSpan,archV:hp.ar
 diyZones:makeDefaultDiyZones()
 };
 }
+let WHITE_PUP_PROM=null;
+function getWhitePupPack() {
+if (WHITE_PUP_PROM) return WHITE_PUP_PROM.then((pk)=>clone(pk));
+const pk=cloneFromBuiltin("samoyed");
+pk.id="my_white_pup";pk.name="我的纯白小狗";pk.nameEn="My White Pup";pk.badgeColor="#E8E1D8";
+Object.assign(pk.palette,{ furPrimary:"#FAF8F5",furSecondary:"#EFECE7",furShade:"#DBD6CE",furHighlight:"#FFFFFF",legPrimary:"#FAF8F5",legShade:"#E2DDD5" });
+pk.mouth.lipCoverColors=["#FCFAF7","#FAF8F5","#F3EFEA"];
+const fn=(r,g,b)=>{
+const lum=(0.299*r+0.587*g+0.114*b)/255;
+if (lum<0.28) return [r,g,b];
+const w=smoothstep(0.28,0.58,lum),tgt=clampB(218+(lum-0.28)*54);
+return [clampB(r+(tgt-r)*w*0.74),clampB(g+(tgt-g)*w*0.74),clampB(b+(tgt-b)*w*0.74)];
+};
+WHITE_PUP_PROM=Promise.all(["core","tail","earLeft","earRight"].map((k)=>recolorUri(pk.parts[k],fn))).then((u)=>{
+pk.parts={ core:u[0],tail:u[1],earLeft:u[2],earRight:u[3] };
+return pk;
+});
+return WHITE_PUP_PROM.then((p)=>clone(p));
+}
 function convertKbPreset(kbId) {
 const found=GALLERY_KBS.find((g)=>g.id===kbId);
 if (found) return clone(found);
@@ -576,7 +724,7 @@ const c=document.createElement("canvas");
 c.width=img.naturalWidth||img.width;c.height=img.naturalHeight||img.height;
 const ctx=c.getContext("2d");ctx.drawImage(img,0,0);
 const id=ctx.getImageData(0,0,c.width,c.height),d=id.data;
-for (let i=0;i<d.length;i += 4) {
+for (let i=0;i<d.length;i+=4) {
 if (d[i+3]<8) continue;
 const o=fn(d[i],d[i+1],d[i+2]);
 d[i]=o[0];d[i+1]=o[1];d[i+2]=o[2];
@@ -586,110 +734,32 @@ return c.toDataURL("image/png");
 });
 }
 function sampleCanvas(ctx,w,h,x416,y416,rad) {
-const sx=Math.round((x416/DOG_SIZE)*w), sy=Math.round((y416/DOG_SIZE)*h),r=rad||3;
+const sx=Math.round((x416/DOG_SIZE)*w),sy=Math.round((y416/DOG_SIZE)*h),r=rad||3;
 const x0=clamp(sx-r,0,w-1),y0=clamp(sy-r,0,h-1);
 const data=ctx.getImageData(x0,y0,Math.min(w-x0,r*2+1),Math.min(h-y0,r*2+1)).data;
 let sr=0,sg=0,sb=0,n=0;
-for (let i=0;i<data.length;i += 4) if (data[i+3]>180) { sr += data[i];sg += data[i+1];sb += data[i+2];n++;}
-return n?rgbToHex(sr/n, sg/n,sb/n):null;
+for (let i=0;i<data.length;i+=4) if (data[i+3]>180) { sr+=data[i];sg+=data[i+1];sb+=data[i+2];n++;}
+return n?rgbToHex(sr/n,sg/n,sb/n):null;
 }
 const TINT_CACHE=new Map();
 const S={
-lang:"zh",view:"dog",inspTab:"face",diyTab:"muzzle",selZone:"muzzle",selPart:"core",showGuides:true,showHpGuide:false,
+lang:"zh",view:"dog",step:1,path:"paint",simpleBase:"__white_pup",advOpen:false,simpleAlignOpen:false,manualId:false,
+inspTab:"face",diyTab:"muzzle",selZone:"muzzle",selPart:"core",showGuides:true,showHpGuide:false,
 pickTarget:null,activePreset:null,skin:null,kb:null,
-rawParts:{},rawPartImgs:{},tintedParts:{},basePalette:null,baseLipCover:null,importedBakedSig:null,
+starterParts:{},rawParts:{},rawPartImgs:{},tintedParts:{},basePalette:null,baseLipCover:null,importedBakedSig:null,
 partImgs:{},partDims:{},diyEls:null,retintRaf:0,
-engine:null,peripherals:null,ctrl:null,galDogs:{},drag:null,uploadPart:null,toastTm:null
+engine:null,peripherals:null,ctrl:null,galDogs:{},drag:null,simpleDrag:null,uploadPart:null,toastTm:null
+};
+const P={
+part:"core",tool:"brush",color:"#1E1D1B",size:24,alphaLock:true,mirror:false,
+drawing:false,lastPt:null,strokeSnaps:null,syncTm:0,dirtyParts:new Set(),
+bufs:{},origBufs:{},inkBufs:{},undo:[],redo:[]
 };
 function getMuzzleGeom(anc,mouth,mz) {
 const ng=(anc&&anc.noseGeom)||{ cx:anc.muzzleAnchor.x,cy:anc.muzzleAnchor.y,rx:11,ry:9 };
 const le=anc.leftEye,re=anc.rightEye,thDeg=Math.atan2(re.cy-le.cy,re.cx-le.cx)*180/Math.PI;
 const baseX=ng.cx*0.52+mouth.mx*0.48,baseY=ng.cy*0.48+mouth.my*0.52-2.5;
 return { baseX,baseY,cx:r2(baseX+(mz.offsetX||0)),cy:r2(baseY+(mz.offsetY||0)),rx:mz.rx||28,ry:mz.ry||22,rotDeg:r2(thDeg*0.52),eyeMidX:(le.cx+re.cx)*0.5,eyeMidY:(le.cy+re.cy)*0.5,thDeg };
-}
-function tintPartFallbackSync(img,partKind,dz,anc,pl) {
-if (!img||!hasActiveFurZones(dz,partKind)) return null;
-const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
-if (!w||!h) return null;
-const c=document.createElement("canvas");c.width=w;c.height=h;
-const ctx=c.getContext("2d");ctx.drawImage(img,0,0);
-const id=ctx.getImageData(0,0,w,h),d=id.data,f=dz.furZones;
-const cols={};
-FUR_KEYS.forEach((k)=>{ cols[k]=hexToRgb(f[k].color);});
-const le=(anc&&anc.leftEye)||{ cx:268.5,cy:74.4 },re=(anc&&anc.rightEye)||{ cx:309.3,cy:59.9 };
-const emx=(le.cx+re.cx)*0.5,emy=(le.cy+re.cy)*0.5,eSlope=(re.cy-le.cy)/Math.max(16,re.cx-le.cx);
-const np=(anc&&anc.neckPivot)||{ x:282,y:144 },sh=(anc&&anc.nearShoulder)||{ x:258,y:274 },bb=(anc&&anc.bodyBase)||{ x:206,y:356 };
-const tp=(anc&&anc.tailPivot)||{ x:102,y:292 },tpl=pl||{ x:22,y:175,w:110,h:157 };
-const rootNx=clamp((tp.x-tpl.x)/Math.max(16, tpl.w), 0.12, 0.92), rootNy=clamp((tp.y-tpl.y)/Math.max(16,tpl.h),0.15,0.95);
-const maxTailSpan=Math.max(0.45,Math.hypot(rootNx,rootNy),Math.hypot(1-rootNx,1-rootNy));
-const applyZ=(rgb,col,wt)=>{
-if (wt <= 0.002) return;
-const lum=(0.299*rgb[0]+0.587*rgb[1]+0.114*rgb[2])/255;
-const shade=clamp(0.26+0.96*lum,0.30,1.24);
-rgb[0] += (col.r*shade-rgb[0])*wt;
-rgb[1] += (col.g*shade-rgb[1])*wt;
-rgb[2] += (col.b*shade-rgb[2])*wt;
-};
-const px=[0,0,0];
-for (let y=0;y<h;y++) {
-const ny=y/h,y4=ny*DOG_SIZE;
-for (let x=0;x<w;x++) {
-const i=(y*w+x)*4;
-if (d[i+3]<8) continue;
-const r=d[i],g=d[i+1],b=d[i+2];
-const lum=(0.299*r+0.587*g+0.114*b)/255;
-const inkKeep=smoothstep(0.18,0.35,lum);
-if (inkKeep <= 0.003) continue;
-const nx=x/w,x4=nx*DOG_SIZE;
-px[0]=r;px[1]=g;px[2]=b;
-if (partKind==="core") {
-if (f.faceBase.enabled) {
-const hd=Math.hypot((x4-(emx-6))/88, (y4-(emy+20))/78);
-const mw=(1-smoothstep(0.68,1.12,hd))*(1-smoothstep(np.y+8,np.y+42,y4));
-applyZ(px,cols.faceBase,mw*f.faceBase.strength*inkKeep);
-}
-if (f.crown.enabled) {
-const eyeY=emy+eSlope*(x4-emx);
-const cw=(1-smoothstep(eyeY-22,eyeY-4,y4))*(1-smoothstep(0.65,1.15,Math.hypot((x4-(emx-12))/78, (y4-(emy-34))/54)));
-applyZ(px,cols.crown,cw*f.crown.strength*inkKeep);
-}
-if (f.chestBelly.enabled) {
-const cd=Math.hypot((x4-(sh.x+20))/78, (y4-(sh.y+6))/96);
-const cbw=(1-smoothstep(0.62,1.14,cd))*smoothstep(np.y+2,np.y+34,y4)*smoothstep(sh.x-52,sh.x-12,x4);
-applyZ(px,cols.chestBelly,cbw*f.chestBelly.strength*inkKeep);
-}
-if (f.hindLeg.enabled) {
-const hd=Math.hypot((x4-(bb.x-42))/74, (y4-(bb.y-18))/72);
-const hlw=(1-smoothstep(0.58,1.12,hd))*smoothstep(sh.y-26,sh.y+10,y4)*(1-smoothstep(sh.x-24,sh.x+12,x4));
-applyZ(px,cols.hindLeg,hlw*f.hindLeg.strength*inkKeep);
-}
-if (f.backSaddle.enabled) {
-const dep=f.backSaddle.depth ?? 0.52;
-const yEnd=np.y+44+dep*175;
-const xEdge=sh.x-4+(dep-0.5)*48-Math.max(0,y4-np.y)*0.14;
-const sw=smoothstep(np.y-8,np.y+24,y4)*(1-smoothstep(yEnd-28,yEnd+18,y4))*(1-smoothstep(xEdge-22,xEdge+22,x4));
-applyZ(px,cols.backSaddle,sw*f.backSaddle.strength*inkKeep);
-}
-} else if (partKind==="earLeft"||partKind==="earRight") {
-const icx=partKind==="earLeft"?0.54:0.49,icy=0.57;
-const di=Math.hypot((nx-icx)/0.27, (ny-icy)/0.31);
-const inMask=1-smoothstep(0.42,0.98,di);
-if (f.earsOuter.enabled) applyZ(px,cols.earsOuter,(1-inMask*(f.earsInner.enabled?0.72:0.15))*f.earsOuter.strength*inkKeep);
-if (f.earsInner.enabled) applyZ(px,cols.earsInner,inMask*f.earsInner.strength*inkKeep);
-} else if (partKind==="tail") {
-if (f.tailBase.enabled) applyZ(px,cols.tailBase,f.tailBase.strength*inkKeep);
-if (f.tailTip.enabled) {
-const dist=clamp(Math.hypot(nx-rootNx,ny-rootNy)/maxTailSpan,0,1);
-const thr=1-(f.tailTip.ratio ?? 0.38);
-const tw=smoothstep(thr-0.14,thr+0.10,dist);
-applyZ(px,cols.tailTip,tw*f.tailTip.strength*inkKeep);
-}
-}
-d[i]=clampB(px[0]);d[i+1]=clampB(px[1]);d[i+2]=clampB(px[2]);
-}
-}
-ctx.putImageData(id,0,0);
-return c.toDataURL("image/png");
 }
 function computeTintedPartAsync(partKind) {
 const rawUri=S.rawParts[partKind];
@@ -710,14 +780,9 @@ const zt=global.PotePupZoneTinter;
 const ensureRawImg=S.rawPartImgs[partKind]?Promise.resolve(S.rawPartImgs[partKind]):loadImg(rawUri).then((im)=>(S.rawPartImgs[partKind]=im));
 return ensureRawImg.then((im)=>{
 if (zt&&typeof zt.tintPartImage==="function") {
-try {
-const out=zt.tintPartImage(im,partKind,dz,S.skin.anchors);
-if (out&&typeof out.then==="function") return out.then((r)=>saveCache(r&&r.toDataURL?r.toDataURL("image/png"):(typeof r==="string"?r:tintPartFallbackSync(im,partKind,dz,S.skin.anchors,S.skin.placements[partKind]))));
-if (out&&typeof out.toDataURL==="function") return saveCache(out.toDataURL("image/png"));
-if (typeof out==="string"&&out.indexOf("data:image/")===0) return saveCache(out);
-} catch (e) {}
+return zt.tintPartImage(im,partKind,dz,S.skin.anchors,{ ignoreBakedFlag:true }).then((r)=>saveCache(typeof r==="string"?r:(r&&r.toDataURL?r.toDataURL("image/png"):rawUri)));
 }
-return saveCache(tintPartFallbackSync(im,partKind,dz,S.skin.anchors,S.skin.placements[partKind]));
+return rawUri;
 });
 }
 function rebuildTintedParts(onDone) {
@@ -731,6 +796,7 @@ S.skin.parts[k]=uri;
 }))).then(()=>{
 dz.furZonesBaked=Boolean(hasActiveFurZones(dz)||S.importedBakedSig);
 reloadPartImgs(()=>{
+initPaintBuffersFromImgs(false);
 syncSkinLive(coreChanged);
 runValidation();
 if (onDone) onDone();
@@ -749,131 +815,602 @@ return str;
 function toast(msg) {
 const n=$("ws-toast");if (!n) return;
 n.textContent=msg;n.hidden=false;
-clearTimeout(S.toastTm);S.toastTm=setTimeout(()=>{ n.hidden=true;},2500);
+clearTimeout(S.toastTm);S.toastTm=setTimeout(()=>{ n.hidden=true;},2600);
 }
-function downloadBlob(blob,name) {
+function downloadBlob(blob,name,customToast) {
 const url=URL.createObjectURL(blob),a=document.createElement("a");
 a.href=url;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);
 setTimeout(()=>URL.revokeObjectURL(url),1500);
-toast(t("toastExported",{ file:name }));
+toast(customToast||t("toastExported",{ file:name }));
 }
-function hookEngineRenderDiy() {
-const eng=S.engine;
-if (!eng||eng.__wsDiyHooked) return;
-eng.__wsDiyHooked=true;
-const origRender=eng.render.bind(eng);
-eng.render=function (state) {
-origRender(state);
-updateLiveDiyFrame(state);
+/* ============================================================================
+ * IN-BROWSER ALPHA-LOCK PAINTER (Step 2A)
+ * ========================================================================== */
+function buildInkLayer(srcCanvas) {
+const w=srcCanvas.width,h=srcCanvas.height,c=document.createElement("canvas");
+c.width=w;c.height=h;
+const ctx=c.getContext("2d"),srcId=srcCanvas.getContext("2d").getImageData(0,0,w,h),sd=srcId.data;
+const out=ctx.createImageData(w,h),od=out.data;
+for (let i=0;i<sd.length;i+=4) {
+const a=sd[i+3];if (a<30) continue;
+const lum=(0.299*sd[i]+0.587*sd[i+1]+0.114*sd[i+2])/255;
+if (lum<0.34) {
+const k=1-smoothstep(0.14,0.34,lum);
+od[i]=sd[i];od[i+1]=sd[i+1];od[i+2]=sd[i+2];od[i+3]=clampB(a*k);
+}
+}
+ctx.putImageData(out,0,0);
+return c;
+}
+function initPaintBuffersFromImgs(resetHistory) {
+if (resetHistory) { P.undo=[];P.redo=[];}
+["core","tail","earLeft","earRight"].forEach((k)=>{
+const im=S.partImgs[k];
+if (!im) { P.bufs[k]=null;P.origBufs[k]=null;P.inkBufs[k]=null;return;}
+const nw=im.naturalWidth||im.width,nh=im.naturalHeight||im.height;
+const maxDim=512,sc=Math.min(1,maxDim/Math.max(nw,nh,1));
+const w=Math.max(16,Math.round(nw*sc)),h=Math.max(16,Math.round(nh*sc));
+const mk=()=>{ const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);return c;};
+P.bufs[k]=mk();
+if (resetHistory||!P.origBufs[k]||P.origBufs[k].width!==w||P.origBufs[k].height!==h) {
+P.origBufs[k]=mk();
+P.inkBufs[k]=buildInkLayer(P.origBufs[k]);
+}
+});
+if (!P.bufs[P.part]) P.part="core";
+syncPaintUiState();
+renderPaintCanvas();
+}
+function syncPaintUiState() {
+$$("[data-paint-part]").forEach((b)=>{
+const k=b.getAttribute("data-paint-part");
+b.classList.toggle("active",k===P.part);
+b.disabled=!S.skin||!S.skin.parts[k];
+});
+$$("[data-paint-tool]").forEach((b)=>b.classList.toggle("active",b.getAttribute("data-paint-tool")===P.tool));
+$$("[data-brush-size]").forEach((b)=>b.classList.toggle("active",Number(b.getAttribute("data-brush-size"))===P.size));
+const al=$("btn-alpha-lock");
+if (al) {
+al.classList.toggle("active",P.alphaLock);
+const sp=al.querySelector("span");
+if (sp) sp.textContent=t(P.alphaLock?"lblAlphaLockOn":"lblAlphaLockOff");
+}
+const mr=$("btn-paint-mirror");
+if (mr) mr.classList.toggle("active",P.mirror);
+const uBtn=$("btn-paint-undo"),rBtn=$("btn-paint-redo");
+if (uBtn) uBtn.disabled=P.undo.length===0;
+if (rBtn) rBtn.disabled=P.redo.length===0;
+const pb=$("paint-board");
+if (pb) pb.classList.toggle("tool-pick",P.tool==="eyedropper"||P.tool==="bucket");
+const hx=$("paint-active-hex");
+if (hx) hx.textContent=P.color.toUpperCase();
+$$(".ws-swatch-dot").forEach((d)=>d.classList.toggle("active",d.getAttribute("data-swatch-hex")===P.color.toUpperCase()));
+}
+function renderPaintCanvas() {
+const cv=$("paint-canvas");if (!cv||!S.skin) return;
+const ctx=cv.getContext("2d");ctx.clearRect(0,0,DOG_SIZE,DOG_SIZE);
+const drawPart=(k,alpha)=>{
+const src=P.bufs[k]||S.partImgs[k];if (!src) return;
+ctx.save();ctx.globalAlpha=alpha;
+if (k==="core") ctx.drawImage(src,0,0,DOG_SIZE,DOG_SIZE);
+else drawPartOnCtx(ctx,src,S.skin.placements[k]);
+ctx.restore();
 };
+["tail","core","earLeft","earRight"].forEach((k)=>{ if (k!==P.part) drawPart(k,0.26);});
+drawPart(P.part,1.0);
+if (P.part!=="core"&&S.skin.placements[P.part]) {
+const pl=S.skin.placements[P.part];
+ctx.save();
+if (pl.rotDeg) { ctx.translate(pl.cx,pl.cy);ctx.rotate(pl.rotDeg*Math.PI/180);ctx.translate(-pl.cx,-pl.cy);}
+ctx.strokeStyle="rgba(234,88,12,0.72)";ctx.lineWidth=1.8;ctx.setLineDash([5,4]);ctx.strokeRect(pl.x-2,pl.y-2,pl.w+4,pl.h+4);
+ctx.restore();
 }
-function injectLiveDiyOverlay() {
-if (!S.engine||!S.skin) return;
-S.diyEls=null;
-const fSvg=$("pet-dog-svg"),bSvg=$("pet-dog-back");
-if (!fSvg) return;
-// Skip fallback overlay if post-merge renderer already built native DIY SVG nodes
-if (fSvg.querySelector("#dog-diy-face, [data-diy-native], #dog-diy-muzzle, #dog-muzzle-mask, #near-leg-paw-sock, #near-leg-dyn-sock")) return;
-const dz=S.skin.diyZones;
-if (!dz||dz.enabled===false) return;
-const p=S.skin,a=p.anchors,m=p.mouth,defs=fSvg.querySelector("defs"),head=fSvg.querySelector("#dog-head");
-if (!defs||!head) return;
-const addStops=(g,arr)=>arr.forEach(([o,c,a])=>svgEl("stop",{ offset:o,"stop-color":c,"stop-opacity":a },g));
-const els={ mz:null,br:null,ck:null,nSock:null,fSock:null,nGrad:null,fGrad:null,parallax:1.18 };
-if (p.eyeStyle!=="almond") {
-["left","right"].forEach((side)=>{
-const col=(dz.eyes&&dz.eyes[side+"Color"])||p.palette.eyeFill;
-const node=fSvg.querySelector(`#dog-eye-${side}-pupil ellipse`)||fSvg.querySelector(`#dog-eye-${side}-body > ellipse`);
-if (node) node.setAttribute("fill",col);
+const a=S.skin.anchors,m=S.skin.mouth,ng=a.noseGeom||DEFAULT_NOSE.golden;
+ctx.save();ctx.globalAlpha=P.part==="core"?0.42:0.22;
+[a.leftEye,a.rightEye].forEach((e)=>{
+ctx.fillStyle=S.skin.palette.eyeFill||"#16110D";ctx.beginPath();ctx.ellipse(e.cx,e.cy,e.rx*1.12,e.ry*1.12,0,0,Math.PI*2);ctx.fill();
+ctx.fillStyle="#FFF";ctx.beginPath();ctx.arc(e.cx-e.rx*0.3,e.cy-e.ry*0.25,2.1,0,Math.PI*2);ctx.fill();
+});
+ctx.fillStyle=S.skin.palette.nose||"#241A15";ctx.beginPath();ctx.ellipse(ng.cx,ng.cy,ng.rx,ng.ry,0,0,Math.PI*2);ctx.fill();
+ctx.strokeStyle=S.skin.palette.ink||"#3B261A";ctx.lineWidth=2.6;ctx.lineCap="round";
+ctx.beginPath();ctx.moveTo(m.lx,m.ly);ctx.quadraticCurveTo(m.mx,m.my,m.rx,m.ry);ctx.stroke();
+ctx.restore();
+}
+function canvasToPart(x416,y416,part) {
+const buf=P.bufs[part];if (!buf) return null;
+if (part==="core") return { x:(x416/DOG_SIZE)*buf.width,y:(y416/DOG_SIZE)*buf.height,scale:buf.width/DOG_SIZE };
+const pl=S.skin.placements[part];if (!pl) return null;
+const rad=-(pl.rotDeg||0)*Math.PI/180,dx=x416-pl.cx,dy=y416-pl.cy;
+const rx=dx*Math.cos(rad)-dy*Math.sin(rad)+pl.cx,ry=dx*Math.sin(rad)+dy*Math.cos(rad)+pl.cy;
+const sx=buf.width/Math.max(1,pl.w),sy=buf.height/Math.max(1,pl.h);
+return { x:(rx-pl.x)*sx,y:(ry-pl.y)*sy,scale:(sx+sy)*0.5 };
+}
+function getMirrorPartAndPt(part,pt,force) {
+if (!P.mirror&&!force) return null;
+if (part==="earLeft"&&P.bufs.earRight) {
+const b1=P.bufs.earLeft,b2=P.bufs.earRight;
+return { part:"earRight",pt:{ x:(1-pt.x/b1.width)*b2.width,y:(pt.y/b1.height)*b2.height,scale:pt.scale } };
+}
+if (part==="earRight"&&P.bufs.earLeft) {
+const b1=P.bufs.earRight,b2=P.bufs.earLeft;
+return { part:"earLeft",pt:{ x:(1-pt.x/b1.width)*b2.width,y:(pt.y/b1.height)*b2.height,scale:pt.scale } };
+}
+if (part==="core"&&P.bufs.core) {
+const le=S.skin.anchors.leftEye,re=S.skin.anchors.rightEye,cx=((le.cx+re.cx)*0.5/DOG_SIZE)*P.bufs.core.width;
+return { part:"core",pt:{ x:cx*2-pt.x,y:pt.y,scale:pt.scale } };
+}
+return null;
+}
+function stampBrushSegment(part,p0,p1,tool,color,size416,alphaLock) {
+const buf=P.bufs[part];if (!buf) return;
+const ctx=buf.getContext("2d");
+const r=Math.max(2,(size416*0.5)*p1.scale);
+const dist=Math.hypot(p1.x-p0.x,p1.y-p0.y),steps=Math.max(1,Math.ceil(dist/Math.max(1.5,r*0.26)));
+const rgb=hexToRgb(color);
+ctx.save();
+for (let i=0;i<=steps;i++) {
+const u=steps?i/steps:0,x=p0.x+(p1.x-p0.x)*u,y=p0.y+(p1.y-p0.y)*u;
+if (tool==="eraser") {
+if (alphaLock&&P.origBufs[part]) {
+ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.clip();
+ctx.globalCompositeOperation="source-atop";
+ctx.drawImage(P.origBufs[part],0,0);
+ctx.restore();
+} else {
+ctx.globalCompositeOperation="destination-out";
+ctx.fillStyle="#000";ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+}
+} else {
+ctx.globalCompositeOperation=alphaLock?"source-atop":"source-over";
+const g=ctx.createRadialGradient(x,y,r*0.66,x,y,r);
+g.addColorStop(0,`rgba(${rgb.r},${rgb.g},${rgb.b},0.94)`);
+g.addColorStop(1,`rgba(${rgb.r},${rgb.g},${rgb.b},0)`);
+ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+}
+}
+if (tool==="brush"&&alphaLock&&P.inkBufs[part]) {
+ctx.globalCompositeOperation="source-atop";ctx.globalAlpha=0.72;
+ctx.drawImage(P.inkBufs[part],0,0);
+}
+ctx.restore();
+P.dirtyParts.add(part);
+}
+function paintBucketOnPart(part,pt,color,alphaLock) {
+const buf=P.bufs[part];if (!buf) return false;
+const w=buf.width,h=buf.height,sx=Math.round(pt.x),sy=Math.round(pt.y);
+if (sx<0||sy<0||sx>=w||sy>=h) return false;
+const ctx=buf.getContext("2d"),id=ctx.getImageData(0,0,w,h),d=id.data;
+const sIdx=(sy*w+sx)*4;
+if (alphaLock&&d[sIdx+3]<14) return false;
+const sr=d[sIdx],sg=d[sIdx+1],sb=d[sIdx+2],sa=d[sIdx+3];
+const tc=hexToRgb(color),tol=48,vis=new Uint8Array(w*h),q=new Int32Array(w*h);
+let head=0,tail=0;
+q[tail++]=sy*w+sx;vis[sy*w+sx]=1;
+while (head<tail) {
+const pos=q[head++],i=pos*4,a=d[i+3];
+const lum=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255;
+if (sa>=14) {
+const sh=clamp(0.58+0.48*lum,0.52,1.10);
+d[i]=clampB(tc.r*sh);d[i+1]=clampB(tc.g*sh);d[i+2]=clampB(tc.b*sh);
+} else {
+d[i]=tc.r;d[i+1]=tc.g;d[i+2]=tc.b;d[i+3]=255;
+}
+const x=pos%w,y=(pos-x)/w;
+const nbs=[x>0?pos-1:-1,x+1<w?pos+1:-1,y>0?pos-w:-1,y+1<h?pos+w:-1];
+for (let ni=0;ni<4;ni++) {
+const np=nbs[ni];if (np<0||vis[np]) continue;
+const j=np*4,na=d[j+3];
+if (alphaLock&&na<14) continue;
+if (Math.abs(na-sa)>64) continue;
+if (sa>=14) {
+const nlum=(0.299*d[j]+0.587*d[j+1]+0.114*d[j+2])/255;
+if (nlum<0.24) continue;
+if (Math.abs(d[j]-sr)+Math.abs(d[j+1]-sg)+Math.abs(d[j+2]-sb)>tol*2.4) continue;
+}
+vis[np]=1;q[tail++]=np;
+}
+}
+ctx.putImageData(id,0,0);
+if (alphaLock&&P.inkBufs[part]) {
+ctx.save();ctx.globalCompositeOperation="source-atop";ctx.globalAlpha=0.75;ctx.drawImage(P.inkBufs[part],0,0);ctx.restore();
+}
+P.dirtyParts.add(part);
+return true;
+}
+function clearConflictingFurZones(part) {
+const f=S.skin&&S.skin.diyZones&&S.skin.diyZones.furZones;
+if (!f) return;
+if (part==="core") ["crown","faceBase","backSaddle","chestBelly","hindLeg"].forEach((k)=>{ f[k].enabled=false;});
+else if (part==="earLeft"||part==="earRight") { f.earsOuter.enabled=false;f.earsInner.enabled=false;}
+else if (part==="tail") { f.tailBase.enabled=false;f.tailTip.enabled=false;}
+}
+function flushPaintedPartsToLive(immediate) {
+const run=()=>{
+P.syncTm=0;
+if (!P.dirtyParts.size||!S.skin) return;
+const parts=Array.from(P.dirtyParts);P.dirtyParts.clear();
+let coreChanged=false;
+parts.forEach((k)=>{
+const buf=P.bufs[k];if (!buf) return;
+clearConflictingFurZones(k);
+const uri=buf.toDataURL("image/png");
+S.rawParts[k]=uri;S.rawPartImgs[k]=null;S.tintedParts[k]=uri;S.skin.parts[k]=uri;
+if (k==="core") coreChanged=true;
+});
+S.importedBakedSig=null;
+reloadPartImgs(()=>{ syncSkinLive(coreChanged);runValidation();});
+};
+if (immediate) { clearTimeout(P.syncTm);run();}
+else if (!P.syncTm) { P.syncTm=setTimeout(run,110);}
+}
+function pushPaintHistory(beforeMap) {
+const entries=[];
+Object.keys(beforeMap).forEach((k)=>{
+const buf=P.bufs[k];if (!buf) return;
+entries.push({ part:k,before:beforeMap[k],after:buf.getContext("2d").getImageData(0,0,buf.width,buf.height) });
+});
+if (!entries.length) return;
+P.undo.push({ entries });
+if (P.undo.length>24) P.undo.shift();
+P.redo=[];
+syncPaintUiState();
+}
+function applyHistoryStep(dir) {
+const src=dir==="undo"?P.undo:P.redo,dst=dir==="undo"?P.redo:P.undo;
+if (!src.length) return false;
+const item=src.pop();dst.push(item);
+item.entries.forEach((e)=>{
+const buf=P.bufs[e.part];if (!buf) return;
+buf.getContext("2d").putImageData(dir==="undo"?e.before:e.after,0,0);
+P.dirtyParts.add(e.part);
+});
+if (item.entries[0]&&P.bufs[item.entries[0].part]) P.part=item.entries[0].part;
+renderPaintCanvas();syncPaintUiState();flushPaintedPartsToLive(true);
+return true;
+}
+function resetActivePaintPart() {
+const k=P.part,buf=P.bufs[k],orig=P.origBufs[k];
+if (!buf||!orig) return;
+const before={ [k]:buf.getContext("2d").getImageData(0,0,buf.width,buf.height) };
+const ctx=buf.getContext("2d");ctx.clearRect(0,0,buf.width,buf.height);ctx.drawImage(orig,0,0);
+P.dirtyParts.add(k);
+pushPaintHistory(before);renderPaintCanvas();flushPaintedPartsToLive(true);
+toast(t("toastPartReset",{ part:t(partLabelKey(k)) }));
+}
+function programPaintStroke(part,x0,y0,x1,y1,opts) {
+if (part) P.part=part;
+const buf=P.bufs[P.part];if (!buf) return false;
+const o=Object.assign({ tool:P.tool,color:P.color,size:P.size,alphaLock:P.alphaLock,mirror:P.mirror },opts||{});
+const p0=canvasToPart(x0,y0,P.part),p1=canvasToPart(x1,y1,P.part);
+if (!p0||!p1) return false;
+const before={ [P.part]:buf.getContext("2d").getImageData(0,0,buf.width,buf.height) };
+stampBrushSegment(P.part,p0,p1,o.tool,o.color,o.size,o.alphaLock);
+if (o.mirror) {
+const m0=getMirrorPartAndPt(P.part,p0,true),m1=getMirrorPartAndPt(P.part,p1,true);
+if (m0&&m1&&P.bufs[m0.part]) {
+if (!before[m0.part]) before[m0.part]=P.bufs[m0.part].getContext("2d").getImageData(0,0,P.bufs[m0.part].width,P.bufs[m0.part].height);
+stampBrushSegment(m0.part,m0.pt,m1.pt,o.tool,o.color,o.size,o.alphaLock);
+}
+}
+pushPaintHistory(before);renderPaintCanvas();flushPaintedPartsToLive(true);
+return true;
+}
+/* ============================================================================
+ * 1-CLICK WHITE-BACKGROUND REMOVAL (Step 2B Magic Cutout)
+ * ========================================================================== */
+function removeWhiteBgForPart(k) {
+const uri=S.skin&&S.skin.parts[k];if (!uri) return Promise.resolve({ removedPixels:0,totalPixels:0 });
+return loadImg(uri).then((im)=>{
+const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;
+const c=document.createElement("canvas");c.width=w;c.height=h;
+const ctx=c.getContext("2d");ctx.drawImage(im,0,0);
+const id=ctx.getImageData(0,0,w,h),d=id.data;
+// Sample bright corner pixels to learn background paper tone
+let br=255,bg=255,bb=255,bn=0;
+[[0,0],[w-1,0],[0,h-1],[w-1,h-1],[Math.floor(w/2),0],[0,Math.floor(h/2)]].forEach(([cx,cy])=>{
+const j=(cy*w+cx)*4;
+if (d[j+3]>200) {
+const lum=0.299*d[j]+0.587*d[j+1]+0.114*d[j+2];
+if (lum>182) { br+=d[j];bg+=d[j+1];bb+=d[j+2];bn++;}
+}
+});
+if (bn>0) { br/=bn;bg/=bn;bb/=bn;}
+const isBg=(idx)=>{
+const a=d[idx+3];if (a<20) return true;
+const r=d[idx],g=d[idx+1],b=d[idx+2];
+const lum=0.299*r+0.587*g+0.114*b,sat=Math.max(r,g,b)-Math.min(r,g,b);
+if (lum>224&&sat<38) return true;
+const dist=Math.hypot(r-br,g-bg,b-bb);
+return dist<56&&lum>188&&sat<48;
+};
+const bgMask=new Uint8Array(w*h),q=new Int32Array(w*h);
+let head=0,tail=0;
+const seed=(x,y)=>{
+const p=y*w+x;if (bgMask[p]) return;
+if (isBg(p*4)) { bgMask[p]=1;q[tail++]=p;}
+};
+for (let x=0;x<w;x++) { seed(x,0);seed(x,h-1);}
+for (let y=0;y<h;y++) { seed(0,y);seed(w-1,y);}
+let removed=0;
+while (head<tail) {
+const p=q[head++],i=p*4;
+if (d[i+3]>=20) { d[i+3]=0;removed++;}
+const x=p%w,y=(p-x)/w;
+if (x>0) seed(x-1,y);
+if (x+1<w) seed(x+1,y);
+if (y>0) seed(x,y-1);
+if (y+1<h) seed(x,y+1);
+}
+// Soft anti-halo edge feather on 1-ring boundary
+for (let y=1;y<h-1;y++) {
+for (let x=1;x<w-1;x++) {
+const p=y*w+x;if (bgMask[p]) continue;
+if (bgMask[p-1]||bgMask[p+1]||bgMask[p-w]||bgMask[p+w]) {
+const i=p*4,r=d[i],g=d[i+1],b=d[i+2];
+const lum=0.299*r+0.587*g+0.114*b,sat=Math.max(r,g,b)-Math.min(r,g,b);
+if (lum>185&&sat<54&&d[i+3]>24) {
+d[i+3]=clampB(d[i+3]*clamp((252-lum)/68,0.14,0.92));
+}
+}
+}
+}
+if (removed===0) { toast(t("toastCutoutNone"));return { removedPixels:0,totalPixels:w*h };}
+ctx.putImageData(id,0,0);
+const outUri=c.toDataURL("image/png");
+S.rawParts[k]=outUri;S.rawPartImgs[k]=null;S.tintedParts[k]=outUri;S.skin.parts[k]=outUri;S.importedBakedSig=null;
+return new Promise((res)=>{
+reloadPartImgs(()=>{
+initPaintBuffersFromImgs(false);syncSkinLive(k==="core");runValidation();
+toast(t("toastCutoutOk"));
+res({ removedPixels:removed,totalPixels:w*h });
+});
+});
 });
 }
-const eyesNode=fSvg.querySelector("#dog-eyes"),muzNode=fSvg.querySelector("#dog-muzzle");
-if (dz.cheeks&&dz.cheeks.style!=="none") {
-const ck=dz.cheeks,ip=ck.style==="cheek_patch",sz=ck.size||1,le=a.leftEye,re=a.rightEye;
-addStops(svgEl("radialGradient",{ id:"ws-diy-ck-g",cx:"50%",cy:"50%",r:"50%" },defs),[["0%",ck.color,ip?0.92:0.85],[ip?"62%":"50%",ck.color,ip?0.72:0.42],["100%",ck.color,0]]);
-const g=svgEl("g",{ id:"ws-diy-cheeks",opacity:r2(ck.opacity) });
-[[le.cx-11,le.cy+15,13.5*sz,8.6*sz],[re.cx+9,re.cy+13,10.5*sz,7.2*sz]].forEach(([x,y,rx,ry])=>svgEl("ellipse",{ cx:r1(x),cy:r1(y),rx:r1(rx),ry:r1(ry),transform:`rotate(-12 ${r1(x)} ${r1(y)})`,fill:"url(#ws-diy-ck-g)" },g));
-head.insertBefore(g,eyesNode);els.ck=g;
-}
-if (dz.muzzle&&dz.muzzle.style!=="none") {
-const mz=dz.muzzle,mg=getMuzzleGeom(a,m,mz),fth=clamp(mz.feather,0.05,0.95),is=Math.round(clamp((1-fth)*86,28,84));
-addStops(svgEl("radialGradient",{ id:"ws-diy-mz-g",cx:"48%",cy:"50%",r:"52%" },defs),[["0%",mz.color,1],[is+"%",mz.color,mz.style==="snout_patch"?0.97:0.93],[Math.min(97,is+Math.round(fth*28))+"%",mz.color,0.54],["100%",mz.color,0]]);
-addStops(svgEl("radialGradient",{ id:"ws-diy-mz-bg",cx:"45%",cy:"38%",r:"55%" },defs),[["0%",mz.bridgeColor,mz.style==="bridge_mask"?0.88:0.62],["65%",mz.bridgeColor,0.25],["100%",mz.bridgeColor,0]]);
-const g=svgEl("g",{ id:"ws-diy-muzzle",opacity:r2(mz.opacity) }),inner=svgEl("g",{ transform:`translate(${mg.cx},${mg.cy}) rotate(${mg.rotDeg})` },g);
-if (mz.style==="bridge_mask") {
-const dx=mg.eyeMidX-mg.cx,dy=mg.eyeMidY-mg.cy;
-svgEl("path",{ d:`M${r1(-mg.rx * 0.55)},${r1(-mg.ry * 0.15)} Q${r1(dx * 0.55 - 12)},${r1(dy * 0.55)} ${r1(dx - 8)},${r1(dy - 6)} Q${r1(dx)},${r1(dy - 14)} ${r1(dx + 9)},${r1(dy - 5)} Q${r1(dx * 0.55 + 12)},${r1(dy * 0.55)} ${r1(mg.rx * 0.52)},${r1(-mg.ry * 0.18)} Z`,fill:"url(#ws-diy-mz-bg)" },inner);
-}
-svgEl("ellipse",{ cx:0,cy:0,rx:r1(mg.rx*1.06),ry:r1(mg.ry*1.06),fill:"url(#ws-diy-mz-g)" },inner);
-svgEl("ellipse",{ cx:r1(-mg.rx*0.1),cy:r1(-mg.ry*0.3),rx:r1(mg.rx*0.56),ry:r1(mg.ry*0.42),transform:"rotate(-10)",fill:"url(#ws-diy-mz-bg)" },inner);
-head.insertBefore(g,eyesNode);els.mz=g;els.parallax=mz.parallax||1.18;
-}
-if (dz.brows&&dz.brows.style!=="none") {
-const br=dz.brows,sz=br.size||1,ox=br.offsetX||0,oy=br.offsetY||0,le=a.leftEye,re=a.rightEye;
-const th=Math.atan2(re.cy-le.cy,re.cx-le.cx),nx=Math.sin(th),ny=-Math.cos(th),ux=Math.cos(th),uy=Math.sin(th);
-const lbx=le.cx+ux*3.2+nx*(le.ry+7.5)+ox,lby=le.cy+uy*3.2+ny*(le.ry+7.5)+oy;
-const rbx=re.cx-ux*2.6+nx*(re.ry+7.0)+ox,rby=re.cy-uy*2.6+ny*(re.ry+7.0)+oy;
-const g=svgEl("g",{ id:"ws-diy-brows",opacity:r2(br.opacity) });
-if (br.style==="pip_dots") {
-addStops(svgEl("radialGradient",{ id:"ws-diy-br-g",cx:"48%",cy:"48%",r:"52%" },defs),[["0%",br.color,1],["68%",br.color,0.9],["100%",br.color,0]]);
-[[lbx,lby,5.8*sz,4.1*sz,-14],[rbx,rby,5.0*sz,3.6*sz,12]].forEach(([x,y,rx,ry,da])=>svgEl("ellipse",{ cx:r1(x),cy:r1(y),rx:r1(rx),ry:r1(ry),transform:`rotate(${r1(th * 180 / Math.PI + da)} ${r1(x)} ${r1(y)})`,fill:"url(#ws-diy-br-g)" },g));
-} else {
-[[lbx,lby,7.5*sz,3.8*sz,2.2,1.2],[rbx,rby,6.4*sz,3.4*sz,1.2,2.0]].forEach(([x,y,w,sw,y0,y1])=>svgEl("path",{ d:`M${r1(x - ux * w)},${r1(y - uy * w + y0)} Q${r1(x + nx * 3)},${r1(y + ny * 3 - 1.5)} ${r1(x + ux * w)},${r1(y + uy * w + y1)}`,fill:"none",stroke:br.color,"stroke-width":r1(sw),"stroke-linecap":"round" },g));
-}
-head.insertBefore(g,muzNode);els.br=g;
-}
-if (dz.pawSocks&&dz.pawSocks.enabled) {
-const ps=dz.pawSocks,s0=Math.round(clamp((1-ps.length)*100-9,12,86)),s1=Math.min(96,s0+14);
-const mkSg=(sr,id)=>{
-let dn=sr.querySelector("defs")||sr.insertBefore(svgEl("defs"),sr.firstChild);
-const lg=svgEl("linearGradient",{ id,gradientUnits:"userSpaceOnUse",x1:260,y1:270,x2:318,y2:375 },dn);
-addStops(lg,[["0%",ps.color,0],[s0+"%",ps.color,0],[s1+"%",ps.color,0.92],["100%",ps.color,0.96]]);
-return lg;
+/* ============================================================================
+ * SIMPLE UPLOAD CARDS & 7-PIN DRAG-TO-ALIGN (Step 2B)
+ * ========================================================================== */
+const partLabelKey=(k)=>({ core:"partCore",tail:"partTail",earLeft:"partEarL",earRight:"partEarR" }[k]||"partCore");
+function renderSimpleUploadCards() {
+const host=$("simple-upload-grid");if (!host||!S.skin) return;
+host.textContent="";
+[["core","partCore"],["tail","partTail"],["earLeft","partEarL"],["earRight","partEarR"]].forEach(([k,lk])=>{
+const uri=S.skin.parts[k];
+const card=el("div","ws-upload-card",null,host);
+card.setAttribute("data-upload-card",k);
+const hd=el("div","ws-upload-head",null,card);
+el("span","ws-upload-title",t(lk),hd);
+el("span","ws-part-dim",S.partDims[k]||(uri?"PNG":"null"),hd);
+const dz=el("div","ws-upload-drop",null,card);
+if (uri) { const im=el("img","",null,dz);im.src=uri;im.alt=k;}
+else el("span","ws-part-empty",t("emptyEar"),dz);
+el("span","ws-upload-drop-tip",t("upDropTip"),dz);
+dz.onclick=()=>{ S.uploadPart=k;$("input-simple-part").click();};
+const act=el("div","ws-upload-actions",null,card);
+const bBg=el("button","ws-btn ws-btn-magic ws-btn-xs",t("btnMagicBg"),act);
+bBg.type="button";bBg.setAttribute("data-remove-bg",k);bBg.disabled=!uri;
+bBg.onclick=(ev)=>{ ev.stopPropagation();removeWhiteBgForPart(k);};
+const bRes=el("button","ws-btn ws-btn-soft ws-btn-xs",t("btnRestorePart"),act);
+bRes.type="button";bRes.setAttribute("data-restore-part",k);bRes.disabled=!S.starterParts[k];
+bRes.onclick=(ev)=>{
+ev.stopPropagation();
+if (!S.starterParts[k]) return;
+S.rawParts[k]=S.starterParts[k];S.rawPartImgs[k]=null;S.tintedParts[k]=S.starterParts[k];S.skin.parts[k]=S.starterParts[k];S.importedBakedSig=null;
+reloadPartImgs(()=>{ initPaintBuffersFromImgs(false);syncSkinLive(k==="core");runValidation();toast(t("toastPartReset",{ part:t(lk) }));});
 };
-const ns=fSvg.querySelector("#near-leg-dyn-shade");
-if (ns&&ns.parentNode) { els.nGrad=mkSg(fSvg,"ws-diy-nsock-g");els.nSock=svgEl("path",{ id:"ws-diy-near-sock",fill:"url(#ws-diy-nsock-g)" },ns.parentNode);}
-const fs=bSvg&&bSvg.querySelector("#far-leg-dyn-stroke");
-if (fs&&fs.parentNode) { els.fGrad=mkSg(bSvg,"ws-diy-fsock-g");els.fSock=svgEl("path",{ id:"ws-diy-far-sock",fill:"url(#ws-diy-fsock-g)" });fs.parentNode.insertBefore(els.fSock,fs);}
+card.ondragover=(ev)=>{ ev.preventDefault();ev.stopPropagation();card.classList.add("dragover");};
+card.ondragleave=()=>card.classList.remove("dragover");
+card.ondrop=(ev)=>{
+ev.preventDefault();ev.stopPropagation();card.classList.remove("dragover");
+const f=ev.dataTransfer&&ev.dataTransfer.files&&ev.dataTransfer.files[0];
+if (f) handlePartUpload(k,f,true);
+};
+});
 }
-S.diyEls=els;
-if (S.engine.lastState) updateLiveDiyFrame(S.engine.lastState);
+function drawPartOnCtx(ctx,im,pl) {
+if (!im||!pl) return;
+ctx.save();
+if (pl.rotDeg) { ctx.translate(pl.cx,pl.cy);ctx.rotate(pl.rotDeg*Math.PI/180);ctx.translate(-pl.cx,-pl.cy);}
+ctx.drawImage(im,pl.x,pl.y,pl.w,pl.h);ctx.restore();
 }
-function updateLiveDiyFrame(st) {
-const els=S.diyEls,eng=S.engine;
-if (!els||!eng||!eng.el||!st) return;
-if (st.zeroDeform) return;
-const yawN=clamp((st.yawDeg||0)/20, -1.15, 1.15), pitchN=clamp((st.pitchDeg || 0)/16,-1.15,1.25);
-const bow=Math.min(Math.max(0,pitchN),1.12),pUp=Math.min(0,pitchN),tBow=clamp(st.typingBow||0,0,1.25);
-if (els.mz) {
-const par=els.parallax||1.18;
-const mtx=(yawN>0?yawN*4.2:yawN*8.6)*par,mty=(bow*6.8+tBow*1.0+pUp*6.0)*par;
-els.mz.setAttribute("transform",`translate(${mtx.toFixed(2)},${mty.toFixed(2)})`);
+function renderSimpleAlignCanvas() {
+const cv=$("simple-align-canvas"),svg=$("simple-align-svg");
+if (!cv||!svg||!S.skin) return;
+const ctx=cv.getContext("2d");ctx.clearRect(0,0,DOG_SIZE,DOG_SIZE);
+drawPartOnCtx(ctx,S.partImgs.tail,S.skin.placements.tail);
+if (S.partImgs.core) ctx.drawImage(S.partImgs.core,0,0,DOG_SIZE,DOG_SIZE);
+drawPartOnCtx(ctx,S.partImgs.earLeft,S.skin.placements.earLeft);
+drawPartOnCtx(ctx,S.partImgs.earRight,S.skin.placements.earRight);
+svg.textContent="";
+const p=S.skin,a=p.anchors,m=p.mouth,ng=a.noseGeom||DEFAULT_NOSE.golden,en=S.lang==="en";
+const pins=[
+["leftEye",a.leftEye.cx,a.leftEye.cy,"#3B82F6",en?"L Eye":"左眼",-24,-12],
+["rightEye",a.rightEye.cx,a.rightEye.cy,"#3B82F6",en?"R Eye":"右眼",12,-12],
+["noseGeom",ng.cx,ng.cy,"#2563EB",en?"Nose":"鼻子",12,4],
+["simpleMouth",m.mx,m.my,"#EC4899",en?"Smile":"微笑",12,14]
+];
+if (p.parts.earLeft&&p.placements.earLeft) pins.push(["simpleEarL",p.placements.earLeft.cx,p.placements.earLeft.cy,"#F59E0B",en?"L Ear":"左耳",-26,-12]);
+if (p.parts.earRight&&p.placements.earRight) pins.push(["simpleEarR",p.placements.earRight.cx,p.placements.earRight.cy,"#F59E0B",en?"R Ear":"右耳",12,-12]);
+if (p.parts.tail&&p.placements.tail) pins.push(["simpleTail",p.placements.tail.cx,p.placements.tail.cy,"#F59E0B",en?"Tail":"尾巴",-24,-12]);
+pins.forEach(([id,x,y,col,lbl,lx,ly])=>{
+svgEl("circle",{ cx:x,cy:y,r:8.5,fill:col,stroke:"#FFF","stroke-width":2.6,class:"cal-handle","data-simple-pin":id },svg);
+svgEl("text",{ x:x+lx,y:y+ly,fill:col,class:"cal-label" },svg).textContent=lbl;
+});
 }
-if (els.br) {
-const btx=(yawN>0?yawN*3.1:yawN*6.2)*1.05,bty=(bow*6.6+tBow*1.1+pUp*4.4)*1.04;
-els.br.setAttribute("transform",`translate(${btx.toFixed(2)},${bty.toFixed(2)})`);
+function applySimplePinDrag(pinId,x,y) {
+const p=S.skin,a=p.anchors,m=p.mouth,cx=r1(clamp(x,6,410)),cy=r1(clamp(y,6,410));
+if (pinId==="leftEye") { a.leftEye.cx=cx;a.leftEye.cy=cy;}
+else if (pinId==="rightEye") { a.rightEye.cx=cx;a.rightEye.cy=cy;}
+else if (pinId==="noseGeom") { a.noseGeom=Object.assign({ rx:11,ry:9 },a.noseGeom||{},{ cx,cy });a.muzzleAnchor={ x:cx,y:cy,cy };}
+else if (pinId==="simpleMouth") {
+const dx=cx-m.mx,dy=cy-m.my;
+[["lx","ly"],["mx","my"],["rx","ry"],["tipX","tipY"],["tonguePivotX","tonguePivotY"]].forEach(([kx,ky])=>{
+m[kx]=r1(clamp((m[kx]||0)+dx,2,414));m[ky]=r1(clamp((m[ky]||0)+dy,2,414));
+});
+} else if (pinId==="simpleEarL"&&p.placements.earLeft) {
+const pl=p.placements.earLeft,dx=cx-pl.cx,dy=cy-pl.cy;
+pl.x=r2(pl.x+dx);pl.y=r2(pl.y+dy);pl.cx=cx;pl.cy=cy;
+if (a.leftEarPivot) { a.leftEarPivot.x=r1(clamp(a.leftEarPivot.x+dx,2,414));a.leftEarPivot.y=r1(clamp(a.leftEarPivot.y+dy,2,414));}
+} else if (pinId==="simpleEarR"&&p.placements.earRight) {
+const pl=p.placements.earRight,dx=cx-pl.cx,dy=cy-pl.cy;
+pl.x=r2(pl.x+dx);pl.y=r2(pl.y+dy);pl.cx=cx;pl.cy=cy;
+if (a.rightEarPivot) { a.rightEarPivot.x=r1(clamp(a.rightEarPivot.x+dx,2,414));a.rightEarPivot.y=r1(clamp(a.rightEarPivot.y+dy,2,414));}
+} else if (pinId==="simpleTail"&&p.placements.tail) {
+const pl=p.placements.tail,dx=cx-pl.cx,dy=cy-pl.cy;
+pl.x=r2(pl.x+dx);pl.y=r2(pl.y+dy);pl.cx=cx;pl.cy=cy;
+if (a.tailPivot) { a.tailPivot.x=r1(clamp(a.tailPivot.x+dx,-15,414));a.tailPivot.y=r1(clamp(a.tailPivot.y+dy,2,414));}
 }
-if (els.ck) {
-const ctx=(yawN>0?yawN*3.3:yawN*6.8),cty=(bow*6.5+tBow*1.0+pUp*4.8);
-els.ck.setAttribute("transform",`translate(${ctx.toFixed(2)},${cty.toFixed(2)})`);
+renderSimpleAlignCanvas();drawCalCanvas();renderPartPlacement();renderInspector();syncSkinLive(false);runValidation();
 }
-const anc=eng.preset&&eng.preset.anchors;
-if (els.nSock&&eng.el.nearLegFill&&anc) {
-els.nSock.setAttribute("d",eng.el.nearLegFill.getAttribute("d")||"");
-const np=eng.stageToLocal(st.nearPawX ?? anc.nearRestStage.x,st.nearPawY ?? anc.nearRestStage.y);
-els.nGrad.setAttribute("x1",r1(anc.nearShoulder.x));els.nGrad.setAttribute("y1",r1(anc.nearShoulder.y));
-els.nGrad.setAttribute("x2",r1(np.x));els.nGrad.setAttribute("y2",r1(np.y));
+/* ============================================================================
+ * SIMPLE EYE & PAW QUICK PICKERS
+ * ========================================================================== */
+function renderSimpleSwatches() {
+const swHost=$("paint-swatches");
+if (swHost) {
+swHost.textContent="";
+PAINT_SWATCHES.forEach(([hex,zh,en])=>{
+const b=el("button","ws-swatch-dot"+(P.color.toUpperCase()===hex?" active":""),null,swHost);
+b.type="button";b.style.background=hex;b.title=S.lang==="en"?en:zh;b.setAttribute("data-swatch-hex",hex);
+b.onclick=()=>{ P.color=hex;if (P.tool==="eraser"||P.tool==="eyedropper") P.tool="brush";syncPaintUiState();};
+});
+const cust=el("label","ws-custom-swatch","+",swHost);cust.title=S.lang==="en"?"Custom Color":"自定义颜色";
+const inp=el("input","",null,cust);inp.type="color";inp.id="paint-custom-color";inp.value=P.color;
+inp.oninput=()=>{ P.color=inp.value.toUpperCase();if (P.tool==="eraser"||P.tool==="eyedropper") P.tool="brush";syncPaintUiState();};
 }
-if (els.fSock&&eng.el.farLegFill&&anc) {
-els.fSock.setAttribute("d",eng.el.farLegFill.getAttribute("d")||"");
-const fp=eng.stageToLocal(st.farPawX ?? anc.farRestStage.x,st.farPawY ?? anc.farRestStage.y);
-els.fGrad.setAttribute("x1",r1(anc.farShoulder.x));els.fGrad.setAttribute("y1",r1(anc.farShoulder.y));
-els.fGrad.setAttribute("x2",r1(fp.x));els.fGrad.setAttribute("y2",r1(fp.y));
+const eyeHost=$("simple-eye-swatches");
+if (eyeHost&&S.skin) {
+eyeHost.textContent="";
+const curEye=toHex6(S.skin.eyeStyle==="almond"?(S.skin.irisColor||"#9E531D"):S.skin.palette.eyeFill,"#16110D");
+EYE_SWATCHES.forEach(([hex,zh])=>{
+const b=el("button","ws-mini-dot"+(curEye===hex?" active":""),null,eyeHost);
+b.type="button";b.style.background=hex;b.title=zh;b.setAttribute("data-eye-swatch",hex);
+b.onclick=()=>applySimpleEyeColor(hex);
+});
+const cust=el("label","ws-custom-dot","+",eyeHost);
+const inp=el("input","",null,cust);inp.type="color";inp.value=curEye;
+inp.oninput=()=>applySimpleEyeColor(inp.value.toUpperCase());
 }
+}
+function applySimpleEyeStyle(style) {
+if (!S.skin) return;
+S.skin.eyeStyle=style;
+if (S.skin.components) S.skin.components.eyeStyle=style;
+if (style==="almond"&&!S.skin.irisColor) {
+S.skin.irisColor="#9E531D";if (S.skin.components) S.skin.components.irisColor="#9E531D";if (S.skin.palette) S.skin.palette.irisColor="#9E531D";
+}
+if ($("dog-eye-style")) $("dog-eye-style").value=style;
+if ($("dog-iris-color")&&S.skin.irisColor) $("dog-iris-color").value=toHex6(S.skin.irisColor,"#9E531D");
+syncSimpleControls();renderDiyStudio();syncSkinLive(false);runValidation();
+}
+function applySimpleEyeColor(hex) {
+if (!S.skin) return;
+if (S.skin.eyeStyle==="almond") {
+S.skin.irisColor=hex;if (S.skin.components) S.skin.components.irisColor=hex;if (S.skin.palette) S.skin.palette.irisColor=hex;
+if ($("dog-iris-color")) $("dog-iris-color").value=hex;
+} else {
+S.skin.palette.eyeFill=hex;
+if (S.skin.diyZones&&S.skin.diyZones.eyes) S.skin.diyZones.eyes.leftColor=S.skin.diyZones.eyes.rightColor=null;
+}
+renderSimpleSwatches();renderDogPalette();renderDiyStudio();syncSkinLive(false);runValidation();
+}
+function applySimplePawPreset(preset) {
+if (!S.skin) return;
+S.activePawPreset=preset;
+const dz=S.skin.diyZones||(S.skin.diyZones=makeDefaultDiyZones());
+if (preset==="auto") {
+dz.pawSocks.enabled=false;
+autoSampleFur(false);
+} else if (preset==="white_gloves") {
+dz.pawSocks.enabled=true;dz.pawSocks.color="#FAF8F5";dz.pawSocks.length=0.38;
+} else if (preset==="black_socks") {
+dz.pawSocks.enabled=true;dz.pawSocks.color="#231E1C";dz.pawSocks.length=0.36;
+} else if (preset==="golden") {
+S.skin.palette.legPrimary="#E7B374";S.skin.palette.legShade="#CC9454";dz.pawSocks.enabled=false;
+} else if (preset==="caramel") {
+S.skin.palette.legPrimary="#C87A44";S.skin.palette.legShade="#A85E2C";dz.pawSocks.enabled=false;
+}
+syncSimpleControls();renderDogPalette();renderDiyStudio();syncSkinLive(false);runValidation();
+}
+function applySimplePawColor(hex) {
+if (!S.skin) return;
+S.skin.palette.legPrimary=hex;S.skin.palette.legShade=shiftHex(hex,-20);
+syncSimpleControls();renderDogPalette();renderDiyStudio();syncSkinLive(false);runValidation();
+}
+function applySimpleSockLen(val) {
+if (!S.skin) return;
+const dz=S.skin.diyZones||(S.skin.diyZones=makeDefaultDiyZones());
+if (val<=0.02) { dz.pawSocks.enabled=false;}
+else { dz.pawSocks.enabled=true;dz.pawSocks.length=clamp(val,0.12,0.75);}
+syncSimpleControls();renderDiyStudio();syncSkinLive(false);runValidation();
+}
+function syncSimpleControls() {
+if (!S.skin) return;
+$$("[data-simple-eye]").forEach((b)=>b.classList.toggle("active",b.getAttribute("data-simple-eye")===(S.skin.eyeStyle==="almond"?"almond":"bean")));
+$$("[data-simple-paw]").forEach((b)=>b.classList.toggle("active",b.getAttribute("data-simple-paw")===S.activePawPreset));
+renderSimpleSwatches();
+const lp=toHex6(S.skin.palette.legPrimary,"#EFC595");
+if ($("simple-paw-color")) $("simple-paw-color").value=lp;
+if ($("upload-paw-color")) $("upload-paw-color").value=lp;
+const ps=S.skin.diyZones&&S.skin.diyZones.pawSocks;
+const sl=ps&&ps.enabled?ps.length:0;
+if ($("simple-sock-range")) $("simple-sock-range").value=String(r2(sl));
+const mode=sl<=0.02?"none":sl<0.42?"short":"long";
+$$("[data-sock-preset]").forEach((b)=>b.classList.toggle("active",b.getAttribute("data-sock-preset")===mode));
+if ($("simple-dog-name")&&$("simple-dog-name").value!==(S.skin.name||"")) $("simple-dog-name").value=S.skin.name||"";
+}
+/* ============================================================================
+ * 3-STEP WIZARD & ADVANCED DRAWER NAVIGATION
+ * ========================================================================== */
+function setStep(stepNum) {
+const n=clamp(Number(stepNum)||1,1,3);
+S.step=n;
+document.body.setAttribute("data-step",String(n));
+$("step-panel-1").hidden=n!==1;
+$("step-panel-2a").hidden=!(n===2&&S.path==="paint");
+$("step-panel-2b").hidden=!(n===2&&S.path==="upload");
+$("step-panel-3").hidden=n!==3;
+$$("[data-step-btn]").forEach((b)=>{
+const bn=Number(b.getAttribute("data-step-btn"));
+b.classList.toggle("active",bn===n);
+b.classList.toggle("done",bn<n);
+});
+const s2=$("lbl-step2-pill");
+if (s2) s2.textContent=t(n>=2?(S.path==="paint"?"step2PaintLbl":"step2UploadLbl"):"step2Lbl");
+if (n===2&&S.path==="paint") { renderPaintCanvas();syncPaintUiState();}
+if (n===2&&S.path==="upload") { renderSimpleUploadCards();if (S.simpleAlignOpen) renderSimpleAlignCanvas();}
+if (n===3) { syncSimpleControls();runValidation();}
+}
+function setPath(pathName,jumpToStep2) {
+S.path=pathName==="upload"?"upload":"paint";
+document.body.setAttribute("data-path",S.path);
+const cp=$("card-path-paint"),cu=$("card-path-upload");
+if (cp) cp.classList.toggle("active",S.path==="paint");
+if (cu) cu.classList.toggle("active",S.path==="upload");
+if (jumpToStep2) setStep(2);
+else if (S.step===2) setStep(2);
+}
+function setAdvancedOpen(open) {
+S.advOpen=Boolean(open);
+const dr=$("advanced-drawer"),bd=$("advanced-body"),tg=$("btn-toggle-advanced");
+if (dr) dr.classList.toggle("open",S.advOpen);
+if (bd) bd.hidden=!S.advOpen;
+if (tg) tg.setAttribute("aria-expanded",String(S.advOpen));
+if (S.advOpen) { drawCalCanvas();renderDiyStudio();renderInspector();}
+}
+function selectSimpleBase(baseId) {
+S.simpleBase=baseId;
+S.manualId=false;
+$$("[data-simple-base]").forEach((b)=>b.classList.toggle("active",b.getAttribute("data-simple-base")===baseId));
+$$("[data-clone-breed]").forEach((b)=>b.classList.toggle("active",b.getAttribute("data-clone-breed")===baseId));
+if (baseId==="__white_pup") {
+return getWhitePupPack().then((pk)=>{ loadSkin(pk);return true;});
+}
+loadSkin(cloneFromBuiltin(baseId));
+return Promise.resolve(true);
 }
 function syncSkinLive(reloadTex) {
 if (!S.engine||!S.ctrl||!S.skin) return;
-hookEngineRenderDiy();
 const ns=global.PotePup,p=S.skin,dz=normalizeDiyZones(p.diyZones);
 p.diyZones=dz;
 const mouthOut=clone(p.mouth);
@@ -902,10 +1439,7 @@ diyZones:clone(dz),
 images:{ core:p.parts.core,tail:p.parts.tail,earLeft:p.parts.earLeft||null,earRight:p.parts.earRight||null },
 placements:{ tail:clone(p.placements.tail),earLeft:p.parts.earLeft?clone(p.placements.earLeft):null,earRight:p.parts.earRight?clone(p.placements.earRight):null }
 };
-const finishSetBreed=()=>{
-S.ctrl.setBreed(LIVE_SKIN);
-injectLiveDiyOverlay();
-};
+const finishSetBreed=()=>{ S.ctrl.setBreed(LIVE_SKIN);};
 const eng=S.engine;
 if (reloadTex||!eng.coreCache[LIVE_SKIN]) {
 const img=new Image();img.decoding="sync";
@@ -919,9 +1453,7 @@ cr.uploadTexture(tk,img);cr.invalidate();
 finishSetBreed();
 };
 img.src=p.parts.core;
-} else {
-finishSetBreed();
-}
+} else finishSetBreed();
 }
 function syncKbLive() {
 if (!S.peripherals||!S.ctrl||!S.kb) return;
@@ -939,54 +1471,48 @@ pend++;
 loadImg(uri).then((im)=>{
 S.partImgs[k]=im;S.partDims[k]=(im.naturalWidth||im.width)+"×"+(im.naturalHeight||im.height);
 },()=>{ S.partImgs[k]=null;}).finally(()=>{
-if (--pend===0) { renderPartSlots();drawCalCanvas();if (onDone) onDone();}
+if (--pend===0) {
+renderPartSlots();renderSimpleUploadCards();drawCalCanvas();
+if (S.simpleAlignOpen) renderSimpleAlignCanvas();
+if (onDone) onDone();
+}
 });
 });
-if (pend===0) { renderPartSlots();drawCalCanvas();if (onDone) onDone();}
+if (pend===0) {
+renderPartSlots();renderSimpleUploadCards();drawCalCanvas();
+if (S.simpleAlignOpen) renderSimpleAlignCanvas();
+if (onDone) onDone();
+}
 }
 function drawCalCanvas() {
 const cv=$("cal-canvas");if (!cv||!S.skin) return;
 const ctx=cv.getContext("2d");ctx.clearRect(0,0,DOG_SIZE,DOG_SIZE);
-const drawP=(im,pl)=>{
-if (!im||!pl) return;
-ctx.save();
-if (pl.rotDeg) { ctx.translate(pl.cx,pl.cy);ctx.rotate(pl.rotDeg*Math.PI/180);ctx.translate(-pl.cx,-pl.cy);}
-ctx.drawImage(im,pl.x,pl.y,pl.w,pl.h);ctx.restore();
-};
-drawP(S.partImgs.tail,S.skin.placements.tail);
+drawPartOnCtx(ctx,S.partImgs.tail,S.skin.placements.tail);
 if (S.partImgs.core) ctx.drawImage(S.partImgs.core,0,0,DOG_SIZE,DOG_SIZE);
-// Live 2.5D Muzzle & Brow preview directly on 416x416 calibration canvas
 const dz=S.skin.diyZones;
 if (dz&&dz.enabled!==false) {
 const a=S.skin.anchors,m=S.skin.mouth;
 if (dz.muzzle&&dz.muzzle.style!=="none") {
 const mz=dz.muzzle,mg=getMuzzleGeom(a,m,mz);
-ctx.save();ctx.translate(mg.cx,mg.cy);ctx.rotate(mg.rotDeg*Math.PI/180); ctx.scale(1, mg.ry/Math.max(1,mg.rx));
-const rg=ctx.createRadialGradient(0,0,mg.rx*(1-clamp(mz.feather,0.08,0.92))*0.55,0,0,mg.rx*1.05);
-const mc=hexToRgb(mz.color);
-rg.addColorStop(0,`rgba(${mc.r},${mc.g},${mc.b},${mz.opacity})`);
-rg.addColorStop(1,`rgba(${mc.r},${mc.g},${mc.b},0)`);
-ctx.fillStyle=rg;ctx.beginPath();ctx.arc(0,0,mg.rx*1.05,0,Math.PI*2);ctx.fill();
-ctx.restore();
+ctx.save();ctx.translate(mg.cx,mg.cy);ctx.rotate(mg.rotDeg*Math.PI/180);ctx.scale(1,mg.ry/Math.max(1,mg.rx));
+const rg=ctx.createRadialGradient(0,0,mg.rx*(1-clamp(mz.feather,0.08,0.92))*0.55,0,0,mg.rx*1.05),mc=hexToRgb(mz.color);
+rg.addColorStop(0,`rgba(${mc.r},${mc.g},${mc.b},${mz.opacity})`);rg.addColorStop(1,`rgba(${mc.r},${mc.g},${mc.b},0)`);
+ctx.fillStyle=rg;ctx.beginPath();ctx.arc(0,0,mg.rx*1.05,0,Math.PI*2);ctx.fill();ctx.restore();
 }
 if (dz.brows&&dz.brows.style!=="none") {
-const br=dz.brows,sz=br.size||1,le=a.leftEye,re=a.rightEye;
-const th=Math.atan2(re.cy-le.cy,re.cx-le.cx),nx=Math.sin(th),ny=-Math.cos(th);
+const br=dz.brows,sz=br.size||1,le=a.leftEye,re=a.rightEye,th=Math.atan2(re.cy-le.cy,re.cx-le.cx),nx=Math.sin(th),ny=-Math.cos(th);
 ctx.save();ctx.fillStyle=br.color;ctx.globalAlpha=br.opacity;
-[[le.cx+nx*(le.ry+7.5)+(br.offsetX||0),le.cy+ny*(le.ry+7.5)+(br.offsetY||0),5.2*sz,3.6*sz],
-[re.cx+nx*(re.ry+7.0)+(br.offsetX||0),re.cy+ny*(re.ry+7.0)+(br.offsetY||0),4.5*sz,3.2*sz]].forEach((bp)=>{
-ctx.beginPath();ctx.ellipse(bp[0],bp[1],bp[2],bp[3],th,0,Math.PI*2);ctx.fill();
-});
+[[le.cx+nx*(le.ry+7.5)+(br.offsetX||0),le.cy+ny*(le.ry+7.5)+(br.offsetY||0),5.2*sz,3.6*sz],[re.cx+nx*(re.ry+7.0)+(br.offsetX||0),re.cy+ny*(re.ry+7.0)+(br.offsetY||0),4.5*sz,3.2*sz]].forEach((bp)=>{ ctx.beginPath();ctx.ellipse(bp[0],bp[1],bp[2],bp[3],th,0,Math.PI*2);ctx.fill();});
 ctx.restore();
 }
 }
-drawP(S.partImgs.earLeft,S.skin.placements.earLeft);
-drawP(S.partImgs.earRight,S.skin.placements.earRight);
+drawPartOnCtx(ctx,S.partImgs.earLeft,S.skin.placements.earLeft);
+drawPartOnCtx(ctx,S.partImgs.earRight,S.skin.placements.earRight);
 renderCalSvg();
 }
 const stageToLocal=(pt)=>{
 const bs=S.skin.proportions.bodyScale||1,bo=S.skin.proportions.bodyOffset||{ x:0,y:0 },bb=S.skin.anchors.bodyBase;
-return { x:bb.x+(pt.x-DOG_X-bo.x-bb.x)/bs, y: bb.y+(pt.y-DOG_Y-bo.y-bb.y)/bs };
+return { x:bb.x+(pt.x-DOG_X-bo.x-bb.x)/bs,y:bb.y+(pt.y-DOG_Y-bo.y-bb.y)/bs };
 };
 const localToStage=(lx,ly)=>{
 const bs=S.skin.proportions.bodyScale||1,bo=S.skin.proportions.bodyOffset||{ x:0,y:0 },bb=S.skin.anchors.bodyBase;
@@ -1023,7 +1549,7 @@ drawHLine(svg,p.nearMaskY[0],"#9333EA","nearMaskY[0]","mask0",true);
 drawHLine(svg,p.nearMaskY[1],"#9333EA","nearMaskY[1]","mask1",true);
 [a.leftEye,a.rightEye].forEach((e)=>svgEl("ellipse",{ cx:e.cx,cy:e.cy,rx:e.rx,ry:e.ry,fill:"rgba(59,130,246,.2)",stroke:"#2563EB","stroke-width":1.6 },svg));
 if (a.noseGeom) svgEl("ellipse",{ cx:a.noseGeom.cx,cy:a.noseGeom.cy,rx:a.noseGeom.rx,ry:a.noseGeom.ry,fill:"rgba(37,99,235,.18)",stroke:"#1D4ED8","stroke-width":1.6 },svg);
-svgEl("path",{ d:`M${m.lx},${m.ly} Q${m.mx},${m.my} ${m.rx},${m.ry} Q${m.tipX - 2.4},${m.tipY + 4.6} ${m.tipX},${m.tipY}`,fill:"none",stroke:"#EC4899","stroke-width":2.2,"stroke-linecap":"round" },svg);
+svgEl("path",{ d:`M${m.lx},${m.ly} Q${m.mx},${m.my} ${m.rx},${m.ry} Q${m.tipX-2.4},${m.tipY+4.6} ${m.tipX},${m.tipY}`,fill:"none",stroke:"#EC4899","stroke-width":2.2,"stroke-linecap":"round" },svg);
 const nR=stageToLocal(a.nearRestStage),fR=stageToLocal(a.farRestStage);
 svgEl("line",{ x1:a.nearShoulder.x,y1:a.nearShoulder.y,x2:nR.x,y2:nR.y,stroke:"#10B981","stroke-width":1.5,"stroke-dasharray":"4 3" },svg);
 svgEl("line",{ x1:a.farShoulder.x,y1:a.farShoulder.y,x2:fR.x,y2:fR.y,stroke:"#059669","stroke-width":1.5,"stroke-dasharray":"4 3" },svg);
@@ -1077,14 +1603,8 @@ neckTop:()=>{ p.neckWarp.yTop=Math.round(clamp(cy,20,p.neckWarp.yBot-8));},
 neckBot:()=>{ p.neckWarp.yBot=Math.round(clamp(cy,p.neckWarp.yTop+8,390));},
 mask0:()=>{ p.nearMaskY[0]=Math.round(clamp(cy,100,p.nearMaskY[1]-6));},
 mask1:()=>{ p.nearMaskY[1]=Math.round(clamp(cy,p.nearMaskY[0]+6,400));},
-muzzlePos:()=>{
-const mz=p.diyZones.muzzle,mg=getMuzzleGeom(a,m,mz);
-mz.offsetX=r1(clamp(cx-mg.baseX,-55,55));mz.offsetY=r1(clamp(cy-mg.baseY,-55,55));
-},
-muzzleSize:()=>{
-const mz=p.diyZones.muzzle,mg=getMuzzleGeom(a,m,mz);
-mz.rx=r1(clamp(Math.abs(cx-mg.cx),10,68));mz.ry=r1(clamp(Math.abs(cy-mg.cy)/0.72,8,58));
-}
+muzzlePos:()=>{ const mz=p.diyZones.muzzle,mg=getMuzzleGeom(a,m,mz);mz.offsetX=r1(clamp(cx-mg.baseX,-55,55));mz.offsetY=r1(clamp(cy-mg.baseY,-55,55));},
+muzzleSize:()=>{ const mz=p.diyZones.muzzle,mg=getMuzzleGeom(a,m,mz);mz.rx=r1(clamp(Math.abs(cx-mg.cx),10,68));mz.ry=r1(clamp(Math.abs(cy-mg.cy)/0.72,8,58));}
 };
 if (map[hid]) map[hid]();
 $("anchor-status-readout").textContent=`${hid} -> (${cx.toFixed(1)}, ${cy.toFixed(1)})`;
@@ -1103,7 +1623,7 @@ const l0=sampleCanvas(ctx,c.width,c.height,m.lx,m.ly-5,3);
 const l1=sampleCanvas(ctx,c.width,c.height,m.mx,m.my-6,3);
 const l2=sampleCanvas(ctx,c.width,c.height,m.rx,m.ry-5,3);
 if (l0&&l1&&l2) S.skin.mouth.lipCoverColors=[l0,l1,l2];
-renderDogPalette();syncSkinLive(false);runValidation();
+syncSimpleControls();renderDogPalette();syncSkinLive(false);runValidation();
 if (!silent) toast(t("toastSampled"));
 }
 function setPickMode(target) {
@@ -1136,7 +1656,7 @@ txt.onchange=()=>{ const v=txt.value.trim().toUpperCase();if (/^#[0-9A-F]{6}$/.t
 return wrap;
 }
 function updateIdWarn(elId,id,blockedList) {
-const w=$(elId);
+const w=$(elId);if (!w) return;
 if (blockedList.indexOf(id)!==-1) { w.textContent=t("idBuiltinWarn",{ id });w.hidden=false;}
 else if (!/^[a-z0-9_-]{2,32}$/.test(id)) { w.textContent=t("idRegexWarn");w.hidden=false;}
 else w.hidden=true;
@@ -1164,7 +1684,7 @@ S.rawParts[k]=null;S.rawPartImgs[k]=null;S.tintedParts[k]=null;S.importedBakedSi
 S.skin.parts[k]=null;S.skin.placements[k]=null;
 if (k==="earLeft") S.skin.anchors.leftEarPivot=null;
 if (k==="earRight") S.skin.anchors.rightEarPivot=null;
-reloadPartImgs();renderInspector();syncSkinLive(false);runValidation();
+reloadPartImgs(()=>{ initPaintBuffersFromImgs(false);renderInspector();syncSkinLive(false);runValidation();});
 };
 }
 card.onclick=()=>{ S.selPart=k;renderPartSlots();renderPartPlacement();};
@@ -1173,25 +1693,42 @@ card.ondragleave=()=>card.classList.remove("dragover");
 card.ondrop=(ev)=>{
 ev.preventDefault();ev.stopPropagation();card.classList.remove("dragover");
 const f=ev.dataTransfer&&ev.dataTransfer.files&&ev.dataTransfer.files[0];
-if (f) handlePartUpload(k,f);
+if (f) handlePartUpload(k,f,false);
 };
 });
 renderPartPlacement();
 }
-function handlePartUpload(k,file) {
+function handlePartUpload(k,file,fromSimple) {
+const isJpg=/jpe?g/i.test(file.type||file.name||"");
 const fr=new FileReader();
 fr.onload=()=>{
-const uri=String(fr.result||"");
-if (!/^data:image\/(png|webp);base64,/.test(uri)) { toast("PNG / WebP only");return;}
-S.rawParts[k]=uri;S.rawPartImgs[k]=null;S.importedBakedSig=null;
+const rawData=String(fr.result||"");
+if (!/^data:image\/(png|webp|jpeg|jpg);base64,/i.test(rawData)) { toast("PNG / WebP / JPG only");return;}
+loadImg(rawData).then((im)=>{
+const nw=im.naturalWidth||im.width,nh=im.naturalHeight||im.height;
+const needReencode=isJpg||nw>1024||nh>1024||!/^data:image\/(png|webp);base64,/.test(rawData);
+let finalUri=rawData;
+if (needReencode) {
+const sc=Math.min(1,1024/Math.max(nw,nh,1));
+const c=document.createElement("canvas");
+c.width=Math.max(16,Math.round(nw*sc));c.height=Math.max(16,Math.round(nh*sc));
+c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+finalUri=c.toDataURL("image/png");
+}
+S.rawParts[k]=finalUri;S.rawPartImgs[k]=null;S.importedBakedSig=null;
 if (k==="earLeft"&&!S.skin.placements.earLeft) { S.skin.placements.earLeft={ x:188,y:46,w:66,h:100,cx:221,cy:96,rotDeg:0 };S.skin.anchors.leftEarPivot={ x:230,y:66 };}
 if (k==="earRight"&&!S.skin.placements.earRight) { S.skin.placements.earRight={ x:308,y:22,w:65,h:102,cx:340.5,cy:73,rotDeg:-4 };S.skin.anchors.rightEarPivot={ x:326,y:42 };}
-rebuildTintedParts(()=>{ renderInspector();});
+clearConflictingFurZones(k);
+rebuildTintedParts(()=>{
+initPaintBuffersFromImgs(false);renderInspector();
+if (fromSimple&&isJpg) toast(t("toastJpgHint"));
+});
+},()=>{ toast("Image decode failed");});
 };
 fr.readAsDataURL(file);
 }
 function renderPartPlacement() {
-const host=$("part-place-fields"),k=S.selPart;
+const host=$("part-place-fields"),k=S.selPart;if (!host||!S.skin) return;
 host.textContent="";
 if (k==="core") {
 $("part-sel-title").textContent=t("corePropsTitle");
@@ -1216,16 +1753,16 @@ if (!pl||!S.skin.parts[k]) { el("div","ws-part-empty",t("emptyEar"),host);return
 ].forEach((f)=>host.appendChild(makeSlider(f[0],f[1],f[2],f[3],f[4],(v)=>{ f[5](v);drawCalCanvas();syncSkinLive(false);runValidation();})));
 }
 function renderDogPalette() {
-const host=$("dog-palette-grid"),pal=S.skin.palette,lips=S.skin.mouth.lipCoverColors;
+const host=$("dog-palette-grid"),pal=S.skin.palette,lips=S.skin.mouth.lipCoverColors;if (!host) return;
 host.textContent="";
 [
 ["ink 描边",pal,"ink"],["legPrimary 腿主色",pal,"legPrimary"],["legShade 腿阴影",pal,"legShade"],
 ["eyeFill 瞳色",pal,"eyeFill"],["nose 鼻头",pal,"nose"],["tongueTop 舌头",pal,"tongueTop"],
 ["lip[0] 左上唇",lips,0],["lip[1] 中上唇",lips,1],["lip[2] 右上唇",lips,2],["oralCavity 口腔",pal,"oralCavity"]
-].forEach(([l,o,k])=>host.appendChild(makeColorChip(l,o[k],(v)=>{ o[k]=v;syncSkinLive(false);runValidation();})));
+].forEach(([l,o,k])=>host.appendChild(makeColorChip(l,o[k],(v)=>{ o[k]=v;syncSimpleControls();syncSkinLive(false);runValidation();})));
 }
 function renderInspector() {
-const host=$("inspector-body"),p=S.skin,a=p.anchors,m=p.mouth;
+const host=$("inspector-body"),p=S.skin,a=p.anchors,m=p.mouth;if (!host) return;
 host.textContent="";
 const addGrp=(title,rows)=>{
 const g=el("div","ws-insp-group",null,host);el("h3","",title,g);
@@ -1296,11 +1833,14 @@ $("kb-rgb-speed").value=kb.rgb.speed ?? 1.1;$("lbl-rgb-speed").textContent=Numbe
 function renderDiyStudio() {
 const p=S.skin;if (!p) return;
 if (!p.diyZones) p.diyZones=makeDefaultDiyZones();
-const dz=p.diyZones,pal=p.palette,touch=(cal)=>{ S.activePreset=null;if (cal) drawCalCanvas();syncSkinLive(false);renderDiyPillsOnly();runValidation();};
+const dz=p.diyZones,pal=p.palette,touch=(cal)=>{ S.activePreset=null;if (cal) drawCalCanvas();syncSimpleControls();syncSkinLive(false);renderDiyPillsOnly();runValidation();};
 const badge=$("diy-active-badge"),mBtn=$("btn-diy-master");
 if (badge) badge.textContent=t("diyCountBadge",{ n:countActiveDiyZones(dz) });
 if (mBtn) { mBtn.classList.toggle("active",dz.enabled!==false);mBtn.textContent=t(dz.enabled!==false?"btnDiyEnabled":"btnDiyDisabled");}
-$$("[data-diy-preset]").forEach((b)=>b.classList.toggle("active",b.getAttribute("data-diy-preset")===S.activePreset));
+$$("[data-diy-preset],[data-quick-coat]").forEach((b)=>{
+const v=b.getAttribute("data-diy-preset")||b.getAttribute("data-quick-coat");
+b.classList.toggle("active",v===S.activePreset);
+});
 $$("[data-diy-tab]").forEach((b)=>b.classList.toggle("active",b.getAttribute("data-diy-tab")===S.diyTab));
 const mkStyles=(host,cur,attr,rows,setFn)=>{
 const bar=el("div","ws-diy-styles",null,host);
@@ -1409,10 +1949,13 @@ const lGrid=el("div","ws-diy-grid3",null,box);
 function renderDiyPillsOnly() {
 const badge=$("diy-active-badge");
 if (badge&&S.skin) badge.textContent=t("diyCountBadge",{ n:countActiveDiyZones(S.skin.diyZones) });
-$$("[data-diy-preset]").forEach((b)=>b.classList.toggle("active",b.getAttribute("data-diy-preset")===S.activePreset));
+$$("[data-diy-preset],[data-quick-coat]").forEach((b)=>{
+const v=b.getAttribute("data-diy-preset")||b.getAttribute("data-quick-coat");
+b.classList.toggle("active",v===S.activePreset);
+});
 }
 function syncAllDiy(needRetint,onDone) {
-renderDiyStudio();drawCalCanvas();
+renderDiyStudio();syncSimpleControls();drawCalCanvas();
 if (needRetint) return rebuildTintedParts(onDone);
 syncSkinLive(false);runValidation();
 if (onDone) onDone();
@@ -1426,7 +1969,7 @@ S.activePreset=null;
 S.skin.diyZones=makeDefaultDiyZones();
 if (S.basePalette) Object.assign(S.skin.palette,clone(S.basePalette));
 if (S.baseLipCover) S.skin.mouth.lipCoverColors=S.baseLipCover.slice();
-renderDogPalette();renderDiyStudio();
+syncSimpleControls();renderDogPalette();renderDiyStudio();
 return rebuildTintedParts(()=>{ toast(t("toastDiyReset"));}).then(()=>true);
 }
 const pr=DIY_PRESETS[presetId];
@@ -1435,7 +1978,7 @@ S.activePreset=presetId;
 if (S.basePalette) Object.assign(S.skin.palette,clone(S.basePalette));
 if (pr.pal) Object.assign(S.skin.palette,clone(pr.pal));
 S.skin.diyZones=normalizeDiyZones(clone(pr.zones));
-renderDogPalette();renderDiyStudio();
+syncSimpleControls();renderDogPalette();renderDiyStudio();
 return rebuildTintedParts(()=>{ toast(t("toastPresetApplied",{ name:t(pr.labelKey) }));}).then(()=>true);
 }
 function runValidation() {
@@ -1458,8 +2001,11 @@ if (!res.valid) res.errors.slice(0,8).forEach((e)=>el("li","",`[${e.code}] ${e.p
 const bytes=isKb?new TextEncoder().encode(JSON.stringify(S.kb)).length:((res.totalImageBytes||0)+6144);
 $("export-size-badge").textContent=bytes>1024?Math.round(bytes/1024)+" KB":bytes+" B";
 $("btn-export-zip").disabled=isKb||!res.valid;
-$("btn-export-json").disabled=isKb||!res.valid;
+if ($("btn-simple-export")) $("btn-simple-export").disabled=isKb||!res.valid;
+if ($("btn-export-json")) $("btn-export-json").disabled=isKb||!res.valid;
 $("btn-export-kb").disabled=!isKb||!res.valid;
+const sc=$("simple-valid-chip");
+if (sc) sc.classList.toggle("err",!res.valid);
 return res;
 }
 function getGalDogPack(sp) {
@@ -1494,7 +2040,7 @@ const w=k==="sp"?66:(k==="acc"&&ri===2?26:k==="mod"?19:14);
 const pal=k==="acc"?kb.keycaps.accent:k==="mod"?kb.keycaps.mod:k==="sp"?(kb.keycaps.space||kb.keycaps.alpha):kb.keycaps.alpha;
 svgEl("rect",{ x,y:y+2,width:w,height:11,rx:2.5,fill:pal.frontWall,stroke:bd,"stroke-width":0.8 },svg);
 svgEl("rect",{ x,y,width:w,height:10,rx:2.5,fill:pal.top,stroke:bd,"stroke-width":0.8 },svg);
-x += w+2.5;
+x+=w+2.5;
 });
 });
 svgEl("rect",{ x:202,y:34,width:44,height:66,rx:22,fill:firstCol(kb.mouse.skirt),stroke:bd,"stroke-width":2.2 },svg);
@@ -1545,7 +2091,7 @@ ctx.strokeStyle=pk.palette.ink;ctx.lineWidth=3.2;ctx.lineCap="round";ctx.beginPa
 img.src=c.toDataURL("image/png");
 }));
 addCard(dh,sp.bg,img,S.lang==="en"?sp.nameEn:sp.name,sp.id,S.lang==="en"?sp.descEn:sp.descZh,["Size "+(sp.base==="shepherd"?"L":"M"),sp.base==="shepherd"?"Almond Amber":"4 PNG Parts",".potepup ZIP"],
-()=>getGalDogPack(sp).then((pk)=>{ loadSkin(clone(pk));setView("dog");toast(t("toastLoaded",{ name:S.lang==="en"?pk.nameEn:pk.name }));}),
+()=>getGalDogPack(sp).then((pk)=>{ loadSkin(clone(pk));setView("dog");setPath("paint",true);toast(t("toastLoaded",{ name:S.lang==="en"?pk.nameEn:pk.name }));}),
 ()=>getGalDogPack(sp).then((pk)=>downloadBlob(new Blob([buildPotepupZipBytes(pk)],{ type:"application/zip" }),pk.id+".potepup")),
 ".potepup");
 });
@@ -1566,6 +2112,7 @@ pk.diyZones=normalizeDiyZones(pk.diyZones);
 pk.diyZones.furZonesBaked=hadBaked;
 S.skin=pk;
 S.activePreset=null;
+S.starterParts=clone(pk.parts);
 S.rawParts=clone(pk.parts);
 S.rawPartImgs={};
 S.tintedParts=clone(pk.parts);
@@ -1573,15 +2120,16 @@ S.basePalette=clone(pk.palette);
 S.baseLipCover=pk.mouth&&Array.isArray(pk.mouth.lipCoverColors)?pk.mouth.lipCoverColors.slice():["#FEE9CE","#FEE8CB","#FEE9CC"];
 S.importedBakedSig=hadBaked?["core","tail","earLeft","earRight"].map((k)=>furZoneSig(pk.diyZones,k,pk.anchors,pk.placements[k])).join(";"):null;
 $("dog-id").value=pk.id||"";$("dog-name").value=pk.name||"";$("dog-name-en").value=pk.nameEn||"";
+if ($("simple-dog-name")) $("simple-dog-name").value=pk.name||"";
 $("dog-size").value=pk.sizeClass||"M";$("dog-eye-style").value=pk.eyeStyle||"bean";$("dog-badge").value=toHex6(pk.badgeColor,"#E8B074");
 const initIris=toHex6(pk.irisColor||(pk.components&&pk.components.irisColor)||(pk.palette&&pk.palette.irisColor),"#9E531D");
 if ($("dog-iris-color")) $("dog-iris-color").value=initIris;
 updateIdWarn("dog-id-warn",pk.id||"",global.PotePupSkinLoader.LIMITS.builtinBreeds);
-renderDogPalette();renderDiyStudio();renderInspector();
+syncSimpleControls();renderDogPalette();renderDiyStudio();renderInspector();
 if (!hadBaked&&hasActiveFurZones(pk.diyZones)) {
 rebuildTintedParts();
 } else {
-reloadPartImgs(()=>{ syncSkinLive(true);runValidation();});
+reloadPartImgs(()=>{ initPaintBuffersFromImgs(true);syncSkinLive(true);runValidation();});
 }
 }
 function setView(v) {
@@ -1598,7 +2146,13 @@ S.lang=l==="en"?"en":"zh";
 document.body.setAttribute("data-lang",S.lang);document.documentElement.lang=S.lang==="en"?"en":"zh-CN";
 $$("[data-lang-btn]").forEach((b)=>b.classList.toggle("active",b.getAttribute("data-lang-btn")===S.lang));
 $$("[data-i18n]").forEach((n)=>{ n.textContent=t(n.getAttribute("data-i18n"));});
-renderPartSlots();renderDiyStudio();if (S.view==="gallery") renderGallery();
+const s2=$("lbl-step2-pill");
+if (s2) s2.textContent=t(S.step>=2?(S.path==="paint"?"step2PaintLbl":"step2UploadLbl"):"step2Lbl");
+const ab=$("btn-toggle-simple-align");
+if (ab) ab.textContent=t(S.simpleAlignOpen?"btnCloseAlign":"btnOpenAlign");
+syncPaintUiState();renderSimpleSwatches();renderPartSlots();renderSimpleUploadCards();
+if (S.simpleAlignOpen) renderSimpleAlignCanvas();
+renderDiyStudio();if (S.view==="gallery") renderGallery();
 updateIdWarn("dog-id-warn",S.skin.id||"",global.PotePupSkinLoader.LIMITS.builtinBreeds);
 updateIdWarn("kb-id-warn",S.kb.id||"",global.PotePupSkinLoader.LIMITS.reservedKbThemes);
 runValidation();
@@ -1606,58 +2160,150 @@ runValidation();
 function syncTestBtns() {
 const c=S.ctrl;if (!c) return;
 $("btn-test-typing").classList.toggle("active",c.demoMode==="typing");
-$("btn-test-mouse").classList.toggle("active",c.demoMode==="mouse");
 $("btn-test-headset").classList.toggle("active",!!c.musicPlaying);
 const md=c.mood?c.mood.moodDemo:"auto";
 $("btn-test-pet").classList.toggle("active",md==="pet");
-$("btn-test-nap").classList.toggle("active",md==="yawn"||md==="nap");
 }
 function importFiles(files) {
 return global.PotePupSkinLoader.parseDroppedFiles(files).then((res)=>{
 if (!res.ok) { toast("Import failed: "+((res.errors&&res.errors[0]&&res.errors[0].message)||"Invalid"));return res;}
-if (res.kind==="skin") { loadSkin(res.pack);setView("dog");toast(t("toastImportedSkin",{ name:res.pack.name }));}
-else if (res.kind==="kb") { S.kb=res.pack;renderKbStudio();syncKbLive();setView("kb");toast(t("toastImportedKb",{ name:res.pack.name }));}
+if (res.kind==="skin") {
+S.manualId=true;
+loadSkin(res.pack);setView("dog");
+if (!S.advOpen) setPath("paint",true);
+toast(t("toastImportedSkin",{ name:res.pack.name }));
+} else if (res.kind==="kb") {
+S.kb=res.pack;renderKbStudio();syncKbLive();setView("kb");toast(t("toastImportedKb",{ name:res.pack.name }));
+}
 return res;
 });
 }
+function exportDogZip() {
+const r=runValidation();
+if (r&&r.valid) downloadBlob(new Blob([buildPotepupZipBytes(S.skin)],{ type:"application/zip" }),S.skin.id+".potepup",t("toastExportSuccess"));
+}
 function bindEvents() {
-$$("[data-view-btn]").forEach((b)=>{ b.onclick=()=>setView(b.getAttribute("data-view-btn"));});
-$$("[data-lang-btn]").forEach((b)=>{ b.onclick=()=>setLang(b.getAttribute("data-lang-btn"));});
+const onA=(attr,fn)=>$$(`[${attr}]`).forEach((b)=>{ b.onclick=(ev)=>fn(b.getAttribute(attr),b,ev);});
+const snapBuf=(map,k)=>{ const bf=P.bufs[k];if (bf&&!map[k]) map[k]=bf.getContext("2d").getImageData(0,0,bf.width,bf.height);};
+const toBox416=(box,e)=>{ const r=box.getBoundingClientRect();return { x:((e.clientX-r.left)/r.width)*DOG_SIZE,y:((e.clientY-r.top)/r.height)*DOG_SIZE };};
+onA("data-view-btn",setView);onA("data-lang-btn",setLang);
+onA("data-step-btn",(v)=>setStep(Number(v)));onA("data-goto-step",(v)=>setStep(Number(v)));
+onA("data-switch-path",(v)=>setPath(v,true));
+onA("data-simple-base",(v,_,ev)=>{ ev.stopPropagation();selectSimpleBase(v);});
+$("btn-start-paint").onclick=(ev)=>{ ev.stopPropagation();setPath("paint",true);};
+$("btn-start-upload").onclick=(ev)=>{ ev.stopPropagation();setPath("upload",true);};
+$("card-path-paint").onclick=()=>setPath("paint",true);
+$("card-path-upload").onclick=()=>setPath("upload",true);
+onA("data-quick-coat",applyDiyPreset);
+onA("data-paint-part",(k)=>{ if (P.bufs[k]) { P.part=k;syncPaintUiState();renderPaintCanvas();} });
+onA("data-paint-tool",(v)=>{ P.tool=v;syncPaintUiState();});
+onA("data-brush-size",(v)=>{ P.size=Number(v)||24;syncPaintUiState();});
+$("btn-alpha-lock").onclick=()=>{ P.alphaLock=!P.alphaLock;syncPaintUiState();};
+$("btn-paint-mirror").onclick=()=>{ P.mirror=!P.mirror;syncPaintUiState();};
+$("btn-paint-undo").onclick=()=>applyHistoryStep("undo");
+$("btn-paint-redo").onclick=()=>applyHistoryStep("redo");
+$("btn-paint-reset").onclick=resetActivePaintPart;
+const pBoard=$("paint-board"),pCur=$("paint-cursor");
+const updateCursor=(e)=>{
+if (!pCur||P.tool==="eyedropper"||P.tool==="bucket") { if (pCur) pCur.hidden=true;return;}
+const r=pBoard.getBoundingClientRect(),dia=Math.max(8,P.size*(r.width/DOG_SIZE));
+pCur.hidden=false;pCur.style.left=(e.clientX-r.left)+"px";pCur.style.top=(e.clientY-r.top)+"px";
+pCur.style.width=pCur.style.height=dia+"px";
+pCur.classList.toggle("eraser",P.tool==="eraser");pCur.style.borderColor=P.tool==="eraser"?"#241b14":P.color;
+};
+pBoard.onpointerenter=updateCursor;
+pBoard.onpointerleave=()=>{ if (pCur) pCur.hidden=true;};
+pBoard.onpointerdown=(e)=>{
+const pos=toBox416(pBoard,e),pt=canvasToPart(pos.x,pos.y,P.part);if (!pt) return;
+e.preventDefault();
+if (P.tool==="eyedropper") {
+const hex=sampleCanvas($("paint-canvas").getContext("2d"),DOG_SIZE,DOG_SIZE,pos.x,pos.y,1);
+if (hex) { P.color=hex;P.tool="brush";syncPaintUiState();toast("🎨 "+hex);}
+return;
+}
+if (P.tool==="bucket") {
+const before={};snapBuf(before,P.part);
+if (paintBucketOnPart(P.part,pt,P.color,P.alphaLock)) {
+const mp=getMirrorPartAndPt(P.part,pt);
+if (mp&&P.bufs[mp.part]) { snapBuf(before,mp.part);paintBucketOnPart(mp.part,mp.pt,P.color,P.alphaLock);}
+pushPaintHistory(before);renderPaintCanvas();flushPaintedPartsToLive(true);
+}
+return;
+}
+pBoard.setPointerCapture(e.pointerId);P.drawing=true;P.lastPt=pt;P.strokeSnaps={};snapBuf(P.strokeSnaps,P.part);
+stampBrushSegment(P.part,pt,pt,P.tool,P.color,P.size,P.alphaLock);
+const mp=getMirrorPartAndPt(P.part,pt);
+if (mp&&P.bufs[mp.part]) { snapBuf(P.strokeSnaps,mp.part);stampBrushSegment(mp.part,mp.pt,mp.pt,P.tool,P.color,P.size,P.alphaLock);}
+renderPaintCanvas();flushPaintedPartsToLive(false);
+};
+pBoard.onpointermove=(e)=>{
+updateCursor(e);if (!P.drawing||!P.lastPt) return;
+const pos=toBox416(pBoard,e),pt=canvasToPart(pos.x,pos.y,P.part);if (!pt) return;
+stampBrushSegment(P.part,P.lastPt,pt,P.tool,P.color,P.size,P.alphaLock);
+const m0=getMirrorPartAndPt(P.part,P.lastPt),m1=getMirrorPartAndPt(P.part,pt);
+if (m0&&m1&&P.bufs[m0.part]) { snapBuf(P.strokeSnaps,m0.part);stampBrushSegment(m0.part,m0.pt,m1.pt,P.tool,P.color,P.size,P.alphaLock);}
+P.lastPt=pt;renderPaintCanvas();flushPaintedPartsToLive(false);
+};
+pBoard.onpointerup=pBoard.onpointercancel=()=>{
+if (!P.drawing) return;
+P.drawing=false;P.lastPt=null;
+if (P.strokeSnaps) { pushPaintHistory(P.strokeSnaps);P.strokeSnaps=null;}
+flushPaintedPartsToLive(true);
+};
+onA("data-simple-eye",applySimpleEyeStyle);onA("data-simple-paw",applySimplePawPreset);
+$("simple-paw-color").oninput=$("upload-paw-color").oninput=(e)=>applySimplePawColor(e.target.value.toUpperCase());
+onA("data-sock-preset",(k)=>applySimpleSockLen(k==="none"?0:k==="short"?0.28:0.56));
+$("simple-sock-range").oninput=(e)=>applySimpleSockLen(parseFloat(e.target.value)||0);
+const inpSimplePart=$("input-simple-part");
+inpSimplePart.onchange=()=>{ if (S.uploadPart&&inpSimplePart.files[0]) handlePartUpload(S.uploadPart,inpSimplePart.files[0],true);inpSimplePart.value="";};
+$("btn-toggle-simple-align").onclick=()=>{
+S.simpleAlignOpen=!S.simpleAlignOpen;$("simple-align-wrap").hidden=!S.simpleAlignOpen;
+$("btn-toggle-simple-align").classList.toggle("active",S.simpleAlignOpen);
+$("btn-toggle-simple-align").textContent=t(S.simpleAlignOpen?"btnCloseAlign":"btnOpenAlign");
+if (S.simpleAlignOpen) renderSimpleAlignCanvas();
+};
+const saBoard=$("simple-align-board"),saSvg=$("simple-align-svg");
+saSvg.onpointerdown=(e)=>{ const pid=e.target&&e.target.getAttribute&&e.target.getAttribute("data-simple-pin");if (!pid) return;e.preventDefault();S.simpleDrag=pid;saSvg.setPointerCapture(e.pointerId);};
+saSvg.onpointermove=(e)=>{ if (S.simpleDrag) { const pt=toBox416(saBoard,e);applySimplePinDrag(S.simpleDrag,pt.x,pt.y);} };
+saSvg.onpointerup=saSvg.onpointercancel=()=>{ S.simpleDrag=null;};
+$("simple-dog-name").oninput=(e)=>{
+const v=e.target.value;S.skin.name=v;$("dog-name").value=v;
+if (!S.manualId) {
+const slug=slugifyDogName(v);S.skin.id=slug;$("dog-id").value=slug;
+S.skin.nameEn=(/^[A-Za-z0-9 _-]+$/.test(v.trim())&&v.trim())?v.trim():slug.replace(/[_-]+/g," ");
+$("dog-name-en").value=S.skin.nameEn;
+updateIdWarn("dog-id-warn",S.skin.id,global.PotePupSkinLoader.LIMITS.builtinBreeds);
+}
+runValidation();
+};
+$("btn-simple-export").onclick=exportDogZip;
+$("btn-toggle-guide").onclick=()=>{ const g=$("import-guide-box");if (g) g.hidden=!g.hidden;};
+$("btn-toggle-advanced").onclick=()=>setAdvancedOpen(!S.advOpen);
 const inpImp=$("input-import-pack"),dropOv=$("ws-drop-overlay");
 $("btn-import-pack").onclick=()=>{ inpImp.value="";inpImp.click();};
 inpImp.onchange=()=>{ if (inpImp.files&&inpImp.files.length) importFiles(inpImp.files);};
 let depth=0;
 document.addEventListener("dragenter",(e)=>{ if (e.dataTransfer&&Array.from(e.dataTransfer.types||[]).includes("Files")) { e.preventDefault();depth++;dropOv.hidden=false;} });
 document.addEventListener("dragover",(e)=>e.preventDefault());
-document.addEventListener("dragleave",()=>{ if (--depth <= 0) { depth=0;dropOv.hidden=true;} });
+document.addEventListener("dragleave",()=>{ if (--depth<=0) { depth=0;dropOv.hidden=true;} });
 document.addEventListener("drop",(e)=>{ e.preventDefault();depth=0;dropOv.hidden=true;if (e.dataTransfer&&e.dataTransfer.files.length) importFiles(e.dataTransfer.files);});
-$$("[data-clone-breed]").forEach((b)=>{
-b.onclick=()=>{
-$$("[data-clone-breed]").forEach((x)=>x.classList.toggle("active",x===b));
-loadSkin(cloneFromBuiltin(b.getAttribute("data-clone-breed")));
-};
-});
-$("dog-id").oninput=(e)=>{ S.skin.id=e.target.value.trim();updateIdWarn("dog-id-warn",S.skin.id,global.PotePupSkinLoader.LIMITS.builtinBreeds);runValidation();};
-$("dog-name").oninput=(e)=>{ S.skin.name=e.target.value;runValidation();};
+onA("data-clone-breed",(v,b)=>{ S.manualId=false;$$("[data-clone-breed]").forEach((x)=>x.classList.toggle("active",x===b));loadSkin(cloneFromBuiltin(v));});
+$("dog-id").oninput=(e)=>{ S.manualId=true;S.skin.id=e.target.value.trim();updateIdWarn("dog-id-warn",S.skin.id,global.PotePupSkinLoader.LIMITS.builtinBreeds);runValidation();};
+$("dog-name").oninput=(e)=>{ S.skin.name=e.target.value;if ($("simple-dog-name")) $("simple-dog-name").value=e.target.value;runValidation();};
 $("dog-name-en").oninput=(e)=>{ S.skin.nameEn=e.target.value;runValidation();};
 $("dog-size").onchange=(e)=>{ S.skin.sizeClass=e.target.value;syncSkinLive(false);runValidation();};
 $("dog-eye-style").onchange=(e)=>{
-S.skin.eyeStyle=e.target.value;
-if (S.skin.components) S.skin.components.eyeStyle=e.target.value;
-if (e.target.value==="almond"&&!S.skin.irisColor) {
-const ic=($("dog-iris-color")&&$("dog-iris-color").value.toUpperCase())||"#9E531D";
-S.skin.irisColor=ic;if (S.skin.components) S.skin.components.irisColor=ic;if (S.skin.palette) S.skin.palette.irisColor=ic;
-}
-renderDiyStudio();syncSkinLive(false);runValidation();
+S.skin.eyeStyle=e.target.value;if (S.skin.components) S.skin.components.eyeStyle=e.target.value;
+if (e.target.value==="almond"&&!S.skin.irisColor) { const ic=($("dog-iris-color")&&$("dog-iris-color").value.toUpperCase())||"#9E531D";S.skin.irisColor=ic;if (S.skin.components) S.skin.components.irisColor=ic;if (S.skin.palette) S.skin.palette.irisColor=ic;}
+syncSimpleControls();renderDiyStudio();syncSkinLive(false);runValidation();
 };
 if ($("dog-iris-color")) $("dog-iris-color").oninput=(e)=>{
-const v=e.target.value.toUpperCase();
-S.skin.irisColor=v;if (S.skin.components) S.skin.components.irisColor=v;if (S.skin.palette) S.skin.palette.irisColor=v;
-renderDiyStudio();syncSkinLive(false);runValidation();
+const v=e.target.value.toUpperCase();S.skin.irisColor=v;if (S.skin.components) S.skin.components.irisColor=v;if (S.skin.palette) S.skin.palette.irisColor=v;
+syncSimpleControls();renderDiyStudio();syncSkinLive(false);runValidation();
 };
 $("dog-badge").oninput=(e)=>{ S.skin.badgeColor=e.target.value.toUpperCase();runValidation();};
 const inpPart=$("input-part-file");
-inpPart.onchange=()=>{ if (S.uploadPart&&inpPart.files[0]) handlePartUpload(S.uploadPart,inpPart.files[0]);inpPart.value="";};
+inpPart.onchange=()=>{ if (S.uploadPart&&inpPart.files[0]) handlePartUpload(S.uploadPart,inpPart.files[0],false);inpPart.value="";};
 $("btn-reset-part-place").onclick=()=>{
 const ref=cloneFromBuiltin("golden");
 if (S.selPart==="core") { S.skin.proportions.bodyScale=1;S.skin.proportions.pawWidthScale=1;S.skin.proportions.bodyOffset={ x:0,y:0 };}
@@ -1665,59 +2311,56 @@ else if (ref.placements[S.selPart]) S.skin.placements[S.selPart]=clone(ref.place
 renderPartPlacement();drawCalCanvas();syncSkinLive(false);runValidation();
 };
 $("btn-auto-sample").onclick=()=>autoSampleFur(false);
-$$("[data-pick-target]").forEach((b)=>{ b.onclick=()=>setPickMode(b.getAttribute("data-pick-target"));});
+onA("data-pick-target",setPickMode);
 const board=$("cal-board"),svg=$("cal-svg");
-const toCal=(e)=>{ const r=board.getBoundingClientRect();return { x:((e.clientX-r.left)/r.width)*DOG_SIZE, y: ((e.clientY-r.top)/r.height)*DOG_SIZE };};
 board.onclick=(e)=>{
 if (!S.pickTarget) return;
-const pt=toCal(e),hex=sampleCanvas($("cal-canvas").getContext("2d"),DOG_SIZE,DOG_SIZE,pt.x,pt.y,2);
+const pt=toBox416(board,e),hex=sampleCanvas($("cal-canvas").getContext("2d"),DOG_SIZE,DOG_SIZE,pt.x,pt.y,2);
 if (hex) {
 if (S.pickTarget==="legPrimary") S.skin.palette.legPrimary=hex;
 else if (S.pickTarget==="legShade") S.skin.palette.legShade=hex;
 else if (S.pickTarget==="lip") S.skin.mouth.lipCoverColors=[hex,hex,hex];
-renderDogPalette();syncSkinLive(false);runValidation();toast(S.pickTarget+" -> "+hex);
+syncSimpleControls();renderDogPalette();syncSkinLive(false);runValidation();toast(S.pickTarget+" -> "+hex);
 }
 setPickMode(null);
 };
-svg.onpointerdown=(e)=>{
-if (S.pickTarget) return;
-const hid=e.target&&e.target.getAttribute&&e.target.getAttribute("data-handle");
-if (!hid) return;
-e.preventDefault();S.drag=hid;svg.setPointerCapture(e.pointerId);
-};
-svg.onpointermove=(e)=>{ if (S.drag) { const pt=toCal(e);applyDrag(S.drag,pt.x,pt.y);} };
+svg.onpointerdown=(e)=>{ if (S.pickTarget) return;const hid=e.target&&e.target.getAttribute&&e.target.getAttribute("data-handle");if (!hid) return;e.preventDefault();S.drag=hid;svg.setPointerCapture(e.pointerId);};
+svg.onpointermove=(e)=>{ if (S.drag) { const pt=toBox416(board,e);applyDrag(S.drag,pt.x,pt.y);} };
 svg.onpointerup=svg.onpointercancel=()=>{ S.drag=null;};
-global.addEventListener("keydown",(e)=>{ if (e.key==="Escape") { const sm=$("sponsor-modal");if (sm&&!sm.hidden) { sm.hidden=true;return;} if (S.pickTarget) setPickMode(null);} });
-const openSponsor=()=>{ const sm=$("sponsor-modal");if (sm) sm.hidden=false;};
-const closeSponsor=()=>{ const sm=$("sponsor-modal");if (sm) sm.hidden=true;};
-$$("[data-open-sponsor]").forEach((b)=>{ b.onclick=openSponsor;});
-const spClose=$("btn-close-sponsor"),spModal=$("sponsor-modal");
-if (spClose) spClose.onclick=closeSponsor;
-if (spModal) spModal.onclick=(e)=>{ if (e.target===spModal) closeSponsor();};
+global.addEventListener("keydown",(e)=>{
+if (e.key==="Escape") { const sm=$("sponsor-modal");if (sm&&!sm.hidden) { sm.hidden=true;return;} if (S.pickTarget) setPickMode(null);}
+if ((e.metaKey||e.ctrlKey)&&S.step===2&&S.path==="paint"&&S.view==="dog") {
+if (e.key.toLowerCase()==="z"&&!e.shiftKey) { e.preventDefault();applyHistoryStep("undo");}
+else if ((e.key.toLowerCase()==="z"&&e.shiftKey)||e.key.toLowerCase()==="y") { e.preventDefault();applyHistoryStep("redo");}
+}
+});
+const spModal=$("sponsor-modal");
+onA("data-open-sponsor",()=>{ if (spModal) spModal.hidden=false;});
+if ($("btn-close-sponsor")) $("btn-close-sponsor").onclick=()=>{ if (spModal) spModal.hidden=true;};
+if (spModal) spModal.onclick=(e)=>{ if (e.target===spModal) spModal.hidden=true;};
 $("btn-toggle-guides").onclick=(e)=>{ S.showGuides=!S.showGuides;e.currentTarget.classList.toggle("active",S.showGuides);renderCalSvg();};
 $("btn-toggle-hp-guide").onclick=(e)=>{ S.showHpGuide=!S.showHpGuide;e.currentTarget.classList.toggle("active",S.showHpGuide);renderCalSvg();};
-$$("[data-cbg]").forEach((b)=>{ b.onclick=()=>{ document.body.setAttribute("data-canvas-bg",b.getAttribute("data-cbg"));$$("[data-cbg]").forEach((x)=>x.classList.toggle("active",x===b));};});
-$$("[data-sbg]").forEach((b)=>{ b.onclick=()=>{ document.body.setAttribute("data-stage-bg",b.getAttribute("data-sbg"));$$("[data-sbg]").forEach((x)=>x.classList.toggle("active",x===b));};});
-$$("[data-insp-tab]").forEach((b)=>{ b.onclick=()=>{ S.inspTab=b.getAttribute("data-insp-tab");$$("[data-insp-tab]").forEach((x)=>x.classList.toggle("active",x===b));renderInspector();};});
-$$("[data-diy-tab]").forEach((b)=>{ b.onclick=()=>{ S.diyTab=b.getAttribute("data-diy-tab");renderDiyStudio();};});
-$$("[data-diy-preset]").forEach((b)=>{ b.onclick=()=>applyDiyPreset(b.getAttribute("data-diy-preset"));});
-const mBtn=$("btn-diy-master");
-if (mBtn) mBtn.onclick=()=>{ S.skin.diyZones.enabled=!S.skin.diyZones.enabled;S.importedBakedSig=null;syncAllDiy(true);};
-$$("[data-kb-base]").forEach((b)=>{ b.onclick=()=>{ S.kb=convertKbPreset(b.getAttribute("data-kb-base"));renderKbStudio();syncKbLive();runValidation();};});
+onA("data-cbg",(v,b)=>{ document.body.setAttribute("data-canvas-bg",v);$$("[data-cbg]").forEach((x)=>x.classList.toggle("active",x===b));});
+const setStageBg=(bg)=>{ document.body.setAttribute("data-stage-bg",bg);$$("[data-sbg]").forEach((x)=>x.classList.toggle("active",x.getAttribute("data-sbg")===bg));};
+onA("data-sbg",setStageBg);
+$("btn-stage-theme").onclick=()=>{ const cur=document.body.getAttribute("data-stage-bg")||"warm";setStageBg(cur==="warm"?"dark":cur==="dark"?"checker":"warm");};
+onA("data-insp-tab",(v,b)=>{ S.inspTab=v;$$("[data-insp-tab]").forEach((x)=>x.classList.toggle("active",x===b));renderInspector();});
+onA("data-diy-tab",(v)=>{ S.diyTab=v;renderDiyStudio();});
+onA("data-diy-preset",applyDiyPreset);
+if ($("btn-diy-master")) $("btn-diy-master").onclick=()=>{ S.skin.diyZones.enabled=!S.skin.diyZones.enabled;S.importedBakedSig=null;syncAllDiy(true);};
+onA("data-kb-base",(v)=>{ S.kb=convertKbPreset(v);renderKbStudio();syncKbLive();runValidation();});
 $("kb-id").oninput=(e)=>{ S.kb.id=e.target.value.trim();updateIdWarn("kb-id-warn",S.kb.id,global.PotePupSkinLoader.LIMITS.reservedKbThemes);runValidation();};
 $("kb-name").oninput=(e)=>{ S.kb.name=e.target.value;runValidation();};
 $("kb-name-en").oninput=(e)=>{ S.kb.nameEn=e.target.value;runValidation();};
-$$("[data-kb-rgb]").forEach((b)=>{ b.onclick=()=>{ S.kb.rgb.defaultMode=b.getAttribute("data-kb-rgb");$$("[data-kb-rgb]").forEach((x)=>x.classList.toggle("active",x===b));syncKbLive();runValidation();};});
+onA("data-kb-rgb",(v,b)=>{ S.kb.rgb.defaultMode=v;$$("[data-kb-rgb]").forEach((x)=>x.classList.toggle("active",x===b));syncKbLive();runValidation();});
 $("kb-rgb-color").oninput=(e)=>{ const v=e.target.value.toUpperCase();$("kb-rgb-hex").value=v;S.kb.rgb.glowColor=v;syncKbLive();runValidation();};
 $("kb-rgb-hex").onchange=(e)=>{ const v=e.target.value.trim().toUpperCase();if (/^#[0-9A-F]{6}$/.test(v)) { $("kb-rgb-color").value=v;S.kb.rgb.glowColor=v;syncKbLive();runValidation();} };
 $("kb-rgb-bright").oninput=(e)=>{ S.kb.rgb.brightness=parseFloat(e.target.value);$("lbl-rgb-bright").textContent=S.kb.rgb.brightness.toFixed(2);runValidation();};
 $("kb-rgb-speed").oninput=(e)=>{ S.kb.rgb.speed=parseFloat(e.target.value);$("lbl-rgb-speed").textContent=S.kb.rgb.speed.toFixed(1);runValidation();};
 $("btn-test-typing").onclick=()=>{ S.ctrl.setDemoMode(S.ctrl.demoMode==="typing"?"live":"typing");syncTestBtns();};
-$("btn-test-mouse").onclick=()=>{ S.ctrl.setDemoMode(S.ctrl.demoMode==="mouse"?"live":"mouse");syncTestBtns();};
 $("btn-test-headset").onclick=()=>{ S.ctrl.setMusicPlaying(!S.ctrl.musicPlaying);syncTestBtns();};
 $("btn-test-pet").onclick=()=>{ S.ctrl.setMoodDemo(S.ctrl.mood&&S.ctrl.mood.moodDemo==="pet"?"auto":"pet");syncTestBtns();};
-$("btn-test-nap").onclick=()=>{ const c=S.ctrl.mood?S.ctrl.mood.moodDemo:"auto";S.ctrl.setMoodDemo(c==="yawn"?"nap":c==="nap"?"auto":"yawn");syncTestBtns();};
-$("btn-export-zip").onclick=()=>{ const r=runValidation();if (r&&r.valid) downloadBlob(new Blob([buildPotepupZipBytes(S.skin)],{ type:"application/zip" }),S.skin.id+".potepup");};
+$("btn-export-zip").onclick=exportDogZip;
 $("btn-export-json").onclick=()=>{ const r=runValidation();if (r&&r.valid) downloadBlob(new Blob([JSON.stringify(prepareExportSkinPack(r.normalized||S.skin),null,2)],{ type:"application/json" }),S.skin.id+".potepup.json");};
 $("btn-export-kb").onclick=()=>{ const r=runValidation();if (r&&r.valid) downloadBlob(new Blob([JSON.stringify(S.kb,null,2)],{ type:"application/json" }),S.kb.id+".potepup-kb");};
 $("pill-valid-status").onclick=()=>$("card-export").scrollIntoView({ behavior:"smooth",block:"nearest" });
@@ -1725,16 +2368,19 @@ $("pill-valid-status").onclick=()=>$("card-export").scrollIntoView({ behavior:"s
 function bootstrap() {
 const ns=global.PotePup;
 if (!ns||!ns.PetSvgEngine||!ns.PetPeripherals||!ns.PetController||!global.PotePupSkinLoader) return;
-S.engine=new ns.PetSvgEngine($("pet-dog-svg"),"golden");
+S.engine=new ns.PetSvgEngine($("pet-dog-svg"),"samoyed");
 S.peripherals=new ns.PetPeripherals($("pet-peripherals"),$("pet-bubbles"));
 S.ctrl=new ns.PetController({ engine:S.engine,peripherals:S.peripherals,scaleBox:$("ws-stage-box"),isNative:false });
 S.ctrl.start();
 S.kb=clone(GALLERY_KBS[1]);
 renderKbStudio();
-loadSkin(cloneFromBuiltin("golden"));
-const first=document.querySelector('[data-clone-breed="golden"]');
-if (first) first.classList.add("active");
+renderSimpleSwatches();
 bindEvents();
+setStep(1);
+setAdvancedOpen(false);
+// Load Pure White Pup base immediately (synchronous fallback first, then pure-white neutralized parts)
+loadSkin(cloneFromBuiltin("samoyed"));
+selectSimpleBase("__white_pup");
 setInterval(()=>{ const b=$("stage-fps-badge");if (b&&S.ctrl) b.textContent=Math.round(S.ctrl.fps||60)+" fps";},450);
 global.PotePupWorkshop={
 getSkinPack:()=>prepareExportSkinPack(S.skin),
@@ -1748,6 +2394,22 @@ exportSkinZipBytes:()=>Array.from(buildPotepupZipBytes(S.skin)),
 exportSkinJsonString:()=>JSON.stringify(prepareExportSkinPack(S.skin),null,2),
 exportKbJsonString:()=>JSON.stringify(S.kb,null,2),
 validateCurrent:runValidation,setView,setLang,
+setStep,setPath,setAdvancedOpen,selectSimpleBase,
+getSimpleState:()=>({ step:S.step,path:S.path,advOpen:S.advOpen,simpleBase:S.simpleBase,paintPart:P.part,paintTool:P.tool,paintColor:P.color,alphaLock:P.alphaLock,mirror:P.mirror,undoLen:P.undo.length,redoLen:P.redo.length }),
+paintStroke:programPaintStroke,
+paintBucket:(part,x416,y416,color)=>{
+if (part) P.part=part;
+if (color) P.color=color;
+const buf=P.bufs[P.part],pt=canvasToPart(x416,y416,P.part);
+if (!buf||!pt) return false;
+const before={ [P.part]:buf.getContext("2d").getImageData(0,0,buf.width,buf.height) };
+const ok=paintBucketOnPart(P.part,pt,P.color,P.alphaLock);
+if (ok) { pushPaintHistory(before);renderPaintCanvas();flushPaintedPartsToLive(true);}
+return ok;
+},
+undoPaint:()=>applyHistoryStep("undo"),
+redoPaint:()=>applyHistoryStep("redo"),
+removeWhiteBg:removeWhiteBgForPart,
 loadGalleryDog:(id)=>{
 const sp=GALLERY_DOGS.find((s)=>s.id===id);
 return sp?getGalDogPack(sp).then((pk)=>{ loadSkin(clone(pk));return true;}):Promise.resolve(false);
