@@ -971,7 +971,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      transform: scale(1.2);
+      transform: scale(1.04);
     }
 
     .hero-cursor-media .crop {
@@ -1169,6 +1169,9 @@
         transform: rotate(-5deg);
         opacity: 1 !important;
         visibility: visible !important;
+      }
+      .hero-cursor-media {
+        transform: scale(1);
       }
       .hero-content {
         gap: 1.15rem;
@@ -2406,17 +2409,17 @@
       <canvas id="hero-sunlight-canvas" class="hero-sunlight-canvas" aria-hidden="true"></canvas>
       <div class="hero-center-veil" aria-hidden="true"></div>
 
-      <!-- 16rem Cursor-Trailing Photo Card (8 craft frames) -->
+      <!-- 16rem Cursor-Trailing Photo Card (8 native 1:1 square craft frames) -->
       <div id="hero-cursor-card" class="hero-cursor-card" aria-hidden="true">
         <div id="hero-cursor-media" class="hero-cursor-media">
-          <div class="crop on" data-crop="work1:0"></div>
-          <div class="crop" data-crop="work2:1"></div>
-          <div class="crop" data-crop="work1:1"></div>
-          <div class="crop" data-crop="work2:3"></div>
-          <div class="crop" data-crop="work1:2"></div>
-          <div class="crop" data-crop="work2:2"></div>
-          <div class="crop" data-crop="work1:3"></div>
-          <div class="crop" data-crop="work2:0"></div>
+          <div class="crop on" data-crop="cursor:0"></div>
+          <div class="crop" data-crop="cursor:1"></div>
+          <div class="crop" data-crop="cursor:2"></div>
+          <div class="crop" data-crop="cursor:3"></div>
+          <div class="crop" data-crop="cursor:4"></div>
+          <div class="crop" data-crop="cursor:5"></div>
+          <div class="crop" data-crop="cursor:6"></div>
+          <div class="crop" data-crop="cursor:7"></div>
         </div>
       </div>
 
@@ -3308,6 +3311,14 @@
         src: "assets/craft-bts-sheet.webp",
         w: 1744, h: 2336,
         cells: [[4, 4, 864, 1160], [876, 4, 864, 1160], [4, 1172, 864, 1160], [876, 1172, 864, 1160]]
+      },
+      cursor: {
+        src: "assets/cursor-sheet.webp",
+        w: 2560, h: 1280,
+        cells: [
+          [2, 2, 636, 636], [642, 2, 636, 636], [1282, 2, 636, 636], [1922, 2, 636, 636],
+          [2, 642, 636, 636], [642, 642, 636, 636], [1282, 642, 636, 636], [1922, 642, 636, 636]
+        ]
       }
     };
 
@@ -3328,7 +3339,7 @@
         var img = document.createElement("img");
         img.src = sheet.src;
         img.alt = box.getAttribute("data-alt") || "";
-        img.loading = "lazy";
+        img.loading = spec[0] === "cursor" ? "eager" : "lazy";
         img.decoding = "async";
         img.style.width = ((sheet.w / cw) * 100).toFixed(4) + "%";
         img.style.height = ((sheet.h / ch) * 100).toFixed(4) + "%";
@@ -3868,7 +3879,7 @@
           for (var i = 0; i < guards.length; i++) {
             var r = guards[i].getBoundingClientRect();
             if (!r.width || !r.height) continue;
-            var pad = guards[i].classList.contains("hero-sub") ? 28 : 14;
+            var pad = guards[i].classList.contains("hero-sub") ? 40 : 24;
             if (ev.clientX >= r.left - pad && ev.clientX <= r.right + pad && ev.clientY >= r.top - pad && ev.clientY <= r.bottom + pad) {
               return true;
             }
@@ -3910,8 +3921,8 @@
           qX(x);
           qY(y);
           qRot(Math.max(-18, Math.min(18, rot)));
-          qMX(-Math.max(-8, Math.min(8, dx)));
-          qMY(-Math.max(-8, Math.min(8, dy)));
+          qMX(-Math.max(-2, Math.min(2, dx * 0.25)));
+          qMY(-Math.max(-2, Math.min(2, dy * 0.25)));
 
           travel += Math.abs(dx) + Math.abs(dy);
           if (travel > 300 && crops.length > 1) {
