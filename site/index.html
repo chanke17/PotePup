@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>PotePup — Pure-Native Open-Source 2.5D Dog Desktop Pet &amp; Mechanical Keyboard Companion | 开源跨平台 2.5D 修勾桌宠</title>
-  <meta name="description" content="PotePup (修勾桌宠): a 3.55 MB pure-native, MIT open-source 60FPS WebGL+SVG 2.5D dog desktop pet, 61-key 3D mechanical keyboard &amp; mouse companion, 14-zone watercolor DIY workshop, and Bongo Cat dog alternative for macOS, Windows, and Linux. Play the 1:1 live desktop demo in your browser." />
-  <meta name="keywords" content="PotePup, 修勾桌宠, 开源狗狗桌宠, dog desktop pet, open source desktop pet, Bongo Cat dog alternative, Bongo Cat 狗狗版, macOS desktop pet, Windows desktop pet, Linux desktop pet, mechanical keyboard companion, OBS keystroke overlay, German Shepherd desktop pet, Golden Retriever, Samoyed, Husky" />
+  <title>PotePup — Pure-Native Open-Source 2.5D Dog Desktop Pet &amp; Mechanical Keyboard Companion | 开源跨平台 2.5D 狗狗桌宠</title>
+  <meta name="description" content="PotePup (开源狗狗桌宠): a 3.55 MB pure-native, MIT open-source 60FPS WebGL+SVG 2.5D dog desktop pet, 61-key 3D mechanical keyboard &amp; mouse companion, 14-zone watercolor DIY workshop, and Bongo Cat dog alternative for macOS, Windows, and Linux. Play the 1:1 live desktop demo in your browser." />
+  <meta name="keywords" content="PotePup, 小狗桌宠, 开源狗狗桌宠, dog desktop pet, open source desktop pet, Bongo Cat dog alternative, Bongo Cat 狗狗版, macOS desktop pet, Windows desktop pet, Linux desktop pet, mechanical keyboard companion, OBS keystroke overlay, German Shepherd desktop pet, Golden Retriever, Samoyed, Husky" />
   <meta name="author" content="chanke17 &amp; PotePup Contributors" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#faf3e4" />
@@ -35,11 +35,38 @@
   <meta name="twitter:description" content="MIT open-source 60FPS WebGL+SVG dog desktop pet &amp; Bongo Cat dog alternative for macOS, Windows &amp; Linux. Play the 1:1 live demo in your browser!" />
   <meta name="twitter:image" content="https://chanke17.github.io/PotePup/assets/og-card.png" />
 
-  <!-- Preload self-hosted Kolibrie variable & display fonts -->
+  <!-- Preload self-hosted Kolibrie & Noto Serif SC variable/display fonts -->
   <link rel="preload" href="assets/vendor/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/vendor/fonts/playfair-var-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/vendor/fonts/yellowtail-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/vendor/fonts/titan-one-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/vendor/noto-serif-sc-var-subset.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Synchronous initial language resolution (?lang -> localStorage potepup_lang -> navigator.language) -->
+  <script>
+    (function () {
+      var lang = "";
+      try {
+        var qp = new URLSearchParams(window.location.search || "").get("lang");
+        if (qp) {
+          qp = qp.toLowerCase();
+          if (qp === "zh" || qp === "en") lang = qp;
+        }
+      } catch (e) {}
+      if (!lang) {
+        try {
+          var saved = localStorage.getItem("potepup_lang");
+          if (saved === "zh" || saved === "en") lang = saved;
+        } catch (e) {}
+      }
+      if (!lang) {
+        var nav = (navigator.language || (navigator.languages && navigator.languages[0]) || "en").toLowerCase();
+        lang = nav.indexOf("zh") === 0 ? "zh" : "en";
+      }
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    })();
+  </script>
 
   <!-- Structured Data (@graph: WebSite + SoftwareApplication + FAQPage) -->
   <script type="application/ld+json">
@@ -50,8 +77,8 @@
         "@type": "WebSite",
         "@id": "https://chanke17.github.io/PotePup/#website",
         "url": "https://chanke17.github.io/PotePup/",
-        "name": "PotePup (修勾桌宠)",
-        "alternateName": ["PotePup Desktop Pet", "修勾桌宠", "PotePup Open-Source Dog Desktop Pet"],
+        "name": "PotePup (开源狗狗桌宠)",
+        "alternateName": ["PotePup Desktop Pet", "小狗桌宠", "开源狗狗桌宠", "PotePup Open-Source Dog Desktop Pet"],
         "inLanguage": ["en", "zh-CN"],
         "description": "Official website and 1:1 interactive playable demo for PotePup, the pure-native 3.55 MB MIT open-source 2.5D dog desktop pet and 61-key mechanical keyboard companion."
       },
@@ -59,7 +86,7 @@
         "@type": "SoftwareApplication",
         "@id": "https://chanke17.github.io/PotePup/#software",
         "name": "PotePup",
-        "alternateName": "修勾桌宠",
+        "alternateName": "开源狗狗桌宠",
         "applicationCategory": "DesktopEnhancementApplication",
         "applicationSubCategory": "Desktop Pet & Streamer Keystroke Overlay",
         "operatingSystem": "macOS 12+, Windows 10/11, Linux (X11)",
@@ -165,6 +192,14 @@
       font-display: swap;
     }
 
+    @font-face {
+      font-family: "Noto Serif SC VF";
+      src: url("assets/vendor/noto-serif-sc-var-subset.woff2") format("woff2");
+      font-weight: 200 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
     /* =========================================================================
        2. KOLIBRIE COLOUR TOKENS & FLUID REM SCALING SYSTEM
        ========================================================================= */
@@ -181,7 +216,8 @@
       --page: var(--cream);
 
       --font-grotesk: "Archivo", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: "Playfair", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      --font-serif: "Playfair", "Noto Serif SC VF", "Source Han Serif SC", "Noto Serif SC", "Songti SC", Georgia, serif;
+      --font-zh-serif: "Noto Serif SC VF", "Source Han Serif SC", "Noto Serif SC", "Songti SC", serif;
       --font-script: "Yellowtail", cursive;
       --font-sticker: "Titan One", "PingFang SC", sans-serif;
       --ease-kolibrie: cubic-bezier(.65, .05, 0, 1);
@@ -814,45 +850,57 @@
 
     @media (max-width: 600px) {
       .site-nav {
-        padding: 0.75rem 0.85rem;
-        gap: 0.4rem;
+        padding: 0.65rem 0.6rem;
+        gap: 0.3rem;
+      }
+      .nav-left {
+        gap: 0.35rem;
       }
       .nav-brand-badge {
-        width: 2rem;
-        height: 2rem;
+        width: 1.85rem;
+        height: 1.85rem;
       }
       .nav-wordmark {
-        font-size: 2.15rem;
+        font-size: 1.8rem;
       }
-      .header-qr-btn {
-        height: 2.45rem;
-        padding: 0.18rem 0.58rem 0.18rem 0.22rem;
+      .nav-right {
         gap: 0.32rem;
       }
+      .nav-mobile-lang {
+        height: 2.2rem;
+        padding: 0 0.48rem;
+        font-size: 0.72rem;
+      }
+      .header-qr-btn {
+        height: 2.25rem;
+        padding: 0.14rem 0.48rem 0.14rem 0.18rem;
+        gap: 0.25rem;
+      }
       .header-qr-mini-frame {
-        width: 24px;
-        height: 24px;
+        width: 22px;
+        height: 22px;
       }
       .header-qr-label {
-        font-size: 0.78rem;
+        font-size: 0.74rem;
       }
       .header-qr-label-en {
         display: none;
       }
       .nav-download-pill {
-        height: 2.45rem;
-        padding: 0 0.72rem;
-        font-size: 0.8rem;
+        height: 2.25rem;
+        padding: 0 0.6rem;
+        font-size: 0.74rem;
+        gap: 0.3rem;
       }
       .nav-download-size {
         display: none;
       }
       .header-qr-popover {
         position: fixed;
-        top: 3.65rem;
-        right: 0.85rem;
+        top: 3.45rem;
+        right: 0.65rem;
         left: auto;
-        width: min(17.5rem, calc(100vw - 1.7rem));
+        width: min(17.5rem, calc(100vw - 1.3rem));
         min-width: 256px;
       }
     }
@@ -2018,6 +2066,187 @@
       .compare-title { font-size: 1.75rem; }
       .footer-sponsor-card { flex-direction: column; text-align: center; }
     }
+
+    /* =========================================================================
+       7. AUTHENTIC CHINESE EDITORIAL SONGTI TYPOGRAPHY (html[data-lang="zh"])
+       ========================================================================= */
+    .t-zh-heavy {
+      font-family: var(--font-zh-serif);
+      font-weight: 820;
+      font-variation-settings: "wght" 820;
+    }
+
+    .t-zh-heavy-pack {
+      font-family: var(--font-zh-serif);
+      font-weight: 830;
+      font-variation-settings: "wght" 830;
+    }
+
+    .t-zh-light {
+      font-family: var(--font-zh-serif);
+      font-weight: 270;
+      font-variation-settings: "wght" 270;
+    }
+
+    html[data-lang="zh"] .line {
+      padding-bottom: 0.14em;
+      margin-bottom: -0.14em;
+    }
+
+    html[data-lang="zh"] .t-hero {
+      font-family: var(--font-zh-serif);
+      font-variation-settings: "wght" 820;
+      font-weight: 820;
+      font-size: 6.6rem;
+      line-height: 1.15;
+      letter-spacing: 0.015em;
+      text-transform: none;
+    }
+
+    html[data-lang="zh"] .t-section {
+      font-family: var(--font-zh-serif);
+      font-variation-settings: "wght" 820;
+      font-weight: 820;
+      font-size: 5.5rem;
+      line-height: 1.16;
+      letter-spacing: 0.015em;
+      text-transform: none;
+    }
+
+    html[data-lang="zh"] .live-demo-heading {
+      font-size: 4.5rem;
+      line-height: 1.16;
+    }
+
+    html[data-lang="zh"] .flock-headline {
+      font-size: 5.5rem;
+      line-height: 1.16;
+    }
+
+    html[data-lang="zh"] .t-eyebrow-m {
+      font-family: var(--font-zh-serif);
+      font-variation-settings: "wght" 500;
+      font-weight: 500;
+      font-size: 1.85rem;
+      line-height: 1.65;
+      letter-spacing: 0.015em;
+    }
+
+    html[data-lang="zh"] .t-eyebrow-s {
+      font-family: var(--font-zh-serif);
+      font-variation-settings: "wght" 500;
+      font-weight: 500;
+      font-size: 1.55rem;
+      line-height: 1.65;
+      letter-spacing: 0.015em;
+    }
+
+    html[data-lang="zh"] .t-body,
+    html[data-lang="zh"] .hero-subcopy,
+    html[data-lang="zh"] .faq-a {
+      font-family: var(--font-zh-serif);
+      font-variation-settings: "wght" 400;
+      font-weight: 400;
+      line-height: 1.65;
+      letter-spacing: 0.01em;
+    }
+
+    html[data-lang="zh"] .hero-cta-link {
+      font-family: var(--font-zh-serif);
+      font-variation-settings: "wght" 500;
+      font-weight: 500;
+      font-size: 1.75rem;
+      line-height: 1.65;
+      letter-spacing: 0.015em;
+    }
+
+    html[data-lang="zh"] .hero-cta-text .draw-line-box {
+      top: 96%;
+      height: 0.48em;
+    }
+
+    html[data-lang="zh"] .hero-kicker-pill {
+      font-family: var(--font-zh-serif);
+      font-variation-settings: "wght" 600;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    html[data-lang="zh"] .nav-link {
+      font-family: var(--font-zh-serif);
+      font-variation-settings: "wght" 600;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    html[data-lang="zh"] .cursor-marquee-copy {
+      font-family: var(--font-zh-serif);
+      font-variation-settings: "wght" 700;
+      font-weight: 700;
+      text-transform: none;
+    }
+
+    html[data-lang="zh"] .drop-slide-title {
+      font-family: var(--font-zh-serif);
+      font-variation-settings: "wght" 800;
+      font-weight: 800;
+      font-size: 4.5vh;
+      line-height: 1.18;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    html[data-lang="zh"] .drop-slide-sub {
+      font-family: var(--font-zh-serif);
+      font-variation-settings: "wght" 500;
+      font-weight: 500;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+    }
+
+    html[data-lang="zh"] .compare-title,
+    html[data-lang="zh"] .faq-q {
+      font-family: var(--font-zh-serif);
+      font-variation-settings: "wght" 700;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+      text-transform: none;
+    }
+
+    @media (max-width: 991px) {
+      html[data-lang="zh"] .t-hero { font-size: 4.7rem; }
+      html[data-lang="zh"] .t-section,
+      html[data-lang="zh"] .flock-headline { font-size: 4.2rem; }
+      html[data-lang="zh"] .live-demo-heading { font-size: 3.5rem; }
+      html[data-lang="zh"] .drop-slide-title { font-size: 2.2rem; }
+    }
+
+    @media (max-width: 600px) {
+      html[data-lang="zh"] .t-hero { font-size: 3.05rem; }
+      html[data-lang="zh"] .t-section,
+      html[data-lang="zh"] .flock-headline { font-size: 2.95rem; }
+      html[data-lang="zh"] .live-demo-heading { font-size: 2.55rem; }
+      html[data-lang="zh"] .t-eyebrow-m { font-size: 1.35rem; }
+      html[data-lang="zh"] .t-eyebrow-s { font-size: 1.2rem; }
+      html[data-lang="zh"] .hero-subcopy {
+        font-size: 0.96rem;
+        line-height: 1.65;
+        max-width: 21.5rem;
+        background: radial-gradient(ellipse 85% 95% at 50% 50%, rgba(250, 243, 228, 0.78) 0%, rgba(250, 243, 228, 0) 100%);
+        padding: 0.35rem 0.5rem;
+        border-radius: 0.65rem;
+      }
+      html[data-lang="zh"] .hero-kicker-pill {
+        font-size: 0.7rem;
+        line-height: 1.4;
+        padding: 0.28rem 0.65rem;
+      }
+      html[data-lang="zh"] .hero-cta-link { font-size: 1.28rem; }
+      html[data-lang="zh"] .drop-slide-title { font-size: 1.5rem; }
+    }
   </style>
 </head>
 <body>
@@ -2082,7 +2311,7 @@
         <span class="draw-line-box" aria-hidden="true"></span>
       </a>
       <a href="#flock" class="nav-link" data-smooth-scroll data-draw-line>
-        <span data-lang-en>THE PACK</span><span data-lang-zh>全系修勾</span>
+        <span data-lang-en>THE PACK</span><span data-lang-zh>全系犬种</span>
         <span class="draw-line-box" aria-hidden="true"></span>
       </a>
       <a href="../workshop/index.html" class="nav-link" data-workshop-link data-draw-line>
@@ -2133,7 +2362,7 @@
           <p class="header-qr-caption-title">感谢支持 · 助力持续开发 PotePup</p>
           <p class="header-qr-caption-sub">
             <span data-lang-en>100% MIT Open Source · Scan via WeChat to buy the pups a treat!</span>
-            <span data-lang-zh>100% MIT 开源免费 · 微信扫一扫给修勾加根肉骨头！</span>
+            <span data-lang-zh>100% MIT 开源免费 · 微信扫一扫请小狗吃份小零食</span>
           </p>
         </div>
       </div>
@@ -2172,13 +2401,15 @@
       </div>
 
       <div class="hero-content" data-text-reveal-group>
-        <div class="hero-kicker-pill" data-text-reveal="lines">
+        <div class="hero-kicker-pill hero-pill" data-text-reveal="lines">
           <span class="hero-kicker-dot" aria-hidden="true"></span>
           <span data-lang-en>3.55 MB Pure Native · macOS / Win / Linux · MIT Open Source</span>
-          <span data-lang-zh>3.55 MB 纯原生跨平台 · macOS / Win / Linux · MIT 开源修勾桌宠</span>
+          <span data-lang-zh>3.55 MB 纯原生跨平台 · macOS / Win / Linux · MIT 开源狗狗桌宠</span>
         </div>
 
-        <h1 class="t-hero"
+        <h1 id="hero-heading"
+            class="t-hero"
+            data-headline-key="hero"
             data-text-reveal="chars"
             data-font-weight-hover
             data-rest="700"
@@ -2188,12 +2419,12 @@
           TYPE <span class="t-alt-serif" data-font-weight-hover data-rest="300" data-near="800" data-radius="400">WITH YOU</span>
         </h1>
 
-        <p class="t-body hero-subcopy" data-text-reveal="lines">
+        <p class="t-body hero-subcopy hero-sub" data-text-reveal="lines">
           <span data-lang-en>Hand-drawn 2.5D dog companions on a 61-key 3D mechanical keyboard. Zero Electron bloat, 60FPS WebGL+SVG, 14-zone DIY workshop, CoreAudio gaming headset &amp; OBS chroma.</span>
-          <span data-lang-zh>手绘 2.5D 修勾与 61 键立体机械键盘实时键鼠联动。零 Electron 臃肿，60FPS WebGL+SVG，14 分区水彩 DIY 工坊，听歌自动戴耳机、桌面扔飞盘与 OBS 绿幕直播。</span>
+          <span data-lang-zh>手绘 2.5D 小狗与 61 键立体机械键盘实时键鼠联动。零 Electron 臃肿，60FPS WebGL+SVG，14 分区水彩 DIY 工坊，听歌自动戴耳机、桌面扔飞盘与 OBS 绿幕直播。</span>
         </p>
 
-        <a href="#live-demo" class="hero-cta-link" data-smooth-scroll>
+        <a href="#live-demo" class="hero-cta-link hero-cta" data-smooth-scroll>
           <span class="hero-cta-text" data-draw-line="always">
             <span data-lang-en>Play live desktop demo</span>
             <span data-lang-zh>立即在线试玩桌面同款 Demo</span>
@@ -2265,6 +2496,7 @@
             </div>
             <h2 id="live-demo-heading"
                 class="t-section live-demo-heading"
+                data-headline-key="demo"
                 data-scroll-reveal="chars"
                 data-font-weight-hover
                 data-rest="700"
@@ -2274,7 +2506,7 @@
             </h2>
             <p class="t-body" data-scroll-reveal="lines">
               <span data-lang-en>Powered directly by the real PotePup 60FPS WebGL+SVG desktop renderer. Type on your physical keyboard, click any of the 61 mechanical keys, move your mouse for 2.5D gaze &amp; mouse-paw glides, equip the CoreAudio headset, or toss a frisbee.</span>
-              <span data-lang-zh>直接嵌入 PotePup 桌面端真实 60FPS WebGL+SVG 渲染引擎，与本地应用别无二致。敲击你的实体键盘、直接点击 61 键立体键帽、移动鼠标体验 2.5D 转头与握鼠滑行、切换全系修勾（含黑口套德牧）、戴上电竞耳机或扔出飞盘！</span>
+              <span data-lang-zh>直接嵌入 PotePup 桌面端真实 60FPS WebGL+SVG 渲染引擎，与本地应用别无二致。敲击你的实体键盘、直接点击 61 键立体键帽、移动鼠标体验 2.5D 转头与握鼠滑行、切换全系犬种（含黑口套德牧）、戴上电竞耳机或扔出飞盘！</span>
             </p>
           </div>
 
@@ -2282,7 +2514,7 @@
             <span class="live-demo-kbd-badge">⌨️ + 🖱️</span>
             <span>
               <span data-lang-en><strong>Instant Keyboard Parity:</strong> Press any key right now — left &amp; right paws strike the exact 3D keycap!</span>
-              <span data-lang-zh><strong>真实键鼠直连：</strong>现在按下任意键盘按键，修勾左右爪即刻精准敲击对应 3D 键帽！</span>
+              <span data-lang-zh><strong>真实键鼠直连：</strong>现在按下任意键盘按键，小狗左右爪即刻精准敲击对应 3D 键帽！</span>
             </span>
           </div>
         </div>
@@ -2320,7 +2552,7 @@
                     loading="eager"></iframe>
             <div class="demo-stage-floating-tip">
               <span data-lang-en>Tip: Type on your keyboard, pet the pup's head, or click any SVG keycap</span>
-              <span data-lang-zh>提示：直接敲击键盘、在修勾头顶来回摸头，或点击任意立体键帽</span>
+              <span data-lang-zh>提示：直接敲击键盘、在小狗头顶轻抚摸头，或点击任意立体键帽</span>
             </div>
           </div>
 
@@ -2406,6 +2638,7 @@
           </p>
           <h2 id="drops-heading"
               class="t-section"
+              data-headline-key="drops"
               data-scroll-reveal="chars"
               data-font-weight-hover
               data-rest="700"
@@ -2419,12 +2652,15 @@
         <div class="drops-stage">
           <div id="drops-stack-root" class="drops-stack-root">
             <!-- Card 1: Tomato -->
-            <a href="#live-demo" class="drop-slide" data-frame="tomato" data-smooth-scroll data-cursor-marquee-text="Try live →">
+            <a href="#live-demo" class="drop-slide" data-frame="tomato" data-smooth-scroll data-cursor-marquee-text="Try live →" data-cursor-marquee-text-zh="在线试玩 →">
               <div class="drop-slide-inner">
                 <div class="crop" data-crop="work1:0"></div>
                 <div class="drop-slide-grad"></div>
                 <div class="drop-slide-caption">
-                  <div class="drop-slide-title">3.55 MB PURE NATIVE</div>
+                  <div class="drop-slide-title">
+                    <span data-lang-en>3.55 MB PURE NATIVE</span>
+                    <span data-lang-zh>3.55 MB 纯原生引擎</span>
+                  </div>
                   <div class="drop-slide-sub">
                     <span data-lang-en>Swift/AppKit on macOS · C++17 on Win32 &amp; Linux X11 · &lt; 1% CPU at 60FPS</span>
                     <span data-lang-zh>macOS Swift/AppKit · Win32 与 Linux C++17 纯原生 · 60FPS 低于 1% CPU</span>
@@ -2434,12 +2670,15 @@
             </a>
 
             <!-- Card 2: Sky -->
-            <a href="#live-demo" class="drop-slide" data-frame="sky" data-smooth-scroll data-cursor-marquee-text="Try live →">
+            <a href="#live-demo" class="drop-slide" data-frame="sky" data-smooth-scroll data-cursor-marquee-text="Try live →" data-cursor-marquee-text-zh="在线试玩 →">
               <div class="drop-slide-inner">
                 <div class="crop" data-crop="work1:1"></div>
                 <div class="drop-slide-grad"></div>
                 <div class="drop-slide-caption">
-                  <div class="drop-slide-title">61-KEY MECH &amp; 3D MOUSE</div>
+                  <div class="drop-slide-title">
+                    <span data-lang-en>61-KEY MECH &amp; 3D MOUSE</span>
+                    <span data-lang-zh>61 键机械键盘与 3D 鼠标</span>
+                  </div>
                   <div class="drop-slide-sub">
                     <span data-lang-en>Critically damped Bezier IK paws, sculpted keycaps, RGB crevices &amp; WebAudio switch synth</span>
                     <span data-lang-zh>61 键立体键帽贝塞尔逆运动学敲击、3D 鼠标跟手滑行、缝隙 RGB 与红茶青轴实时合成音</span>
@@ -2449,12 +2688,15 @@
             </a>
 
             <!-- Card 3: Butter -->
-            <a href="../workshop/index.html" data-workshop-link class="drop-slide" data-frame="butter" data-cursor-marquee-text="Open DIY →">
+            <a href="../workshop/index.html" data-workshop-link class="drop-slide" data-frame="butter" data-cursor-marquee-text="Open DIY →" data-cursor-marquee-text-zh="打开工坊 →">
               <div class="drop-slide-inner">
                 <div class="crop" data-crop="work1:2"></div>
                 <div class="drop-slide-grad"></div>
                 <div class="drop-slide-caption">
-                  <div class="drop-slide-title">14-ZONE DIY &amp; 2.5D SNOUT</div>
+                  <div class="drop-slide-title">
+                    <span data-lang-en>14-ZONE DIY &amp; 2.5D SNOUT</span>
+                    <span data-lang-zh>14 分区水彩与 2.5D 嘴筒</span>
+                  </div>
                   <div class="drop-slide-sub">
                     <span data-lang-en>Paint 14 watercolor fur zones, calibrate 2.5D parallax snouts &amp; export offline .potepup packs</span>
                     <span data-lang-zh>14 分区水彩毛色自由涂装、2.5D 立体口鼻视差绑定，一键导出离线 .potepup 皮肤包</span>
@@ -2464,12 +2706,15 @@
             </a>
 
             <!-- Card 4: Sage -->
-            <a href="#live-demo" class="drop-slide" data-frame="sage" data-smooth-scroll data-cursor-marquee-text="Try live →">
+            <a href="#live-demo" class="drop-slide" data-frame="sage" data-smooth-scroll data-cursor-marquee-text="Try live →" data-cursor-marquee-text-zh="在线试玩 →">
               <div class="drop-slide-inner">
                 <div class="crop" data-crop="work1:3"></div>
                 <div class="drop-slide-grad"></div>
                 <div class="drop-slide-caption">
-                  <div class="drop-slide-title">HEADSET &amp; FRISBEE</div>
+                  <div class="drop-slide-title">
+                    <span data-lang-en>HEADSET &amp; FRISBEE</span>
+                    <span data-lang-zh>听歌自动耳机与桌面飞盘</span>
+                  </div>
                   <div class="drop-slide-sub">
                     <span data-lang-en>CoreAudio auto gaming headphones when music plays + full-screen desktop frisbee chase</span>
                     <span data-lang-zh>播放音乐自动佩戴眼轴对齐电竞耳机律动 + 全屏桌面扔飞盘飞扑接盘</span>
@@ -2479,12 +2724,15 @@
             </a>
 
             <!-- Card 5: Pink -->
-            <a href="https://github.com/chanke17/PotePup" target="_blank" rel="noopener" class="drop-slide" data-frame="pink" data-cursor-marquee-text="View MIT →">
+            <a href="https://github.com/chanke17/PotePup" target="_blank" rel="noopener" class="drop-slide" data-frame="pink" data-cursor-marquee-text="View MIT →" data-cursor-marquee-text-zh="查看开源 →">
               <div class="drop-slide-inner">
                 <div class="crop" data-crop="work2:0"></div>
                 <div class="drop-slide-grad"></div>
                 <div class="drop-slide-caption">
-                  <div class="drop-slide-title">OBS &amp; ZERO TELEMETRY</div>
+                  <div class="drop-slide-title">
+                    <span data-lang-en>OBS &amp; ZERO TELEMETRY</span>
+                    <span data-lang-zh>OBS 绿幕直播与零遥测</span>
+                  </div>
                   <div class="drop-slide-sub">
                     <span data-lang-en>Transparent &amp; #00FF00 Chroma streamer overlay · 100% offline · Zero keystroke logging</span>
                     <span data-lang-zh>OBS 透明窗口与 #00FF00 绿幕抠像 · 100% 纯离线 · 零网络遥测与零按键记录</span>
@@ -2552,6 +2800,7 @@
 
           <h2 id="flock-heading"
               class="t-section flock-headline"
+              data-headline-key="flock"
               data-scroll-reveal="chars"
               data-font-weight-hover
               data-rest="700"
@@ -2564,7 +2813,7 @@
 
           <p class="t-body flock-summary" data-scroll-reveal="lines">
             <span data-lang-en>Six expressive built-in dogs — plus unlimited custom breeds you paint in the 14-Zone DIY Workshop. Click any pup to test them live above.</span>
-            <span data-lang-zh>六款性格鲜明的原生手绘修勾（金毛、萨摩耶、正宗黑口套德牧、哈士奇、阿拉斯加、杰克罗素梗·刀哥），以及 14 分区工坊无限自定义皮肤。</span>
+            <span data-lang-zh>六款性格鲜明的原生手绘小狗（金毛、萨摩耶、正宗黑口套德牧、哈士奇、阿拉斯加、杰克罗素梗·刀哥），以及 14 分区工坊无限自定义皮肤。</span>
           </p>
         </div>
       </div>
@@ -2677,7 +2926,7 @@
             <thead>
               <tr>
                 <th><span data-lang-en>Capability</span><span data-lang-zh>对比维度</span></th>
-                <th class="is-potepup">PotePup (修勾桌宠)</th>
+                <th class="is-potepup"><span data-lang-en>PotePup</span><span data-lang-zh>PotePup（开源狗狗桌宠）</span></th>
                 <th><span data-lang-en>Electron Desktop Pets</span><span data-lang-zh>常见 Electron 桌宠</span></th>
                 <th><span data-lang-en>Legacy Bongo Overlays</span><span data-lang-zh>传统 Bongo 直播挂件</span></th>
               </tr>
@@ -2691,7 +2940,7 @@
               </tr>
               <tr>
                 <td><span data-lang-en>Dog Breeds &amp; DIY</span><span data-lang-zh>狗狗品种与 DIY</span></td>
-                <td class="is-potepup"><span data-lang-en>6 Original Breeds + 14-Zone Watercolor DIY (.potepup)</span><span data-lang-zh>6 款原生手绘修勾（含黑口套德牧）+ 14 分区水彩工坊</span></td>
+                <td class="is-potepup"><span data-lang-en>6 Original Breeds + 14-Zone Watercolor DIY (.potepup)</span><span data-lang-zh>6 款原生手绘小狗（含黑口套德牧）+ 14 分区水彩工坊</span></td>
                 <td><span data-lang-en>Fixed sprites</span><span data-lang-zh>固定贴图不可分区换色</span></td>
                 <td><span data-lang-en>Cat-only 2-frame swap</span><span data-lang-zh>仅猫咪两帧切图</span></td>
               </tr>
@@ -2748,14 +2997,14 @@
             </h3>
             <p class="faq-a">
               <span data-lang-en>Never. PotePup is 100% MIT open-source and runs completely offline with zero network permissions or telemetry. Key events only trigger ephemeral 60FPS paw coordinates in memory — characters, text, and passwords are never logged or saved.</span>
-              <span data-lang-zh>绝不。PotePup 基于 MIT 协议完全开源，100% 离线运行，无任何联网遥测请求。按键事件仅在内存中瞬时驱动修勾爪子落点动画与本地击键计数，绝不记录或保存任何字符与密码。</span>
+              <span data-lang-zh>绝不。PotePup 基于 MIT 协议完全开源，100% 离线运行，无任何联网遥测请求。按键事件仅在内存中瞬时驱动小狗爪子落点动画与本地击键计数，绝不记录或保存任何字符与密码。</span>
             </p>
           </article>
 
           <article class="faq-item">
             <h3 class="faq-q">
               <span data-lang-en>How do I customize PotePup to look like my own dog?</span>
-              <span data-lang-zh>如何捏一只我家同款毛色的专属修勾或机械键盘主题？</span>
+              <span data-lang-zh>如何定制一只我家同款毛色的专属小狗或机械键盘主题？</span>
             </h3>
             <p class="faq-a">
               <span data-lang-en>Open the online 14-Zone DIY Workshop right in your browser, paint 14 watercolor fur, ear, muzzle, brow, and tail zones (or import custom PNG/WebP layers), customize your 61-key colorway, and export an offline .potepup or .potepup-kb pack.</span>
@@ -2769,7 +3018,7 @@
           <div>
             <h2 class="compare-title" style="color: var(--cream);">
               <span data-lang-en>Adopt a 3.55 MB Pup on Your Desk Today.</span>
-              <span data-lang-zh>现在领养一只 3.55 MB 的桌面敲键修勾。</span>
+              <span data-lang-zh>现在领养一只 3.55 MB 的桌面敲键小狗。</span>
             </h2>
             <p class="t-body" style="color: rgba(250, 243, 228, 0.82); margin-top: 0.6rem;">
               <span data-lang-en>Free &amp; MIT Open Source for macOS (Apple Silicon + Intel Universal), Windows, and Linux.</span>
@@ -2794,7 +3043,7 @@
               <div style="font-weight: 800; font-size: 1rem; margin-bottom: 0.25rem;">♥ 微信赞赏支持 · Sponsor PotePup</div>
               <p class="t-body" style="font-size: 0.9rem; color: rgba(20, 17, 16, 0.78);">
                 <span data-lang-en>Enjoying PotePup? Scan via WeChat (or tap the top-right header QR anytime) to fuel new dog breeds &amp; open-source craft.</span>
-                <span data-lang-zh>喜欢 PotePup 吗？欢迎微信扫码（或随时点击右上角页眉赞赏码）请修勾吃根肉骨头，助力持续开发新犬种！</span>
+                <span data-lang-zh>喜欢 PotePup 吗？欢迎微信扫码（或随时点击右上角页眉赞赏码）请小狗吃份小零食，助力持续开发新犬种！</span>
               </p>
             </div>
           </div>
@@ -2837,28 +3086,112 @@
       el.setAttribute("href", REPO_PREFIX + "/workshop/index.html");
     });
 
-    /* Instant Bilingual Toggle (EN / 中文) */
-    function setSiteLang(lang) {
+    /* Bilingual Display Headline Templates (English Archivo+Playfair <-> Chinese 思源宋体 Variable) */
+    var HEADLINE_TEMPLATES = {
+      hero: {
+        en: {
+          rest: "700", near: "200",
+          html: 'PAWS THAT<br />TYPE <span class="t-alt-serif" data-font-weight-hover data-rest="300" data-near="800" data-radius="400">WITH YOU</span>'
+        },
+        zh: {
+          rest: "820", near: "260",
+          html: '<span class="t-zh-heavy" data-font-weight-hover data-rest="820" data-near="260" data-radius="400">每次敲键</span><br /><span class="t-zh-light" data-font-weight-hover data-rest="270" data-near="840" data-radius="400">都有小狗作伴</span>'
+        }
+      },
+      demo: {
+        en: {
+          rest: "700", near: "200",
+          html: 'LIVE <span class="t-alt-serif" data-font-weight-hover data-rest="300" data-near="800" data-radius="400">PLAYGROUND</span>'
+        },
+        zh: {
+          rest: "820", near: "260",
+          html: '<span class="t-zh-heavy" data-font-weight-hover data-rest="820" data-near="260" data-radius="400">在线</span><span class="t-zh-light" data-font-weight-hover data-rest="270" data-near="840" data-radius="400">实时试玩</span>'
+        }
+      },
+      drops: {
+        en: {
+          rest: "700", near: "200",
+          html: 'CORE<br /><span class="t-alt-serif" data-font-weight-hover data-rest="300" data-near="800" data-radius="400">CRAFT</span>'
+        },
+        zh: {
+          rest: "820", near: "260",
+          html: '<span class="t-zh-heavy" data-font-weight-hover data-rest="820" data-near="260" data-radius="400">纯粹原生</span><br /><span class="t-zh-light" data-font-weight-hover data-rest="270" data-near="840" data-radius="400">匠心细节</span>'
+        }
+      },
+      flock: {
+        en: {
+          rest: "700", near: "200",
+          html: '<span class="t-alt-serif" data-font-weight-hover data-rest="300" data-near="800" data-radius="400">MEET</span> THE <span class="t-alt-serif" data-font-weight-hover data-rest="300" data-near="800" data-radius="400">PACK</span>'
+        },
+        zh: {
+          rest: "830", near: "260",
+          html: '<span class="t-zh-light" data-font-weight-hover data-rest="270" data-near="840" data-radius="400">遇见</span><span class="t-zh-heavy-pack" data-font-weight-hover data-rest="830" data-near="260" data-radius="400">全系</span><span class="t-zh-light" data-font-weight-hover data-rest="270" data-near="840" data-radius="400">小狗</span>'
+        }
+      }
+    };
+
+    function applyHeadlineMarkup(el, lang) {
+      var key = el.getAttribute("data-headline-key");
+      var entry = key && HEADLINE_TEMPLATES[key] && HEADLINE_TEMPLATES[key][lang];
+      if (!entry) return;
+      el.setAttribute("data-rest", entry.rest);
+      el.setAttribute("data-near", entry.near);
+      el.innerHTML = entry.html;
+    }
+
+    function applyAllHeadlineMarkup(lang) {
+      document.querySelectorAll("[data-headline-key]").forEach(function (h) {
+        applyHeadlineMarkup(h, lang);
+      });
+    }
+
+    var langChangeListeners = [];
+
+    /* Instant Bilingual Toggle (EN / 中文) with Smart Default (?lang -> localStorage potepup_lang -> navigator.language) */
+    function resolveInitialLang() {
+      try {
+        var qp = new URLSearchParams(window.location.search || "").get("lang");
+        if (qp) {
+          qp = qp.toLowerCase();
+          if (qp === "zh" || qp === "en") return qp;
+        }
+      } catch (e) {}
+      try {
+        var saved = localStorage.getItem("potepup_lang");
+        if (saved === "zh" || saved === "en") return saved;
+      } catch (e) {}
+      var nav = (navigator.language || (navigator.languages && navigator.languages[0]) || "en").toLowerCase();
+      return nav.indexOf("zh") === 0 ? "zh" : "en";
+    }
+
+    function setSiteLang(lang, persist) {
       var clean = lang === "zh" ? "zh" : "en";
       document.documentElement.setAttribute("data-lang", clean);
       document.documentElement.setAttribute("lang", clean === "zh" ? "zh-CN" : "en");
-      try { localStorage.setItem("potepup_site_lang", clean); } catch (e) {}
+      if (persist !== false) {
+        try { localStorage.setItem("potepup_lang", clean); } catch (e) {}
+      }
+      if (langChangeListeners.length) {
+        for (var i = 0; i < langChangeListeners.length; i++) {
+          try { langChangeListeners[i](clean); } catch (e) {}
+        }
+      } else {
+        applyAllHeadlineMarkup(clean);
+      }
       if (window.ScrollTrigger) {
-        window.setTimeout(function () { window.ScrollTrigger.refresh(); }, 60);
+        window.setTimeout(function () { window.ScrollTrigger.refresh(); }, 80);
       }
     }
 
-    try {
-      var savedLang = localStorage.getItem("potepup_site_lang");
-      if (savedLang === "zh" || savedLang === "en") {
-        setSiteLang(savedLang);
-      }
-    } catch (e) {}
+    var initialLang = resolveInitialLang();
+    document.documentElement.setAttribute("data-lang", initialLang);
+    document.documentElement.setAttribute("lang", initialLang === "zh" ? "zh-CN" : "en");
+    applyAllHeadlineMarkup(initialLang);
 
     document.querySelectorAll("[data-lang-toggle]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var cur = document.documentElement.getAttribute("data-lang") || "en";
-        setSiteLang(cur === "en" ? "zh" : "en");
+        setSiteLang(cur === "en" ? "zh" : "en", true);
       });
     });
 
@@ -3216,8 +3549,11 @@
 
       /* 6.3 & 6.4 SplitText Load & Scroll Reveals */
       var splitRegistry = new Map();
+      var revealedSet = new WeakSet();
+      var weightHoverApi = null;
 
       function splitAndAnimate(el, mode, baseDelay, tl, position) {
+        revealedSet.add(el);
         gsap.set(el, { visibility: "visible" });
         if (prefersReducedMotion || !SplitText || mode === "element") {
           if (!prefersReducedMotion && mode === "element") {
@@ -3228,6 +3564,11 @@
           }
           return;
         }
+        var oldSplit = splitRegistry.get(el);
+        if (oldSplit && typeof oldSplit.revert === "function") {
+          oldSplit.revert();
+          splitRegistry.delete(el);
+        }
         var hasWeightHover = el.hasAttribute("data-font-weight-hover") || !!el.querySelector("[data-font-weight-hover]");
         var isChars = mode === "chars";
         var split = SplitText.create(el, {
@@ -3235,9 +3576,12 @@
           linesClass: "line",
           charsClass: "char",
           mask: "lines",
-          autoSplit: !hasWeightHover
+          autoSplit: false
         });
         splitRegistry.set(el, split);
+        if (isChars && hasWeightHover && weightHoverApi) {
+          weightHoverApi.bindHeading(el);
+        }
         var targets = isChars ? split.chars : split.lines;
         var tween = gsap.fromTo(
           targets,
@@ -3249,6 +3593,16 @@
             stagger: isChars ? 0.0175 : 0.07,
             delay: tl ? 0 : (baseDelay || 0),
             onComplete: function () {
+              if (!isChars && !hasWeightHover) {
+                var curSp = splitRegistry.get(el);
+                if (curSp && typeof curSp.revert === "function") {
+                  curSp.revert();
+                  splitRegistry.delete(el);
+                }
+                gsap.set(el, { visibility: "visible", autoAlpha: 1 });
+              } else if (isChars && hasWeightHover && weightHoverApi) {
+                weightHoverApi.measureChars();
+              }
               el.dispatchEvent(new CustomEvent("reveal:done"));
             }
           }
@@ -3268,6 +3622,7 @@
       function initScrollReveals() {
         if (!ScrollTrigger) {
           document.querySelectorAll("[data-scroll-reveal]").forEach(function (el) {
+            revealedSet.add(el);
             gsap.set(el, { visibility: "visible", autoAlpha: 1 });
           });
           return;
@@ -3275,48 +3630,77 @@
         document.querySelectorAll("[data-scroll-reveal-group]").forEach(function (group) {
           var items = group.querySelectorAll("[data-scroll-reveal]");
           if (prefersReducedMotion) {
-            items.forEach(function (el) { gsap.set(el, { visibility: "visible", autoAlpha: 1 }); });
+            items.forEach(function (el) {
+              revealedSet.add(el);
+              gsap.set(el, { visibility: "visible", autoAlpha: 1 });
+            });
             return;
           }
-          var tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: group,
-              start: "top 85%",
-              once: true
+          ScrollTrigger.create({
+            trigger: group,
+            start: "top 88%",
+            once: true,
+            onEnter: function () {
+              var tl = gsap.timeline();
+              items.forEach(function (el, idx) {
+                splitAndAnimate(el, el.getAttribute("data-scroll-reveal"), 0, tl, idx * 0.12);
+              });
             }
-          });
-          items.forEach(function (el, idx) {
-            splitAndAnimate(el, el.getAttribute("data-scroll-reveal"), 0, tl, idx * 0.12);
           });
         });
       }
 
-      /* 6.6 Cursor-Proximity Variable Font-Weight Hover (400px radius) */
+      /* 6.6 Cursor-Proximity Variable Font-Weight Hover (400px radius, EN + ZH VF) */
       function initFontWeightHover() {
-        if (prefersReducedMotion || !hasFineHover || !SplitText) return;
+        if (prefersReducedMotion || !hasFineHover || !SplitText) return null;
         var charEntries = [];
         var ptrPageX = -9999, ptrPageY = -9999;
         var lastScrollY = window.scrollY;
 
+        function unbindHeading(root) {
+          for (var i = charEntries.length - 1; i >= 0; i--) {
+            if (charEntries[i].root === root) {
+              gsap.killTweensOf(charEntries[i].el);
+              charEntries.splice(i, 1);
+            }
+          }
+        }
+
         function bindHeading(root) {
+          unbindHeading(root);
           var sp = splitRegistry.get(root);
-          var chars = sp && sp.chars && sp.chars.length
-            ? sp.chars
-            : SplitText.create(root, { type: "chars,words", charsClass: "char", autoSplit: false }).chars;
+          if (!sp || !sp.chars || !sp.chars.length) {
+            sp = SplitText.create(root, {
+              type: "chars,words,lines",
+              linesClass: "line",
+              charsClass: "char",
+              mask: "lines",
+              autoSplit: false
+            });
+            splitRegistry.set(root, sp);
+          }
+          var chars = sp.chars || [];
+          var isZhDoc = document.documentElement.getAttribute("data-lang") === "zh";
 
           chars.forEach(function (ch) {
             var cfgEl = ch.closest("[data-font-weight-hover]") || root;
-            var rest = parseFloat(cfgEl.getAttribute("data-rest") || "700");
-            var near = parseFloat(cfgEl.getAttribute("data-near") || "200");
+            var rest = parseFloat(cfgEl.getAttribute("data-rest") || (isZhDoc ? "820" : "700"));
+            var near = parseFloat(cfgEl.getAttribute("data-near") || (isZhDoc ? "260" : "200"));
             var radius = parseFloat(cfgEl.getAttribute("data-radius") || "400");
+            var isZhSpan = isZhDoc || cfgEl.classList.contains("t-zh-heavy") || cfgEl.classList.contains("t-zh-heavy-pack") || cfgEl.classList.contains("t-zh-light");
             var isSerif = cfgEl.classList.contains("t-alt-serif");
 
             ch.style.setProperty("--wght", String(rest));
-            ch.style.fontVariationSettings = isSerif
-              ? "'wght' var(--wght), 'wdth' 87.5, 'opsz' 120"
-              : "'wght' var(--wght), 'wdth' 72";
+            if (isZhSpan) {
+              ch.style.fontVariationSettings = "'wght' var(--wght)";
+            } else {
+              ch.style.fontVariationSettings = isSerif
+                ? "'wght' var(--wght), 'wdth' 87.5, 'opsz' 120"
+                : "'wght' var(--wght), 'wdth' 72";
+            }
 
             charEntries.push({
+              root: root,
               el: ch,
               rest: rest,
               near: near,
@@ -3334,6 +3718,7 @@
           var sx = window.scrollX, sy = window.scrollY;
           for (var i = 0; i < charEntries.length; i++) {
             var e = charEntries[i];
+            if (!e.el.isConnected) continue;
             var r = e.el.getBoundingClientRect();
             e.cx = r.left + sx + r.width * 0.5;
             e.cy = r.top + sy + r.height * 0.5;
@@ -3341,10 +3726,8 @@
         }
 
         document.querySelectorAll("h1[data-font-weight-hover], h2[data-font-weight-hover]").forEach(function (h) {
-          if (h.hasAttribute("data-text-reveal")) {
-            h.addEventListener("reveal:done", function () { bindHeading(h); }, { once: true });
-          } else {
-            window.setTimeout(function () { bindHeading(h); }, 120);
+          if (revealedSet.has(h) || splitRegistry.has(h)) {
+            bindHeading(h);
           }
         });
 
@@ -3365,6 +3748,7 @@
           if (!charEntries.length || ptrPageX < -9000) return;
           for (var i = 0; i < charEntries.length; i++) {
             var c = charEntries[i];
+            if (!c.el.isConnected) continue;
             var d = Math.hypot(ptrPageX - c.cx, ptrPageY - c.cy);
             var f = d >= c.radius ? 0 : 1 - d / c.radius;
             var lo = Math.min(c.rest, c.near);
@@ -3376,9 +3760,66 @@
             }
           }
         });
+
+        return {
+          bindHeading: bindHeading,
+          unbindHeading: unbindHeading,
+          measureChars: measureChars
+        };
       }
 
-      /* 6.7 Hero Cursor Card (16rem tilting trailing photo card) */
+      /* Seamless Language Toggle Rebuild for SplitText & Variable Font-Weight Hover */
+      langChangeListeners.push(function (newLang) {
+        // 1. Revert any mid-flight line splits so hidden lang spans are never trapped
+        document.querySelectorAll('[data-text-reveal="lines"], [data-scroll-reveal="lines"]').forEach(function (el) {
+          var sp = splitRegistry.get(el);
+          if (sp && typeof sp.revert === "function") {
+            sp.revert();
+            splitRegistry.delete(el);
+          }
+          if (revealedSet.has(el) || prefersReducedMotion) {
+            gsap.set(el, { visibility: "visible", autoAlpha: 1 });
+          }
+        });
+
+        // 2. Revert, swap, and rebuild display headlines + variable font-weight hover
+        document.querySelectorAll("[data-headline-key]").forEach(function (h) {
+          if (weightHoverApi) weightHoverApi.unbindHeading(h);
+          var sp = splitRegistry.get(h);
+          if (sp && typeof sp.revert === "function") {
+            sp.revert();
+            splitRegistry.delete(h);
+          }
+          applyHeadlineMarkup(h, newLang);
+
+          var alreadyVisible = revealedSet.has(h) || prefersReducedMotion || h.style.visibility === "visible";
+          if (alreadyVisible) {
+            gsap.set(h, { visibility: "visible", autoAlpha: 1 });
+            if (!prefersReducedMotion && SplitText) {
+              var fresh = SplitText.create(h, {
+                type: "chars,words,lines",
+                linesClass: "line",
+                charsClass: "char",
+                mask: "lines",
+                autoSplit: false
+              });
+              splitRegistry.set(h, fresh);
+              gsap.set(fresh.chars, { yPercent: 0 });
+              if (weightHoverApi) weightHoverApi.bindHeading(h);
+            }
+          }
+        });
+
+        window.requestAnimationFrame(function () {
+          if (weightHoverApi) weightHoverApi.measureChars();
+          if (ScrollTrigger) ScrollTrigger.refresh();
+          window.setTimeout(function () {
+            if (weightHoverApi) weightHoverApi.measureChars();
+          }, 120);
+        });
+      });
+
+      /* 6.7 Hero Cursor Card (16rem tilting trailing photo card with subtitle readability guard) */
       function initHeroCursorCard() {
         var hero = document.getElementById("hero");
         var card = document.getElementById("hero-cursor-card");
@@ -3397,13 +3838,29 @@
         var qMX = gsap.quickTo(media, "xPercent", { duration: 0.6, ease: "power2" });
         var qMY = gsap.quickTo(media, "yPercent", { duration: 0.7, ease: "power2" });
 
+        function isOverProtectedZone(ev) {
+          if (ev.clientY < 88) return true;
+          if (ev.target && ev.target.closest && ev.target.closest("header, nav, a, button, .hero-sub, .hero-subcopy, .hero-cta, .hero-cta-link, .hero-pill, .hero-kicker-pill")) {
+            return true;
+          }
+          var guards = hero.querySelectorAll(".hero-sub, .hero-cta, .hero-pill");
+          for (var i = 0; i < guards.length; i++) {
+            var r = guards[i].getBoundingClientRect();
+            if (!r.width || !r.height) continue;
+            var pad = guards[i].classList.contains("hero-sub") ? 28 : 14;
+            if (ev.clientX >= r.left - pad && ev.clientX <= r.right + pad && ev.clientY >= r.top - pad && ev.clientY <= r.bottom + pad) {
+              return true;
+            }
+          }
+          return false;
+        }
+
         hero.addEventListener("mousemove", function (ev) {
           if (window.innerWidth < 992) return;
-          var overInteractive = ev.target && ev.target.closest && ev.target.closest("a, button");
-          if (overInteractive) {
+          if (isOverProtectedZone(ev)) {
             if (visible) {
               visible = false;
-              gsap.to(card, { autoAlpha: 0, duration: 0.25, ease: "power2.out" });
+              gsap.to(card, { autoAlpha: 0, duration: 0.25, ease: "power2.out", overwrite: "auto" });
             }
             return;
           }
@@ -3420,7 +3877,7 @@
           }
           if (!visible) {
             visible = true;
-            gsap.to(card, { autoAlpha: 1, duration: 0.3, ease: "power2.out" });
+            gsap.to(card, { autoAlpha: 1, duration: 0.3, ease: "power2.out", overwrite: "auto" });
           }
 
           var dx = (x - lastX) * 0.5;
@@ -3458,7 +3915,7 @@
           qRot(0);
           qMX(0);
           qMY(0);
-          gsap.to(card, { autoAlpha: 0, duration: 0.3, ease: "power2.out" });
+          gsap.to(card, { autoAlpha: 0, duration: 0.25, ease: "power2.out", overwrite: "auto" });
         });
       }
 
@@ -3639,7 +4096,8 @@
           if (card === activeTarget) return;
           activeTarget = card;
           if (card) {
-            var txt = card.getAttribute("data-cursor-marquee-text") || "Try live →";
+            var isZhMode = document.documentElement.getAttribute("data-lang") === "zh";
+            var txt = (isZhMode && card.getAttribute("data-cursor-marquee-text-zh")) || card.getAttribute("data-cursor-marquee-text") || "Try live →";
             var dur = Math.max(1.6, txt.length / 5).toFixed(2) + "s";
             copies.forEach(function (sp) {
               sp.textContent = txt + "   ";
@@ -3778,9 +4236,9 @@
       }
 
       function initAllSystems() {
+        weightHoverApi = initFontWeightHover();
         initDrawLines();
         initScrollReveals();
-        initFontWeightHover();
         initHeroCursorCard();
         initHeroMarquee();
         initFeaturedStack();
@@ -3807,8 +4265,8 @@
         if (prefersReducedMotion || !wipeEl || !wipePath || !window.DrawSVGPlugin) {
           if (wipeEl) wipeEl.setAttribute("data-transition-ready", "true");
           if (mainEl) gsap.set(mainEl, { autoAlpha: 1 });
-          runLoadTextReveals();
           initAllSystems();
+          runLoadTextReveals();
           return;
         }
 
@@ -3819,8 +4277,8 @@
         tl.addLabel("reveal", 0.35);
         tl.call(function () {
           gsap.set(mainEl, { autoAlpha: 1 });
-          runLoadTextReveals();
           initAllSystems();
+          runLoadTextReveals();
         }, null, "reveal");
         tl.to(wipePath, {
           drawSVG: "100% 100%",

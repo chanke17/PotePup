@@ -2,7 +2,7 @@
 
 Build the official bilingual (`中文 / EN`) landing page for **PotePup** — the pure-native (~3.55 MB), open-source (MIT), 60FPS WebGL+SVG 2.5D dog desktop pet and 14-zone DIY mechanical-keyboard companion for macOS, Windows, and Linux (`site/index.html`).
 
-Adapted faithfully from the **Kolibrie Studio** editorial direction, `site/index.html` preserves Kolibrie's warm golden-hour cream-and-tomato palette, fluid `rem` viewport scaling, self-hosted variable typography (`Archivo`, `Playfair` 2.0, `Yellowtail`, `Titan One` + crisp CJK fallbacks), and exact GSAP 3.13.0 + Lenis 1.3.17 motion choreography, while integrating three owner-mandated flagship capabilities:
+Adapted faithfully from the **Kolibrie Studio** editorial direction, `site/index.html` preserves Kolibrie's warm golden-hour cream-and-tomato palette, fluid `rem` viewport scaling, self-hosted variable typography (`Archivo`, `Playfair` 2.0, `Yellowtail`, `Titan One`, plus self-hosted **Noto Serif SC Variable Font `wght 200..900`** for authentic Chinese 思源宋体 editorial display & copy), and exact GSAP 3.13.0 + Lenis 1.3.17 motion choreography, while integrating three owner-mandated flagship capabilities:
 1. **Prominent Header Appreciation / Payment QR (`收款码放页眉`)** right in the fixed top navigation bar (`z-index: 50`) with a live mini QR badge and instant hover/click scannable `240×240` dropdown card;
 2. **1:1 Desktop-Identical Interactive Playable Live Demo (`#live-demo`)** embedding and driving the real `app/renderer/index.html` 60FPS WebGL+SVG engine with physical keyboard & mouse parity, clickable 61-key SVG mechanical keyboard, Auto-Type burst mode, all dog breeds (including Black-and-Tan German Shepherd `德牧` via native breed or live `german_shepherd_pro.potepup` skin-pack loading), keyboard colorways, CoreAudio gaming headset, desktop frisbee chase, mechanical switch WebAudio synthesis, and OBS chroma backdrop switching;
 3. **Full First-Mover Website SEO & GEO** (`robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, OpenGraph/Twitter `og-card.png`, and `@graph` JSON-LD `SoftwareApplication` + `FAQPage` + `WebSite`).
@@ -24,22 +24,24 @@ Register `ScrollTrigger`, `SplitText`, `DrawSVGPlugin`, and `InertiaPlugin`. All
 
 ---
 
-## 2. Fonts (Self-Hosted `woff2` in `site/assets/vendor/fonts/` + Clean CJK Fallback)
+## 2. Fonts (Self-Hosted `woff2` in `site/assets/vendor/` + Variable 思源宋体 CJK Edition)
 
-Self-host the Latin `woff2` subsets locally under `site/assets/vendor/fonts/` with `font-display: swap`, paired with clean CJK system fallbacks for instant bilingual switching:
+Self-host both the Latin `woff2` subsets (`site/assets/vendor/fonts/`) and the compact **Noto Serif SC / Source Han Serif SC Variable Font** subset (`site/assets/vendor/noto-serif-sc-var-subset.woff2`, `wght 200..900`, `~177 KB`, built with `fonttools`/`pyftsubset` preserving `fvar` `wght 200..900`) with `font-display: swap` for zero-CDN bilingual switching:
 
 | Family | Local `woff2` | Use | Axes / Settings |
 |---|---|---|---|
-| **Archivo** (variable) | `assets/vendor/fonts/archivo-var-latin.woff2` | Heavy condensed grotesk: headlines, nav pills, badges, card titles, stickers, controls | `font-weight: 100 900; font-stretch: 62% 125%`. Headlines: `"wght" 700, "wdth" 72`; card titles & circular badge: `"wght" 800, "wdth" 72`. Fallback: `"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif` |
-| **Playfair** (variable 2.0 family, not Playfair Display) | `assets/vendor/fonts/playfair-var-latin.woff2` | High-contrast editorial serif: alternate headline words, eyebrows, body copy, hero CTA | `font-weight: 300 900; font-stretch: 87.5% 112.5%`. Alt headline words: `"wght" 300, "wdth" 87.5, "opsz" 120`; eyebrows: `"wght" 500, "wdth" 87.5, "opsz" 40`; body copy: `"wght" 400, "wdth" 100, "opsz" 20`. Fallback: `"Songti SC", "STSong", "Noto Serif SC", Georgia, serif` |
-| **Yellowtail** | `assets/vendor/fonts/yellowtail-latin.woff2` | Script wordmark `"PotePup"` in header logo (`3.6rem`, `-8deg`) and `"Meet the Pack"` oval stamp | `400` normal |
+| **Archivo** (variable) | `assets/vendor/fonts/archivo-var-latin.woff2` | English heavy condensed grotesk: headlines, nav pills, badges, card titles, controls | `font-weight: 100 900; font-stretch: 62% 125%`. Headlines: `"wght" 700, "wdth" 72`; card titles & circular badge: `"wght" 800, "wdth" 72`. Fallback: `"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif` |
+| **Playfair** (variable 2.0 family, not Playfair Display) | `assets/vendor/fonts/playfair-var-latin.woff2` | English high-contrast editorial serif: alternate headline words, eyebrows, body copy, hero CTA | `font-weight: 300 900; font-stretch: 87.5% 112.5%`. Alt headline words: `"wght" 300, "wdth" 87.5, "opsz" 120`; eyebrows: `"wght" 500, "wdth" 87.5, "opsz" 40`; body copy: `"wght" 400, "wdth" 100, "opsz" 20`. |
+| **Noto Serif SC VF** (variable 思源宋体) | `assets/vendor/noto-serif-sc-var-subset.woff2` | Chinese (`html[data-lang="zh"]`) display headlines, 3D stack card titles, eyebrows, body copy, nav & CTA | `font-weight: 200 900`. Dramatic editorial contrast: Heavy (`wght 820 / 830` → hover `260`) vs ExtraLight (`wght 270` → hover `840`) within `400px` radius; body/eyebrows/CTA `wght 400 / 500`, `line-height: 1.65`. Fallback: `"Source Han Serif SC", "Noto Serif SC", "Songti SC", serif` |
+| **Yellowtail** | `assets/vendor/fonts/yellowtail-latin.woff2` | Script wordmark `"PotePup"` in header logo (`3.35rem`, `-8deg`) and `"Meet the Pack"` oval stamp | `400` normal |
 | **Titan One** | `assets/vendor/fonts/titan-one-latin.woff2` | Bubbly tomato-with-cream-stroke breed name stickers on `"Meet the Pack"` cards | `400` normal |
 
 ---
 
 ## 3. Head, Colour Tokens, SEO/GEO Metadata & Fluid `rem` Scaling System
 
-- **Title**: `PotePup — Pure-Native Open-Source 2.5D Dog Desktop Pet & Mechanical Keyboard Companion | 开源跨平台 2.5D 修勾桌宠`
+- **Title**: `PotePup — Pure-Native Open-Source 2.5D Dog Desktop Pet & Mechanical Keyboard Companion | 开源跨平台 2.5D 狗狗桌宠`
+- **Smart Language Default & Bilingual Toggle**: Resolves initial language synchronously in `<head>` by `?lang=zh|en` → `localStorage.getItem("potepup_lang")` → `navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en"`. Toggling `中文 / EN` cleanly reverts and rebuilds `SplitText` char wrappers across all display headlines and re-binds `data-font-weight-hover` char centers & `quickTo("--wght")` tweens.
 - **Meta Description**: Bilingual high-intent summary highlighting the `3.55 MB` pure-native macOS/Windows/Linux engine, `60FPS` WebGL+SVG 2.5D dog breeds, `61-key` 3D mechanical keyboard Bezier IK, `14-zone` DIY skin workshop, CoreAudio gaming headset, desktop frisbee chase, OBS streamer chroma mode, and live browser playable demo.
 - **Canonical URL**: `https://chanke17.github.io/PotePup/`
 - **Colour Tokens**:
@@ -63,13 +65,11 @@ Self-host the Latin `woff2` subsets locally under `site/assets/vendor/fonts/` wi
   - Lenis helpers: `html.lenis, html.lenis body { height: auto; }` and `.lenis.lenis-smooth { scroll-behavior: auto !important; }`.
   - Pre-ready visibility gate: `html:not([data-page-ready]) main { visibility: hidden; }` (guarded by the 4-second failsafe).
 - **Shared Type Scale**:
-  - **Hero Headline**: Archivo `700`, `wdth 72`, `9rem` / `6.4rem` (`<=991px`) / `4rem` (`<=600px`), uppercase, `letter-spacing: -0.02em`, `line-height: 0.82`.
-  - **Section Headline**: Archivo `700`, `wdth 72`, `8rem` / `6rem` / `4.2rem` (`#flock` sticky headline: `7rem` desktop, `4.2rem` mobile).
-  - **Alternate Headline Word**: Playfair `300`, `wdth 87.5`, `opsz 120`, `letter-spacing: -0.035em`.
-  - **Eyebrow M**: Playfair `500`, `wdth 87.5`, `opsz 40`, `2.5rem` / `1.75rem`, `letter-spacing: -0.03em`, `line-height: 1.05`.
-  - **Eyebrow S**: Playfair `500`, `wdth 87.5`, `opsz 40`, `2rem` / `1.5rem`, `letter-spacing: -0.03em`, `line-height: 1.08`.
-  - **Paragraph**: Playfair `400`, `wdth 100`, `opsz 20`, `1.25rem`, `line-height: 1.38`, `letter-spacing: -0.01em`.
-  - SplitText `.line` masks get `padding-bottom: .08em; margin-bottom: -.08em` so descenders and CJK glyphs never clip.
+  - **Hero Headline**: English Archivo `700 wdth 72`, `9rem` / `6.4rem` (`<=991px`) / `4rem` (`<=600px`), `line-height: 0.82`; Chinese (`html[data-lang="zh"]`) **Noto Serif SC VF** `6.6rem` / `4.7rem` (`<=991px`) / `3.05rem` (`<=600px`), `line-height: 1.15`, `letter-spacing: 0.015em` (`每次敲键` Heavy `820→260` / `都有小狗作伴` ExtraLight `270→840`).
+  - **Section Headline**: English Archivo `700 wdth 72`, `8rem` / `6rem` / `4.2rem`; Chinese (`html[data-lang="zh"]`) **Noto Serif SC VF** `5.5rem` / `4.2rem` (`<=991px`) / `2.95rem` (`<=600px`), `line-height: 1.16` (Core Craft: `纯粹原生` / `匠心细节`; Meet the Pack: `遇见` `270→840` + `全系` `830→260` + `小狗` `270→840`).
+  - **Alternate Headline Word**: English Playfair `300`, `wdth 87.5`, `opsz 120`, `letter-spacing: -0.035em`.
+  - **Eyebrow M / S & Paragraph**: English Playfair (`500`/`400`); Chinese **Noto Serif SC VF** (`wght 500 / 400`, `line-height: 1.65`, `letter-spacing: 0.01–0.015em`).
+  - SplitText `.line` masks get `padding-bottom: .08em; margin-bottom: -.08em` (`0.14em` under `html[data-lang="zh"]`) so descenders and CJK strokes never clip.
 
 ---
 
@@ -113,9 +113,9 @@ Flex row (`padding: 1.1rem 1.5rem`, `justify-content: space-between`, bar `point
 
 ### 5.4 Full-Screen Hero (`100vh`, `data-cursor-cards`, threshold `300`)
 - **Sunlit Studio Plate + Live 60FPS Dappled Sunlight Canvas**: Full-bleed `assets/hero-plate.webp` (`object-fit: cover`) overlaid with a lightweight 60FPS `<canvas id="hero-sunlight-canvas">` rendering warm swaying olive-branch leaf shadows and golden sun-motes (automatically disabled under `prefers-reduced-motion: reduce`).
-- **Cursor-Trailing Photo Card (`z-index: 1`)**: `16rem` square (`translate: -50% -50%`) behind the headline, `1.2×` inner media layer counter-drifting and cycling through all 8 `work1`/`work2` craft crops every `300px` of cursor travel (static `7.5rem`, `-5deg` card above the headline on `<=600px`).
+- **Cursor-Trailing Photo Card (`z-index: 1`)**: `16rem` square (`translate: -50% -50%`) behind the headline, `1.2×` inner media layer counter-drifting and cycling through all 8 `work1`/`work2` craft crops every `300px` of cursor travel (static `7.5rem`, `-5deg` card above the headline on `<=600px`). Automatically fades out (`0.25s power2.out`) when hovering over or near `.hero-sub` / `.hero-cta` / `.hero-pill` / interactive controls so hero subtitle copy stays 100% legible.
 - **Hero Headline & CTA (`z-index: 2`)**:
-  - `<h1>` on two lines: `"PAWS THAT"` / `"TYPE WITH YOU"` (`"WITH YOU"` in Playfair `300 wdth 87.5 opsz 120`), with `data-text-reveal="chars"` and cursor-proximity variable font-weight hover (`radius: 400`, Archivo `700 → 200`, Playfair `300 → 800`), paired with a crisp bilingual sub-caption.
+  - `<h1>` on two lines: English `"PAWS THAT"` / `"TYPE WITH YOU"` (`"WITH YOU"` in Playfair `300 wdth 87.5 opsz 120`), Chinese `"每次敲键"` (Heavy `820→260`) / `"都有小狗作伴"` (ExtraLight `270→840`) in **Noto Serif SC VF**, with `data-text-reveal="chars"` and `400px` cursor-proximity variable font-weight hover, paired with a refined bilingual sub-caption.
   - Hero CTA `"Play live desktop demo"` / `"立即在线试玩桌面同款 Demo"` (`Playfair 500`, `2.1rem`) with always-on drawn tomato SVG underline + `1em` tomato sliding down-arrow box scrolling smoothly to `#live-demo`.
 - **Scroll-Flipping Capability Marquee**: Bottom `1.5rem`, full width, alternating Kolibrie's 8 tomato abstract geometric SVG icons with PotePup's 8 core specs (`3.55 MB PURE NATIVE`, `60FPS WEBGL+SVG`, `61-KEY MECH IK`, `14-ZONE DIY`, `COREAUDIO HEADSET`, `FRISBEE CHASE`, `OBS OVERLAY`, `MIT OPEN SOURCE`), flipping direction with scroll velocity.
 
@@ -135,17 +135,17 @@ Positioned immediately below the hero so visitors can test the exact desktop pet
 
 ### 5.5 Pinned `"Core Craft"` 3D 5-Card Stack (`#drops`, `data-featured-stack`)
 `100vh` pinned two-column grid (`38fr / 62fr`, pinned for `1.2 × 4 = 4.8` screen heights on `>=992px`; clean vertical stack on `<=991px`):
-- **Left Column**: Eyebrow S (`"Built without Electron bloat. Five reasons developers & streamers keep a pup on their desk."`) + Section Headline `"CORE CRAFT"` (`"CORE"` Archivo 700, `"CRAFT"` Playfair 300, proximity font-weight hover).
-- **Right Column (`perspective: 1400px`)**: 5 colour-framed `1.75:1` cards (`z: -b*120, y: -b*40`) peeling downward in 3D space as you scroll, with 3D mouse tilt (`±6° / ±10°`), butter-yellow `"Try live →"` cursor marquee, and a `9×9rem` spinning tomato circular badge (`"TYPE · CHASE · PAINT · STREAM ·"`):
-  1. `3.55 MB PURE NATIVE` — `tomato` (`work1:0`)
-  2. `61-KEY MECH & 3D MOUSE` — `sky` (`work1:1`)
-  3. `14-ZONE DIY & 2.5D SNOUT` — `butter` (`work1:2`)
-  4. `HEADSET & FRISBEE` — `sage` (`work1:3`)
-  5. `OBS & ZERO TELEMETRY` — `pink` (`work2:0`)
+- **Left Column**: Eyebrow S (`"Built without Electron bloat. Five craft details developers & streamers keep on their desk."`) + Section Headline `"CORE CRAFT"` (Chinese `"纯粹原生"` Heavy `820→260` / `"匠心细节"` ExtraLight `270→840` in Noto Serif SC VF, proximity font-weight hover).
+- **Right Column (`perspective: 1400px`)**: 5 colour-framed `1.75:1` cards (`z: -b*120, y: -b*40`) peeling downward in 3D space as you scroll, with 3D mouse tilt (`±6° / ±10°`), butter-yellow `"Try live →"` / `"在线试玩 →"` cursor marquee, and a `9×9rem` spinning tomato circular badge (`"TYPE · CHASE · PAINT · STREAM ·"`):
+  1. `3.55 MB PURE NATIVE` / `3.55 MB 纯原生引擎` — `tomato` (`work1:0`)
+  2. `61-KEY MECH & 3D MOUSE` / `61 键机械键盘与 3D 鼠标` — `sky` (`work1:1`)
+  3. `14-ZONE DIY & 2.5D SNOUT` / `14 分区水彩与 2.5D 嘴筒` — `butter` (`work1:2`)
+  4. `HEADSET & FRISBEE` / `听歌自动耳机与桌面飞盘` — `sage` (`work1:3`)
+  5. `OBS & ZERO TELEMETRY` / `OBS 绿幕直播与零遥测` — `pink` (`work2:0`)
 
 ### 5.6 `"Meet the Pack"` (`#flock`, `340vh`, `data-page-theme="dark"`) & Crawlable SEO/GEO Footer
 - **Theme Switch**: Entering `#flock` sets `html[data-theme="dark"]`, smoothly fading `--page` from cream `#faf3e4` to night `#141110` over `.7s cubic-bezier(.65,.05,0,1)` and text to cream.
-- **Sticky Centre Title (`z-index: 1`)**: `-10deg` cream/tomato oval stamp (`"PotePup"` in Yellowtail, `InertiaPlugin` flick hover), Eyebrow M (`"Original hand-drawn breeds & open .potepup format"`), `7rem` headline `"MEET THE PACK"` (`"MEET"` & `"PACK"` Playfair 300, `"THE"` Archivo 700, proximity font-weight hover), and summary paragraph.
+- **Sticky Centre Title (`z-index: 1`)**: `-10deg` cream/tomato oval stamp (`"PotePup"` in Yellowtail, `InertiaPlugin` flick hover), Eyebrow M (`"Original hand-drawn breeds & open .potepup craft"`), `7rem` headline `"MEET THE PACK"` (Chinese `"遇见"` `270→840` + `"全系"` `830→260` + `"小狗"` `270→840` in Noto Serif SC VF `5.5rem`, proximity font-weight hover), and summary paragraph.
 - **12 Rising Parallax Breed & Craft Cards (`z-index: 2 > 1`)**: Two staggered columns per side sliding *over* the sticky headline at individual speeds (`0.6` to `1.4`), featuring `Titan One` `3.4rem` tomato-with-cream-stroke stickers (`Shepherd`, `Golden`, `Samoyed`, `Husky`, `Malamute`, `Jack`, `Poodle`, `Custom`) and craft caption tags (`2.5D RIG`, `61-KEY IK`, `14-ZONE DIY`, `GOLDEN HOUR`), all wired with `InertiaPlugin` velocity/torque flick physics.
 - **Bilingual Comparison, FAQ & Open-Source Footer**: Crawlable HTML comparison table (`PotePup ~3.55 MB Native` vs `180–300 MB Electron Pets` vs `Cat-Only Overlays`), high-intent bilingual FAQ accordion/grid matching JSON-LD `FAQPage`, Workshop & GitHub Release CTAs, and WeChat appreciation QR card.
 
@@ -157,8 +157,8 @@ Positioned immediately below the hero so visitors can test the exact desktop pet
 2. **Load Sequence (`6.2`)**: Waits for `Promise.race([document.fonts.ready, delay(1500)])` (backed by a hard 4000 ms failsafe). Sets `html[data-page-ready="true"]`, runs the `1.25s` tomato `DrawSVGPlugin` scribble unwind, triggers hero char reveals (`0.6s` delay), and draws the always-on hero CTA underline at `~1.3s`.
 3. **SplitText Load & Scroll Reveals (`6.3`–`6.4`)**: `yPercent: 135 → 0`, `1.0s expo.out`, `0.0175s` char stagger / `0.07s` line stagger, `0.12s` group offset, `autoSplit: false` on font-weight-hover headings.
 4. **6 Hand-Drawn SVG Underlines (`6.5`)**: Exact 6 Kolibrie cubic-Bezier stroke paths (`viewBox="0 0 310 40"`, `stroke-width="10"`), `0.5s power2.inOut` enter/leave draw via `DrawSVGPlugin`.
-5. **Cursor-Proximity Variable Font Weight (`6.6`)**: `400px` page-space radius, Archivo `700 → 200` and Playfair `300 → 800`, `gsap.quickTo(char, "--wght", { duration: 0.4, ease: "power2.out" })`, re-measured on resize and scroll.
-6. **Hero Cursor Card (`6.7`)**: `16rem` card (`quickTo` `1s power4` x/y/rotation, inner `1.2×` layer counter-drift `±8%`, cycles 8 crops every `300px`, hides smoothly over links/buttons).
+5. **Cursor-Proximity Variable Font Weight (`6.6`)**: `400px` page-space radius, English Archivo `700 → 200` / Playfair `300 → 800`, Chinese **Noto Serif SC VF** Heavy `820/830 → 260` / ExtraLight `270 → 840`, `gsap.quickTo(char, "--wght", { duration: 0.4, ease: "power2.out" })`, re-built cleanly on `中文 / EN` toggle and re-measured on resize and scroll.
+6. **Hero Cursor Card (`6.7`)**: `16rem` card (`quickTo` `1s power4` x/y/rotation, inner `1.2×` layer counter-drift `±8%`, cycles 8 crops every `300px`, fades out `0.25s power2.out` over links, buttons, `.hero-sub`, `.hero-cta`, and `.hero-pill`).
 7. **Scroll-Flipping Marquee (`6.8`)**: Base loop `speed: 30`, flips `timeScale` on scroll direction change, plus scrubbed `+10vw → -10vw` horizontal parallax.
 8. **Pinned 3D Stack (`6.9`)**: `depth: 120`, `offset: 40`, `tiltX: 6`, `tiltY: 10`, `scrub: 0.3`, `180°` badge spin across 4 peel segments.
 9. **Cursor Marquee Label (`6.10`)**: `0.4s power3` `quickTo`, activates over `[data-cursor-marquee-text]`.
