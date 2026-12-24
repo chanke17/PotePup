@@ -17,6 +17,8 @@ bool OverlayWindow::create(const AppConfig& cfg, GtkWidget* webViewWidget, Overl
     callbacks_ = std::move(callbacks);
     webView_ = webViewWidget;
     scale_ = clampScale(cfg.scale);
+    opacity_ = clampOpacity(cfg.opacity);
+    alwaysOnTop_ = cfg.alwaysOnTop;
     clickThrough_ = cfg.clickThrough;
     hidden_ = cfg.hidden;
     obsGreenScreen_ = cfg.obsGreenScreen;
@@ -26,7 +28,7 @@ bool OverlayWindow::create(const AppConfig& cfg, GtkWidget* webViewWidget, Overl
 
     gtk_window_set_title(GTK_WINDOW(window_), "PotePup");
     gtk_window_set_decorated(GTK_WINDOW(window_), FALSE);
-    gtk_window_set_keep_above(GTK_WINDOW(window_), TRUE);
+    gtk_window_set_keep_above(GTK_WINDOW(window_), alwaysOnTop_ ? TRUE : FALSE);
     gtk_window_set_resizable(GTK_WINDOW(window_), FALSE);
     gtk_window_set_skip_taskbar_hint(GTK_WINDOW(window_), obsGreenScreen_ ? FALSE : TRUE);
     gtk_window_set_skip_pager_hint(GTK_WINDOW(window_), obsGreenScreen_ ? FALSE : TRUE);
@@ -71,6 +73,7 @@ bool OverlayWindow::create(const AppConfig& cfg, GtkWidget* webViewWidget, Overl
         : defaultVisibleOriginBottomRight(visSz, work);
     const Point2D envOrigin = envelopeOriginForVisibleOrigin(visOrigin, scale_, envSz);
 
+    gtk_widget_set_opacity(window_, opacity_);
     gtk_widget_show_all(window_);
     gtk_window_move(GTK_WINDOW(window_), static_cast<int>(envOrigin.x), static_cast<int>(envOrigin.y));
 
@@ -167,6 +170,20 @@ void OverlayWindow::setScale(double scale) {
         }
     }
     updateInputShape();
+}
+
+void OverlayWindow::setOpacity(double opacity) {
+    opacity_ = clampOpacity(opacity);
+    if (window_) {
+        gtk_widget_set_opacity(window_, opacity_);
+    }
+}
+
+void OverlayWindow::setAlwaysOnTop(bool alwaysOnTop) {
+    alwaysOnTop_ = alwaysOnTop;
+    if (window_) {
+        gtk_window_set_keep_above(GTK_WINDOW(window_), alwaysOnTop_ ? TRUE : FALSE);
+    }
 }
 
 void OverlayWindow::setClickThrough(bool enabled) {

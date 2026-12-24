@@ -200,11 +200,13 @@ std::string serializeConfigToJson(const AppConfig& cfg) {
     oss << "{\n";
     oss << "  \"breed\": " << jsonEscape(breedToId(cfg.breed)) << ",\n";
     oss << "  \"scale\": " << clampScale(cfg.scale) << ",\n";
+    oss << "  \"opacity\": " << clampOpacity(cfg.opacity) << ",\n";
     oss << "  \"eyeScale\": " << clampDouble(cfg.eyeScale, 0.75, 1.65) << ",\n";
     oss << "  \"windowX\": " << cfg.windowX << ",\n";
     oss << "  \"windowY\": " << cfg.windowY << ",\n";
     oss << "  \"hasSavedPosition\": " << (cfg.hasSavedPosition ? "true" : "false") << ",\n";
     oss << "  \"clickThrough\": " << (cfg.clickThrough ? "true" : "false") << ",\n";
+    oss << "  \"alwaysOnTop\": " << (cfg.alwaysOnTop ? "true" : "false") << ",\n";
     oss << "  \"showBubbles\": " << (cfg.showBubbles ? "true" : "false") << ",\n";
     oss << "  \"mouseClickBubbles\": " << (cfg.mouseClickBubbles ? "true" : "false") << ",\n";
     oss << "  \"soundEnabled\": " << (cfg.soundEnabled ? "true" : "false") << ",\n";
@@ -225,7 +227,9 @@ std::string serializeConfigToJson(const AppConfig& cfg) {
     oss << "  \"launchAtLogin\": " << (cfg.launchAtLogin ? "true" : "false") << ",\n";
     oss << "  \"rgbMode\": " << jsonEscape(cfg.rgbMode) << ",\n";
     oss << "  \"kbTheme\": " << jsonEscape(cfg.kbTheme) << ",\n";
-    oss << "  \"accessory\": " << jsonEscape(cfg.accessory) << "\n";
+    oss << "  \"accessory\": " << jsonEscape(cfg.accessory) << ",\n";
+    oss << "  \"language\": " << jsonEscape(normalizeLanguage(cfg.language)) << ",\n";
+    oss << "  \"customSkinPath\": " << jsonEscape(cfg.customSkinPath) << "\n";
     oss << "}\n";
     return oss.str();
 }
@@ -251,11 +255,13 @@ AppConfig deserializeConfigFromJson(const std::string& jsonText) {
     if (!breedStr.empty()) cfg.breed = breedFromId(breedStr);
 
     if (auto it = kv.find("scale"); it != kv.end()) cfg.scale = clampScale(parseDouble(it->second, cfg.scale));
+    if (auto it = kv.find("opacity"); it != kv.end()) cfg.opacity = clampOpacity(parseDouble(it->second, cfg.opacity));
     if (auto it = kv.find("eyeScale"); it != kv.end()) cfg.eyeScale = clampDouble(parseDouble(it->second, cfg.eyeScale), 0.75, 1.65);
     if (auto it = kv.find("windowX"); it != kv.end()) cfg.windowX = parseInt(it->second, cfg.windowX);
     if (auto it = kv.find("windowY"); it != kv.end()) cfg.windowY = parseInt(it->second, cfg.windowY);
     if (auto it = kv.find("hasSavedPosition"); it != kv.end()) cfg.hasSavedPosition = parseBool(it->second, cfg.hasSavedPosition);
     if (auto it = kv.find("clickThrough"); it != kv.end()) cfg.clickThrough = parseBool(it->second, cfg.clickThrough);
+    if (auto it = kv.find("alwaysOnTop"); it != kv.end()) cfg.alwaysOnTop = parseBool(it->second, cfg.alwaysOnTop);
     if (auto it = kv.find("showBubbles"); it != kv.end()) cfg.showBubbles = parseBool(it->second, cfg.showBubbles);
     if (auto it = kv.find("mouseClickBubbles"); it != kv.end()) cfg.mouseClickBubbles = parseBool(it->second, cfg.mouseClickBubbles);
     if (auto it = kv.find("soundEnabled"); it != kv.end()) cfg.soundEnabled = parseBool(it->second, cfg.soundEnabled);
@@ -282,7 +288,76 @@ AppConfig deserializeConfigFromJson(const std::string& jsonText) {
     readStr("keyboardTheme", cfg.kbTheme);
     readStr("kbTheme", cfg.kbTheme);
     readStr("accessory", cfg.accessory);
+    std::string langStr;
+    readStr("language", langStr);
+    if (!langStr.empty()) cfg.language = normalizeLanguage(langStr);
+    readStr("customSkinPath", cfg.customSkinPath);
     return cfg;
+}
+
+std::vector<std::string> buildRendererSearchCandidates(const std::string& exePath,
+                                                       const std::string& envOverride) {
+    namespace fs = std::filesystem;
+    std::vector<std::string> out;
+    if (!envOverride.empty()) {
+        out.push_back(envOverride);
+    }
+    const fs::path exeDir = fs::path(exePath).parent_path();
+    out.push_back((exeDir / "renderer").lexically_normal().string());
+    out.push_back((exeDir / ".." / "share" / "potepup" / "renderer").lexically_normal().string());
+    out.push_back("/opt/apps/com.chanke.potepup/files/share/potepup/renderer");
+    out.push_back("/usr/share/potepup/renderer");
+    out.push_back((exeDir / "app" / "renderer").lexically_normal().string());
+    out.push_back((exeDir.parent_path() / "app" / "renderer").lexically_normal().string());
+    out.push_back((exeDir.parent_path().parent_path() / "app" / "renderer").lexically_normal().string());
+    out.push_back((exeDir.parent_path().parent_path().parent_path() / "app" / "renderer").lexically_normal().string());
+    return out;
+}
+
+std::vector<std::string> buildWorkshopSearchCandidates(const std::string& exePath,
+                                                       const std::string& envOverride) {
+    namespace fs = std::filesystem;
+    std::vector<std::string> out;
+    if (!envOverride.empty()) {
+        out.push_back(envOverride);
+    }
+    const fs::path exeDir = fs::path(exePath).parent_path();
+    out.push_back((exeDir / "workshop").lexically_normal().string());
+    out.push_back((exeDir / ".." / "share" / "potepup" / "workshop").lexically_normal().string());
+    out.push_back("/opt/apps/com.chanke.potepup/files/share/potepup/workshop");
+    out.push_back("/usr/share/potepup/workshop");
+    out.push_back((exeDir.parent_path() / "workshop").lexically_normal().string());
+    out.push_back((exeDir.parent_path().parent_path() / "workshop").lexically_normal().string());
+    out.push_back((exeDir.parent_path().parent_path().parent_path() / "workshop").lexically_normal().string());
+    return out;
+}
+
+std::string locateRendererDirectory(const std::string& exePath) {
+    namespace fs = std::filesystem;
+    const char* envDir = std::getenv("POTEPUP_RENDERER_DIR");
+    const auto candidates = buildRendererSearchCandidates(exePath, envDir ? std::string(envDir) : "");
+    for (const auto& dirStr : candidates) {
+        const fs::path dir(dirStr);
+        std::error_code ec;
+        if (fs::is_regular_file(dir / "index.html", ec)) {
+            return fs::weakly_canonical(dir, ec).string();
+        }
+    }
+    return "/usr/share/potepup/renderer";
+}
+
+std::string locateWorkshopIndexHtml(const std::string& exePath) {
+    namespace fs = std::filesystem;
+    const char* envDir = std::getenv("POTEPUP_WORKSHOP_DIR");
+    const auto candidates = buildWorkshopSearchCandidates(exePath, envDir ? std::string(envDir) : "");
+    for (const auto& dirStr : candidates) {
+        const fs::path idx = fs::path(dirStr) / "index.html";
+        std::error_code ec;
+        if (fs::is_regular_file(idx, ec)) {
+            return fs::weakly_canonical(idx, ec).string();
+        }
+    }
+    return "";
 }
 
 std::string defaultConfigFilePath() {

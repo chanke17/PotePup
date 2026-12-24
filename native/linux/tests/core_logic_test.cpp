@@ -1,6 +1,8 @@
 #include "bridge.h"
 #include "config.h"
 #include "core_logic.h"
+#include "ui_model.h"
+#include "webkit_loader.h"
 
 #include <cmath>
 #include <filesystem>
@@ -149,11 +151,13 @@ void testConfigAndXdgAutostart() {
     AppConfig orig;
     orig.breed = Breed::Husky;
     orig.scale = 0.75;
+    orig.opacity = 0.88;
     orig.eyeScale = 1.40;
     orig.windowX = 960;
     orig.windowY = 520;
     orig.hasSavedPosition = true;
     orig.clickThrough = true;
+    orig.alwaysOnTop = false;
     orig.showBubbles = false;
     orig.mouseClickBubbles = false;
     orig.soundEnabled = true;
@@ -175,6 +179,8 @@ void testConfigAndXdgAutostart() {
     orig.rgbMode = "breathing";
     orig.kbTheme = "mint";
     orig.accessory = "collar";
+    orig.language = "ru";
+    orig.customSkinPath = "/home/user/demo.potepup";
 
     const std::string json = serializeConfigToJson(orig);
     const AppConfig parsed = deserializeConfigFromJson(json);
@@ -245,6 +251,75 @@ void testBridgeScriptsAndMessages() {
 
     const auto msg = parseRendererMessage("{\"type\":\"frisbeeFinished\"}");
     CHECK(msg.type == "frisbeeFinished");
+
+    const std::string errShim = BridgeScriptBuilder::buildErrorTrapScript(true);
+    CHECK(errShim.find("JSON.stringify") != std::string::npos);
+
+    const std::string importJs = BridgeScriptBuilder::buildImportPackFromBase64("shep.potepup", "UEsDBA==");
+    CHECK(importJs.find("PotePupSkinLoader") != std::string::npos);
+    CHECK(importJs.find("shep.potepup") != std::string::npos);
+}
+
+void testStreamlinedTraySettingsUosPathsAndWebKitFallback() {
+    // 4-tab Settings model
+    const auto zhTabs = buildSettingsTabs("zh-Hans");
+    CHECK(zhTabs.size() == 4);
+    CHECK(zhTabs[0].title == "\xE5\xA4\x96\xE8\xA7\x82");
+    CHECK(zhTabs[1].title == "\xE4\xBA\x92\xE5\x8A\xA8");
+    CHECK(zhTabs[2].title == "\xE7\xAA\x97\xE5\x8F\xA3\xE4\xB8\x8E\xE7\x9B\xB4\xE6\x92\xAD");
+    CHECK(zhTabs[3].title == "\xE9\x80\x9A\xE7\x94\xA8");
+
+    const auto enTabs = buildSettingsTabs("en");
+    CHECK(enTabs.size() == 4 && enTabs[2].title == "Window & Live");
+
+    const auto ruTabs = buildSettingsTabs("ru");
+    CHECK(ruTabs.size() == 4 && !ruTabs[3].title.empty());
+
+    // Streamlined tray menu holds ONLY fast daily items (7 items + 2 separators = 9)
+    AppConfig cfg;
+    cfg.breed = Breed::Shepherd;
+    cfg.clickThrough = true;
+    cfg.hidden = false;
+    cfg.language = "zh-Hans";
+
+    const auto tray = buildStreamlinedTraySpec(cfg);
+    CHECK(tray.size() == 9);
+    CHECK(tray[0].kind == TrayItemKind::ToggleHidden);
+    CHECK(tray[1].kind == TrayItemKind::ToggleClickThrough && tray[1].checked == true);
+    CHECK(tray[2].kind == TrayItemKind::BreedSubmenu && tray[2].breeds.size() == 6);
+    CHECK(tray[2].breeds[5].breed == Breed::Shepherd && tray[2].breeds[5].checked == true);
+    CHECK(tray[3].kind == TrayItemKind::ThrowFrisbee);
+    CHECK(tray[4].kind == TrayItemKind::Separator);
+    CHECK(tray[5].kind == TrayItemKind::OpenSettings);
+    CHECK(tray[6].kind == TrayItemKind::OpenWorkshop);
+    CHECK(tray[7].kind == TrayItemKind::Separator);
+    CHECK(tray[8].kind == TrayItemKind::Quit);
+
+    // WebKit2GTK runtime dlopen fallback order (4.1 -> 4.0)
+    const auto wkLibs = webkitLibraryCandidates();
+    CHECK(wkLibs.size() >= 2);
+    CHECK(std::string(wkLibs[0].webkitSo) == "libwebkit2gtk-4.1.so.0");
+    CHECK(std::string(wkLibs[1].webkitSo) == "libwebkit2gtk-4.0.so.37");
+
+    // Resource lookup paths include ../share/potepup, UOS /opt/apps/com.chanke.potepup, and /usr/share/potepup
+    const auto rPaths = buildRendererSearchCandidates("/opt/apps/com.chanke.potepup/files/bin/potepup");
+    bool hasRelativeShare = false, hasUosShare = false, hasUsrShare = false;
+    for (const auto& p : rPaths) {
+        if (p == "/opt/apps/com.chanke.potepup/files/share/potepup/renderer") {
+            hasRelativeShare = true;
+            hasUosShare = true;
+        }
+        if (p == "/usr/share/potepup/renderer") hasUsrShare = true;
+    }
+    CHECK(hasRelativeShare && hasUosShare && hasUsrShare);
+
+    const auto wPaths = buildWorkshopSearchCandidates("/usr/bin/potepup");
+    bool hasWsUos = false, hasWsUsr = false;
+    for (const auto& p : wPaths) {
+        if (p == "/opt/apps/com.chanke.potepup/files/share/potepup/workshop") hasWsUos = true;
+        if (p == "/usr/share/potepup/workshop") hasWsUsr = true;
+    }
+    CHECK(hasWsUos && hasWsUsr);
 }
 
 } // namespace
@@ -256,6 +331,7 @@ int main() {
     testEyeAnchorAndEnvelopeGeometry();
     testConfigAndXdgAutostart();
     testBridgeScriptsAndMessages();
+    testStreamlinedTraySettingsUosPathsAndWebKitFallback();
 
     std::cout << "PotePup Linux core_logic_test: " << g_passed << " passed, " << g_failed << " failed.\n";
     return g_failed == 0 ? 0 : 1;

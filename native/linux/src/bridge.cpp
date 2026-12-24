@@ -1,7 +1,10 @@
 #include "bridge.h"
+#include "ui_model.h"
 
 #include <cstdio>
 #include <cstdlib>
+#include <filesystem>
+#include <fstream>
 #include <iomanip>
 #include <locale>
 #include <sstream>
@@ -217,11 +220,39 @@ std::string BridgeScriptBuilder::buildInitialSync(const AppConfig& cfg, bool mus
            "})();";
 }
 
-std::string BridgeScriptBuilder::buildErrorTrapScript() {
-    return "(function(){"
-           "window.addEventListener('error',function(ev){"
+std::string BridgeScriptBuilder::buildErrorTrapScript(bool stringifyMessages) {
+    std::string out = "(function(){";
+    if (stringifyMessages) {
+        out += "try{var h=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.potepup;"
+               "if(h&&typeof h.postMessage==='function'){var orig=h.postMessage.bind(h);"
+               "h.postMessage=function(m){orig(typeof m==='string'?m:JSON.stringify(m));};}}catch(_){}";
+    }
+    out += "window.addEventListener('error',function(ev){"
            "try{window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.potepup&&"
            "window.webkit.messageHandlers.potepup.postMessage({type:'jsError',message:String(ev&&ev.message||'window.error')});}catch(_){}"
+           "});"
+           "})();";
+    return out;
+}
+
+std::string BridgeScriptBuilder::buildImportPackFromBase64(const std::string& fileName,
+                                                           const std::string& base64Payload) {
+    return "(function(){"
+           "var loader=window.PotePupSkinLoader,bridge=window.PotePupBridge;"
+           "if(!loader||!bridge||typeof loader.parseDroppedFiles!=='function')return;"
+           "var b64=" + jsString(base64Payload) + ";"
+           "var bin=atob(b64),u8=new Uint8Array(bin.length);"
+           "for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);"
+           "var f={name:" + jsString(fileName) + ",size:u8.length,arrayBuffer:function(){return Promise.resolve(u8.buffer);}};"
+           "loader.parseDroppedFiles([f]).then(function(res){"
+           "if(!res||!res.ok||!res.pack)return;"
+           "if(res.kind==='skin'){"
+           "var reg=bridge.registerCustomSkin(res.pack);"
+           "if(reg&&reg.ok){if(loader.saveCustomPack)loader.saveCustomPack(res.pack);bridge.setBreed(reg.id);}"
+           "}else if(res.kind==='kb'){"
+           "var regKb=bridge.registerCustomKbTheme(res.pack);"
+           "if(regKb&&regKb.ok){if(loader.saveCustomPack)loader.saveCustomPack(res.pack);bridge.setOptions({kbTheme:regKb.id});}"
+           "}"
            "});"
            "})();";
 }
@@ -288,7 +319,7 @@ RendererMessage parseRendererMessage(const std::string& json) {
 }
 
 // ---------------------------------------------------------------------------
-// Linux WebKit2GTK Host Implementation
+// Linux WebKit2GTK Host Implementation (Runtime dlopen: 4.1 -> 4.0 fallback)
 // ---------------------------------------------------------------------------
 
 #if defined(__linux__) && !defined(POTEPUP_PURE_LOGIC_TEST)
@@ -306,6 +337,12 @@ WebKitBridge::~WebKitBridge() {
     shutdown();
 }
 
+std::string WebKitBridge::runtimeSummary() const {
+    const auto& wk = loadWebKitRuntime();
+    if (!wk.isLoaded()) return "WebKit2GTK: unavailable";
+    return "WebKit2GTK: " + wk.loadedLibrary + (wk.hasModernEval() ? " (modern)" : " (compat)");
+}
+
 GtkWidget* WebKitBridge::createWebView(const std::string& rendererDir,
                                        const AppConfig& initialConfig,
                                        BridgeCallbacks callbacks) {
@@ -313,49 +350,62 @@ GtkWidget* WebKitBridge::createWebView(const std::string& rendererDir,
     obsGreenScreen_ = initialConfig.obsGreenScreen;
     callbacks_ = std::move(callbacks);
 
-    WebKitUserContentManager* ucm = webkit_user_content_manager_new();
-    webkit_user_content_manager_register_script_message_handler(ucm, "potepup");
+    const auto& wk = loadWebKitRuntime();
+    if (!wk.isLoaded()) {
+        GtkWidget* dlg = gtk_message_dialog_new(
+            nullptr,
+            GTK_DIALOG_MODAL,
+            GTK_MESSAGE_ERROR,
+            GTK_BUTTONS_OK,
+            "PotePup requires WebKit2GTK (libwebkit2gtk-4.1-0 or libwebkit2gtk-4.0-37).\n\n%s",
+            wk.errorMessage.c_str());
+        gtk_dialog_run(GTK_DIALOG(dlg));
+        gtk_widget_destroy(dlg);
+        return nullptr;
+    }
+
+    WebKitUserContentManagerHandle* ucm = wk.user_content_manager_new();
+    wk.user_content_manager_register_script_message_handler(ucm, "potepup");
     g_signal_connect(ucm, "script-message-received::potepup",
                      G_CALLBACK(&WebKitBridge::onScriptMessageReceived), this);
 
-    // Inject lightweight error trap at document start & pre-paint GPU scale at document end
-    const std::string errTrap = BridgeScriptBuilder::buildErrorTrapScript();
-    WebKitUserScript* errScript = webkit_user_script_new(
+    const std::string errTrap = BridgeScriptBuilder::buildErrorTrapScript(wk.needsJsStringifyShim());
+    WebKitUserScriptHandle* errScript = wk.user_script_new(
         errTrap.c_str(),
-        WEBKIT_USER_CONTENT_INJECT_TOP_FRAME,
-        WEBKIT_USER_SCRIPT_INJECT_AT_DOCUMENT_START,
+        kWebKitInjectTopFrame,
+        kWebKitInjectAtDocumentStart,
         nullptr, nullptr);
-    webkit_user_content_manager_add_script(ucm, errScript);
-    webkit_user_script_unref(errScript);
+    wk.user_content_manager_add_script(ucm, errScript);
+    wk.user_script_unref(errScript);
 
     const std::string preScale = BridgeScriptBuilder::buildSetScale(
         initialConfig.scale, visualRatioForScale(initialConfig.scale));
-    WebKitUserScript* scaleScript = webkit_user_script_new(
+    WebKitUserScriptHandle* scaleScript = wk.user_script_new(
         preScale.c_str(),
-        WEBKIT_USER_CONTENT_INJECT_TOP_FRAME,
-        WEBKIT_USER_SCRIPT_INJECT_AT_DOCUMENT_END,
+        kWebKitInjectTopFrame,
+        kWebKitInjectAtDocumentEnd,
         nullptr, nullptr);
-    webkit_user_content_manager_add_script(ucm, scaleScript);
-    webkit_user_script_unref(scaleScript);
+    wk.user_content_manager_add_script(ucm, scaleScript);
+    wk.user_script_unref(scaleScript);
 
-    GtkWidget* widget = webkit_web_view_new_with_user_content_manager(ucm);
+    GtkWidget* widget = wk.web_view_new_with_user_content_manager(ucm);
     g_object_unref(ucm);
 
-    webView_ = WEBKIT_WEB_VIEW(widget);
+    webView_ = static_cast<WebKitWebViewHandle*>(widget);
     applyBackgroundColor();
 
-    WebKitSettings* settings = webkit_web_view_get_settings(webView_);
-    webkit_settings_set_enable_javascript(settings, TRUE);
-    webkit_settings_set_enable_webgl(settings, TRUE);
-    webkit_settings_set_allow_file_access_from_file_urls(settings, TRUE);
-    webkit_settings_set_allow_universal_access_from_file_urls(settings, TRUE);
+    WebKitSettingsHandle* settings = wk.web_view_get_settings(webView_);
+    wk.settings_set_enable_javascript(settings, TRUE);
+    wk.settings_set_enable_webgl(settings, TRUE);
+    wk.settings_set_allow_file_access_from_file_urls(settings, TRUE);
+    wk.settings_set_allow_universal_access_from_file_urls(settings, TRUE);
     const char* devTools = std::getenv("POTEPUP_DEVTOOLS");
-    webkit_settings_set_enable_developer_extras(settings, (devTools && std::string(devTools) == "1") ? TRUE : FALSE);
+    wk.settings_set_enable_developer_extras(settings, (devTools && std::string(devTools) == "1") ? TRUE : FALSE);
 
     g_signal_connect(webView_, "load-changed", G_CALLBACK(&WebKitBridge::onLoadChanged), this);
 
     // Disable default WebKit context menu so our native GTK menu can handle right clicks
-    g_signal_connect(webView_, "context-menu", G_CALLBACK(+[](WebKitWebView*, WebKitContextMenu*, GdkEvent*, WebKitHitTestResult*, gpointer) -> gboolean {
+    g_signal_connect(webView_, "context-menu", G_CALLBACK(+[](gpointer, gpointer, GdkEvent*, gpointer, gpointer) -> gboolean {
         return TRUE;
     }), nullptr);
 
@@ -364,38 +414,46 @@ GtkWidget* WebKitBridge::createWebView(const std::string& rendererDir,
     if (fileUri) {
         const std::string uri = std::string(fileUri) + "?native=1";
         g_free(fileUri);
-        webkit_web_view_load_uri(webView_, uri.c_str());
+        wk.web_view_load_uri(webView_, uri.c_str());
     }
     return widget;
 }
 
 void WebKitBridge::applyBackgroundColor() {
     if (!webView_) return;
+    const auto& wk = loadWebKitRuntime();
+    if (!wk.isLoaded()) return;
     GdkRGBA bg = obsGreenScreen_
-        ? GdkRGBA{0.0, 1.0, 0.0, 1.0}  // Solid #00FF00 OBS green screen
-        : GdkRGBA{0.0, 0.0, 0.0, 0.0}; // Fully transparent RGBA overlay
-    webkit_web_view_set_background_color(webView_, &bg);
+        ? GdkRGBA{0.0, 1.0, 0.0, 1.0}
+        : GdkRGBA{0.0, 0.0, 0.0, 0.0};
+    wk.web_view_set_background_color(webView_, &bg);
 }
 
-void WebKitBridge::onScriptMessageReceived(WebKitUserContentManager*,
-                                           WebKitJavascriptResult* jsResult,
+void WebKitBridge::onScriptMessageReceived(WebKitUserContentManagerHandle*,
+                                           WebKitJavascriptResultHandle* jsResult,
                                            gpointer userData) {
     auto* self = static_cast<WebKitBridge*>(userData);
-    if (!self || !jsResult) return;
+    const auto& wk = loadWebKitRuntime();
+    if (!self || !jsResult || !wk.isLoaded()) return;
 
-    JSCValue* val = webkit_javascript_result_get_js_value(jsResult);
+    JSCValueHandle* val = wk.javascript_result_get_js_value(jsResult);
     if (!val) return;
-    gchar* json = jsc_value_to_json(val, 0);
+    gchar* json = nullptr;
+    if (wk.jsc_value_to_json) {
+        json = wk.jsc_value_to_json(val, 0);
+    } else if (wk.jsc_value_to_string) {
+        json = wk.jsc_value_to_string(val);
+    }
     if (json) {
         self->handleMessageJson(json);
         g_free(json);
     }
 }
 
-void WebKitBridge::onLoadChanged(WebKitWebView*, WebKitLoadEvent loadEvent, gpointer userData) {
+void WebKitBridge::onLoadChanged(WebKitWebViewHandle*, int loadEvent, gpointer userData) {
     auto* self = static_cast<WebKitBridge*>(userData);
     if (!self) return;
-    if (loadEvent == WEBKIT_LOAD_FINISHED && !self->ready_) {
+    if (loadEvent == kWebKitLoadFinished && !self->ready_) {
         if (self->fallbackTimerId_ != 0) {
             g_source_remove(self->fallbackTimerId_);
         }
@@ -451,14 +509,17 @@ void WebKitBridge::completeHandshake() {
 
 void WebKitBridge::onEvalFinished(GObject* sourceObject, GAsyncResult* res, gpointer userData) {
     auto* data = static_cast<EvalCallbackData*>(userData);
+    const auto& wk = loadWebKitRuntime();
     GError* err = nullptr;
-#if WEBKIT_CHECK_VERSION(2, 40, 0)
-    JSCValue* val = webkit_web_view_evaluate_javascript_finish(WEBKIT_WEB_VIEW(sourceObject), res, &err);
-    if (val) g_object_unref(val);
-#else
-    WebKitJavascriptResult* val = webkit_web_view_run_javascript_finish(WEBKIT_WEB_VIEW(sourceObject), res, &err);
-    if (val) webkit_javascript_result_unref(val);
-#endif
+    if (wk.isLoaded()) {
+        if (wk.hasModernEval()) {
+            JSCValueHandle* val = wk.web_view_evaluate_javascript_finish(sourceObject, res, &err);
+            if (val) g_object_unref(val);
+        } else if (wk.web_view_run_javascript_finish) {
+            WebKitJavascriptResultHandle* val = wk.web_view_run_javascript_finish(sourceObject, res, &err);
+            if (val && wk.javascript_result_unref) wk.javascript_result_unref(val);
+        }
+    }
     if (err) g_error_free(err);
     if (data) {
         if (data->alive && data->alive->load(std::memory_order_acquire) && data->fn) {
@@ -473,7 +534,8 @@ void WebKitBridge::executeScript(const std::string& script, std::function<void()
         if (onComplete) onComplete();
         return;
     }
-    if (!webView_ || !ready_) {
+    const auto& wk = loadWebKitRuntime();
+    if (!webView_ || !ready_ || !wk.isLoaded()) {
         if (pendingScripts_.size() < 32) {
             pendingScripts_.push_back(script);
         }
@@ -481,24 +543,26 @@ void WebKitBridge::executeScript(const std::string& script, std::function<void()
         return;
     }
     auto* heapCb = onComplete ? new EvalCallbackData{alive_, std::move(onComplete)} : nullptr;
-#if WEBKIT_CHECK_VERSION(2, 40, 0)
-    webkit_web_view_evaluate_javascript(
-        webView_,
-        script.c_str(),
-        static_cast<gssize>(script.size()),
-        nullptr,
-        nullptr,
-        nullptr,
-        heapCb ? &WebKitBridge::onEvalFinished : nullptr,
-        heapCb);
-#else
-    webkit_web_view_run_javascript(
-        webView_,
-        script.c_str(),
-        nullptr,
-        heapCb ? &WebKitBridge::onEvalFinished : nullptr,
-        heapCb);
-#endif
+    if (wk.hasModernEval()) {
+        wk.web_view_evaluate_javascript(
+            webView_,
+            script.c_str(),
+            static_cast<gssize>(script.size()),
+            nullptr,
+            nullptr,
+            nullptr,
+            heapCb ? &WebKitBridge::onEvalFinished : nullptr,
+            heapCb);
+    } else if (wk.web_view_run_javascript) {
+        wk.web_view_run_javascript(
+            webView_,
+            script.c_str(),
+            nullptr,
+            heapCb ? &WebKitBridge::onEvalFinished : nullptr,
+            heapCb);
+    } else if (heapCb) {
+        delete heapCb;
+    }
 }
 
 void WebKitBridge::setObsGreenScreen(bool enabled) {
@@ -555,6 +619,25 @@ void WebKitBridge::sendCollapseFrisbeeArena(const FrisbeeArenaLayout& layout, do
     currentConfig_.scale = clampScale(scale);
     executeScript(BridgeScriptBuilder::buildSetArenaLayout(layout) +
                   BridgeScriptBuilder::buildSetScale(scale, layout.visualRatio));
+}
+
+bool WebKitBridge::sendImportPackFile(const std::string& filePath) {
+    constexpr size_t kMaxPackBytes = 8 * 1024 * 1024;
+    std::error_code ec;
+    const std::filesystem::path p(filePath);
+    if (!std::filesystem::is_regular_file(p, ec)) return false;
+    const auto fsize = std::filesystem::file_size(p, ec);
+    if (ec || fsize == 0 || fsize > kMaxPackBytes) return false;
+
+    std::ifstream ifs(p, std::ios::binary);
+    if (!ifs.is_open()) return false;
+    std::vector<uint8_t> bytes(static_cast<size_t>(fsize));
+    ifs.read(reinterpret_cast<char*>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
+    if (!ifs) return false;
+
+    const std::string b64 = encodeBase64(bytes.data(), bytes.size());
+    executeScript(BridgeScriptBuilder::buildImportPackFromBase64(p.filename().string(), b64));
+    return true;
 }
 
 void WebKitBridge::shutdown() {

@@ -5,6 +5,7 @@
 #include <X11/Xlib.h>
 #ifdef POTEPUP_HAVE_XRECORD
 #include <X11/extensions/record.h>
+#include <dlfcn.h>
 #endif
 
 #include <array>
@@ -20,6 +21,47 @@ std::string getEnvStr(const char* name) {
     const char* v = std::getenv(name);
     return v ? std::string(v) : std::string();
 }
+
+#ifdef POTEPUP_HAVE_XRECORD
+struct XRecordRuntimeApi {
+    void* handle = nullptr;
+    Status (*queryVersion)(Display*, int*, int*) = nullptr;
+    XRecordRange* (*allocRange)() = nullptr;
+    XRecordContext (*createContext)(Display*, int, XRecordClientSpec*, int, XRecordRange**, int) = nullptr;
+    Status (*enableContext)(Display*, XRecordContext, XRecordInterceptProc, XPointer) = nullptr;
+    Status (*disableContext)(Display*, XRecordContext) = nullptr;
+    Status (*freeContext)(Display*, XRecordContext) = nullptr;
+    void (*freeData)(XRecordInterceptData*) = nullptr;
+};
+
+const XRecordRuntimeApi& loadXRecordRuntime() {
+    static XRecordRuntimeApi api;
+    static bool attempted = false;
+    if (attempted) return api;
+    attempted = true;
+
+    void* h = dlopen("libXtst.so.6", RTLD_LAZY);
+    if (!h) h = dlopen("libXtst.so", RTLD_LAZY);
+    if (!h) return api;
+
+    api.queryVersion   = reinterpret_cast<decltype(api.queryVersion)>(dlsym(h, "XRecordQueryVersion"));
+    api.allocRange     = reinterpret_cast<decltype(api.allocRange)>(dlsym(h, "XRecordAllocRange"));
+    api.createContext  = reinterpret_cast<decltype(api.createContext)>(dlsym(h, "XRecordCreateContext"));
+    api.enableContext  = reinterpret_cast<decltype(api.enableContext)>(dlsym(h, "XRecordEnableContext"));
+    api.disableContext = reinterpret_cast<decltype(api.disableContext)>(dlsym(h, "XRecordDisableContext"));
+    api.freeContext    = reinterpret_cast<decltype(api.freeContext)>(dlsym(h, "XRecordFreeContext"));
+    api.freeData       = reinterpret_cast<decltype(api.freeData)>(dlsym(h, "XRecordFreeData"));
+
+    if (api.queryVersion && api.allocRange && api.createContext && api.enableContext &&
+        api.disableContext && api.freeContext && api.freeData) {
+        api.handle = h;
+    } else {
+        dlclose(h);
+        api = {};
+    }
+    return api;
+}
+#endif
 
 } // namespace
 
@@ -77,10 +119,10 @@ void InputMonitor::stop() {
         ctxCopy = recordContext_;
     }
     if (ctxCopy != 0) {
-        // Use a dedicated Display* on the calling thread to unblock XRecordEnableContext safely
-        Display* stopDisp = XOpenDisplay(nullptr);
+        const auto& xr = loadXRecordRuntime();
+        Display* stopDisp = xr.handle ? XOpenDisplay(nullptr) : nullptr;
         if (stopDisp) {
-            XRecordDisableContext(stopDisp, static_cast<XRecordContext>(ctxCopy));
+            xr.disableContext(stopDisp, static_cast<XRecordContext>(ctxCopy));
             XSync(stopDisp, False);
             XCloseDisplay(stopDisp);
         }
@@ -99,6 +141,9 @@ void InputMonitor::stop() {
 
 #ifdef POTEPUP_HAVE_XRECORD
 void InputMonitor::xrecordLoop() {
+    const auto& xr = loadXRecordRuntime();
+    if (!xr.handle) return;
+
     Display* ctrlDisp = XOpenDisplay(nullptr);
     Display* dataDisp = XOpenDisplay(nullptr);
     if (!ctrlDisp || !dataDisp) {
@@ -108,13 +153,13 @@ void InputMonitor::xrecordLoop() {
     }
 
     int major = 0, minor = 0;
-    if (!XRecordQueryVersion(ctrlDisp, &major, &minor)) {
+    if (!xr.queryVersion(ctrlDisp, &major, &minor)) {
         XCloseDisplay(ctrlDisp);
         XCloseDisplay(dataDisp);
         return;
     }
 
-    XRecordRange* range = XRecordAllocRange();
+    XRecordRange* range = xr.allocRange();
     if (!range) {
         XCloseDisplay(ctrlDisp);
         XCloseDisplay(dataDisp);
@@ -124,7 +169,7 @@ void InputMonitor::xrecordLoop() {
     range->device_events.last = ButtonRelease;
 
     XRecordClientSpec clients = XRecordAllClients;
-    XRecordContext ctx = XRecordCreateContext(ctrlDisp, 0, &clients, 1, &range, 1);
+    XRecordContext ctx = xr.createContext(ctrlDisp, 0, &clients, 1, &range, 1);
     XFree(range);
     if (!ctx) {
         XCloseDisplay(ctrlDisp);
@@ -140,6 +185,7 @@ void InputMonitor::xrecordLoop() {
 
     auto callback = [](XPointer closure, XRecordInterceptData* data) {
         auto* self = reinterpret_cast<InputMonitor*>(closure);
+        const auto& xrCb = loadXRecordRuntime();
         if (!data) return;
         if (data->category == XRecordFromServer && data->data && data->data_len >= 1) {
             const unsigned char* bytes = reinterpret_cast<const unsigned char*>(data->data);
@@ -167,17 +213,17 @@ void InputMonitor::xrecordLoop() {
                 else if (detail == 3) self->coalescer_.enqueueMouseUp(MouseButton::Right, nowSec);
             }
         }
-        XRecordFreeData(data);
+        if (xrCb.freeData) xrCb.freeData(data);
     };
 
-    XRecordEnableContext(dataDisp, ctx, callback, reinterpret_cast<XPointer>(this));
+    xr.enableContext(dataDisp, ctx, callback, reinterpret_cast<XPointer>(this));
 
     xrecordActive_.store(false, std::memory_order_release);
     {
         std::lock_guard<std::mutex> lk(recordMutex_);
         recordContext_ = 0;
     }
-    XRecordFreeContext(ctrlDisp, ctx);
+    xr.freeContext(ctrlDisp, ctx);
     XCloseDisplay(dataDisp);
     XCloseDisplay(ctrlDisp);
 }

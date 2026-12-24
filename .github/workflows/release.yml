@@ -1,0 +1,320 @@
+name: Release PotePup Multi-Platform Installers
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 0.2.0; defaults to Info.plist version)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Windows x64 (Setup.exe & Portable .zip)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve release version
+        id: ver
+        shell: pwsh
+        run: |
+          $v = "${{ github.event.inputs.version }}"
+          if (-not $v -and "$env:GITHUB_REF" -like "refs/tags/v*") {
+            $v = "$env:GITHUB_REF_NAME".TrimStart('v')
+          }
+          if (-not $v) { $v = "0.2.0" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+          Write-Host "Resolved Windows build version: $v"
+
+      - name: Ensure Inno Setup 6 (ISCC.exe) is installed
+        shell: pwsh
+        run: |
+          $iscc = Get-Command iscc -ErrorAction SilentlyContinue
+          if (-not $iscc -and -not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --no-progress -y
+          }
+
+      - name: Build PotePup.exe, run C++17 unit tests, and package Setup.exe + Portable .zip
+        shell: cmd
+        run: |
+          call native\windows\build.bat ${{ steps.ver.outputs.version }}
+
+      - name: Verify Windows release artifacts
+        shell: pwsh
+        run: |
+          $setup = "native/windows/dist-win/PotePup-Windows-x64-Setup.exe"
+          $zip   = "native/windows/dist-win/PotePup-Windows-x64-portable.zip"
+          foreach ($f in @($setup, $zip)) {
+            if (-not (Test-Path $f) -or (Get-Item $f).Length -le 0) {
+              throw "Missing or empty Windows release artifact: $f"
+            }
+            Write-Host ("Verified {0} ({1:N1} KB)" -f $f, ((Get-Item $f).Length / 1KB))
+          }
+
+      - name: Upload Windows installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: |
+            native/windows/dist-win/PotePup-Windows-x64-Setup.exe
+            native/windows/dist-win/PotePup-Windows-x64-portable.zip
+          if-no-files-found: error
+
+  build-macos:
+    name: macOS Universal (.dmg & .zip)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve release version
+        id: ver
+        run: |
+          VER="${{ github.event.inputs.version }}"
+          if [ -z "$VER" ] && [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            VER="${GITHUB_REF_NAME#v}"
+          fi
+          if [ -z "$VER" ]; then
+            VER="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' native/macos/Resources/Info.plist)"
+          fi
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "Resolved macOS build version: $VER"
+
+      - name: Run PotePupCore unit tests (swift test)
+        working-directory: native/macos
+        run: swift test
+
+      - name: Ensure Python Pillow is available for WebP & AppIcon optimization
+        run: |
+          python3 -c "from PIL import Image" 2>/dev/null \
+            || python3 -m pip install --quiet --user Pillow 2>/dev/null \
+            || python3 -m pip install --quiet --break-system-packages Pillow
+
+      - name: Import stable macOS signing certificate (when configured)
+        env:
+          P12_BASE64: ${{ secrets.MACOS_SIGN_P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.MACOS_SIGN_P12_PASSWORD }}
+        run: |
+          if [ -z "$P12_BASE64" ]; then
+            echo "::notice::MACOS_SIGN_P12_BASE64 secret is not configured; using ad-hoc signature fallback."
+            exit 0
+          fi
+          KC="$RUNNER_TEMP/potepup-sign.keychain-db"
+          KC_PW="$(uuidgen)"
+          security create-keychain -p "$KC_PW" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "$KC_PW" "$KC"
+          echo "$P12_BASE64" | base64 --decode > "$RUNNER_TEMP/potepup-signing.p12"
+          security import "$RUNNER_TEMP/potepup-signing.p12" -k "$KC" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KC_PW" "$KC"
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          rm -f "$RUNNER_TEMP/potepup-signing.p12"
+          echo "POTEPUP_CODESIGN_IDENTITY=PotePup Code Signing" >> "$GITHUB_ENV"
+          echo "POTEPUP_REQUIRE_STABLE_SIGNATURE=1" >> "$GITHUB_ENV"
+
+      - name: Build Universal PotePup.app, DMG, and ZIP
+        working-directory: native/macos
+        run: |
+          chmod +x build.sh package_dmg.sh
+          mkdir -p "$GITHUB_WORKSPACE/dist-macos"
+          OUT_DMG="$GITHUB_WORKSPACE/dist-macos/PotePup-macOS-universal.dmg"
+          OUT_ZIP="$GITHUB_WORKSPACE/dist-macos/PotePup-macOS-universal.zip"
+
+          ./build.sh --arch universal --dmg --no-finder-layout \
+            --version "${{ steps.ver.outputs.version }}" \
+            --dmg-output "$OUT_DMG"
+
+          LIPO_OUT="$(lipo -info dist/PotePup.app/Contents/MacOS/PotePup)"
+          echo "Verified architectures: $LIPO_OUT"
+          echo "$LIPO_OUT" | grep -q "arm64"
+          echo "$LIPO_OUT" | grep -q "x86_64"
+          codesign --verify --deep --strict dist/PotePup.app
+
+          ditto -c -k --sequesterRsrc --keepParent dist/PotePup.app "$OUT_ZIP"
+          ls -lh "$OUT_DMG" "$OUT_ZIP"
+
+      - name: Upload macOS installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-macos
+          path: |
+            dist-macos/PotePup-macOS-universal.dmg
+            dist-macos/PotePup-macOS-universal.zip
+          if-no-files-found: error
+
+  build-linux-uos:
+    name: Linux & UOS (${{ matrix.deb_arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            deb_arch: amd64
+            tar_arch: x86_64
+          - runner: ubuntu-24.04-arm
+            deb_arch: arm64
+            tar_arch: arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve release version
+        id: ver
+        run: |
+          VER="${{ github.event.inputs.version }}"
+          if [ -z "$VER" ] && [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            VER="${GITHUB_REF_NAME#v}"
+          fi
+          if [ -z "$VER" ]; then
+            VER="0.2.0"
+          fi
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "Resolved Linux/UOS build version: $VER (${{ matrix.deb_arch }})"
+
+      - name: Build & verify in debian:buster (glibc 2.28) container
+        env:
+          APP_VERSION: ${{ steps.ver.outputs.version }}
+          DEB_ARCH: ${{ matrix.deb_arch }}
+          TAR_ARCH: ${{ matrix.tar_arch }}
+        run: |
+          docker run --rm \
+            -e APP_VERSION="$APP_VERSION" \
+            -e DEB_ARCH="$DEB_ARCH" \
+            -e TAR_ARCH="$TAR_ARCH" \
+            -v "$GITHUB_WORKSPACE:/work" \
+            -w /work \
+            debian:buster \
+            bash -euxo pipefail -c '
+              printf "deb http://archive.debian.org/debian buster main\ndeb http://archive.debian.org/debian-security buster/updates main\n" > /etc/apt/sources.list
+              printf "Acquire::Check-Valid-Until \"false\";\n" > /etc/apt/apt.conf.d/99no-check-valid-until
+              apt-get update -qq
+              DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+                build-essential cmake g++ pkg-config \
+                libgtk-3-dev libcairo2-dev libx11-dev libxi-dev libxtst-dev \
+                dpkg-dev python3 ca-certificates
+
+              chmod +x native/linux/*.sh
+              native/linux/build.sh
+              native/linux/build_deb.sh "$APP_VERSION" "$DEB_ARCH"
+              native/linux/build_uos_deb.sh "$APP_VERSION" "$DEB_ARCH"
+
+              # Verify glibc <= 2.28 and runtime dlopen WebKit2GTK (zero hard DT_NEEDED)
+              MAX_GLIBC="$(objdump -T native/linux/build/potepup | grep -o "GLIBC_[0-9][0-9.]*" | sort -uV | tail -1 || true)"
+              echo "Max GLIBC symbol required: ${MAX_GLIBC:-none}"
+              if objdump -p native/linux/build/potepup | grep -q "NEEDED.*libwebkit2gtk"; then
+                echo "[ERROR] Binary must not directly link libwebkit2gtk!" >&2
+                exit 1
+              fi
+
+              # Verify standard Linux .deb
+              STD_DEB="native/linux/dist/PotePup-Linux-${DEB_ARCH}.deb"
+              dpkg-deb --info "$STD_DEB"
+              STD_CONTENTS="$(dpkg-deb --contents "$STD_DEB")"
+              echo "$STD_CONTENTS" | grep -q "./usr/bin/potepup"
+              echo "$STD_CONTENTS" | grep -q "./usr/share/potepup/renderer/index.html"
+              echo "$STD_CONTENTS" | grep -q "./usr/share/potepup/workshop/index.html"
+              echo "$STD_CONTENTS" | grep -q "./lib/udev/rules.d/99-potepup-input-uaccess.rules"
+
+              # Verify UnionTech UOS / Kylin /opt/apps/com.chanke.potepup .deb
+              UOS_DEB="native/linux/dist/PotePup-UOS-${DEB_ARCH}.deb"
+              dpkg-deb --info "$UOS_DEB" | grep -q "Package: com.chanke.potepup"
+              UOS_CONTENTS="$(dpkg-deb --contents "$UOS_DEB")"
+              echo "$UOS_CONTENTS" | grep -q "./opt/apps/com.chanke.potepup/info"
+              echo "$UOS_CONTENTS" | grep -q "./opt/apps/com.chanke.potepup/entries/applications/com.chanke.potepup.desktop"
+              echo "$UOS_CONTENTS" | grep -q "./opt/apps/com.chanke.potepup/entries/icons/hicolor/256x256/apps/com.chanke.potepup.png"
+              echo "$UOS_CONTENTS" | grep -q "./opt/apps/com.chanke.potepup/files/bin/potepup"
+              echo "$UOS_CONTENTS" | grep -q "./opt/apps/com.chanke.potepup/files/share/potepup/renderer/index.html"
+              echo "$UOS_CONTENTS" | grep -q "./opt/apps/com.chanke.potepup/files/share/potepup/workshop/index.html"
+              echo "$UOS_CONTENTS" | grep -q "./lib/udev/rules.d/99-potepup-input-uaccess.rules"
+
+              # Verify portable tarball
+              TAR_PKG="native/linux/dist/PotePup-Linux-${TAR_ARCH}.tar.gz"
+              tar -tzf "$TAR_PKG" | grep -q "bin/potepup"
+              tar -tzf "$TAR_PKG" | grep -q "share/potepup/renderer/index.html"
+              tar -tzf "$TAR_PKG" | grep -q "share/potepup/workshop/index.html"
+              ls -lh "$STD_DEB" "$UOS_DEB" "$TAR_PKG"
+            '
+
+      - name: Upload Linux & UOS installers (${{ matrix.deb_arch }})
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-linux-${{ matrix.deb_arch }}
+          path: |
+            native/linux/dist/PotePup-Linux-${{ matrix.deb_arch }}.deb
+            native/linux/dist/PotePup-UOS-${{ matrix.deb_arch }}.deb
+            native/linux/dist/PotePup-Linux-${{ matrix.tar_arch }}.tar.gz
+          if-no-files-found: error
+
+  release:
+    name: Assemble SHA256SUMS & Publish Release
+    needs: [build-windows, build-macos, build-linux-uos]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all platform installers
+        uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Verify all 10 installers & generate SHA256SUMS.txt
+        working-directory: release-assets
+        run: |
+          EXPECTED=(
+            "PotePup-Windows-x64-Setup.exe"
+            "PotePup-Windows-x64-portable.zip"
+            "PotePup-macOS-universal.dmg"
+            "PotePup-macOS-universal.zip"
+            "PotePup-Linux-amd64.deb"
+            "PotePup-Linux-arm64.deb"
+            "PotePup-UOS-amd64.deb"
+            "PotePup-UOS-arm64.deb"
+            "PotePup-Linux-x86_64.tar.gz"
+            "PotePup-Linux-arm64.tar.gz"
+          )
+          for f in "${EXPECTED[@]}"; do
+            if [ ! -s "$f" ]; then
+              echo "::error::Missing or empty expected release artifact: $f"
+              exit 1
+            fi
+          done
+          printf '%s\n' "${EXPECTED[@]}" | LC_ALL=C sort | xargs sha256sum > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload unified release bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PotePup-All-Platforms-Release
+          path: release-assets/*
+          if-no-files-found: error
+
+      - name: Publish GitHub Release (on v* tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          overwrite_files: true
+          files: |
+            release-assets/PotePup-Windows-x64-Setup.exe
+            release-assets/PotePup-Windows-x64-portable.zip
+            release-assets/PotePup-macOS-universal.dmg
+            release-assets/PotePup-macOS-universal.zip
+            release-assets/PotePup-Linux-amd64.deb
+            release-assets/PotePup-Linux-arm64.deb
+            release-assets/PotePup-UOS-amd64.deb
+            release-assets/PotePup-UOS-arm64.deb
+            release-assets/PotePup-Linux-x86_64.tar.gz
+            release-assets/PotePup-Linux-arm64.tar.gz
+            release-assets/SHA256SUMS.txt

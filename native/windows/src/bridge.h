@@ -48,6 +48,7 @@ struct BridgeScriptBuilder {
     static std::string buildObsGreenScreen(bool enabled);
     static std::string buildInitialSync(const AppConfig& cfg, bool musicPlaying);
     static std::string buildWebView2BridgeShim();
+    static std::string buildImportPackFromBase64(const std::string& fileName, const std::string& base64Payload);
 };
 
 RendererMessage parseRendererMessage(const std::string& json);
@@ -96,6 +97,7 @@ public:
     void sendThrowFrisbee(const FrisbeeThrowTarget& target);
     void sendExpandAndThrowFrisbee(const FrisbeeArenaLayout& layout, const FrisbeeThrowTarget& target);
     void sendCollapseFrisbeeArena(const FrisbeeArenaLayout& layout, double scale);
+    bool sendImportPackFile(const std::string& filePath);
 
     bool isReady() const { return ready_; }
 

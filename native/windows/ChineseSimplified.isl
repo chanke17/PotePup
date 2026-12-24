@@ -1,0 +1,57 @@
+﻿; Inno Setup 6 Simplified Chinese Language File for PotePup Installer
+[LangOptions]
+LanguageName=简体中文
+LanguageID=$0804
+LanguageCodePage=936
+DialogFontName=Microsoft YaHei UI
+DialogFontSize=9
+WelcomeFontName=Microsoft YaHei UI
+WelcomeFontSize=12
+TitleFontName=Microsoft YaHei UI
+TitleFontSize=24
+CopyrightFontName=Microsoft YaHei UI
+CopyrightFontSize=9
+
+[Messages]
+SetupAppTitle=安装向导
+SetupWindowTitle=安装 - %1
+UninstallAppTitle=卸载向导
+UninstallAppFullTitle=卸载 %1
+ButtonBack=< 上一步(&B)
+ButtonNext=下一步(&N) >
+ButtonInstall=安装(&I)
+ButtonOK=确定
+ButtonCancel=取消
+ButtonYes=是(&Y)
+ButtonNo=否(&N)
+ButtonFinish=完成(&F)
+ButtonBrowse=浏览(&R)...
+WizardWelcome=欢迎使用 [name] 安装向导
+WelcomeLabel1=欢迎使用 [name] 安装向导
+WelcomeLabel2=即将把 [name/ver] 安装到您的计算机。%n%n建议先关闭其他正在运行的 PotePup 实例再继续安装。
+ClickNext=单击“下一步”继续，或单击“取消”退出安装向导。
+WizardLicense=许可协议
+LicenseLabel=在继续之前，请阅读以下开源许可协议。
+LicenseAccepted=我同意此协议(&A)
+LicenseNotAccepted=我不同意此协议(&D)
+WizardSelectDir=选择安装位置
+SelectDirDesc=您想将 [name] 安装在哪里？
+SelectDirLabel3=安装向导将把 [name] 安装到以下文件夹中。
+SelectDirBrowseLabel=若要继续，请单击“下一步”。如果想选择其他文件夹，请单击“浏览”。
+WizardSelectTasks=选择附加任务
+SelectTasksDesc=您想要执行哪些附加任务？
+SelectTasksLabel2=选择安装 [name] 时要执行的附加任务，然后单击“下一步”。
+WizardReady=准备安装
+ReadyLabel1=安装向导已准备好在您的计算机上安装 [name]。
+ReadyLabel2a=单击“安装”继续，或单击“上一步”检查或更改设置。
+WizardInstalling=正在安装
+InstallingLabel=正在安装 [name]，请稍候…
+FinishedHeadingLabel=[name] 安装完成
+FinishedLabelNoIcons=安装向导已完成在您的计算机上安装 [name]。
+FinishedLabel=安装向导已完成在您的计算机上安装 [name]。您可以通过快捷方式启动应用。
+ClickFinish=单击“完成”退出安装向导。
+RunEntryShellExec=运行 %1
+ConfirmUninstall=确定要彻底卸载 %1 及其所有组件吗？
+UninstalledAll=%1 已成功从您的计算机卸载。
+ExitSetupTitle=退出安装
+ExitSetupMessage=安装尚未完成。如果现在退出，程序将不会被安装。%n%n确定要退出安装向导吗？

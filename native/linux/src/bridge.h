@@ -2,6 +2,7 @@
 
 #include "config.h"
 #include "core_logic.h"
+#include "webkit_loader.h"
 
 #include <atomic>
 #include <functional>
@@ -12,7 +13,6 @@
 
 #if defined(__linux__) && !defined(POTEPUP_PURE_LOGIC_TEST)
 #include <gtk/gtk.h>
-#include <webkit2/webkit2.h>
 #endif
 
 namespace potepup::linux_host {
@@ -37,7 +37,8 @@ struct BridgeScriptBuilder {
     static std::string buildSetDragging(bool dragging);
     static std::string buildObsGreenScreen(bool enabled);
     static std::string buildInitialSync(const AppConfig& cfg, bool musicPlaying);
-    static std::string buildErrorTrapScript();
+    static std::string buildErrorTrapScript(bool stringifyMessages = false);
+    static std::string buildImportPackFromBase64(const std::string& fileName, const std::string& base64Payload);
 };
 
 RendererMessage parseRendererMessage(const std::string& json);
@@ -67,6 +68,7 @@ public:
                              BridgeCallbacks callbacks);
     void shutdown();
 
+    std::string runtimeSummary() const;
     void setObsGreenScreen(bool enabled);
     void sendBatchInput(const InputBatch& batch, std::function<void()> onComplete = nullptr);
     void sendBreed(Breed breed);
@@ -78,15 +80,16 @@ public:
     void sendThrowFrisbee(const FrisbeeThrowTarget& target);
     void sendExpandAndThrowFrisbee(const FrisbeeArenaLayout& layout, const FrisbeeThrowTarget& target);
     void sendCollapseFrisbeeArena(const FrisbeeArenaLayout& layout, double scale);
+    bool sendImportPackFile(const std::string& filePath);
 
     bool isReady() const { return ready_; }
 
 private:
-    static void onScriptMessageReceived(WebKitUserContentManager* manager,
-                                        WebKitJavascriptResult* jsResult,
+    static void onScriptMessageReceived(WebKitUserContentManagerHandle* manager,
+                                        WebKitJavascriptResultHandle* jsResult,
                                         gpointer userData);
-    static void onLoadChanged(WebKitWebView* webView,
-                              WebKitLoadEvent loadEvent,
+    static void onLoadChanged(WebKitWebViewHandle* webView,
+                              int loadEvent,
                               gpointer userData);
     static gboolean onReadyFallbackTimeout(gpointer userData);
     static void onEvalFinished(GObject* sourceObject, GAsyncResult* res, gpointer userData);
@@ -96,7 +99,7 @@ private:
     void executeScript(const std::string& script, std::function<void()> onComplete = nullptr);
     void applyBackgroundColor();
 
-    WebKitWebView* webView_ = nullptr;
+    WebKitWebViewHandle* webView_ = nullptr;
     AppConfig currentConfig_;
     BridgeCallbacks callbacks_;
     bool obsGreenScreen_ = false;
