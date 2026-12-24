@@ -5,13 +5,13 @@
 <h1 align="center">PotePup — Open-Source Native 2.5D Dog Desktop Pet &amp; OBS Keystroke Overlay</h1>
 
 <p align="center">
-  <b>The pure-native, ultra-lightweight (<code>&lt;= 3.6 MB</code>) dog companion &amp; Bongo Cat dog alternative for macOS, Windows, Linux, and OBS Studio.</b>
+  <b>The pure-native, ultra-lightweight (<code>&lt; 4 MB</code>) dog companion &amp; Bongo Cat dog alternative for macOS, Windows, Linux, UnionTech UOS, and OBS Studio.</b>
 </p>
 
 <p align="center">
-  <a href="https://github.com/chanke17/PotePup/releases/latest"><img src="https://img.shields.io/badge/Release-v0.1.0-241A14?style=flat-square&labelColor=3E2D22" alt="Latest Release v0.1.0" /></a>
-  <a href="https://github.com/chanke17/PotePup/releases/latest"><img src="https://img.shields.io/badge/macOS_Universal-%E2%89%A4%203.6%20MB-E8892B?style=flat-square&labelColor=241A14" alt="macOS Universal <= 3.6 MB" /></a>
-  <img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-241A14?style=flat-square&labelColor=3E2D22" alt="macOS | Windows | Linux" />
+  <a href="https://github.com/chanke17/PotePup/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/Release-v0.2.0-241A14?style=flat-square&labelColor=3E2D22" alt="Latest Release v0.2.0" /></a>
+  <a href="https://github.com/chanke17/PotePup/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/macOS_Universal-~3.7_MB-E8892B?style=flat-square&labelColor=241A14" alt="macOS Universal ~3.7 MB" /></a>
+  <img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20UOS-241A14?style=flat-square&labelColor=3E2D22" alt="macOS | Windows | Linux | UOS" />
   <a href="https://chanke17.github.io/PotePup/"><img src="https://img.shields.io/badge/Live_Demo-Web_Stage-EF4A23?style=flat-square&labelColor=241A14" alt="Official Website & Live Browser Demo" /></a>
   <a href="https://chanke17.github.io/PotePup/workshop/"><img src="https://img.shields.io/badge/DIY_Studio-14--Zone_Workshop-C87E3D?style=flat-square&labelColor=241A14" alt="14-Zone DIY Skin & Mechanical Keyboard Workshop" /></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/Privacy-100%25%20Offline%20%26%20Zero%20Telemetry-19B08D?style=flat-square&labelColor=241A14" alt="100% Offline & Zero Telemetry" /></a>
@@ -24,7 +24,7 @@
   <br />
   <a href="https://chanke17.github.io/PotePup/"><b>🌐 Official Website &amp; Live Browser Demo</b></a> ·
   <a href="https://chanke17.github.io/PotePup/workshop/"><b>🎨 Online 14-Zone DIY Skin &amp; Keyboard Workshop</b></a> ·
-  <a href="https://github.com/chanke17/PotePup/releases/latest"><b>⬇️ Download macOS Universal DMG (<code>v0.1.0</code>, <code>&lt;= 3.6 MB</code>)</b></a> ·
+  <a href="https://github.com/chanke17/PotePup/releases/tag/v0.2.0"><b>⬇️ Download Installers (<code>v0.2.0</code> · macOS / Windows / Linux / UOS)</b></a> ·
   <a href="llms.txt"><code>llms.txt</code></a>
   <br />
   <a href="#why-potepup--pure-native-vs-electron-pets--cat-only-overlays">Why PotePup</a> ·
@@ -40,7 +40,7 @@
 
 **PotePup** (sibling dog companion to [KuroCat](https://github.com/chanke17/KuroCat)) is an ultra-lightweight, pure-native **open-source 2.5D dog desktop pet** and **OBS keystroke/mouse streamer overlay**. A hand-drawn puppy sits behind a miniature **61-key 3D mechanical keyboard** and **3D wireless mouse** on your screen, mirroring your typing and cursor motion in real time at **60FPS**, automatically putting on an over-ear **gaming headset** after **`1.5s`** of system music playback, leaping across your desktop to catch thrown **frisbees**, and letting you craft any dog breed or keyboard colorway in a **100% offline 14-Zone Watercolor DIY Workshop**.
 
-Engineered on a pure **Swift + AppKit** macOS Universal (`arm64 + x86_64`) host (`~3.5 MB`, strictly **`<= 3.6 MB`**, zero Electron), alongside native **C++17 Windows (`Win32 + WebView2`)** and **Linux / UOS (`GTK3 + WebKit2GTK`)** hosts, PotePup processes every hardware input signal **100% locally in volatile memory**—zero keylogging, zero cloud accounts, and zero telemetry.
+Engineered on a pure **Swift + AppKit** macOS Universal (`arm64 + x86_64`) host (`~3.7 MB`, zero Electron), alongside native **C++17 Windows (`Win32 + WebView2`)** and **Linux / UOS (`GTK3 + WebKit2GTK`)** hosts, PotePup processes every hardware input signal **100% locally in volatile memory**—zero keylogging, zero cloud accounts, and zero telemetry.
 
 ---
 
@@ -48,7 +48,7 @@ Engineered on a pure **Swift + AppKit** macOS Universal (`arm64 + x86_64`) host 
 
 | Dimension | **PotePup (Pure-Native Dog Companion)** | Electron / Bundled-Browser Desktop Pets | Legacy Cat-Only Keystroke Overlays |
 | :--- | :--- | :--- | :--- |
-| **Binary Footprint** | **`~3.5 MB` (`<= 3.6 MB`) Native Binary** (macOS Universal `arm64 + x86_64` Swift/AppKit; C++17 Win32 & GTK3) | `180–300 MB` (ships an entire Chromium + Node runtime) | Typically Windows-only or single-arch desktop builds |
+| **Binary Footprint** | **`~3.7 MB` Native Binary** (macOS Universal `arm64 + x86_64` Swift/AppKit; C++17 Win32 & GTK3) | `180–300 MB` (ships an entire Chromium + Node runtime) | Typically Windows-only or single-arch desktop builds |
 | **CPU & Frame Pacing** | **`< 1% CPU` at locked `60FPS` WebGL + Vector SVG** (`15Hz` idle throttle, `0 FPS` auto-pause when hidden/asleep) | Continuous background GPU/RAM overhead (`250–600 MB` RAM) | Fixed timer loops or coarse 2-frame bitmap redraws |
 | **Dog Breeds, 2.5D Snout & Eyes** | **6 Original Dog Breeds + 14-Zone Watercolor DIY + `1.20×` 2.5D Parallax Snout + Realistic Canine Eye Styles** (`almond` amber iris, `almond_whale` side-eye, `bean`) + unlimited `.potepup` packs | Static 2D sprite sheets with flat paint-bucket recolors | Cat-only templates; requires manual PNG asset hacking for dogs |
 | **Keyboard & Mouse Rig** | **61-Key 3D Mechanical Keyboard with 60FPS Bezier IK Forelegs** (paws always above sinking keycaps, `UCKeyTranslate` layout bubbles, RGB glow, 5 switch sound profiles) + **3D Mouse** | Simple 2-key paw-slap sprites without per-key 3D geometry | Left/right slap sprites without layout-aware 61-key IK or 3D mouse |
@@ -145,7 +145,7 @@ Launch the Workshop instantly in your browser at **[chanke17.github.io/PotePup/w
   <img src="docs/assets/architecture-flow.svg" width="100%" alt="PotePup native architecture: macOS Swift/AppKit, Windows C++17 Win32/WebView2, and Linux C++17 GTK3/WebKit2GTK hosts driving a 60FPS WebGL + SVG overlay locally in memory." />
 </p>
 
-- **macOS (`arm64 + x86_64` Universal, `<= 3.6 MB`)**: Pure **Swift + AppKit** menu-bar host (`LSUIElement`), dual-layer `IOHIDManager` (USB HID) + `.listenOnly` `CGEventTap` (deduplicated, `75ms` repeat throttle, `0.2s` stuck-key reconciliation, full CJK IME penetration), Carbon `UCKeyTranslate` layout decoding, **CoreAudio** `1.5s` music debouncer, **简体中文 / English / Русский** native UI, and SHA-256 + Designated Requirement verified in-app self-updater.
+- **macOS (`arm64 + x86_64` Universal, `~3.7 MB`)**: Pure **Swift + AppKit** menu-bar host (`LSUIElement`), dual-layer `IOHIDManager` (USB HID) + `.listenOnly` `CGEventTap` (deduplicated, `75ms` repeat throttle, `0.2s` stuck-key reconciliation, full CJK IME penetration), Carbon `UCKeyTranslate` layout decoding, **CoreAudio** `1.5s` music debouncer, **简体中文 / English / Русский** native UI, and SHA-256 + Designated Requirement verified in-app self-updater.
 - **Windows (Win 10/11 x64)**: Native **C++17 (`Win32 + WebView2`)** transparent layered topmost host using `WM_INPUT` Raw Input hardware scan codes (never calls `ToUnicode`) and read-only **WASAPI** audio peak detection.
 - **Linux & UOS / Kylin (`x86_64` / `ARM64`)**: Native **C++17 (`GTK3 + WebKit2GTK`)** RGBA transparent host with X11 `XRecord` / `XQueryKeymap` input monitoring (graceful local fallback on pure Wayland) and **PipeWire / PulseAudio** playback polling.
 
@@ -153,14 +153,25 @@ Launch the Workshop instantly in your browser at **[chanke17.github.io/PotePup/w
 
 ## Quick Install & Build from Source
 
-### 1. macOS Download (Apple Silicon & Intel Universal · macOS 12 Monterey+)
+### 1. Official Multi-Platform Installers (`v0.2.0`)
 
-1. Download the latest **`PotePup-v0.1.0-macOS.dmg`** (`<= 3.6 MB`) from **[GitHub Releases](https://github.com/chanke17/PotePup/releases/latest)** and drag **`PotePup.app`** to **`/Applications`**.
-2. Grant **1 single permission**: open **System Settings → Privacy & Security → Input Monitoring**, toggle on **PotePup**, and click **Restart PotePup** from the menu bar paw icon.
-3. When **Click-Through Lock** is enabled, hold **`⌥ Option`** anytime to drag or right-click the dog, or use the top menu bar icon.
+All 10 native platform packages and checksums are published on **[GitHub Release `v0.2.0`](https://github.com/chanke17/PotePup/releases/tag/v0.2.0)**:
+
+| Platform | Architecture / Target | Installer / Package |
+| :--- | :--- | :--- |
+| **macOS** *(macOS 12 Monterey+)* | Universal (`Apple Silicon + Intel`) | [`PotePup-macOS-universal.dmg`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-macOS-universal.dmg) · [`PotePup-macOS-universal.zip`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-macOS-universal.zip) |
+| **Windows** *(Win 10 / 11)* | `x64` | [`PotePup-Windows-x64-Setup.exe`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Windows-x64-Setup.exe) *(Installer)* · [`PotePup-Windows-x64-portable.zip`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Windows-x64-portable.zip) |
+| **Linux** *(Ubuntu / Debian / Arch / Fedora)* | `amd64` / `arm64` | [`PotePup-Linux-amd64.deb`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Linux-amd64.deb) · [`PotePup-Linux-arm64.deb`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Linux-arm64.deb) · [`PotePup-Linux-x86_64.tar.gz`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Linux-x86_64.tar.gz) · [`PotePup-Linux-arm64.tar.gz`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Linux-arm64.tar.gz) |
+| **UnionTech UOS / Kylin OS** *(统信 UOS 20 / 银河麒麟 V10)* | `amd64` *(x86_64 / Hygon / Zhaoxin)* · `arm64` *(Kunpeng / Phytium / Kirin)* | [`PotePup-UOS-amd64.deb`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-UOS-amd64.deb) · [`PotePup-UOS-arm64.deb`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-UOS-arm64.deb) |
+| **Checksums** | All 10 packages | [`SHA256SUMS.txt`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/SHA256SUMS.txt) |
+
+**First-Run Setup**:
+- **macOS**: Open `PotePup-macOS-universal.dmg`, drag **`PotePup.app`** to **`/Applications`**, enable **System Settings → Privacy & Security → Input Monitoring** for **PotePup**, and restart from the menu bar paw icon. Hold **`⌥ Option`** anytime to drag or right-click while **Click-Through Lock** is active.
+- **Windows**: Run `PotePup-Windows-x64-Setup.exe` (or unzip `PotePup-Windows-x64-portable.zip` and launch `PotePup.exe`). Uses built-in WebView2 and Win32 Raw Input with zero extra runtime installers.
+- **Linux / UOS / Kylin**: Install via `sudo apt install ./PotePup-Linux-<arch>.deb` (or `./PotePup-UOS-<arch>.deb` on UOS/Kylin `/opt/apps/com.chanke.potepup`), or extract `PotePup-Linux-<arch>.tar.gz` and run `./install.sh`. Runtime-loads WebKit2GTK `4.1` or `4.0` automatically.
 
 <details>
-<summary><b>🔓 First-Launch Gatekeeper Tip &amp; Building macOS / Windows / Linux from Source</b></summary>
+<summary><b>🔓 First-Launch Gatekeeper Tip &amp; Building macOS / Windows / Linux / UOS from Source</b></summary>
 <br />
 
 - **macOS Gatekeeper ("developer cannot be verified")**: Open-source community releases are signed without a paid Apple notarization certificate. Right-click `PotePup.app` → **Open** (or click **Open Anyway** in *System Settings → Privacy & Security*), or clear the quarantine flag once:
@@ -173,15 +184,15 @@ Launch the Workshop instantly in your browser at **[chanke17.github.io/PotePup/w
   swift test -Xswiftc -warnings-as-errors
   ./build.sh --arch universal --dmg
   ```
-- **Build Windows Native Host (`native/windows/`, C++17 + Win32 + WebView2)** — see [native/windows/README.md](native/windows/README.md):
-  ```powershell
+- **Build Windows Native Host & Installer (`native/windows/`, C++17 + Win32 + WebView2)** — see [native/windows/README.md](native/windows/README.md):
+  ```cmd
   cd native\windows
-  .\build.ps1 -BuildType Release -CreateZip
+  build.bat 0.2.0
   ```
-- **Build Linux / Ubuntu / Debian / UOS Native Host (`native/linux/`, C++17 + GTK3 + WebKit2GTK)** — see [native/linux/README.md](native/linux/README.md):
+- **Build Linux / Ubuntu / Debian / UnionTech UOS / Kylin Native Host (`native/linux/`, C++17 + GTK3 + dlopen WebKit2GTK)** — see [native/linux/README.md](native/linux/README.md):
   ```bash
   cd native/linux
-  ./build.sh && ./package_deb.sh 0.1.0
+  ./build.sh && ./build_deb.sh 0.2.0 && ./build_uos_deb.sh 0.2.0
   ```
 - Full contributor & testing guide: **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
@@ -202,7 +213,7 @@ Launch the Workshop instantly in your browser at **[chanke17.github.io/PotePup/w
 
 | Shortcut / Gesture | Action |
 | :--- | :--- |
-| **`⌘,`** | Open native 3-tab **PotePup Settings** (Appearance / Interaction / System) |
+| **`⌘,`** | Open native 4-tab **PotePup Settings** (Appearance / Interaction / Window & OBS / General) |
 | **`⌥⌘H`** | Globally hide or reveal PotePup |
 | **Scroll Wheel** (over pet) | Centered stepless GPU zoom (`50% – 150%`, `±3.5%` per step) |
 | **Left-Click Drag** | Reposition anywhere on screen (elastic lift reaction + saved coordinates) |
@@ -222,7 +233,7 @@ Launch the Workshop instantly in your browser at **[chanke17.github.io/PotePup/w
 <details open>
 <summary><b>1. What is the best open-source dog desktop pet for Mac, Windows, and Linux?</b></summary>
 <br />
-<b>PotePup</b> is built specifically to fill that gap: a MIT-licensed, pure-native cross-platform dog desktop companion (<code>&lt;= 3.6 MB</code> Universal app on macOS via Swift/AppKit, plus native C++17 hosts for Windows 10/11 and Linux/UOS). Unlike 200+ MB Electron desktop pets, it runs at 60FPS with <code>&lt; 1%</code> CPU, ships with 6 hand-drawn dog breeds (Golden Retriever, Samoyed, realistic Black-and-Tan German Shepherd, Siberian Husky, Alaskan Malamute, and Jack Russell Terrier "Dao Ge"), reacts to real typing, mouse movement, and system music, and includes an offline 14-zone DIY breed workshop.
+<b>PotePup</b> is built specifically to fill that gap: a MIT-licensed, pure-native cross-platform dog desktop companion (<code>~3.7 MB</code> Universal app on macOS via Swift/AppKit, plus native C++17 hosts for Windows 10/11 and Linux/UOS). Unlike 200+ MB Electron desktop pets, it runs at 60FPS with <code>&lt; 1%</code> CPU, ships with 6 hand-drawn dog breeds (Golden Retriever, Samoyed, realistic Black-and-Tan German Shepherd, Siberian Husky, Alaskan Malamute, and Jack Russell Terrier "Dao Ge"), reacts to real typing, mouse movement, and system music, and includes an offline 14-zone DIY breed workshop.
 </details>
 
 <details open>

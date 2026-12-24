@@ -5,6 +5,19 @@ All notable changes to **PotePup** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-24
+
+**4-Tab Native Settings UI, Streamlined Tray Menus, Songti Website Typography & Full 4-Platform 10-Package Native Installers** / 全新四标签设置界面、精简托盘菜单、宋体官网排版与全平台 10 份原生安装包发布。
+
+### Added & Changed
+- **4-Tab Native Settings & Streamlined Daily Tray Menu (macOS / Windows / Linux / UOS / Web)**: Redesigned native settings panels into 4 clean grouped tabs (**Appearance**, **Interaction**, **Window & OBS**, **General**) with live sync and streamlined 9-item daily tray menus across macOS (`540×470` AppKit), Windows (Win32), Linux/UOS (GTK3), and the Web stage floating pill + 4-tab modal.
+- **Full 4-Platform Native Installer Pipeline (`.github/workflows/release.yml`)**: Automated builds for all 10 native installers + `SHA256SUMS.txt`:
+  - **macOS Universal (`arm64 + x86_64`)**: `PotePup-macOS-universal.dmg` & `PotePup-macOS-universal.zip`
+  - **Windows x64**: `PotePup-Windows-x64-Setup.exe` (Inno Setup 6 bilingual installer) & `PotePup-Windows-x64-portable.zip`
+  - **Linux (`amd64` / `arm64`, Debian Buster glibc 2.28 + runtime `dlopen` WebKit2GTK `4.1 → 4.0`)**: `PotePup-Linux-amd64.deb`, `PotePup-Linux-arm64.deb`, `PotePup-Linux-x86_64.tar.gz`, `PotePup-Linux-arm64.tar.gz`
+  - **UnionTech UOS / Kylin OS (`/opt/apps/com.chanke.potepup`)**: `PotePup-UOS-amd64.deb` & `PotePup-UOS-arm64.deb`
+- **Website Editorial Typography**: Self-hosted Noto Serif SC variable font for crisp Chinese Songti editorial display typography.
+
 ## [0.1.0] - 2026-12-24
 
 **PotePup** 首个公开开源发布版本 / Initial public open-source release.
@@ -31,4 +44,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **macOS Universal（`arm64 + x86_64`）** 纯 Swift + AppKit 原生打包体积严格控制在 **`<= 3.60 MB`**（零 Electron），支持简体中文 / English / Русский 三语原生设置界面、锁屏 `0 FPS` 休眠省电、100% 本地零联网隐私保护，以及双重校验（SHA-256 + Designated Requirement）安全自更新。
 - 提供 **Windows（C++17 + Win32 + WebView2 + Raw Input + WASAPI）** 与 **Linux（C++17 + GTK3 + WebKit2GTK + X11/Wayland）** 原生宿主源码底座与 C++17 单元测试套件，以及支持 1:1 桌面同款实时试玩的官方网站（`site/`）与双语文档（[README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)）。
 
+[0.2.0]: https://github.com/chanke17/PotePup/releases/tag/v0.2.0
 [0.1.0]: https://github.com/chanke17/PotePup/releases/tag/v0.1.0

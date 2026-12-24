@@ -56,7 +56,7 @@ final class AboutWindowController: NSWindowController {
         titleLbl.font = .systemFont(ofSize: 18, weight: .semibold)
         titleLbl.alignment = .center
 
-        let ver = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.1.0"
+        let ver = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.2.0"
         let verLbl = NSTextField(labelWithString: l10n.format(.aboutVersionFormat, ver))
         verLbl.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
         verLbl.textColor = .secondaryLabelColor

@@ -87,7 +87,7 @@ if [ ! -d "$APP_BUNDLE" ]; then
 fi
 
 if [ -z "$VERSION" ]; then
-    VERSION="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP_BUNDLE/Contents/Info.plist" 2>/dev/null || echo "0.1.0")"
+    VERSION="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP_BUNDLE/Contents/Info.plist" 2>/dev/null || echo "0.2.0")"
 fi
 VERSION="${VERSION#v}"
 

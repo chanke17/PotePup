@@ -46,7 +46,7 @@ final class UpdaterController {
     var onWillTerminateForUpdate: (() -> Void)?
 
     var currentAppVersion: String {
-        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.1.0"
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.2.0"
     }
 
     init(

@@ -5,13 +5,13 @@
 <h1 align="center">PotePup — 开源跨平台原生 2.5D 狗狗桌宠 &amp; OBS 键鼠直播挂件</h1>
 
 <p align="center">
-  <b>纯原生超轻量（<code>&lt;= 3.6 MB</code>）、100% 离线零遥测的治愈系修勾桌面陪伴与 Bongo Cat 狗狗版平替，支持 macOS、Windows、Linux / 统信 UOS 与 OBS 直播。</b>
+  <b>纯原生超轻量（<code>&lt; 4 MB</code>）、100% 离线零遥测的治愈系修勾桌面陪伴与 Bongo Cat 狗狗版平替，支持 macOS、Windows、Linux / 统信 UOS 与 OBS 直播。</b>
 </p>
 
 <p align="center">
-  <a href="https://github.com/chanke17/PotePup/releases/latest"><img src="https://img.shields.io/badge/Release-v0.1.0-241A14?style=flat-square&labelColor=3E2D22" alt="最新版本 v0.1.0" /></a>
-  <a href="https://github.com/chanke17/PotePup/releases/latest"><img src="https://img.shields.io/badge/macOS_%E9%80%9A%E7%94%A8%E5%8C%85-%E2%89%A4%203.6%20MB-E8892B?style=flat-square&labelColor=241A14" alt="macOS Universal <= 3.6 MB" /></a>
-  <img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-macOS%20%7C%20Windows%20%7C%20Linux-241A14?style=flat-square&labelColor=3E2D22" alt="macOS | Windows | Linux" />
+  <a href="https://github.com/chanke17/PotePup/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/Release-v0.2.0-241A14?style=flat-square&labelColor=3E2D22" alt="最新版本 v0.2.0" /></a>
+  <a href="https://github.com/chanke17/PotePup/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/macOS_%E9%80%9A%E7%94%A8%E5%8C%85-~3.7_MB-E8892B?style=flat-square&labelColor=241A14" alt="macOS Universal ~3.7 MB" /></a>
+  <img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20%E7%BB%9F%E4%BF%A1UOS-241A14?style=flat-square&labelColor=3E2D22" alt="macOS | Windows | Linux | 统信 UOS" />
   <a href="https://chanke17.github.io/PotePup/"><img src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91_%26_%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%8E%A9-Live_Demo-EF4A23?style=flat-square&labelColor=241A14" alt="官方网站与浏览器在线试玩" /></a>
   <a href="https://chanke17.github.io/PotePup/workshop/"><img src="https://img.shields.io/badge/DIY_%E5%B7%A5%E5%9D%8A-14%E5%8C%BA%E6%8D%A2%E8%82%A4%E4%B8%8E%E9%94%AE%E7%9B%98-C87E3D?style=flat-square&labelColor=241A14" alt="在线 14 区 DIY 皮肤与机械键盘工坊" /></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/%E9%9A%90%E7%A7%81-100%25%20%E7%BA%AF%E6%9C%AC%E5%9C%B0%E9%9B%B6%E9%81%A5%E6%B5%8B-19B08D?style=flat-square&labelColor=241A14" alt="100% 纯本地零遥测" /></a>
@@ -24,7 +24,7 @@
   <br />
   <a href="https://chanke17.github.io/PotePup/"><b>🌐 官方网站 &amp; 浏览器在线试玩</b></a> ·
   <a href="https://chanke17.github.io/PotePup/workshop/"><b>🎨 在线 14 区 DIY 皮肤与机械键盘工坊</b></a> ·
-  <a href="https://github.com/chanke17/PotePup/releases/latest"><b>⬇️ 下载 macOS 通用版 DMG（<code>v0.1.0</code>，<code>&lt;= 3.6 MB</code>）</b></a> ·
+  <a href="https://github.com/chanke17/PotePup/releases/tag/v0.2.0"><b>⬇️ 下载全平台安装包（<code>v0.2.0</code> · macOS / Windows / Linux / 统信 UOS）</b></a> ·
   <a href="llms.txt"><code>llms.txt</code></a>
   <br />
   <a href="#为什么选择-potepup-纯原生对比-electron-桌宠与传统猫咪挂件">为什么选 PotePup</a> ·
@@ -40,7 +40,7 @@
 
 **PotePup**（同作者热门猫咪桌宠 [KuroCat](https://github.com/chanke17/KuroCat) 的姐妹狗狗篇）是一款超轻量、纯原生的**开源跨平台 2.5D 狗狗桌宠**与 **OBS 键鼠联动直播挂件**。一只温暖手绘水彩风修勾静静趴在屏幕角落的 **61 键 3D 立体机械键盘**与 **3D 无线鼠标**后方，以 **60FPS** 实时复刻你双手的每一次敲键与移鼠轨迹；系统放歌满 **`1.5s`** 自动戴上逐犬种校准的**头戴式电竞耳机**跟着节拍轻点头；随时甩出桌面**小飞盘**即可触发全屏追盘飞扑接盘；还内置了 **100% 离线的 14 区水彩保线 DIY 皮肤与机械键盘工坊**，让你把自家修勾画进桌面。
 
-macOS 版采用纯 **Swift + AppKit** 原生打造 **Universal 双架构（`arm64 + x86_64`）**，零 Electron 依赖、整包体积仅约 `3.5 MB`（严格控制在 **`<= 3.6 MB`**）；同时仓库内置原生 **C++17 Windows（`Win32 + WebView2`）** 与 **Linux / 统信 UOS / 银河麒麟（`GTK3 + WebKit2GTK`）** 宿主源码底座。所有键鼠扫描码与音频状态 **100% 在本地易失内存中实时处理**——绝不记录按键明文、绝不读取密码、零云端上传、零遥测埋点。
+macOS 版采用纯 **Swift + AppKit** 原生打造 **Universal 双架构（`arm64 + x86_64`）**，零 Electron 依赖、整包体积仅约 **`3.7 MB`**；同时仓库内置原生 **C++17 Windows（`Win32 + WebView2`）** 与 **Linux / 统信 UOS / 银河麒麟（`GTK3 + WebKit2GTK`）** 宿主源码底座。所有键鼠扫描码与音频状态 **100% 在本地易失内存中实时处理**——绝不记录按键明文、绝不读取密码、零云端上传、零遥测埋点。
 
 ---
 
@@ -48,7 +48,7 @@ macOS 版采用纯 **Swift + AppKit** 原生打造 **Universal 双架构（`arm6
 
 | 对比维度 | **PotePup（纯原生狗狗桌宠）** | 传统 Electron / 内嵌浏览器桌宠 | 传统仅猫咪按键挂件（Cat-Only Overlays） |
 | :--- | :--- | :--- | :--- |
-| **安装包与内存体积** | **`~3.5 MB`（`<= 3.6 MB`）纯原生双架构包**（macOS Swift/AppKit；Win32 & GTK3 C++17） | `180 ~ 300 MB`（捆绑完整 Chromium + Node 运行时） | 多为仅支持 Windows 或单架构旧版程序 |
+| **安装包与内存体积** | **`~3.7 MB` 纯原生双架构包**（macOS Swift/AppKit；Win32 & GTK3 C++17） | `180 ~ 300 MB`（捆绑完整 Chromium + Node 运行时） | 多为仅支持 Windows 或单架构旧版程序 |
 | **帧率与 CPU 占用** | **`< 1% CPU` 稳定 `60FPS` WebGL + 矢量 SVG**（空闲自动降频 `15Hz`，隐藏/锁屏 `0 FPS` 休眠） | 常驻后台吃掉 `250 ~ 600 MB` 内存与较高 GPU 功耗 | 固定计时器重绘或仅 2 帧静态位图切换 |
 | **狗狗品种、2.5D 嘴筒与真实眼型** | **6 大原创手绘犬种 + 14 区水彩保线 DIY + `1.20×` 2.5D 视差立体嘴筒 + 3 种真实犬科眼型**（`almond` 杏仁琥珀眼、`almond_whale` 刀哥斜视半月眼、`bean` 亮黑豆眼）+ `.potepup` 无限扩展 | 静态 2D 精灵帧或生硬油漆桶填色，易糊掉手绘线稿 | 仅限猫咪模板，想改成自家狗狗需手动拆改底层贴图 |
 | **机械键盘与鼠标联动** | **61 键 3D 立体机械键盘 + 60FPS 贝塞尔 IK 双前爪**（前爪始终压在键帽上方、`UCKeyTranslate` 动态键帽气泡、RGB 键缝灯效、5 档合成机械轴音效）+ **3D 鼠标** | 仅左右两张拍桌贴图，无逐键 3D 落点与键帽下沉 | 无 61 键真实键位 IK 追踪，无输入法穿透与多轴体音效 |
@@ -145,7 +145,7 @@ macOS 版采用纯 **Swift + AppKit** 原生打造 **Universal 双架构（`arm6
   <img src="docs/assets/architecture-flow-zh.svg" width="100%" alt="PotePup 跨平台原生架构图：macOS Swift/AppKit、Windows C++17 Win32/WebView2 与 Linux C++17 GTK3/WebKit2GTK 在纯本地内存中驱动 60FPS WebGL + SVG 透明桌宠。" />
 </p>
 
-- **macOS（Universal `arm64 + x86_64`，`<= 3.6 MB`）**：纯 **Swift + AppKit** 菜单栏宿主（不占 Dock），双层 `IOHIDManager`（内核 USB HID）+ `.listenOnly` `CGEventTap`（去重、`75ms` 连发节流、`0.2s` 卡键校对，完整穿透中文输入法）、`UCKeyTranslate` 动态键盘布局译码、**CoreAudio** `1.5s` 播放防抖、**简体中文 / English / Русский** 原生三语 UI，以及强制校验 **SHA-256 + 代码签名 Designated Requirement** 的安全自更新。
+- **macOS（Universal `arm64 + x86_64`，`~3.7 MB`）**：纯 **Swift + AppKit** 菜单栏宿主（不占 Dock），双层 `IOHIDManager`（内核 USB HID）+ `.listenOnly` `CGEventTap`（去重、`75ms` 连发节流、`0.2s` 卡键校对，完整穿透中文输入法）、`UCKeyTranslate` 动态键盘布局译码、**CoreAudio** `1.5s` 播放防抖、**简体中文 / English / Русский** 原生三语 UI，以及强制校验 **SHA-256 + 代码签名 Designated Requirement** 的安全自更新。
 - **Windows（Win 10/11 x64）**：原生 **C++17（`Win32 + WebView2`）** 分层透明置顶宿主，`WM_INPUT` Raw Input 硬件扫描码监听（绝不调用 `ToUnicode`）+ 只读 **WASAPI** 音频峰值防抖检测。
 - **Linux & 统信 UOS / 银河麒麟（`x86_64` / `ARM64`）**：原生 **C++17（`GTK3 + WebKit2GTK`）** RGBA 透明置顶宿主，支持 X11 `XRecord` / `XQueryKeymap` 与纯 Wayland 优雅降级，以及 **PipeWire / PulseAudio** 系统音乐检测。
 
@@ -153,14 +153,25 @@ macOS 版采用纯 **Swift + AppKit** 原生打造 **Universal 双架构（`arm6
 
 ## 快速安装与源码构建
 
-### 1. macOS 下载安装（Apple Silicon & Intel 双架构通用 · macOS 12 Monterey+）
+### 1. 全平台官方安装包下载（`v0.2.0`）
 
-1. 前往 **[GitHub Releases](https://github.com/chanke17/PotePup/releases/latest)** 下载最新 **`PotePup-v0.1.0-macOS.dmg`**（`<= 3.6 MB`），将 **`PotePup.app`** 拖入 **`Applications`（应用程序）**。
-2. 仅需授予 **1 项权限**：打开 **系统设置 → 隐私与安全性 → 输入监控（Input Monitoring）** 勾选 **PotePup**，然后点击顶部菜单栏爪印图标中的 **「重启 PotePup」**。
-3. 开启「锁定鼠标穿透」后，随时**按住 `⌥ Option` 即可临时拖动或右键呼出菜单**。
+全部 10 份原生安装包与校验文件均发布于 **[GitHub Release `v0.2.0`](https://github.com/chanke17/PotePup/releases/tag/v0.2.0)**：
+
+| 平台 | 架构 / 适配系统 | 官方安装包下载 |
+| :--- | :--- | :--- |
+| **macOS** *（macOS 12 Monterey+）* | Universal（Apple Silicon + Intel 通用） | [`PotePup-macOS-universal.dmg`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-macOS-universal.dmg) · [`PotePup-macOS-universal.zip`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-macOS-universal.zip) |
+| **Windows** *（Win 10 / 11）* | `x64` | [`PotePup-Windows-x64-Setup.exe`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Windows-x64-Setup.exe)（安装程序） · [`PotePup-Windows-x64-portable.zip`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Windows-x64-portable.zip)（便携版） |
+| **Linux** *（Ubuntu / Debian / Arch / Fedora）* | `amd64` / `arm64` | [`PotePup-Linux-amd64.deb`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Linux-amd64.deb) · [`PotePup-Linux-arm64.deb`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Linux-arm64.deb) · [`PotePup-Linux-x86_64.tar.gz`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Linux-x86_64.tar.gz) · [`PotePup-Linux-arm64.tar.gz`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Linux-arm64.tar.gz) |
+| **统信 UOS / 银河麒麟** *（统信 UOS 20 / 银河麒麟 V10）* | `amd64`（x86_64 / 海光 / 兆芯）· `arm64`（鲲鹏 / 飞腾 / 麒麟 ARM64） | [`PotePup-UOS-amd64.deb`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-UOS-amd64.deb) · [`PotePup-UOS-arm64.deb`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-UOS-arm64.deb) |
+| **完整性校验** | 全部 10 份安装包 | [`SHA256SUMS.txt`](https://github.com/chanke17/PotePup/releases/download/v0.2.0/SHA256SUMS.txt) |
+
+**快速上手**：
+- **macOS**：打开 `PotePup-macOS-universal.dmg` 将 **`PotePup.app`** 拖入 **`Applications`（应用程序）**；在 **系统设置 → 隐私与安全性 → 输入监控（Input Monitoring）** 勾选 **PotePup** 并重启即可。开启「锁定位置与点击穿透」后，随时**按住 `⌥ Option` 即可临时拖动或右键呼出菜单**。
+- **Windows**：直接运行 `PotePup-Windows-x64-Setup.exe` 完成安装（或解压 `PotePup-Windows-x64-portable.zip` 运行 `PotePup.exe`），基于系统原生 WebView2 与 Win32 Raw Input，开箱即用。
+- **Linux / 统信 UOS / 银河麒麟**：执行 `sudo apt install ./PotePup-Linux-<arch>.deb`（统信 UOS / 银河麒麟请使用 `/opt/apps/com.chanke.potepup` 规范包 `PotePup-UOS-<arch>.deb`），或解压 `PotePup-Linux-<arch>.tar.gz` 后运行 `./install.sh`；运行时自动按 `4.1 → 4.0` 动态加载 WebKit2GTK。
 
 <details>
-<summary><b>🔓 Gatekeeper 首次打开放行提示 &amp; macOS / Windows / Linux 源码编译</b></summary>
+<summary><b>🔓 Gatekeeper 首次打开放行提示 &amp; macOS / Windows / Linux / 统信 UOS 源码编译</b></summary>
 <br />
 
 - **首次打开提示「无法验证开发者」**：开源社区构建暂未附带付费 Apple 商业公证。在「应用程序」中**右键 `PotePup.app` → 打开**（或在「系统设置 → 隐私与安全性」点击「仍要打开」），也可在终端执行一次：
@@ -173,15 +184,15 @@ macOS 版采用纯 **Swift + AppKit** 原生打造 **Universal 双架构（`arm6
   swift test -Xswiftc -warnings-as-errors
   ./build.sh --arch universal --dmg
   ```
-- **Windows 原生 C++17 编译（`native/windows/`）** — 详见 [native/windows/README.md](native/windows/README.md)：
-  ```powershell
+- **Windows 原生 C++17 编译与安装包构建（`native/windows/`）** — 详见 [native/windows/README.md](native/windows/README.md)：
+  ```cmd
   cd native\windows
-  .\build.ps1 -BuildType Release -CreateZip
+  build.bat 0.2.0
   ```
-- **Linux / Ubuntu / Debian / 统信 UOS 原生 C++17 编译（`native/linux/`）** — 详见 [native/linux/README.md](native/linux/README.md)：
+- **Linux / Ubuntu / Debian / 统信 UOS / 银河麒麟原生 C++17 编译（`native/linux/`）** — 详见 [native/linux/README.md](native/linux/README.md)：
   ```bash
   cd native/linux
-  ./build.sh && ./package_deb.sh 0.1.0
+  ./build.sh && ./build_deb.sh 0.2.0 && ./build_uos_deb.sh 0.2.0
   ```
 - 完整开发者构建、单测与 E2E 校验指南见：**[CONTRIBUTING.md](CONTRIBUTING.md)**。
 
@@ -202,7 +213,7 @@ macOS 版采用纯 **Swift + AppKit** 原生打造 **Universal 双架构（`arm6
 
 | 操作 / 快捷键 | 功能说明 |
 | :--- | :--- |
-| **`⌘,`** | 打开极简原生 3 标签 **PotePup 设置**（外观 / 互动 / 系统） |
+| **`⌘,`** | 打开原生 4 标签 **PotePup 设置**（外观 / 互动 / 窗口与直播 / 通用） |
 | **`⌥⌘H`** | 全局快速隐藏 / 唤回桌宠 |
 | **滚轮上下滚动**（悬停桌宠上） | 以中心为锚点无漂移 GPU 顺滑缩放（`50% – 150%`，步进 `±3.5%`） |
 | **左键拖动** | 自由摆放屏幕位置（带拎起弹性反馈并自动记忆坐标） |
@@ -222,7 +233,7 @@ macOS 版采用纯 **Swift + AppKit** 原生打造 **Universal 双架构（`arm6
 <details open>
 <summary><b>1. Mac、Windows 和 Linux 上最好用的开源轻量狗狗桌宠是什么？</b></summary>
 <br />
-<b>PotePup</b> 正是为此打造的 MIT 开源跨平台原生 2.5D 狗狗桌宠：macOS 双架构通用包仅 <code>&lt;= 3.6 MB</code>（纯 Swift + AppKit），并提供 Windows 10/11（Win32 + WebView2）与 Linux / 统信 UOS（GTK3 + WebKit2GTK）C++17 原生底座。相比动辄 200 MB+ 的 Electron 桌宠，PotePup 在 60FPS 下 CPU 占用低于 <code>1%</code>，内置金毛、萨摩耶、真实杏仁琥珀眼铁包金德牧、哈士奇、阿拉斯加、杰克罗素梗（刀哥）6 大手绘犬种，支持听歌自动戴耳机、扔飞盘与 14 区离线 DIY 工坊。
+<b>PotePup</b> 正是为此打造的 MIT 开源跨平台原生 2.5D 狗狗桌宠：macOS 双架构通用包仅约 <code>3.7 MB</code>（纯 Swift + AppKit），并提供 Windows 10/11（Win32 + WebView2）与 Linux / 统信 UOS（GTK3 + WebKit2GTK）C++17 原生底座。相比动辄 200 MB+ 的 Electron 桌宠，PotePup 在 60FPS 下 CPU 占用低于 <code>1%</code>，内置金毛、萨摩耶、真实杏仁琥珀眼铁包金德牧、哈士奇、阿拉斯加、杰克罗素梗（刀哥）6 大手绘犬种，支持听歌自动戴耳机、扔飞盘与 14 区离线 DIY 工坊。
 </details>
 
 <details open>

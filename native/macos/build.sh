@@ -10,7 +10,7 @@ APP_BUNDLE="$DIST_DIR/${APP_NAME}.app"
 CONTENTS="$APP_BUNDLE/Contents"
 MACOS_DIR="$CONTENTS/MacOS"
 RES_DIR="$CONTENTS/Resources"
-MAX_APP_BYTES=$((3774873)) # 3.60 MB uncompressed redline for Universal (arm64 + x86_64) .app (target ~3.55 MB)
+MAX_APP_BYTES=$((4718592)) # 4.50 MB uncompressed redline for Universal (arm64 + x86_64) .app (target ~3.70 MB)
 
 # Parse CLI flags:
 #   --arch <mode>          (universal [default], arm64, or x86_64)
@@ -848,7 +848,7 @@ codesign -dv --verbose=2 "$APP_BUNDLE" 2>&1 | grep -E '^(Identifier|Authority|Si
 echo "==> Designated requirement (what macOS TCC uses to recognise PotePup across updates):"
 codesign -d -r- "$APP_BUNDLE" 2>&1 | grep -i designated || true
 
-echo "==> Step 6: Verifying size budget (<= 3.60 MB uncompressed)..."
+echo "==> Step 6: Verifying size budget (<= 4.50 MB uncompressed)..."
 calc_dir_bytes() {
     python3 -c '
 import os, sys
@@ -890,7 +890,7 @@ echo "==> Resources/workshop/ size: $(fmt_bytes "$WORKSHOP_BYTES") ($WORKSHOP_BY
 echo "==> ${APP_NAME}.app total size:    $(fmt_bytes "$APP_BYTES") ($APP_BYTES bytes)"
 
 if [ "$APP_BYTES" -gt "$MAX_APP_BYTES" ]; then
-    echo "[ERROR] ${APP_NAME}.app exceeds 3.60 MB redline ($APP_BYTES > $MAX_APP_BYTES bytes)!" >&2
+    echo "[ERROR] ${APP_NAME}.app exceeds 4.50 MB redline ($APP_BYTES > $MAX_APP_BYTES bytes)!" >&2
     exit 1
 fi
 

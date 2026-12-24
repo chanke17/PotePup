@@ -88,19 +88,22 @@ final class PreferencesSnapshotTests: XCTestCase {
         defer { defaults.removePersistentDomain(forName: suite) }
 
         let prefs = PreferencesStore(defaults: defaults)
+        // Verify factory defaults on a fresh isolated suite before overriding anything
+        XCTAssertTrue(prefs.showPeripherals, "showPeripherals must default to true")
+        XCTAssertTrue(prefs.showBubbles, "showBubbles must default to true")
+        XCTAssertTrue(prefs.mouseClickBubbles, "mouseClickBubbles must default to true")
+        XCTAssertTrue(prefs.alwaysOnTop, "alwaysOnTop must default to true")
+        XCTAssertTrue(prefs.autoHeadphonesOnMusic, "autoHeadphonesOnMusic must default to true")
+        XCTAssertTrue(prefs.frisbeeEnabled, "frisbeeEnabled must default to true")
+        XCTAssertFalse(prefs.horizontalFlip, "horizontalFlip must default to false")
+        XCTAssertFalse(prefs.clickThrough, "clickThrough must default to false")
+        XCTAssertEqual(prefs.scale, 1.00, accuracy: 1e-4)
+        XCTAssertEqual(prefs.windowOpacity, 1.00, accuracy: 1e-4)
+        XCTAssertEqual(prefs.backdropMode, .transparent)
+
         prefs.activeBreedID = Breed.samoyed.rawValue
         prefs.activeKbThemeID = KeyboardTheme.cream.rawValue
-        prefs.scale = 1.00
-        prefs.windowOpacity = 1.00
-        prefs.showPeripherals = true
-        prefs.showBubbles = true
-        prefs.mouseClickBubbles = true
         prefs.soundEnabled = true
-        prefs.autoHeadphonesOnMusic = true
-        prefs.frisbeeEnabled = true
-        prefs.alwaysOnTop = true
-        prefs.clickThrough = false
-        prefs.backdropMode = .transparent
 
         let l10n = LocalizationManager(defaults: defaults, preferredLanguagesProvider: { ["zh-Hans-CN"] })
         l10n.language = .zhHans
@@ -201,6 +204,25 @@ final class PreferencesSnapshotTests: XCTestCase {
         controller.refresh()
         XCTAssertFalse(controller.isDeleteCustomSkinButtonVisible)
 
+        // Verify actual NSSwitch states across all 4 tabs (AppKit draws inactive offscreen switches grey,
+        // so assert the underlying control state explicitly).
+        let expectedSwitchStates: [(PreferencesWindowController.TabID, [NSControl.StateValue])] = [
+            (.appearance, [.on, .off]),                      // showPeripherals=ON, horizontalFlip=OFF
+            (.interaction, [.on, .on, .on, .on, .on]),       // keyBubbles, mouseBubbles, sound, autoHeadphones, frisbee = ON
+            (.windowObs, [.on, .off, .on]),                  // alwaysOnTop=ON, clickThrough=OFF, autoHideFullscreen=ON
+            (.general, [.off])                               // launchAtLogin=OFF
+        ]
+        for (tab, expected) in expectedSwitchStates {
+            controller.selectTab(tab)
+            controller.refresh()
+            let visibleSwitches = collectVisibleSwitches(in: contentView)
+            XCTAssertEqual(
+                visibleSwitches.map(\.state),
+                expected,
+                "Unexpected NSSwitch states on tab \(tab.rawValue)"
+            )
+        }
+
         let lightAppearance = try XCTUnwrap(NSAppearance(named: .aqua))
         let darkAppearance = try XCTUnwrap(NSAppearance(named: .darkAqua))
 
@@ -292,6 +314,22 @@ final class PreferencesSnapshotTests: XCTestCase {
         for sub in view.subviews {
             forceLayerUpdateRecursively(sub)
         }
+    }
+
+    private func collectVisibleSwitches(in root: NSView) -> [NSSwitch] {
+        var result: [NSSwitch] = []
+        func walk(_ view: NSView) {
+            if view.isHidden { return }
+            if let sw = view as? NSSwitch {
+                result.append(sw)
+                return
+            }
+            for sub in view.subviews {
+                walk(sub)
+            }
+        }
+        walk(root)
+        return result
     }
 
     private func assertNoClippedVisibleLabels(in root: NSView, context: String) {

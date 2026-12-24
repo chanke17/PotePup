@@ -47,7 +47,7 @@ final class WhatsNewWindowController: NSWindowController {
     }
 
     init(
-        version: String = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.1.0",
+        version: String = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.2.0",
         items: [String]? = nil,
         onDismiss: (() -> Void)? = nil
     ) {
