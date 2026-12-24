@@ -71,16 +71,22 @@ if(WIN32 AND NOT POTEPUP_TESTS_ONLY)
         )
     endif()
 
-    add_executable(PotePup WIN32
+    set(_POTEPUP_WIN_SOURCES
         src/main.cpp
         src/overlay_window.cpp
         src/input_monitor.cpp
         src/audio_monitor.cpp
         src/tray_menu.cpp
+        src/settings_dialog.cpp
         src/config.cpp
         src/bridge.cpp
         app.manifest
     )
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/resource.rc")
+        list(APPEND _POTEPUP_WIN_SOURCES resource.rc)
+    endif()
+
+    add_executable(PotePup WIN32 ${_POTEPUP_WIN_SOURCES})
 
     target_include_directories(PotePup PRIVATE src "${WEBVIEW2_INCLUDE_DIR}")
     target_compile_definitions(PotePup PRIVATE
@@ -108,5 +114,7 @@ if(WIN32 AND NOT POTEPUP_TESTS_ONLY)
         ole32
         shlwapi
         version
+        comctl32
+        comdlg32
     )
 endif()

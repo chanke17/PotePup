@@ -1,9 +1,11 @@
 #include "bridge.h"
+#include "ui_model.h"
 
 #include <atomic>
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
+#include <fstream>
 #include <iomanip>
 #include <locale>
 #include <sstream>
@@ -244,6 +246,28 @@ std::string BridgeScriptBuilder::buildWebView2BridgeShim() {
            "}};"
            "window.addEventListener('error',function(ev){"
            "try{window.webkit.messageHandlers.potepup.postMessage({type:'jsError',message:String(ev&&ev.message||'window.error')});}catch(_){}"
+           "});"
+           "})();";
+}
+
+std::string BridgeScriptBuilder::buildImportPackFromBase64(const std::string& fileName,
+                                                           const std::string& base64Payload) {
+    return "(function(){"
+           "var loader=window.PotePupSkinLoader,bridge=window.PotePupBridge;"
+           "if(!loader||!bridge||typeof loader.parseDroppedFiles!=='function')return;"
+           "var b64=" + jsString(base64Payload) + ";"
+           "var bin=atob(b64),u8=new Uint8Array(bin.length);"
+           "for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);"
+           "var f={name:" + jsString(fileName) + ",size:u8.length,arrayBuffer:function(){return Promise.resolve(u8.buffer);}};"
+           "loader.parseDroppedFiles([f]).then(function(res){"
+           "if(!res||!res.ok||!res.pack)return;"
+           "if(res.kind==='skin'){"
+           "var reg=bridge.registerCustomSkin(res.pack);"
+           "if(reg&&reg.ok){if(loader.saveCustomPack)loader.saveCustomPack(res.pack);bridge.setBreed(reg.id);}"
+           "}else if(res.kind==='kb'){"
+           "var regKb=bridge.registerCustomKbTheme(res.pack);"
+           "if(regKb&&regKb.ok){if(loader.saveCustomPack)loader.saveCustomPack(res.pack);bridge.setOptions({kbTheme:regKb.id});}"
+           "}"
            "});"
            "})();";
 }
@@ -649,6 +673,25 @@ void WebView2Bridge::sendCollapseFrisbeeArena(const FrisbeeArenaLayout& layout, 
     currentConfig_.scale = clampScale(scale);
     executeScript(BridgeScriptBuilder::buildSetArenaLayout(layout) +
                   BridgeScriptBuilder::buildSetScale(scale, layout.visualRatio));
+}
+
+bool WebView2Bridge::sendImportPackFile(const std::string& filePath) {
+    constexpr size_t kMaxPackBytes = 8 * 1024 * 1024;
+    std::error_code ec;
+    const auto p = std::filesystem::u8path(filePath);
+    if (!std::filesystem::is_regular_file(p, ec)) return false;
+    const auto fsize = std::filesystem::file_size(p, ec);
+    if (ec || fsize == 0 || fsize > kMaxPackBytes) return false;
+
+    std::ifstream ifs(p, std::ios::binary);
+    if (!ifs.is_open()) return false;
+    std::vector<uint8_t> bytes(static_cast<size_t>(fsize));
+    ifs.read(reinterpret_cast<char*>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
+    if (!ifs) return false;
+
+    const std::string b64 = encodeBase64(bytes.data(), bytes.size());
+    executeScript(BridgeScriptBuilder::buildImportPackFromBase64(p.filename().u8string(), b64));
+    return true;
 }
 
 void WebView2Bridge::shutdown() {

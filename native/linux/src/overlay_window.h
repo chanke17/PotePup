@@ -38,6 +38,8 @@ public:
     Size2D currentMonitorSize() const;
 
     void setScale(double scale);
+    void setOpacity(double opacity);
+    void setAlwaysOnTop(bool alwaysOnTop);
     void setClickThrough(bool enabled);
     void setHidden(bool hidden);
     void setObsGreenScreen(bool enabled);
@@ -68,6 +70,8 @@ private:
     OverlayCallbacks callbacks_;
 
     double scale_ = 1.0;
+    double opacity_ = 1.0;
+    bool alwaysOnTop_ = true;
     bool clickThrough_ = false;
     bool hidden_ = false;
     bool obsGreenScreen_ = false;

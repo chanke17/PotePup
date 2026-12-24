@@ -95,12 +95,35 @@ if (Test-Path $loaderDll) {
 
 if (Test-Path (Join-Path $RendererSrc "index.html")) {
     Copy-Item -Recurse -Force $RendererSrc (Join-Path $DistDir "renderer")
+    foreach ($devPath in @("assets\pets", "assets\potepup-app-icon-1024.png", "js\breed_vectors.js")) {
+        $p = Join-Path (Join-Path $DistDir "renderer") $devPath
+        if (Test-Path $p) { Remove-Item -Recurse -Force $p }
+    }
 } else {
     Write-Warning "app/renderer/index.html not found; copy app/renderer next to PotePup.exe before running."
 }
 
+$WorkshopSrc = Join-Path $RepoRoot "workshop"
+if (Test-Path (Join-Path $WorkshopSrc "index.html")) {
+    $wsDest = Join-Path $DistDir "workshop"
+    New-Item -ItemType Directory -Force -Path $wsDest | Out-Null
+    foreach ($wf in @("index.html","workshop.css","workshop.js","brand-icon.png","sponsor-qr.webp")) {
+        $srcF = Join-Path $WorkshopSrc $wf
+        if (Test-Path $srcF) { Copy-Item $srcF (Join-Path $wsDest $wf) -Force }
+    }
+    $wsHtml = Join-Path $wsDest "index.html"
+    $txt = [System.IO.File]::ReadAllText($wsHtml, [System.Text.Encoding]::UTF8)
+    $txt = $txt.Replace('data-renderer-base=""', 'data-renderer-base="../renderer/js/"')
+    [System.IO.File]::WriteAllText($wsHtml, $txt, [System.Text.UTF8Encoding]::new($false))
+}
+
+$licenseSrc = Join-Path $RepoRoot "LICENSE"
+if (Test-Path $licenseSrc) {
+    Copy-Item $licenseSrc (Join-Path $DistDir "LICENSE") -Force
+}
+
 if ($CreateZip) {
-    $zipOut = Join-Path $Root "dist\PotePup-Windows-x64.zip"
+    $zipOut = Join-Path $Root "dist\PotePup-Windows-x64-portable.zip"
     if (Test-Path $zipOut) { Remove-Item $zipOut -Force }
     Compress-Archive -Path (Join-Path $DistDir "*") -DestinationPath $zipOut -Force
     Write-Host "==> Packaged zip: $zipOut"

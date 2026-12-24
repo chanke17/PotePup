@@ -1,0 +1,28 @@
+PotePup Desktop Dog Companion - Linux / UnionTech UOS / Kylin OS Install Guide
+===============================================================================
+
+1. Requirements
+   - glibc >= 2.28 (compatible with Ubuntu 20.04-24.04, Debian 10-13,
+     UnionTech UOS 20, Kylin V10, Deepin 20-23, Arch, Fedora, openSUSE)
+   - Runtime libraries: GTK3 + WebKit2GTK (automatic runtime dlopen fallback
+     between libwebkit2gtk-4.1.so.0 and libwebkit2gtk-4.0.so.37)
+
+2. Debian / Ubuntu / Deepin (.deb package)
+   sudo apt install ./PotePup-Linux-amd64.deb    # or arm64
+
+3. UnionTech UOS / Kylin OS (/opt/apps/com.chanke.potepup .deb package)
+   sudo apt install ./PotePup-UOS-amd64.deb      # or arm64 (Kunpeng/Phytium)
+
+4. Arch / Fedora / openSUSE / NixOS (portable .tar.gz bundle)
+   Extract the archive and run:
+     ./install.sh --user        # User-local install to ~/.local
+     sudo ./install.sh          # System-wide install to /usr/local + udev rules
+   To uninstall:
+     ./uninstall.sh --user      # or sudo ./uninstall.sh
+
+5. Quick Tips
+   - Right-click the pet or tray icon to show/hide, toggle click-through,
+     switch between all 6 built-in breeds, throw a frisbee, open the 4-tab
+     Settings window, or launch the offline Skin Workshop.
+   - Hold Alt while dragging to temporarily move the pet when click-through is on.
+   - 100% local and offline; never logs or transmits keystrokes.

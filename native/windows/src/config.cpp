@@ -224,11 +224,13 @@ std::string serializeConfigToJson(const AppConfig& cfg) {
     oss << "{\n";
     oss << "  \"breed\": " << jsonEscape(breedToId(cfg.breed)) << ",\n";
     oss << "  \"scale\": " << clampScale(cfg.scale) << ",\n";
+    oss << "  \"opacity\": " << clampOpacity(cfg.opacity) << ",\n";
     oss << "  \"eyeScale\": " << clampDouble(cfg.eyeScale, 0.75, 1.65) << ",\n";
     oss << "  \"windowX\": " << cfg.windowX << ",\n";
     oss << "  \"windowY\": " << cfg.windowY << ",\n";
     oss << "  \"hasSavedPosition\": " << (cfg.hasSavedPosition ? "true" : "false") << ",\n";
     oss << "  \"clickThrough\": " << (cfg.clickThrough ? "true" : "false") << ",\n";
+    oss << "  \"alwaysOnTop\": " << (cfg.alwaysOnTop ? "true" : "false") << ",\n";
     oss << "  \"showBubbles\": " << (cfg.showBubbles ? "true" : "false") << ",\n";
     oss << "  \"mouseClickBubbles\": " << (cfg.mouseClickBubbles ? "true" : "false") << ",\n";
     oss << "  \"soundEnabled\": " << (cfg.soundEnabled ? "true" : "false") << ",\n";
@@ -249,7 +251,9 @@ std::string serializeConfigToJson(const AppConfig& cfg) {
     oss << "  \"launchAtLogin\": " << (cfg.launchAtLogin ? "true" : "false") << ",\n";
     oss << "  \"rgbMode\": " << jsonEscape(cfg.rgbMode) << ",\n";
     oss << "  \"kbTheme\": " << jsonEscape(cfg.kbTheme) << ",\n";
-    oss << "  \"accessory\": " << jsonEscape(cfg.accessory) << "\n";
+    oss << "  \"accessory\": " << jsonEscape(cfg.accessory) << ",\n";
+    oss << "  \"language\": " << jsonEscape(normalizeLanguage(cfg.language)) << ",\n";
+    oss << "  \"customSkinPath\": " << jsonEscape(cfg.customSkinPath) << "\n";
     oss << "}\n";
     return oss.str();
 }
@@ -279,6 +283,9 @@ AppConfig deserializeConfigFromJson(const std::string& jsonText) {
     if (auto it = kv.find("scale"); it != kv.end()) {
         cfg.scale = clampScale(parseDouble(it->second, cfg.scale));
     }
+    if (auto it = kv.find("opacity"); it != kv.end()) {
+        cfg.opacity = clampOpacity(parseDouble(it->second, cfg.opacity));
+    }
     if (auto it = kv.find("eyeScale"); it != kv.end()) {
         cfg.eyeScale = clampDouble(parseDouble(it->second, cfg.eyeScale), 0.75, 1.65);
     }
@@ -293,6 +300,9 @@ AppConfig deserializeConfigFromJson(const std::string& jsonText) {
     }
     if (auto it = kv.find("clickThrough"); it != kv.end()) {
         cfg.clickThrough = parseBool(it->second, cfg.clickThrough);
+    }
+    if (auto it = kv.find("alwaysOnTop"); it != kv.end()) {
+        cfg.alwaysOnTop = parseBool(it->second, cfg.alwaysOnTop);
     }
     if (auto it = kv.find("showBubbles"); it != kv.end()) {
         cfg.showBubbles = parseBool(it->second, cfg.showBubbles);
@@ -356,6 +366,10 @@ AppConfig deserializeConfigFromJson(const std::string& jsonText) {
     readStr("keyboardTheme", cfg.kbTheme);
     readStr("kbTheme", cfg.kbTheme);
     readStr("accessory", cfg.accessory);
+    std::string langStr;
+    readStr("language", langStr);
+    if (!langStr.empty()) cfg.language = normalizeLanguage(langStr);
+    readStr("customSkinPath", cfg.customSkinPath);
     return cfg;
 }
 

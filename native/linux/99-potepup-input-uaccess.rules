@@ -1,0 +1,7 @@
+# PotePup read-only seat-local input access (uaccess) for desktop companions.
+# Grants active local desktop session read access to input event devices when
+# running on systems that inspect evdev/XInput metadata; zero write elevation
+# and zero network access.
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_KEYBOARD}=="1", TAG+="uaccess"
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_MOUSE}=="1", TAG+="uaccess"
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_TOUCHPAD}=="1", TAG+="uaccess"

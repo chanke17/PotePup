@@ -1,6 +1,7 @@
 #include "bridge.h"
 #include "config.h"
 #include "core_logic.h"
+#include "ui_model.h"
 
 #include <cmath>
 #include <cstdio>
@@ -188,11 +189,13 @@ void testConfigJsonSerialization() {
     AppConfig orig;
     orig.breed = Breed::JackRussell;
     orig.scale = 1.25;
+    orig.opacity = 0.85;
     orig.eyeScale = 1.35;
     orig.windowX = 1420;
     orig.windowY = 640;
     orig.hasSavedPosition = true;
     orig.clickThrough = true;
+    orig.alwaysOnTop = false;
     orig.showBubbles = false;
     orig.mouseClickBubbles = false;
     orig.soundEnabled = true;
@@ -214,6 +217,8 @@ void testConfigJsonSerialization() {
     orig.rgbMode = "rainbow";
     orig.kbTheme = "espresso";
     orig.accessory = "sunglasses";
+    orig.language = "en";
+    orig.customSkinPath = "C:/Skins/demo.potepup";
 
     const std::string json = serializeConfigToJson(orig);
     const AppConfig parsed = deserializeConfigFromJson(json);
@@ -294,6 +299,61 @@ void testBridgeScriptsAndMessageParsing() {
     CHECK(throwMsg.type == "requestFrisbeeThrow" && throwMsg.mode == "midair");
     CHECK(throwMsg.vx.has_value() && approx(*throwMsg.vx, -420.5));
     CHECK(throwMsg.vy.has_value() && approx(*throwMsg.vy, -180.0));
+
+    const std::string importJs = BridgeScriptBuilder::buildImportPackFromBase64("demo.potepup", "UEsDBA==");
+    CHECK(importJs.find("PotePupSkinLoader") != std::string::npos);
+    CHECK(importJs.find("registerCustomSkin") != std::string::npos);
+    CHECK(importJs.find("demo.potepup") != std::string::npos);
+}
+
+void testStreamlinedTrayAndFourTabSettingsModel() {
+    // 4-Tab Settings model in zh-Hans, en, ru
+    const auto zhTabs = buildSettingsTabs("zh-Hans");
+    CHECK(zhTabs.size() == 4);
+    CHECK(zhTabs[0].title == "\xE5\xA4\x96\xE8\xA7\x82");
+    CHECK(zhTabs[1].title == "\xE4\xBA\x92\xE5\x8A\xA8");
+    CHECK(zhTabs[2].title == "\xE7\xAA\x97\xE5\x8F\xA3\xE4\xB8\x8E\xE7\x9B\xB4\xE6\x92\xAD");
+    CHECK(zhTabs[3].title == "\xE9\x80\x9A\xE7\x94\xA8");
+
+    const auto enTabs = buildSettingsTabs("en");
+    CHECK(enTabs.size() == 4 && enTabs[0].title == "Appearance" && enTabs[3].title == "General");
+
+    const auto ruTabs = buildSettingsTabs("ru");
+    CHECK(ruTabs.size() == 4 && !ruTabs[0].title.empty() && !ruTabs[2].title.empty());
+
+    // Streamlined tray menu must hold ONLY the 9 fast daily items (7 actions/submenus + 2 separators)
+    AppConfig cfg;
+    cfg.breed = Breed::Shepherd;
+    cfg.clickThrough = true;
+    cfg.hidden = false;
+    cfg.language = "zh-Hans";
+
+    const auto tray = buildStreamlinedTraySpec(cfg);
+    CHECK(tray.size() == 9);
+    CHECK(tray[0].kind == TrayItemKind::ToggleHidden);
+    CHECK(tray[1].kind == TrayItemKind::ToggleClickThrough && tray[1].checked == true);
+    CHECK(tray[2].kind == TrayItemKind::BreedSubmenu && tray[2].breeds.size() == 6);
+    CHECK(tray[2].breeds[5].breed == Breed::Shepherd && tray[2].breeds[5].checked == true);
+    CHECK(tray[3].kind == TrayItemKind::ThrowFrisbee);
+    CHECK(tray[4].kind == TrayItemKind::Separator);
+    CHECK(tray[5].kind == TrayItemKind::OpenSettings);
+    CHECK(tray[6].kind == TrayItemKind::OpenWorkshop);
+    CHECK(tray[7].kind == TrayItemKind::Separator);
+    CHECK(tray[8].kind == TrayItemKind::Quit);
+
+    // Hidden state flips tray label from Hide -> Show
+    cfg.hidden = true;
+    const auto trayHidden = buildStreamlinedTraySpec(cfg);
+    CHECK(trayHidden[0].label != tray[0].label);
+
+    // Opacity clamping & language normalization & base64 encoding
+    CHECK(approx(clampOpacity(0.1), 0.30));
+    CHECK(approx(clampOpacity(1.5), 1.00));
+    CHECK(normalizeLanguage("en-US") == "en");
+    CHECK(normalizeLanguage("ru_RU") == "ru");
+    CHECK(normalizeLanguage("unknown") == "zh-Hans");
+    const uint8_t sample[] = {'P', 'K', 3, 4};
+    CHECK(encodeBase64(sample, sizeof(sample)) == "UEsDBA==");
 }
 
 } // namespace
@@ -305,6 +365,7 @@ int main() {
     testAudioDebouncer1500ms();
     testConfigJsonSerialization();
     testBridgeScriptsAndMessageParsing();
+    testStreamlinedTrayAndFourTabSettingsModel();
 
     std::cout << "PotePup Windows core_logic_test: " << g_passed << " passed, " << g_failed << " failed.\n";
     return g_failed == 0 ? 0 : 1;

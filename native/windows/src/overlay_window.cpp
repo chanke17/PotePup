@@ -1,4 +1,5 @@
 #include "overlay_window.h"
+#include "resource.h"
 
 #ifdef _WIN32
 
@@ -23,6 +24,8 @@ bool OverlayWindow::create(HINSTANCE hInstance, const AppConfig& cfg, OverlayCal
     hInstance_ = hInstance;
     callbacks_ = std::move(callbacks);
     scale_ = clampScale(cfg.scale);
+    opacity_ = clampOpacity(cfg.opacity);
+    alwaysOnTop_ = cfg.alwaysOnTop;
     clickThrough_ = cfg.clickThrough;
     hidden_ = cfg.hidden;
     obsGreenScreen_ = cfg.obsGreenScreen;
@@ -32,6 +35,8 @@ bool OverlayWindow::create(HINSTANCE hInstance, const AppConfig& cfg, OverlayCal
     wc.style = CS_HREDRAW | CS_VREDRAW;
     wc.lpfnWndProc = &OverlayWindow::staticWndProc;
     wc.hInstance = hInstance_;
+    wc.hIcon = static_cast<HICON>(LoadImageW(hInstance_, MAKEINTRESOURCEW(IDI_POTEPUP_ICON), IMAGE_ICON, 32, 32, LR_DEFAULTCOLOR));
+    wc.hIconSm = static_cast<HICON>(LoadImageW(hInstance_, MAKEINTRESOURCEW(IDI_POTEPUP_ICON), IMAGE_ICON, 16, 16, LR_DEFAULTCOLOR));
     wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
     wc.hbrBackground = nullptr;
     wc.lpszClassName = kOverlayClassName;
@@ -63,7 +68,10 @@ bool OverlayWindow::create(HINSTANCE hInstance, const AppConfig& cfg, OverlayCal
         : defaultVisibleOriginBottomRight(visSz, workArea);
     Point2D envOrigin = envelopeOriginForVisibleOrigin(visOrigin, scale_, envSz);
 
-    DWORD exStyle = WS_EX_LAYERED | WS_EX_TOPMOST;
+    DWORD exStyle = WS_EX_LAYERED;
+    if (alwaysOnTop_) {
+        exStyle |= WS_EX_TOPMOST;
+    }
     if (!obsGreenScreen_) {
         exStyle |= WS_EX_TOOLWINDOW;
     }
@@ -85,7 +93,7 @@ bool OverlayWindow::create(HINSTANCE hInstance, const AppConfig& cfg, OverlayCal
     if (!hwnd_) return false;
 
     // Enable per-pixel DWM alpha sheet so WebView2 transparent background composites cleanly
-    SetLayeredWindowAttributes(hwnd_, 0, 255, LWA_ALPHA);
+    SetLayeredWindowAttributes(hwnd_, 0, static_cast<BYTE>(std::round(opacity_ * 255.0)), LWA_ALPHA);
     MARGINS glassMargins{-1, -1, -1, -1};
     DwmExtendFrameIntoClientArea(hwnd_, &glassMargins);
 
@@ -169,6 +177,18 @@ void OverlayWindow::setScale(double scale) {
         }
     }
     updateSmartClickThrough();
+}
+
+void OverlayWindow::setOpacity(double opacity) {
+    opacity_ = clampOpacity(opacity);
+    if (!hwnd_) return;
+    SetLayeredWindowAttributes(hwnd_, 0, static_cast<BYTE>(std::round(opacity_ * 255.0)), LWA_ALPHA);
+}
+
+void OverlayWindow::setAlwaysOnTop(bool alwaysOnTop) {
+    alwaysOnTop_ = alwaysOnTop;
+    if (!hwnd_) return;
+    applyWindowStyles(currentlyClickThrough_);
 }
 
 void OverlayWindow::setClickThrough(bool enabled) {
@@ -313,7 +333,12 @@ void OverlayWindow::updateSmartClickThrough() {
 void OverlayWindow::applyWindowStyles(bool transparentForInput) {
     if (!hwnd_) return;
     LONG_PTR ex = GetWindowLongPtrW(hwnd_, GWL_EXSTYLE);
-    LONG_PTR desired = (ex | WS_EX_LAYERED | WS_EX_TOPMOST);
+    LONG_PTR desired = (ex | WS_EX_LAYERED);
+    if (alwaysOnTop_ || arenaExpanded_) {
+        desired |= WS_EX_TOPMOST;
+    } else {
+        desired &= ~static_cast<LONG_PTR>(WS_EX_TOPMOST);
+    }
     if (obsGreenScreen_) {
         desired &= ~static_cast<LONG_PTR>(WS_EX_TOOLWINDOW);
     } else {
@@ -325,17 +350,19 @@ void OverlayWindow::applyWindowStyles(bool transparentForInput) {
         desired &= ~static_cast<LONG_PTR>(WS_EX_TRANSPARENT);
     }
 
+    const HWND zOrder = (alwaysOnTop_ || arenaExpanded_) ? HWND_TOPMOST : HWND_NOTOPMOST;
     if (desired != ex) {
         SetWindowLongPtrW(hwnd_, GWL_EXSTYLE, desired);
-        SetWindowPos(hwnd_, HWND_TOPMOST, 0, 0, 0, 0,
-                     SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_FRAMECHANGED);
     }
+    SetWindowPos(hwnd_, zOrder, 0, 0, 0, 0,
+                 SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_FRAMECHANGED);
     currentlyClickThrough_ = transparentForInput;
 }
 
 void OverlayWindow::applyPosition(int envX, int envY, int width, int height) {
     if (!hwnd_) return;
-    SetWindowPos(hwnd_, HWND_TOPMOST, envX, envY, width, height, SWP_NOACTIVATE);
+    const HWND zOrder = (alwaysOnTop_ || arenaExpanded_) ? HWND_TOPMOST : HWND_NOTOPMOST;
+    SetWindowPos(hwnd_, zOrder, envX, envY, width, height, SWP_NOACTIVATE);
 }
 
 LRESULT CALLBACK OverlayWindow::staticWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {

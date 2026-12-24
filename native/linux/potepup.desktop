@@ -2,11 +2,14 @@
 Type=Application
 Version=1.0
 Name=PotePup
+Name[zh_CN]=PotePup 狗狗桌宠
 GenericName=Desktop Dog Companion
-Comment=Original 5-breed transparent desktop dog companion
-Exec=/usr/bin/potepup
+GenericName[zh_CN]=开源原生狗狗桌宠
+Comment=6 original hand-drawn breeds transparent desktop dog companion
+Comment[zh_CN]=6 款原创手绘萌犬透明桌面伴侣（键鼠联动、听歌戴耳机、丢飞盘与 OBS 绿幕）
+Exec=/usr/bin/potepup %f
 Icon=potepup
 Terminal=false
 Categories=Utility;Amusement;
-Keywords=pet;desktop;dog;keyboard;companion;
+Keywords=pet;desktop;dog;keyboard;companion;桌宠;狗狗;
 StartupNotify=false

@@ -6,11 +6,13 @@
 #include "core_logic.h"
 #include "input_monitor.h"
 #include "overlay_window.h"
+#include "settings_dialog.h"
 #include "tray_menu.h"
 
 #include <chrono>
 #include <filesystem>
 #include <objbase.h>
+#include <shellapi.h>
 #include <string>
 #include <vector>
 
@@ -49,6 +51,65 @@ std::wstring locateRendererDirectory(const std::wstring& exePath) {
     return (exeDir / L"renderer").wstring();
 }
 
+std::wstring locateWorkshopIndexHtml(const std::wstring& exePath) {
+    namespace fs = std::filesystem;
+    std::vector<fs::path> candidates;
+
+    wchar_t envBuf[1024] = {};
+    if (GetEnvironmentVariableW(L"POTEPUP_WORKSHOP_DIR", envBuf, 1024) > 0) {
+        candidates.emplace_back(envBuf);
+    }
+
+    const fs::path exeDir = fs::path(exePath).parent_path();
+    candidates.push_back(exeDir / L"workshop");
+    candidates.push_back(exeDir.parent_path() / L"workshop");
+    candidates.push_back(exeDir.parent_path().parent_path() / L"workshop");
+    candidates.push_back(exeDir.parent_path().parent_path().parent_path() / L"workshop");
+
+    for (const auto& dir : candidates) {
+        std::error_code ec;
+        const fs::path idx = dir / L"index.html";
+        if (fs::is_regular_file(idx, ec)) {
+            return fs::weakly_canonical(idx, ec).wstring();
+        }
+    }
+    return L"";
+}
+
+std::string wideToUtf8(const std::wstring& ws) {
+    if (ws.empty()) return "";
+    const int len = WideCharToMultiByte(CP_UTF8, 0, ws.data(), static_cast<int>(ws.size()), nullptr, 0, nullptr, nullptr);
+    if (len <= 0) return "";
+    std::string out(static_cast<size_t>(len), '\0');
+    WideCharToMultiByte(CP_UTF8, 0, ws.data(), static_cast<int>(ws.size()), out.data(), len, nullptr, nullptr);
+    return out;
+}
+
+std::string parseInitialPackArg(PWSTR cmdLine) {
+    if (!cmdLine || !*cmdLine) return "";
+    int argc = 0;
+    LPWSTR* argv = CommandLineToArgvW(cmdLine, &argc);
+    if (!argv) return "";
+    std::string found;
+    for (int i = 0; i < argc; ++i) {
+        std::wstring arg(argv[i]);
+        if (arg.size() > 4 && arg[0] != L'-') {
+            std::filesystem::path p(arg);
+            auto ext = p.extension().wstring();
+            for (auto& ch : ext) ch = static_cast<wchar_t>(towlower(ch));
+            if (ext == L".potepup" || ext == L".potepup-kb" || ext == L".json" || ext == L".zip") {
+                std::error_code ec;
+                if (std::filesystem::is_regular_file(p, ec)) {
+                    found = wideToUtf8(p.wstring());
+                    break;
+                }
+            }
+        }
+    }
+    LocalFree(argv);
+    return found;
+}
+
 double monotonicNow() {
     using clock = std::chrono::steady_clock;
     return std::chrono::duration<double>(clock::now().time_since_epoch()).count();
@@ -56,7 +117,7 @@ double monotonicNow() {
 
 } // namespace
 
-int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
+int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR lpCmdLine, int) {
     // Single-instance guard
     HANDLE singleInstanceMutex = CreateMutexW(nullptr, TRUE, L"Local\\PotePupWindowsSingleInstance");
     if (GetLastError() == ERROR_ALREADY_EXISTS) {
@@ -73,14 +134,21 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
     AppConfig config = loadConfigFromFile(configPath);
     config.launchAtLogin = isWindowsLaunchAtLoginEnabled();
 
+    const std::string cliPackPath = parseInitialPackArg(lpCmdLine);
+    if (!cliPackPath.empty()) {
+        config.customSkinPath = cliPackPath;
+    }
+
     InputMonitor inputMonitor;
     AudioMonitor audioMonitor;
     TrayMenu trayMenu;
+    SettingsDialog settingsDialog;
     WebView2Bridge bridge;
     OverlayWindow window;
 
     auto persistConfig = [&]() {
         saveConfigToFile(configPath, config);
+        settingsDialog.syncFromConfig(config);
     };
 
     auto applyScale = [&](double nextScale) {
@@ -88,6 +156,15 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
         window.setScale(config.scale);
         bridge.sendScale(config.scale, visualRatioForScale(config.scale));
         persistConfig();
+    };
+
+    auto openWorkshop = [&]() {
+        const std::wstring wsPath = locateWorkshopIndexHtml(exePath);
+        if (!wsPath.empty()) {
+            ShellExecuteW(window.hwnd(), L"open", wsPath.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+        } else {
+            ShellExecuteW(window.hwnd(), L"open", L"https://chanke17.github.io/PotePup/workshop/", nullptr, nullptr, SW_SHOWNORMAL);
+        }
     };
 
     auto triggerFrisbeeThrow = [&](const std::string& mode,
@@ -101,6 +178,161 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
         const FrisbeeArenaLayout layout = buildActiveFrisbeeLayout(home, work, ratio);
         const FrisbeeThrowTarget target = pickFrisbeeThrowTarget(layout, mode, vx, vy);
         bridge.sendExpandAndThrowFrisbee(layout, target);
+    };
+
+    auto checkUpdates = [&]() {
+        MessageBoxW(
+            window.hwnd(),
+            L"PotePup Windows v0.2.0\n\n\x8BF7\x524D\x5F80 GitHub Releases \x67E5\x770B\x6700\x65B0\x7248\x672C\x3002",
+            L"PotePup \x68C0\x67E5\x66F4\x65B0",
+            MB_OK | MB_ICONINFORMATION);
+    };
+
+    auto openSettings = [&]() {
+        SettingsCallbacks cbs;
+        cbs.onSelectBreed = [&](Breed b) {
+            config.breed = b;
+            bridge.sendBreed(b);
+            persistConfig();
+        };
+        cbs.onImportSkinPack = [&](const std::string& path) {
+            if (bridge.sendImportPackFile(path)) {
+                config.customSkinPath = path;
+                persistConfig();
+            }
+        };
+        cbs.onOpenWorkshop = openWorkshop;
+        cbs.onChangeScale = [&](double s) { applyScale(s); };
+        cbs.onChangeOpacity = [&](double op) {
+            config.opacity = clampOpacity(op);
+            window.setOpacity(config.opacity);
+            persistConfig();
+        };
+        cbs.onToggleHorizontalFlip = [&](bool v) {
+            config.horizontalFlip = v;
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onToggleStickerOutline = [&](bool v) {
+            config.stickerOutline = v;
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onToggleShowPeripherals = [&](bool v) {
+            config.showPeripherals = v;
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onSelectKbTheme = [&](const std::string& theme) {
+            config.kbTheme = theme;
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onSelectRgbMode = [&](const std::string& mode) {
+            config.rgbMode = mode;
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onSelectAccessory = [&](const std::string& acc) {
+            config.accessory = acc;
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onToggleShowBubbles = [&](bool v) {
+            config.showBubbles = v;
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onToggleMouseBubbles = [&](bool v) {
+            config.mouseClickBubbles = v;
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onSelectSoundProfile = [&](const std::string& profile) {
+            config.soundProfile = profile;
+            config.soundEnabled = (profile != "off");
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onChangeSoundVolume = [&](double vol) {
+            config.soundVolume = clampDouble(vol, 0.0, 1.0);
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onToggleAutoHeadphones = [&](bool v) {
+            config.autoHeadphonesOnMusic = v;
+            audioMonitor.setEnabled(config.autoHeadphonesOnMusic);
+            if (!config.autoHeadphonesOnMusic) bridge.sendMusicPlaying(false);
+            persistConfig();
+        };
+        cbs.onToggleIdleAutoPant = [&](bool v) {
+            config.idleAutoPant = v;
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onToggleHeadPat = [&](bool v) {
+            config.enableHeadPat = v;
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onToggleLiftReaction = [&](bool v) {
+            config.enableLiftReaction = v;
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onToggleIdleNap = [&](bool v) {
+            config.enableIdleNap = v;
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onToggleFastTypingMood = [&](bool v) {
+            config.enableFastTypingMood = v;
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onThrowFrisbee = [&](const std::string& mode) {
+            triggerFrisbeeThrow(mode, std::nullopt, std::nullopt);
+        };
+        cbs.onToggleAlwaysOnTop = [&](bool v) {
+            config.alwaysOnTop = v;
+            window.setAlwaysOnTop(config.alwaysOnTop);
+            persistConfig();
+        };
+        cbs.onToggleClickThrough = [&](bool v) {
+            config.clickThrough = v;
+            window.setClickThrough(config.clickThrough);
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onToggleHidden = [&](bool v) {
+            config.hidden = v;
+            window.setHidden(config.hidden);
+            bridge.setVisible(!config.hidden);
+            inputMonitor.setPaused(config.hidden);
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onResetPosition = [&]() { window.resetPosition(); };
+        cbs.onToggleObsGreenScreen = [&](bool v) {
+            config.obsGreenScreen = v;
+            config.greenScreen = v;
+            window.setObsGreenScreen(config.obsGreenScreen);
+            bridge.setObsGreenScreen(config.obsGreenScreen);
+            bridge.sendOptions(config, config.hidden);
+            persistConfig();
+        };
+        cbs.onToggleLaunchAtLogin = [&](bool v) {
+            config.launchAtLogin = v;
+            setWindowsLaunchAtLogin(config.launchAtLogin, exePath);
+            persistConfig();
+        };
+        cbs.onSelectLanguage = [&](const std::string& lang) {
+            config.language = normalizeLanguage(lang);
+            persistConfig();
+        };
+        cbs.onCheckUpdates = checkUpdates;
+
+        settingsDialog.show(hInstance, window.hwnd(), config, std::move(cbs));
     };
 
     OverlayCallbacks winCbs;
@@ -122,7 +354,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
         config.windowX = x;
         config.windowY = y;
         config.hasSavedPosition = true;
-        persistConfig();
+        saveConfigToFile(configPath, config);
     };
     winCbs.onSizeChanged = [&](int w, int h) {
         bridge.resizeToHost(w, h);
@@ -139,6 +371,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
         }
     };
     winCbs.onDestroy = [&]() {
+        settingsDialog.close();
         audioMonitor.stop();
         inputMonitor.stop();
         trayMenu.uninstall();
@@ -155,6 +388,9 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
     bridgeCbs.onReady = [&]() {
         const Rect2D env = window.envelopeRect();
         bridge.resizeToHost(static_cast<int>(env.width), static_cast<int>(env.height));
+        if (!config.customSkinPath.empty()) {
+            bridge.sendImportPackFile(config.customSkinPath);
+        }
     };
     bridgeCbs.onFrisbeeGrabStarted = [&]() {
         const Rect2D home = window.envelopeRect();
@@ -202,54 +438,6 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
     audioMonitor.start(window.hwnd(), WM_POTEPUP_AUDIO_STATE, config.autoHeadphonesOnMusic);
 
     TrayCallbacks trayCbs;
-    trayCbs.onSelectBreed = [&](Breed b) {
-        config.breed = b;
-        bridge.sendBreed(b);
-        persistConfig();
-    };
-    trayCbs.onSelectScale = [&](double s) { applyScale(s); };
-    trayCbs.onThrowFrisbee = [&](const std::string& mode) {
-        triggerFrisbeeThrow(mode, std::nullopt, std::nullopt);
-    };
-    trayCbs.onSelectKeyboardTheme = [&](const std::string& theme) {
-        config.kbTheme = theme;
-        bridge.sendOptions(config, config.hidden);
-        persistConfig();
-    };
-    trayCbs.onSelectAccessory = [&](const std::string& acc) {
-        config.accessory = acc;
-        bridge.sendOptions(config, config.hidden);
-        persistConfig();
-    };
-    trayCbs.onToggleBubbles = [&]() {
-        config.showBubbles = !config.showBubbles;
-        bridge.sendOptions(config, config.hidden);
-        persistConfig();
-    };
-    trayCbs.onToggleSound = [&]() {
-        config.soundEnabled = !config.soundEnabled;
-        config.soundProfile = config.soundEnabled ? "soft" : "off";
-        bridge.sendOptions(config, config.hidden);
-        persistConfig();
-    };
-    trayCbs.onTogglePeripherals = [&]() {
-        config.showPeripherals = !config.showPeripherals;
-        bridge.sendOptions(config, config.hidden);
-        persistConfig();
-    };
-    trayCbs.onToggleRgb = [&]() {
-        if (config.rgbMode == "off") config.rgbMode = "breathing";
-        else if (config.rgbMode == "breathing") config.rgbMode = "rainbow";
-        else config.rgbMode = "off";
-        bridge.sendOptions(config, config.hidden);
-        persistConfig();
-    };
-    trayCbs.onToggleAutoHeadphones = [&]() {
-        config.autoHeadphonesOnMusic = !config.autoHeadphonesOnMusic;
-        audioMonitor.setEnabled(config.autoHeadphonesOnMusic);
-        if (!config.autoHeadphonesOnMusic) bridge.sendMusicPlaying(false);
-        persistConfig();
-    };
     trayCbs.onToggleHidden = [&]() {
         config.hidden = !config.hidden;
         window.setHidden(config.hidden);
@@ -264,29 +452,18 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
         bridge.sendOptions(config, config.hidden);
         persistConfig();
     };
-    trayCbs.onToggleObsGreenScreen = [&]() {
-        config.obsGreenScreen = !config.obsGreenScreen;
-        config.greenScreen = config.obsGreenScreen;
-        window.setObsGreenScreen(config.obsGreenScreen);
-        bridge.setObsGreenScreen(config.obsGreenScreen);
-        bridge.sendOptions(config, config.hidden);
+    trayCbs.onSelectBreed = [&](Breed b) {
+        config.breed = b;
+        bridge.sendBreed(b);
         persistConfig();
     };
-    trayCbs.onToggleLaunchAtLogin = [&]() {
-        config.launchAtLogin = !config.launchAtLogin;
-        setWindowsLaunchAtLogin(config.launchAtLogin, exePath);
-        persistConfig();
+    trayCbs.onThrowFrisbee = [&]() {
+        triggerFrisbeeThrow("auto", std::nullopt, std::nullopt);
     };
-    trayCbs.onResetPosition = [&]() { window.resetPosition(); };
-    trayCbs.onCheckUpdates = [&]() {
-        MessageBoxW(
-            window.hwnd(),
-            L"PotePup Windows v0.2.0\n\n\x8BF7\x524D\x5F80 GitHub Releases \x67E5\x770B\x6700\x65B0\x7248\x672C\xFF08\x5E94\x7528\x5185\x81EA\x52A8\x66F4\x65B0\x5360\x4F4D\xFF09\x3002",
-            L"PotePup \x68C0\x67E5\x66F4\x65B0",
-            MB_OK | MB_ICONINFORMATION);
-    };
+    trayCbs.onOpenSettings = openSettings;
+    trayCbs.onOpenWorkshop = openWorkshop;
     trayCbs.onQuit = [&]() {
-        persistConfig();
+        saveConfigToFile(configPath, config);
         PostMessageW(window.hwnd(), WM_CLOSE, 0, 0);
     };
     trayMenu.install(window.hwnd(), WM_POTEPUP_TRAY, std::move(trayCbs));

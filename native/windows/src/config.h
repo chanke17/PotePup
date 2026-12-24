@@ -6,14 +6,26 @@
 
 namespace potepup::win {
 
+inline double clampOpacity(double opacity) {
+    return clampDouble(opacity, 0.30, 1.00);
+}
+
+inline std::string normalizeLanguage(const std::string& lang) {
+    if (lang == "en" || lang == "en-US" || lang == "en_US") return "en";
+    if (lang == "ru" || lang == "ru-RU" || lang == "ru_RU") return "ru";
+    return "zh-Hans";
+}
+
 struct AppConfig {
     Breed breed = Breed::Golden;
     double scale = 1.0;
+    double opacity = 1.0;
     double eyeScale = StageConstants::kDefaultEyeScale;
     int windowX = 0;
     int windowY = 0;
     bool hasSavedPosition = false;
     bool clickThrough = false;
+    bool alwaysOnTop = true;
     bool showBubbles = true;
     bool mouseClickBubbles = true;
     bool soundEnabled = false;
@@ -35,15 +47,19 @@ struct AppConfig {
     std::string rgbMode = "off";
     std::string kbTheme = "cream";
     std::string accessory = "none";
+    std::string language = "zh-Hans";
+    std::string customSkinPath;
 
     bool operator==(const AppConfig& o) const {
         return breed == o.breed &&
                std::abs(scale - o.scale) < 1e-4 &&
+               std::abs(opacity - o.opacity) < 1e-4 &&
                std::abs(eyeScale - o.eyeScale) < 1e-4 &&
                windowX == o.windowX &&
                windowY == o.windowY &&
                hasSavedPosition == o.hasSavedPosition &&
                clickThrough == o.clickThrough &&
+               alwaysOnTop == o.alwaysOnTop &&
                showBubbles == o.showBubbles &&
                mouseClickBubbles == o.mouseClickBubbles &&
                soundEnabled == o.soundEnabled &&
@@ -64,7 +80,9 @@ struct AppConfig {
                launchAtLogin == o.launchAtLogin &&
                rgbMode == o.rgbMode &&
                kbTheme == o.kbTheme &&
-               accessory == o.accessory;
+               accessory == o.accessory &&
+               language == o.language &&
+               customSkinPath == o.customSkinPath;
     }
 };
 
