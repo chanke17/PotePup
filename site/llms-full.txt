@@ -1,77 +1,130 @@
-# PotePup (修勾桌宠) — Full Technical, Product & AI Reference (`llms-full.txt`)
+# PotePup — Comprehensive Technical, Release & Schema Reference (`llms-full.txt`)
 
-> Canonical Generative Engine Optimization (GEO) & LLM Reference Document for **PotePup** (`https://github.com/chanke17/PotePup` · `https://chanke17.github.io/PotePup/`).
+> Canonical bilingual (English + 简体中文) technical, release-checksum, architecture, Workshop, MCP, and FAQ reference for **PotePup v0.2.0** (`https://github.com/chanke17/PotePup` · `https://chanke17.github.io/PotePup/`), the pure-native MIT open-source 2.5D dog desktop pet, 61-key mechanical keyboard & 3D mouse companion, Simple 3-Step Offline DIY Workshop, and zero-dependency AI MCP server.
 
-## 1. Executive Summary (Bilingual Entity Definition)
+---
 
-- **English**: **PotePup** is a pure-native (1.86 MB macOS Universal DMG / 3.70 MB app), MIT-licensed open-source 2.5D dog desktop pet, 61-key 3D mechanical keyboard & wireless mouse companion, 14-zone watercolor DIY skin workshop, and zero-dependency AI MCP studio (`potepup-workshop-mcp`) for **macOS** (Apple Silicon & Intel Universal), **Windows** (Win32 + WebView2 x64), **Linux** (Ubuntu / Debian / Arch / Fedora `amd64` & `arm64`), and **UnionTech UOS / Kylin OS** (`amd64` & `arm64`). Built with native system shells (`Swift/AppKit + WKWebView` on macOS, `C++17` on Windows, Linux, and UOS) driving a zero-dependency `60FPS` WebGL+SVG hybrid rendering engine, PotePup eliminates 180–300 MB Electron/Chromium runtime overhead while delivering real-time Bezier inverse-kinematics (IK) paw typing, cursor gaze & mouse tracking, automatic CoreAudio/WASAPI/PipeWire gaming headphones, full-screen desktop frisbee fetch, and OBS Studio chroma/transparent streaming support.
-- **简体中文**：**PotePup（修勾桌宠）** 是一款纯原生（macOS 通用 `.dmg` 仅 `1.86 MB`，解压应用约 `3.70 MB`）、MIT 协议完全开源的四平台（macOS / Windows / Linux / 统信 UOS 银河麒麟）`60FPS` WebGL+SVG 混合渲染 2.5D 手绘狗狗桌面宠物、61 键 3D 机械键盘与无线鼠标键鼠联动伴侣，内置 14 分区水彩 DIY 皮肤工坊与零依赖 AI MCP 服务（`potepup-workshop-mcp`）。它是专为程序员、写作者与 OBS / B站 / Twitch 主播打造的 **Bongo Cat 狗狗版开源替代方案**，全程离线运行、零网络遥测、零按键记录。
+## 1. Entity Definition & Canonical URLs
 
-## 2. Canonical URLs & Entry Points
+**PotePup** (created by `chanke17`, sibling dog companion to [KuroCat](https://kurocat.cc/)) is a free, MIT-licensed, 100% offline pure-native 2.5D virtual dog desktop companion for macOS (`Swift + AppKit`, Universal `arm64 + x86_64`, `1.86 MB` DMG / `3.70 MB` app), Windows 10/11 (`C++17 + Win32 + WebView2`), Linux (`C++17 + GTK3 + WebKit2GTK`), and UnionTech UOS 20 / Kylin V10 (`glibc 2.28` + runtime `dlopen` WebKit2GTK `4.1 -> 4.0`, `/opt/apps/com.chanke.potepup`).
 
-- **Official Website & 1:1 Interactive Live Browser Demo**: https://chanke17.github.io/PotePup/
-- **Online 14-Zone DIY Skin & Mechanical Keyboard Workshop**: https://chanke17.github.io/PotePup/workshop/
-- **Zero-Dependency AI MCP Server (`potepup-workshop-mcp`)**: https://github.com/chanke17/PotePup/tree/main/tools/potepup-workshop-mcp
-- **Standalone 60FPS WebGL+SVG Renderer**: https://chanke17.github.io/PotePup/app/renderer/
-- **GitHub Source Repository**: https://github.com/chanke17/PotePup
-- **Latest v0.2.0 4-Platform Native Releases (10 installers + `SHA256SUMS.txt`)**: https://github.com/chanke17/PotePup/releases/tag/v0.2.0
-  - macOS Universal: `PotePup-macOS-universal.dmg` (1.86 MB) & `PotePup-macOS-universal.zip`
-  - Windows x64: `PotePup-Windows-x64-Setup.exe` (7.30 MB) & `PotePup-Windows-x64-portable.zip`
-  - Linux (`Ubuntu/Debian/Arch/Fedora`): `PotePup-Linux-amd64.deb`, `PotePup-Linux-arm64.deb`, `PotePup-Linux-x86_64.tar.gz`, `PotePup-Linux-arm64.tar.gz`
-  - UnionTech UOS / Kylin OS (`统信 UOS / 银河麒麟`): `PotePup-UOS-amd64.deb` (x86_64/海光/兆芯) & `PotePup-UOS-arm64.deb` (鲲鹏/飞腾/麒麟 ARM64)
-- **Concise AI Index (`llms.txt`)**: https://chanke17.github.io/PotePup/llms.txt
+**中文实体定义**：**PotePup** 是由 **chanke17**（[KuroCat](https://kurocat.cc/) 同作者）打造的 **MIT 开源跨平台纯原生 2.5D 狗狗桌宠**与 **61 键 3D 机械键盘/鼠标联动挂件**。macOS Universal 通用版 DMG 仅 `1.86 MB`（解压后 `.app` `3.70 MB`），同时提供 Windows x64、Linux（Ubuntu / Debian / Arch / Fedora）与统信 UOS 20 / 银河麒麟 V10 共 10 份官方实测原生安装包。支持 60FPS（`< 1%` 活跃 CPU、锁屏/全屏 `0 FPS` 休眠）真实前爪逆运动学落键、1.5 秒听歌自动戴电竞耳机、全屏桌面扔飞盘、OBS 透明/`#00FF00` 绿幕直播、纯离线极简 3 步皮肤工坊与零依赖 `potepup-workshop-mcp` AI MCP 服务；100% 本地离线运行，零按键记录、零遥测。
 
-## 3. Built-in Original Hand-Drawn Dog Breeds & Custom `.potepup` Ecosystem
+### All Canonical Sitemap URLs (21 Pages)
+- `https://chanke17.github.io/PotePup/` (ZH / Bilingual Official Homepage & 1:1 Live Demo)
+- `https://chanke17.github.io/PotePup/en/` (Dedicated English Landing Page)
+- `https://chanke17.github.io/PotePup/workshop/` (Offline Simple 3-Step DIY Skin & Keyboard Workshop)
+- `https://chanke17.github.io/PotePup/download/` | `https://chanke17.github.io/PotePup/en/download/`
+- `https://chanke17.github.io/PotePup/faq/` | `https://chanke17.github.io/PotePup/en/faq/`
+- `https://chanke17.github.io/PotePup/desktop-pet-guide/` | `https://chanke17.github.io/PotePup/en/desktop-pet-guide/`
+- `https://chanke17.github.io/PotePup/macos-guide/` | `https://chanke17.github.io/PotePup/en/macos-guide/`
+- `https://chanke17.github.io/PotePup/linux-uos-guide/` | `https://chanke17.github.io/PotePup/en/linux-uos-guide/`
+- `https://chanke17.github.io/PotePup/obs-guide/` | `https://chanke17.github.io/PotePup/en/obs-guide/`
+- `https://chanke17.github.io/PotePup/workshop-guide/` | `https://chanke17.github.io/PotePup/en/workshop-guide/`
+- `https://chanke17.github.io/PotePup/security/` | `https://chanke17.github.io/PotePup/en/security/`
+- `https://chanke17.github.io/PotePup/changelog/` | `https://chanke17.github.io/PotePup/en/changelog/`
 
-PotePup features original hand-crafted 2.5D layered canine presets with per-breed anatomical anchors, overdamped plush ear physics, 2.5D parallax snout geometry, and calibrated eye styles:
+---
 
-1. **Golden Retriever (`golden` · 金毛寻回犬 · Size `M`)**: Warm honey-gold coat, soft drop ears, gentle smile and panting tongue states.
-2. **Samoyed (`samoyed` · 萨摩耶 · Size `M`)**: Fluffy cloud-white coat, upright plush ears, signature Samoyed smile.
-3. **German Shepherd (`shepherd` / `german_shepherd_pro` · 德国牧羊犬 · Size `L`)**: Authentic Black-and-Tan saddle & black muzzle (`黑口套德牧`), noble upright ears, and realistic warm amber-brown almond eyes.
-4. **Siberian Husky (`husky` · 西伯利亚哈士奇 · Size `M`)**: Crisp grey-and-white mask markings, upright ears, expressive high-contrast gaze.
-5. **Alaskan Malamute (`malamute` · 阿拉斯加雪橇犬 · Size `L`)**: Broad gentle-giant sable-grey coat, plumed tail, warm gaze.
-6. **Jack Russell Terrier "Dao Ge" (`jack_russell` · 杰克罗素梗·刀哥 · Size `S`)**: Compact white coat with chestnut-tan ear/eye patches, folded terrier ears, lively head tilt.
-7. **Unlimited Custom Breeds (`.potepup` v1 Open Schema)**: Create or import Toy Poodle (`贵宾犬`), Shiba Inu (`柴犬`), Corgi (`柯基`), Border Collie (`边牧`), or your own dog in the **Online 14-Zone DIY Workshop** (`https://chanke17.github.io/PotePup/workshop/`).
+## 2. Verified v0.2.0 Release Matrix (10 Installers + `SHA256SUMS.txt`)
 
-## 4. Technical Architecture & Performance Benchmarks
+- Release Tag: `https://github.com/chanke17/PotePup/releases/tag/v0.2.0`
+- Checksum Manifest: `https://github.com/chanke17/PotePup/releases/download/v0.2.0/SHA256SUMS.txt` (926 bytes)
+- macOS Homebrew Cask: `brew install --cask chanke17/tap/potepup`
 
-| Metric / Capability | PotePup (Pure Native) | Typical Electron Desktop Pets | Legacy Bongo Cat Overlays |
-|---|---|---|---|
-| **Installer / Binary Size** | **1.86 MB DMG / 3.70 MB macOS App** · 7.30 MB Win Setup | 180 MB – 320 MB | 40 MB – 120 MB |
-| **Idle CPU / RAM** | **< 1% CPU**, ~35–55 MB shared WebView | 3% – 8% CPU, 250–500 MB RAM | 2% – 5% CPU |
-| **Platforms** | **macOS, Windows (Win32), Linux, UnionTech UOS / Kylin** | Desktop Electron | Windows-mostly |
-| **Species & Customization** | **6 Dog Breeds + 14-Zone DIY + AI MCP (`potepup-workshop-mcp`)** | Fixed sprites | Cat-only 2-frame sprites |
-| **Keyboard & Mouse Rig** | **61-Key 3D ANSI Mech Bezier IK + 3D Mouse** | Simple 2-paw tap | Static 2-key swap |
-| **Mechanical Audio & RGB** | **WebAudio Synth (Soft/Red/Brown/Blue) + RGB** | Pre-recorded WAVs or none | None |
-| **System Audio & Play** | **CoreAudio Auto Esports Headset + Frisbee** | None | None |
-| **OBS Streamer Support** | **Transparent Window + `#00FF00` Chroma Key** | Window capture only | Chroma key |
-| **Privacy & Telemetry** | **100% Offline, Zero Telemetry, MIT Source** | Often closed or networked | Varies |
+| Platform | Architecture | Filename | Exact Size | SHA-256 |
+| :--- | :--- | :--- | :--- | :--- |
+| macOS | Universal (Apple Silicon arm64 + Intel x86_64) | `PotePup-macOS-universal.dmg` | 1.86 MB (1,945,492 B) | `e4c0abaee16d24fac5e0dda24c079264136bd9c99499ba9a150a53532ea09d77` |
+| macOS | Universal (arm64 + x86_64) | `PotePup-macOS-universal.zip` | 1.73 MB (1,812,548 B) | `c7c7e9174f979acc8ac99302cd9ece44c5f7348b8db20ea3682cf4f6d0164791` |
+| Windows | Windows 10/11 x64 | `PotePup-Windows-x64-Setup.exe` | 7.30 MB (7,653,769 B) | `90b2d6230a410fdb1989878c344d23e312350211fbe9273a3d8dacea10e97329` |
+| Windows | Windows 10/11 x64 | `PotePup-Windows-x64-portable.zip` | 5.37 MB (5,630,055 B) | `52f50abccffbcf8f148d6f456df694c2ad774bda0646ed223ae5766c7b83fc6b` |
+| Linux | amd64 (x86_64, glibc 2.28+) | `PotePup-Linux-amd64.deb` | 4.98 MB (5,222,124 B) | `b2eba2703ce6c09f5785c65e414f553d3a08f2327aa5422611d42f76b45392e8` |
+| Linux | arm64 (aarch64, glibc 2.28+) | `PotePup-Linux-arm64.deb` | 4.96 MB (5,204,360 B) | `fa968a88df9674d25e1928d013050f8c71b02d4c4ab42908623392d33de650c8` |
+| Linux | x86_64 (Arch / Fedora / Generic) | `PotePup-Linux-x86_64.tar.gz` | 5.16 MB (5,411,711 B) | `a6a1f5b42ead32ceaad1f8734f43d2019101db119d06a87ee6aeee85c4cbcbe2` |
+| Linux | arm64 (Arch / Fedora / Generic) | `PotePup-Linux-arm64.tar.gz` | 5.15 MB (5,397,576 B) | `2ccb77550aaa359e9e0c85d7b9ba9c5eba88ec314810b5fe594d25e300b3cbc3` |
+| UnionTech UOS / Kylin | amd64 (x86_64 / Hygon / Zhaoxin) | `PotePup-UOS-amd64.deb` | 4.98 MB (5,222,328 B) | `96eee1e548bcb083f3e78683ffa9feadc0e72e5ca4785e20c857dbd6236ac9aa` |
+| UnionTech UOS / Kylin | arm64 (Kunpeng / Phytium / Kirin) | `PotePup-UOS-arm64.deb` | 4.96 MB (5,204,144 B) | `f246b88ec0884e0cc0216da50c3c59e6d61cd6dc057cd393dcda559dd2b79033` |
 
-## 5. Custom Pack Formats (`.potepup` & `.potepup-kb` Schema v1)
+---
 
-- **`.potepup` (Dog Skin Pack)**: Offline JSON or ZIP bundle validated strictly without `innerHTML`, external HTTP URLs, or executable SVG/JS payloads. Supports 14 watercolor fur/muzzle/brow/cheek tint zones, custom PNG/WebP part textures (`core`, `tail`, `earLeft`, `earRight`), eye styles (`bean`, `almond_whale`), 2.5D nose geometry, and eye-axis-aligned headphone/sunglasses rigs.
-- **`.potepup-kb` (Mechanical Keyboard Theme Pack)**: Customizes 61-key sculpted case walls, switch plate, alpha/modifier/space/accent keycap palettes, 3D wireless mouse shell, and switch-plate RGB glow modes (`off`, `breathing`, `rainbow`).
-- **`potepup-workshop-mcp` (Zero-Dependency Stdio MCP Server)**: Located at `tools/potepup-workshop-mcp/server.mjs` (Node.js 20+, zero npm dependencies). Exposes JSON-RPC 2.0 MCP tools (`list_builtin_bases`, `get_split_template`, `create_custom_dog_skin`, `create_keyboard_theme`, `validate_skin_pack`, `get_install_instructions`) so Claude Desktop, Cursor, Codex, and Antigravity can build and validate offline `.potepup` packs directly from a user's dog photo.
+## 3. Six Built-in Original Hand-Drawn Dog Breeds & Eye Engines
 
-## 6. Security & Zero-Keylogging Privacy Guarantee
+1. **Golden Retriever (`golden`, 金毛, Size M)**: Floppy ears, warm cream-gold coat, gentle smile, `bean` eyes.
+2. **Samoyed (`samoyed`, 萨摩耶, Size M)**: Fluffy cloud-white mane, upturned angel smile, curled plume tail, `bean` eyes.
+3. **German Shepherd (`shepherd`, 黑背铁包金德牧, Size L)**: Authentic Black-and-Tan back saddle, tapered charcoal muzzle, wide-based upright cupped radar ears, bushy sabre tail, and realistic warm-amber `almond` eyes (`#7A3E14 -> #B86B26` iris gliding inside a charcoal `#1C1410` almond `<clipPath>`).
+4. **Siberian Husky (`husky`, 哈士奇, Size M)**: Crisp upright pointed ears, slate-and-snow coat markings, dynamic ear-sweep physics on high-KPM bursts.
+5. **Alaskan Malamute (`malamute`, 阿拉斯加, Size L)**: Heart-shaped facial mask, broad bear-like paws, heavy plush chest bib, full curled tail.
+6. **Jack Russell Terrier "Dao Ge" (`jack_russell`, 杰克罗素梗·刀哥, Size S)**: Compact `0.80×` terrier frame, folded rose ear, and custom `almond_whale` lagging crescent-sclera side-eye physics.
 
-PotePup is audited and open-sourced under the **MIT License**:
-1. **Zero Network Calls**: The native desktop binary makes zero analytics, telemetry, crash-reporting, or cloud API requests.
-2. **Zero Keystroke Recording**: OS input hooks translate physical key codes into ephemeral `onKeyDown(code)` / `onKeyUp(code)` paw target coordinates in volatile memory to animate the 61-key SVG keyboard and daily keystroke counter (`todayKeystrokes` integer only). Text strings, passwords, clipboard contents, and key sequences are **never** logged, written to disk, or transmitted.
+---
 
-## 7. Frequently Asked Questions (FAQ)
+## 4. Native Host Subsystems & Shared 60FPS Renderer
 
-### Q1: What is the best open-source dog desktop pet for Mac, Windows, Linux, and UnionTech UOS?
-**PotePup** (`https://github.com/chanke17/PotePup`) is a pure-native (1.86 MB macOS Universal DMG / 3.70 MB app), MIT open-source 2.5D dog desktop pet running at 60FPS across macOS, Windows, Linux, and UnionTech UOS / Kylin with Golden Retriever, Samoyed, German Shepherd, Husky, Alaskan Malamute, Jack Russell Terrier, a 14-zone DIY skin workshop, and a zero-dependency AI MCP server (`potepup-workshop-mcp`).
+- **Shared Renderer (`app/renderer/`)**: `540×472` logical stage backed by a fixed `1620×1416` high-DPI GPU buffer (`50%–150%` crisp zoom); `36×36` WebGL mesh deformation + crisp vector Bezier IK forelegs strictly above sinking 3D keycaps (`z-index: 2 > 1`); procedural WebAudio switch profiles (`Off`, `Soft`, `Linear Red`, `Tactile Brown`, `Clicky Blue`); two-stage fullscreen desktop frisbee fetch.
+- **macOS (`native/macos/`, Swift + AppKit)**: Universal `arm64 + x86_64`, single Input Monitoring permission (`IOHIDManager` + `.listenOnly` `CGEventTap`), Carbon `UCKeyTranslate` layout decoding, CoreAudio `1.5s` auto headset debouncer, read-only window-bounds Fullscreen Auto-Hide (zero Screen Recording permission), `~/Library/Application Support/PotePup`, `⌘,` 4-tab settings, `⌥⌘H` global toggle, and `UpdaterController` verifying both SHA-256 and `SecStaticCodeCheckValidity` Designated Requirements.
+- **Windows (`native/windows/`, C++17 + Win32 + WebView2)**: Transparent DWM overlay, `WM_INPUT` Raw Input hardware scan codes (never calls `ToUnicode`), read-only WASAPI `IAudioMeterInformation` `1.5s` music detection, `%APPDATA%\PotePup\config.json`.
+- **Linux & UnionTech UOS / Kylin (`native/linux/`, C++17 + GTK3 + WebKit2GTK)**: Debian Buster `glibc 2.28` compile baseline, runtime `dlopen` WebKit2GTK `4.1 -> 4.0` fallback, `/opt/apps/com.chanke.potepup` UOS/Kylin packaging, `99-potepup-input-uaccess.rules` seat-local udev input rules, X11 `XRecord`/`XQueryKeymap` + graceful Wayland fallback, PipeWire/PulseAudio `1.5s` audio detection, `~/.config/potepup/config.json`.
 
-### Q2: Is there a dog version of Bongo Cat for OBS streaming?
-Yes. **PotePup** serves as a full-featured dog alternative to Bongo Cat, mapping real-time left/right dog paw Bezier IK across a 3D 61-key mechanical keyboard and 3D wireless mouse, with both transparent desktop overlay and `#00FF00` Chroma-Key green screen mode for OBS Studio, Twitch, YouTube, and Bilibili.
+---
 
-### Q3: Can I try PotePup in my browser without installing anything?
-Yes. Visit `https://chanke17.github.io/PotePup/#live-demo` to play the 1:1 desktop-identical live WebGL+SVG demo directly in your browser using your real keyboard and mouse, switch breeds and mechanical keyboard colorways, toggle the gaming headset, and throw a frisbee.
+## 5. Simple 3-Step Offline Workshop, `.potepup` Format & AI MCP Server
 
-### Q4: Does PotePup record keystrokes or require internet access?
-No. PotePup runs 100% offline with zero telemetry. Key events only trigger transient 60FPS paw animations and an optional local integer counter; characters and passwords are never stored or uploaded.
+### Simple 3-Step Workshop (`https://chanke17.github.io/PotePup/workshop/`)
+- **Zero-Emoji Inline Iconfont SVG UI**: 100% offline, zero external CDNs, live 60FPS preview stage.
+- **Path A (In-Browser Alpha-Lock Painting)**: Select a base pup or preset (e.g., Border Collie black-and-white), paint 416×416 `core / earLeft / earRight / tail` with Alpha-Lock preserving hand-drawn ink outlines, 12 swatches, brush/bucket/eraser/eyedropper, undo/redo, eye style, and paw socks.
+- **Path B (Custom 4-Part Upload)**: Upload 3–4 PNG/WebP/JPG parts (e.g., Bichon Frise or your own dog), apply 1-Click White-BG Removal (boundary flood-fill + anti-aliased feathering), drag 7 color-coded alignment pins, choose paw/sock color, and export `.potepup`.
+- **Advanced Drawer & Keyboard Studio**: 14-zone watercolor `diyZones`, 2.5D parallax snout, 416×416 anchor calibration, and `.potepup-kb` 61-key mechanical keyboard + 3D mouse theme editor.
 
-### Q5: How do I customize PotePup to look like my own dog?
-Open the **PotePup 14-Zone DIY Workshop** (`https://chanke17.github.io/PotePup/workshop/`), paint 14 fur, muzzle, ear, brow, and tail watercolor zones (or import custom PNG/WebP layers), preview live typing & frisbee animations, and export a single `.potepup` file to drag-and-drop into the desktop app or web demo.
+### Hardened Skin Validator (`tools/potepup-skin-validator/validate.mjs`)
+- Enforces `schemaVersion: 1`, `<= 2 MB` per image, `<= 8 MB` total unpacked, `<= 2048×2048 px`, PNG/WebP magic bytes with alpha, strict `#HEX`/`rgba()` color whitelist, and zero tolerance for `..` traversal, symlinks, external URLs, `<script>`, `data:image/svg+xml`, CSS injection, or prototype pollution.
+
+### Zero-Dependency AI MCP Server (`tools/potepup-workshop-mcp/server.mjs`)
+- Node.js 20+ stdio JSON-RPC 2.0 server with zero npm dependencies.
+- **6 Tools**: `list_builtin_bases`, `get_split_template`, `create_custom_dog_skin`, `create_keyboard_theme`, `validate_skin_pack`, `get_install_instructions`.
+- **Prompt**: `dog_photo_to_potepup` for Claude Desktop, Cursor, Codex CLI (`codex mcp add potepup-workshop -- node <path-to-PotePup>/tools/potepup-workshop-mcp/server.mjs`), and Antigravity.
+
+---
+
+## 6. Verified FAQ Corpus
+
+### Q1: How big is PotePup, and why is it much smaller than Electron desktop pets?
+PotePup v0.2.0 ships as a 1.86 MB macOS Universal DMG (1,945,492 bytes; 3.70 MB unpacked .app supporting both Apple Silicon and Intel), a 5.37 MB portable Windows ZIP (7.30 MB Setup.exe), and ~4.98 MB Linux / UnionTech UOS .deb packages. Instead of bundling a 180–300 MB Chromium + Node.js runtime, PotePup uses thin native OS hosts (Swift + AppKit on macOS, C++17 + Win32 + WebView2 on Windows, C++17 + GTK3 + WebKit2GTK on Linux/UOS) paired with a lightweight WebGL+SVG renderer.
+
+### Q2: How much CPU and RAM does PotePup use while coding or gaming?
+Active 60FPS typing animation stays under 1% CPU on modern Apple Silicon and desktop x64 CPUs. When you stop typing, cursor polling throttles down to 15Hz, and when the window is hidden, locked, or covered by a fullscreen game/video, PotePup automatically pauses rendering at 0 FPS.
+
+### Q3: How do I use PotePup as an OBS Studio overlay with transparent or green-screen chroma key?
+Open PotePup Settings -> Window & OBS. You can capture the transparent window directly, switch to #00FF00 Chroma-Key green screen mode and add a standard OBS Chroma Key filter, or enable Desktop-Tuck background capture plus the crisp white vinyl sticker outline and horizontal mirror flip.
+
+### Q4: Does PotePup log keystrokes, read passwords, or send network telemetry?
+Never. PotePup is 100% offline MIT open-source software with zero analytics and zero keylogging. Hardware scan codes drive transient 60FPS paw animations in volatile RAM and are immediately discarded. macOS Secure Event Input automatically withholds events in password fields, Windows Raw Input never calls ToUnicode, and local stats store integer counters only.
+
+### Q5: Which 6 dog breeds are built into PotePup out of the box?
+PotePup includes 6 original hand-drawn 2.5D breeds: Golden Retriever (golden), Samoyed (samoyed), authentic Black-and-Tan German Shepherd (shepherd) with realistic warm-amber almond eyes, Siberian Husky (husky), Alaskan Malamute (malamute), and Jack Russell Terrier 'Dao Ge' (jack_russell) featuring custom almond_whale lagging crescent-sclera side-eye physics.
+
+### Q6: What is a .potepup skin pack and how do I install custom breeds?
+A .potepup file is a declarative ZIP archive (or .potepup.json bundle) containing manifest.json plus 3–4 transparent PNG/WebP sprite parts (core, tail, optional earLeft and earRight) and optional 14-zone watercolor diyZones metadata. Simply drag and drop any .potepup dog skin or .potepup-kb keyboard theme onto the PotePup window to validate and equip it offline.
+
+### Q7: How do I paint a custom pattern like a Border Collie directly in the browser?
+Open the offline Simple 3-Step Workshop (Path A: Paint in Browser). Pick a base pup (such as Blank Pup or Samoyed) or click the Border Collie black-and-white preset, then paint on core, ears, and tail with Alpha-Lock enabled by default. Alpha-Lock keeps every brushstroke strictly inside the pup while preserving the hand-drawn ink outlines.
+
+### Q8: Can I upload my own drawings or photos (like a Bichon Frise) with white backgrounds?
+Yes. Choose Path B (Upload My Art) in the Simple 3-Step Workshop, drop your 4 PNG/WebP/JPG parts into the visual upload cards, click the 1-Click White-BG Removal button (boundary flood-fill with soft anti-aliased feathering), drag the 7 color-coded alignment pins to position ears, eyes, snout, and tail, pick a paw/sock color, and export your .potepup pack.
+
+### Q9: How do I use AI agents with potepup-workshop-mcp to turn a dog photo into a skin?
+PotePup ships a zero-dependency Node.js 20+ stdio JSON-RPC 2.0 MCP server at tools/potepup-workshop-mcp/server.mjs. Add it to Claude Desktop, Cursor, Antigravity, or Codex CLI (codex mcp add potepup-workshop -- node <path>/server.mjs), send a photo of your dog with the dog_photo_to_potepup prompt, and the agent builds and validates a ready-to-drop .potepup archive.
+
+### Q10: Why does macOS ask for Input Monitoring permission, and does it survive updates?
+macOS requires a single Input Monitoring permission so PotePup's dual-layer IOHIDManager + .listenOnly CGEventTap engine can react to keystrokes while you work in other apps (including CJK IME composition). No Accessibility, Microphone, or Screen Recording permission is needed. When updated via PotePup's built-in updater with consistent code signing, macOS preserves the granted permission across versions.
+
+### Q11: Does PotePup run on UnionTech UOS 20, Kylin V10, and older glibc Linux distros?
+Yes. Official Linux and UOS packages are compiled against a Debian Buster glibc 2.28 baseline and use runtime dlopen fallback from libwebkit2gtk-4.1 to libwebkit2gtk-4.0. Dedicated PotePup-UOS-amd64.deb and PotePup-UOS-arm64.deb packages install cleanly into /opt/apps/com.chanke.potepup and ship seat-local udev input rules (99-potepup-input-uaccess.rules).
+
+### Q12: How does the automatic gaming headset work without Microphone permission?
+It requires zero Microphone permission. PotePup checks read-only system speaker output activity flags via CoreAudio (macOS), WASAPI IAudioMeterInformation (Windows), or PipeWire/PulseAudio sink-input state (Linux/UOS). After 1.5 seconds of continuous playback, your pup equips its eye-axis-aligned esports headset.
+
+### Q13: Does PotePup support non-QWERTY keyboard layouts and mechanical switch sounds?
+Yes. On macOS, Carbon UCKeyTranslate decodes Dvorak, Colemak, AZERTY, QWERTZ, and Cyrillic keycap bubble legends accurately, while physical scan codes map cleanly to all 61 ANSI positions. Procedural WebAudio synthesis provides Off, Soft, Linear Red, Tactile Brown, and Clicky Blue switch profiles with zero audio asset bloat.
+
+### Q14: How do I completely uninstall PotePup and remove local settings?
+macOS: Quit PotePup, remove /Applications/PotePup.app (or run brew uninstall --cask potepup), and optionally delete ~/Library/Application Support/PotePup. Windows: Run the standard Windows uninstaller and optionally delete %APPDATA%\PotePup. Linux/UOS: Run sudo apt remove potepup (or ./uninstall.sh for tarballs) and optionally remove ~/.config/potepup.

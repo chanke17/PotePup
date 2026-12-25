@@ -4,7 +4,10 @@
 # AI Summary: https://chanke17.github.io/PotePup/llms.txt
 # Full AI Reference: https://chanke17.github.io/PotePup/llms-full.txt
 
-User-agent: GPTBot
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
 Allow: /
 
 User-agent: OAI-SearchBot
@@ -13,28 +16,19 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-Web
+User-agent: GPTBot
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: Perplexity-User
+User-agent: DeepSeekBot
+Allow: /
+
+User-agent: Bytespider
 Allow: /
 
 User-agent: Google-Extended
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Baiduspider
 Allow: /
 
 User-agent: Applebot
@@ -43,8 +37,23 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-User-agent: DuckDuckBot
+User-agent: Baiduspider
 Allow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
 
 User-agent: *
 Allow: /

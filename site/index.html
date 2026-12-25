@@ -11,6 +11,11 @@
   <meta name="theme-color" content="#faf3e4" />
 
   <link rel="canonical" href="https://chanke17.github.io/PotePup/" />
+  <link rel="alternate" hreflang="zh" href="https://chanke17.github.io/PotePup/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://chanke17.github.io/PotePup/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://chanke17.github.io/PotePup/" />
+  <link rel="alternate" hreflang="en" href="https://chanke17.github.io/PotePup/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://chanke17.github.io/PotePup/" />
   <link rel="icon" type="image/png" href="assets/brand-icon.png" />
   <link rel="apple-touch-icon" href="assets/brand-icon.png" />
   <link rel="alternate" type="text/plain" title="PotePup LLM Summary (llms.txt)" href="llms.txt" />
@@ -68,18 +73,37 @@
     })();
   </script>
 
-  <!-- Structured Data (@graph: WebSite + SoftwareApplication + FAQPage) -->
+  <!-- Structured Data (@graph: Organization + WebSite + SoftwareApplication + FAQPage) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://chanke17.github.io/PotePup/#organization",
+        "name": "PotePup",
+        "alternateName": ["开源狗狗桌宠", "PotePup Contributors"],
+        "url": "https://chanke17.github.io/PotePup/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://chanke17.github.io/PotePup/assets/brand-icon.png",
+          "width": 64,
+          "height": 64
+        },
+        "sameAs": [
+          "https://github.com/chanke17/PotePup",
+          "https://chanke17.github.io/PotePup/workshop/",
+          "https://kurocat.cc/"
+        ]
+      },
       {
         "@type": "WebSite",
         "@id": "https://chanke17.github.io/PotePup/#website",
         "url": "https://chanke17.github.io/PotePup/",
         "name": "PotePup (开源狗狗桌宠)",
         "alternateName": ["PotePup Desktop Pet", "小狗桌宠", "开源狗狗桌宠", "PotePup Open-Source Dog Desktop Pet"],
-        "inLanguage": ["en", "zh-CN"],
+        "inLanguage": ["zh-CN", "en"],
+        "publisher": { "@id": "https://chanke17.github.io/PotePup/#organization" },
         "description": "Official website and 1:1 interactive playable demo for PotePup, the pure-native MIT open-source 2.5D dog desktop pet, 61-key mechanical keyboard companion, and AI MCP skin workshop."
       },
       {
@@ -98,6 +122,8 @@
         "downloadUrl": "https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-macOS-universal.dmg",
         "codeRepository": "https://github.com/chanke17/PotePup",
         "screenshot": "https://chanke17.github.io/PotePup/assets/og-card.png",
+        "author": { "@id": "https://chanke17.github.io/PotePup/#organization" },
+        "publisher": { "@id": "https://chanke17.github.io/PotePup/#organization" },
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -2513,6 +2539,29 @@
       object-fit: contain;
     }
 
+    .footer-guides-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem 1.05rem;
+      padding: 1.05rem 0 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: rgba(20, 17, 16, 0.84);
+    }
+
+    .footer-guides-bar a {
+      padding: 0.18rem 0.52rem;
+      border-radius: 999px;
+      background: rgba(20, 17, 16, 0.05);
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .footer-guides-bar a:hover {
+      background: var(--tomato);
+      color: var(--cream);
+    }
+
     .footer-meta-bar {
       display: flex;
       align-items: center;
@@ -3729,7 +3778,7 @@
           </div>
 
           <div class="footer-sponsor-card">
-            <img src="assets/sponsor-qr.png" alt="PotePup WeChat Appreciation QR" class="footer-sponsor-qr" width="115" height="115" loading="lazy" />
+            <img src="assets/sponsor-qr.png" alt="PotePup WeChat Appreciation QR" class="footer-sponsor-qr" width="115" height="115" decoding="async" />
             <div>
               <div style="font-weight: 800; font-size: 1rem; margin-bottom: 0.25rem;">♥ 微信赞赏支持 · Sponsor PotePup</div>
               <p class="t-body" style="font-size: 0.9rem; color: rgba(20, 17, 16, 0.78);">
@@ -3739,6 +3788,20 @@
             </div>
           </div>
         </footer>
+
+        <nav class="footer-guides-bar" aria-label="PotePup Guides & Documentation">
+          <a href="download/"><span data-lang-zh>下载中心</span><span data-lang-en>Download</span></a>
+          <a href="faq/"><span data-lang-zh>常见问题</span><span data-lang-en>FAQ</span></a>
+          <a href="desktop-pet-guide/"><span data-lang-zh>桌宠指南</span><span data-lang-en>Pet Guide</span></a>
+          <a href="macos-guide/"><span data-lang-zh>macOS 指南</span><span data-lang-en>macOS Guide</span></a>
+          <a href="linux-uos-guide/"><span data-lang-zh>Linux / 统信 UOS</span><span data-lang-en>Linux &amp; UOS</span></a>
+          <a href="obs-guide/"><span data-lang-zh>OBS 直播</span><span data-lang-en>OBS Guide</span></a>
+          <a href="workshop-guide/"><span data-lang-zh>工坊与 MCP</span><span data-lang-en>Workshop &amp; MCP</span></a>
+          <a href="security/"><span data-lang-zh>安全与隐私</span><span data-lang-en>Security</span></a>
+          <a href="changelog/"><span data-lang-zh>更新日志</span><span data-lang-en>Changelog</span></a>
+          <a href="en/" hreflang="en">English</a>
+          <a href="https://kurocat.cc/" target="_blank" rel="noopener">KuroCat</a>
+        </nav>
 
         <div class="footer-meta-bar">
           <span>© 2026 PotePup Contributors · Released under the MIT License.</span>

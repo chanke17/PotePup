@@ -30,9 +30,18 @@ jobs:
           rm -rf _pages_dist
           mkdir -p _pages_dist _pages_dist/site _pages_dist/app _pages_dist/workshop _pages_dist/examples _pages_dist/assets _pages_dist/docs/assets
 
-          # 1. Copy site/* to _pages_dist/ (Official Website at /PotePup/) AND to _pages_dist/site/
+          # 1. Copy ALL of site/* (including pillar subdirs, en/, 404.html, .well-known/, IndexNow key .txt)
+          #    to _pages_dist/ root, and copy only legacy index.html + assets to _pages_dist/site/
           cp -R site/. _pages_dist/
-          cp -R site/. _pages_dist/site/
+          cp -f site/index.html _pages_dist/site/index.html
+          if [ -d site/assets ]; then
+            mkdir -p _pages_dist/site/assets
+            cp -R site/assets/. _pages_dist/site/assets/
+          fi
+          if [ -d site/.well-known ]; then
+            mkdir -p _pages_dist/.well-known
+            cp -R site/.well-known/. _pages_dist/.well-known/
+          fi
 
           # 2. Copy app (app/renderer), workshop, examples, assets, and docs/assets
           cp -R app/renderer _pages_dist/app/renderer
@@ -162,13 +171,19 @@ jobs:
               root_index.write_text(html, encoding="utf-8")
 
           site_index = root / "site" / "index.html"
-          if site_index.is_file() and not (root / "dist").exists():
+          if site_index.is_file():
               s_html = site_index.read_text(encoding="utf-8")
               s_html = re.sub(
-                  r'\bhref=(["\'])\.\./dist/PotePup-[^"\']+\.dmg\1(\s+download)?',
-                  r'href="https://github.com/chanke17/PotePup/releases/latest"',
+                  r'\bhref=(["\'])(download/|faq/|desktop-pet-guide/|macos-guide/|linux-uos-guide/|obs-guide/|workshop-guide/|security/|changelog/|en/|llms\.txt|llms-full\.txt|sitemap\.xml)\1',
+                  r'href=\1../\2\1',
                   s_html,
               )
+              if not (root / "dist").exists():
+                  s_html = re.sub(
+                      r'\bhref=(["\'])\.\./dist/PotePup-[^"\']+\.dmg\1(\s+download)?',
+                      r'href="https://github.com/chanke17/PotePup/releases/latest"',
+                      s_html,
+                  )
               site_index.write_text(s_html, encoding="utf-8")
 
           # Remove any accidental .DS_Store files before artifact upload
@@ -177,6 +192,27 @@ jobs:
 
           required = [
               "index.html",
+              "en/index.html",
+              "download/index.html",
+              "en/download/index.html",
+              "faq/index.html",
+              "en/faq/index.html",
+              "desktop-pet-guide/index.html",
+              "en/desktop-pet-guide/index.html",
+              "macos-guide/index.html",
+              "en/macos-guide/index.html",
+              "linux-uos-guide/index.html",
+              "en/linux-uos-guide/index.html",
+              "obs-guide/index.html",
+              "en/obs-guide/index.html",
+              "workshop-guide/index.html",
+              "en/workshop-guide/index.html",
+              "security/index.html",
+              "en/security/index.html",
+              "changelog/index.html",
+              "en/changelog/index.html",
+              "404.html",
+              ".well-known/security.txt",
               "site/index.html",
               "workshop/index.html",
               "app/renderer/index.html",
@@ -190,11 +226,17 @@ jobs:
           if missing:
               raise SystemExit(f"Missing required GitHub Pages files: {missing}")
 
-          # Verify static local href/src targets across assembled HTML entrypoints
+          indexnow_files = [p.name for p in root.glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}\.txt", p.name)]
+          if not indexnow_files:
+              raise SystemExit("Missing 32-hex IndexNow verification key .txt in _pages_dist/")
+
+          # Verify static local href/src targets across ALL assembled HTML entrypoints
           attr_re = re.compile(r'\b(?:href|src)=["\']([^"\']+)["\']')
           broken = []
-          for rel_html in ["index.html", "site/index.html", "workshop/index.html", "app/renderer/index.html"]:
-              page = root / rel_html
+          html_pages = sorted(p for p in root.rglob("*.html") if p.is_file() and not str(p.relative_to(root)).startswith("site/"))
+          html_pages.append(root / "site" / "index.html")
+          for page in html_pages:
+              rel_html = str(page.relative_to(root))
               text = page.read_text(encoding="utf-8")
               for m in attr_re.finditer(text):
                   raw = m.group(1).strip()
@@ -205,12 +247,18 @@ jobs:
                   clean = raw.split("#", 1)[0].split("?", 1)[0]
                   if not clean:
                       continue
-                  target = (page.parent / clean).resolve()
+                  if clean.startswith("/PotePup/"):
+                      rel_clean = clean[len("/PotePup/"):]
+                      target = (root / rel_clean).resolve() if rel_clean else root.resolve()
+                  elif clean.startswith("/"):
+                      target = (root / clean.lstrip("/")).resolve()
+                  else:
+                      target = (page.parent / clean).resolve()
                   if not target.exists():
                       broken.append(f"{rel_html} -> {raw}")
           if broken:
               raise SystemExit("Broken relative Pages links detected:\n  " + "\n  ".join(broken))
-          print("Verified _pages_dist structure and 100% 200-OK relative links across all entrypoints.")
+          print(f"Verified _pages_dist ({len(html_pages)} HTML pages, IndexNow {indexnow_files[0]}) and 100% 200-OK relative links.")
           PY
 
       - name: Upload Pages artifact

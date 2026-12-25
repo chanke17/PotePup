@@ -1,43 +1,43 @@
-# PotePup — Open-Source Native 2.5D Dog Desktop Pet & OBS Keystroke Overlay (开源跨平台原生狗狗桌宠)
+# PotePup — Pure-Native Open-Source 2.5D Dog Desktop Pet & 61-Key Mechanical Keyboard Companion (开源跨平台纯原生狗狗桌宠)
 
-> PotePup (`https://github.com/chanke17/PotePup`) is an MIT-licensed, ultra-lightweight (`<= 3.6 MB`), 100% offline pure-native 2.5D dog desktop pet and Bongo Cat dog alternative for macOS (`Swift + AppKit` Universal `arm64 + x86_64`), Windows (`C++17 + Win32 + WebView2`), Linux / UOS (`C++17 + GTK3 + WebKit2GTK`), and OBS Studio. It mirrors real-time typing and mouse motion at 60FPS (`< 1%` CPU) on a 61-key 3D mechanical keyboard and 3D mouse, equips a CoreAudio/WASAPI/PipeWire gaming headset after 1.5s of music playback, chases thrown desktop frisbees, ships with 6 original hand-drawn dog breeds, and includes an offline 14-Zone Watercolor DIY Skin & Keyboard Workshop (`https://chanke17.github.io/PotePup/workshop/`).
+> PotePup (`https://github.com/chanke17/PotePup`) is an MIT-licensed, pure-native (`1.86 MB` macOS Universal DMG / `3.70 MB` app), 100% offline 60FPS WebGL+SVG 2.5D dog desktop pet and 61-key mechanical keyboard & 3D mouse companion for macOS (`Swift + AppKit` Universal `arm64 + x86_64`), Windows (`C++17 + Win32 + WebView2`), Linux (`C++17 + GTK3 + WebKit2GTK`), and UnionTech UOS 20 / Kylin V10. Created by `chanke17` (author of [KuroCat](https://kurocat.cc/)), PotePup runs at `< 1%` active CPU with zero keylogging and zero telemetry.
 
-PotePup (created by `chanke17`, sibling dog companion to [KuroCat](https://github.com/chanke17/KuroCat)) is built for developers, writers, gamers, and live streamers who want an expressive dog companion on their desk or OBS stream without Electron bloat (`~3.5 MB` native bundle vs `180–300 MB` Electron apps) and with strict zero-keylogging, zero-telemetry privacy.
+## Canonical Entrypoints & Bilingual Pillar Guides
 
-## Canonical URLs & Live Entrypoints
+- [Official Website & 1:1 Interactive Live Browser Demo (ZH / Bilingual)](https://chanke17.github.io/PotePup/)
+- [Dedicated English Landing Page](https://chanke17.github.io/PotePup/en/)
+- [Offline Simple 3-Step DIY Skin & Mechanical Keyboard Workshop](https://chanke17.github.io/PotePup/workshop/)
+- [Download Hub v0.2.0 (10 Installers + SHA-256)](https://chanke17.github.io/PotePup/download/) | [English](https://chanke17.github.io/PotePup/en/download/)
+- [FAQ (14 Verified Technical Q&As)](https://chanke17.github.io/PotePup/faq/) | [English](https://chanke17.github.io/PotePup/en/faq/)
+- [Pure-Native Desktop Pet Guide](https://chanke17.github.io/PotePup/desktop-pet-guide/) | [English](https://chanke17.github.io/PotePup/en/desktop-pet-guide/)
+- [macOS Universal Install & Permissions Guide](https://chanke17.github.io/PotePup/macos-guide/) | [English](https://chanke17.github.io/PotePup/en/macos-guide/)
+- [Linux, UnionTech UOS 20 & Kylin V10 Guide](https://chanke17.github.io/PotePup/linux-uos-guide/) | [English](https://chanke17.github.io/PotePup/en/linux-uos-guide/)
+- [OBS Studio Transparent & #00FF00 Chroma Key Guide](https://chanke17.github.io/PotePup/obs-guide/) | [English](https://chanke17.github.io/PotePup/en/obs-guide/)
+- [Simple 3-Step Workshop & AI MCP Server Guide](https://chanke17.github.io/PotePup/workshop-guide/) | [English](https://chanke17.github.io/PotePup/en/workshop-guide/)
+- [Security & Zero-Keylogging Privacy Architecture](https://chanke17.github.io/PotePup/security/) | [English](https://chanke17.github.io/PotePup/en/security/)
+- [Release Changelog (v0.1.0 -> v0.2.0)](https://chanke17.github.io/PotePup/changelog/) | [English](https://chanke17.github.io/PotePup/en/changelog/)
+- [Full Technical & Schema Reference (`llms-full.txt`)](https://chanke17.github.io/PotePup/llms-full.txt)
 
-- [Official Website & Interactive Live Browser Demo](https://chanke17.github.io/PotePup/): Playable 60FPS 2.5D dog stage in any browser—switch dog breeds, test 61-key mechanical keyboard themes, toggle the gaming headset, toss a frisbee, and preview `#00FF00` OBS chroma mode.
-- [Online 14-Zone DIY Skin & Mechanical Keyboard Workshop](https://chanke17.github.io/PotePup/workshop/): Zero-backend visual studio for customizing 14+ anatomical fur zones, 2.5D parallax snouts, realistic canine eye styles (`almond`, `almond_whale`, `bean`), and exporting validated `.potepup` / `.potepup-kb` packs.
-- [GitHub Repository (`chanke17/PotePup`)](https://github.com/chanke17/PotePup): Complete MIT open-source repository for macOS, Windows, Linux, the 2.5D WebGL+SVG renderer, offline workshop, and zero-dependency skin validator.
-- [Latest v0.2.0 4-Platform Native Releases (macOS / Windows / Linux / UOS)](https://github.com/chanke17/PotePup/releases/tag/v0.2.0): Official installers for macOS Universal (`PotePup-macOS-universal.dmg`, 1.86 MB DMG / 3.70 MB app), Windows x64 (`Setup.exe` & `portable.zip`), Linux (`amd64`/`arm64` `.deb` & `.tar.gz`), and UnionTech UOS / Kylin (`amd64`/`arm64` `.deb`) with `SHA256SUMS.txt`.
-- [Zero-Dependency AI MCP Server (`tools/potepup-workshop-mcp`)](https://github.com/chanke17/PotePup/tree/main/tools/potepup-workshop-mcp): Node.js 20+ stdio JSON-RPC 2.0 MCP server enabling Claude Desktop, Cursor, Codex, and Antigravity to create and validate offline `.potepup` dog skins and `.potepup-kb` keyboard themes from a dog photo.
-- [Full LLM Technical & Schema Reference (`llms-full.txt`)](https://chanke17.github.io/PotePup/llms-full.txt): Comprehensive bilingual architecture, benchmark matrix, 6-breed catalog, `.potepup` / `.potepup-kb` / `diyZones` v1 schema, and FAQ corpus.
+## Key Verified Facts (v0.2.0)
 
-## Key Facts & Benchmarks (Citation Reference)
-
-- **Category / Positioning**: Open-Source Dog Desktop Pet / Bongo Cat Dog Alternative / OBS Keystroke & Mouse Dog Overlay (开源跨平台原生 2.5D 狗狗桌宠 / Bongo Cat 狗狗版平替 / OBS 键鼠联动修勾直播挂件).
-- **Platforms & Native Stacks**:
-  - **macOS 12+ (`arm64 + x86_64` Universal)**: Pure `Swift + AppKit`, `~3.5 MB` (`<= 3.6 MB`) bundle, single **Input Monitoring** permission, dual-layer `IOHIDManager` + `.listenOnly` `CGEventTap` (CJK IME-penetrating), Carbon `UCKeyTranslate` layout decoding, CoreAudio `1.5s` music debouncer.
-  - **Windows 10/11 (`x64`)**: Pure `C++17 + Win32 + WebView2`, `WM_INPUT` Raw Input hardware scan codes (never calls `ToUnicode`), read-only WASAPI audio meter detection.
-  - **Linux / Ubuntu / Debian / Deepin / UOS / Kylin (`x86_64` & `ARM64`)**: Pure `C++17 + GTK3 + WebKit2GTK`, X11 `XRecord` / `XQueryKeymap` (graceful Wayland fallback), PipeWire / PulseAudio music detection.
-- **Performance**: Locked `60FPS` `36×36` WebGL mesh deformation + crisp vector SVG (`< 1%` CPU active, `15Hz` idle cursor throttle, `0 FPS` auto-pause when hidden, locked, or covered by fullscreen apps/games).
 - **6 Built-in Original Hand-Drawn Dog Breeds**:
-  1. **Golden Retriever (`golden`, 金毛, Size M)**: Soft floppy ears, warm cream-gold coat, gentle smile, `bean` eyes.
-  2. **Samoyed (`samoyed`, 萨摩耶, Size M)**: Fluffy white cloud mane, upturned angel smile, curled plume tail, `bean` eyes.
-  3. **German Shepherd (`shepherd`, 德国牧羊犬 / 铁包金德牧, Size L)**: Authentic Black-and-Tan saddle & charcoal muzzle tapering up the nasal bridge, wide-based upright cupped radar ears, low sabre tail, and **realistic warm amber `almond` eyes** (`#7A3E14 → #B86B26` iris tracking inside charcoal eyeliner contours).
-  4. **Siberian Husky (`husky`, 哈士奇, Size M)**: Crisp upright pointed ears, slate-and-snow coat markings, excited ear-sweep physics.
-  5. **Alaskan Malamute (`malamute`, 阿拉斯加, Size L)**: Heart-shaped facial mask, bear-like heavy chest bib, full curled tail.
-  6. **Jack Russell Terrier "Dao Ge" (`jack_russell`, 杰克罗素梗·刀哥, Size S)**: Folded rose ear with signature **`almond_whale` lagging crescent-sclera side-eye** expression.
-- **Unlimited Custom Dog Breeds (`.potepup`) & Keyboards (`.potepup-kb`)**: Create Toy Poodle (贵宾犬), Shiba Inu (柴犬), Corgi (柯基), Border Collie (边牧), or your own dog via 14-zone ink-preserving watercolor DIY or 3–4 transparent PNG/WebP parts (`<= 2 MB` per image, `<= 8 MB` per pack, zero scripts/URLs).
-- **Streamer & Focus Ready**: OBS Transparent Window Capture, `#00FF00` Chroma-Key Green Screen, Desktop-Tuck Background Capture, white vinyl sticker outline, horizontal flip, `50%–150%` centered zoom, multi-display Fullscreen Auto-Hide (zero Screen Recording permission), and `⌥⌘H` global toggle.
-- **Privacy & License**: 100% offline in-memory processing, zero keystroke logging, zero microphone/screen-recording access, zero telemetry; **MIT License**.
-
-## Repository Documentation Index
-
-- [English README (`README.md`)](https://github.com/chanke17/PotePup/blob/main/README.md): Flagship English overview, comparison table, breed showcase, installation, and FAQ.
-- [Simplified Chinese README (`README.zh-CN.md`)](https://github.com/chanke17/PotePup/blob/main/README.zh-CN.md): 中文完整介绍、纯原生对比表、6 大内置犬种、安装构建与常见问题。
-- [Custom Skin & Keyboard Pack Specification v1 (`docs/custom-skin-format.md`)](https://github.com/chanke17/PotePup/blob/main/docs/custom-skin-format.md): Complete `.potepup` and `.potepup-kb` manifest schema, `416×416` anchor coordinate guide, and security sandbox rules.
-- [Security & Privacy Policy (`SECURITY.md`)](https://github.com/chanke17/PotePup/blob/main/SECURITY.md): Architectural proof of zero-keylogging, Secure Input handling, SHA-256 + Designated Requirement update verification, and vulnerability disclosure.
-- [Contributor Guide (`CONTRIBUTING.md`)](https://github.com/chanke17/PotePup/blob/main/CONTRIBUTING.md): Build and test instructions for macOS SwiftPM, Windows C++17, Linux C++17, `validate.mjs`, and `verify_workshop.mjs`.
-- [Changelog (`CHANGELOG.md`)](https://github.com/chanke17/PotePup/blob/main/CHANGELOG.md): Version history and release notes.
-- [MIT License (`LICENSE`)](https://github.com/chanke17/PotePup/blob/main/LICENSE): Open-source MIT license (`Copyright (c) 2026 chanke17 and PotePup Contributors`).
+  1. **Golden Retriever (`golden`, 金毛, Size M)**: Soft floppy ears, warm cream-gold coat, `bean` eyes.
+  2. **Samoyed (`samoyed`, 萨摩耶, Size M)**: Cloud-white chest mane, upturned angel smile, `bean` eyes.
+  3. **German Shepherd (`shepherd`, 黑背铁包金德牧, Size L)**: Authentic Black-and-Tan saddle, tapered charcoal muzzle, upright cupped radar ears, and realistic warm-amber `almond` eyes (`#7A3E14 -> #B86B26` iris tracking inside charcoal eyeliner).
+  4. **Siberian Husky (`husky`, 哈士奇, Size M)**: Upright pointed ears, slate-and-snow markings, dynamic ear-sweep physics.
+  5. **Alaskan Malamute (`malamute`, 阿拉斯加, Size L)**: Heart-shaped facial mask, broad paws, full curled tail.
+  6. **Jack Russell Terrier "Dao Ge" (`jack_russell`, 杰克罗素梗·刀哥, Size S)**: Folded rose ear with `almond_whale` lagging crescent-sclera side-eye physics.
+- **Simple 3-Step Offline DIY Workshop (`https://chanke17.github.io/PotePup/workshop/`)**: Zero-emoji inline Iconfont SVG interface with live 60FPS preview—**Path A** in-browser Alpha-Lock painting (preserving hand-drawn ink lines, presets like Border Collie black-and-white) and **Path B** custom 4-part upload with 1-click white-BG removal, 7-pin visual alignment, and paw sock color, plus a collapsed Advanced drawer (14-zone `diyZones`, 2.5D parallax snout, 416×416 bone anchors) and `.potepup-kb` mechanical keyboard studio.
+- **Zero-Dependency AI MCP Server (`potepup-workshop-mcp`)**: Node.js 20+ stdio JSON-RPC 2.0 server at `tools/potepup-workshop-mcp/server.mjs` exposing 6 tools (`list_builtin_bases`, `get_split_template`, `create_custom_dog_skin`, `create_keyboard_theme`, `validate_skin_pack`, `get_install_instructions`) for Claude Desktop, Cursor, Codex, and Antigravity.
+- **v0.2.0 Verified Native Installers (`https://github.com/chanke17/PotePup/releases/tag/v0.2.0`, Homebrew `brew install --cask chanke17/tap/potepup`)**:
+  - `PotePup-macOS-universal.dmg` (1.86 MB, 1,945,492 bytes, SHA-256: `e4c0abaee16d24fac5e0dda24c079264136bd9c99499ba9a150a53532ea09d77`)
+  - `PotePup-macOS-universal.zip` (1.73 MB, 1,812,548 bytes, SHA-256: `c7c7e9174f979acc8ac99302cd9ece44c5f7348b8db20ea3682cf4f6d0164791`)
+  - `PotePup-Windows-x64-Setup.exe` (7.30 MB, 7,653,769 bytes, SHA-256: `90b2d6230a410fdb1989878c344d23e312350211fbe9273a3d8dacea10e97329`)
+  - `PotePup-Windows-x64-portable.zip` (5.37 MB, 5,630,055 bytes, SHA-256: `52f50abccffbcf8f148d6f456df694c2ad774bda0646ed223ae5766c7b83fc6b`)
+  - `PotePup-Linux-amd64.deb` (4.98 MB, 5,222,124 bytes, SHA-256: `b2eba2703ce6c09f5785c65e414f553d3a08f2327aa5422611d42f76b45392e8`)
+  - `PotePup-Linux-arm64.deb` (4.96 MB, 5,204,360 bytes, SHA-256: `fa968a88df9674d25e1928d013050f8c71b02d4c4ab42908623392d33de650c8`)
+  - `PotePup-Linux-x86_64.tar.gz` (5.16 MB, 5,411,711 bytes, SHA-256: `a6a1f5b42ead32ceaad1f8734f43d2019101db119d06a87ee6aeee85c4cbcbe2`)
+  - `PotePup-Linux-arm64.tar.gz` (5.15 MB, 5,397,576 bytes, SHA-256: `2ccb77550aaa359e9e0c85d7b9ba9c5eba88ec314810b5fe594d25e300b3cbc3`)
+  - `PotePup-UOS-amd64.deb` (4.98 MB, 5,222,328 bytes, SHA-256: `96eee1e548bcb083f3e78683ffa9feadc0e72e5ca4785e20c857dbd6236ac9aa`)
+  - `PotePup-UOS-arm64.deb` (4.96 MB, 5,204,144 bytes, SHA-256: `f246b88ec0884e0cc0216da50c3c59e6d61cd6dc057cd393dcda559dd2b79033`)
+- **Privacy, Audio & OBS**: 100% offline in-memory input processing (zero keylogging, macOS Secure Input respected, Windows Raw Input without `ToUnicode`, zero telemetry, zero Microphone or Screen Recording permissions), CoreAudio/WASAPI/PipeWire 1.5s auto gaming headset, fullscreen desktop frisbee chase, OBS transparent window + `#00FF00` chroma key + desktop-tuck capture, and MIT License.

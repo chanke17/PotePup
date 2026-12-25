@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>PotePup 安全与隐私白皮书 — 零按键记录、MIT 开源透明与皮肤沙箱校验</title>
+  <meta name="description" content="了解 PotePup 零按键记录、零遥测与零多余权限架构：macOS Secure Input、Windows Raw Input、SHA-256 校验更新与零脚本 .potepup 皮肤沙箱。" />
+  <meta name="author" content="chanke17 &amp; PotePup Contributors" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#faf3e4" />
+  <link rel="canonical" href="https://chanke17.github.io/PotePup/security/" />
+  <link rel="alternate" hreflang="zh" href="https://chanke17.github.io/PotePup/security/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://chanke17.github.io/PotePup/security/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://chanke17.github.io/PotePup/security/" />
+  <link rel="alternate" hreflang="en" href="https://chanke17.github.io/PotePup/en/security/" />
+  <link rel="alternate" hreflang="x-default" href="https://chanke17.github.io/PotePup/security/" />
+  <link rel="icon" type="image/png" href="../assets/brand-icon.png" />
+  <link rel="apple-touch-icon" href="../assets/brand-icon.png" />
+  <link rel="alternate" type="text/plain" title="PotePup llms.txt" href="https://chanke17.github.io/PotePup/llms.txt" />
+  <link rel="alternate" type="text/plain" title="PotePup llms-full.txt" href="https://chanke17.github.io/PotePup/llms-full.txt" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PotePup" />
+  <meta property="og:title" content="PotePup 安全与隐私白皮书 — 零按键记录、MIT 开源透明与皮肤沙箱校验" />
+  <meta property="og:description" content="了解 PotePup 零按键记录、零遥测与零多余权限架构：macOS Secure Input、Windows Raw Input、SHA-256 校验更新与零脚本 .potepup 皮肤沙箱。" />
+  <meta property="og:url" content="https://chanke17.github.io/PotePup/security/" />
+  <meta property="og:image" content="https://chanke17.github.io/PotePup/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PotePup — Pure-Native Open-Source 2.5D Dog Desktop Pet" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PotePup 安全与隐私白皮书 — 零按键记录、MIT 开源透明与皮肤沙箱校验" />
+  <meta name="twitter:description" content="了解 PotePup 零按键记录、零遥测与零多余权限架构：macOS Secure Input、Windows Raw Input、SHA-256 校验更新与零脚本 .potepup 皮肤沙箱。" />
+  <meta name="twitter:image" content="https://chanke17.github.io/PotePup/assets/og-card.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://chanke17.github.io/PotePup/#organization",
+      "name": "PotePup",
+      "alternateName": [
+        "开源狗狗桌宠",
+        "PotePup Contributors"
+      ],
+      "url": "https://chanke17.github.io/PotePup/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://chanke17.github.io/PotePup/assets/brand-icon.png",
+        "width": 64,
+        "height": 64
+      },
+      "sameAs": [
+        "https://github.com/chanke17/PotePup",
+        "https://chanke17.github.io/PotePup/workshop/",
+        "https://kurocat.cc/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://chanke17.github.io/PotePup/#website",
+      "url": "https://chanke17.github.io/PotePup/",
+      "name": "PotePup",
+      "alternateName": [
+        "开源狗狗桌宠",
+        "PotePup Desktop Pet"
+      ],
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://chanke17.github.io/PotePup/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://chanke17.github.io/PotePup/#software",
+      "name": "PotePup",
+      "alternateName": "开源狗狗桌宠",
+      "applicationCategory": "DesktopEnhancementApplication",
+      "applicationSubCategory": "Desktop Pet & Keystroke Overlay",
+      "operatingSystem": "macOS 12+, Windows 10/11, Linux (Ubuntu/Debian/Arch/Fedora), UnionTech UOS 20, Kylin V10",
+      "softwareVersion": "0.2.0",
+      "fileSize": "1.86 MB (1,945,492 bytes macOS Universal DMG)",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "url": "https://chanke17.github.io/PotePup/",
+      "downloadUrl": "https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-macOS-universal.dmg",
+      "codeRepository": "https://github.com/chanke17/PotePup",
+      "screenshot": "https://chanke17.github.io/PotePup/assets/og-card.png",
+      "author": {
+        "@id": "https://chanke17.github.io/PotePup/#organization"
+      },
+      "publisher": {
+        "@id": "https://chanke17.github.io/PotePup/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://chanke17.github.io/PotePup/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "安全与隐私",
+          "item": "https://chanke17.github.io/PotePup/security/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "PotePup 安全与隐私架构说明",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@id": "https://chanke17.github.io/PotePup/#organization"
+      },
+      "publisher": {
+        "@id": "https://chanke17.github.io/PotePup/#organization"
+      },
+      "image": "https://chanke17.github.io/PotePup/assets/og-card.png"
+    }
+  ]
+}
+  </script>
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("../assets/vendor/fonts/archivo-var-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Yellowtail";
+      src: url("../assets/vendor/fonts/yellowtail-latin.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Serif SC VF";
+      src: url("../assets/vendor/noto-serif-sc-var-subset.woff2") format("woff2");
+      font-weight: 200 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --cream: #faf3e4;
+      --cream-deep: #f2e6cf;
+      --paper: #fffdf8;
+      --ink: #141110;
+      --ink-muted: #524944;
+      --tomato: #ef4a23;
+      --tomato-dark: #c93714;
+      --butter: #ffd46e;
+      --border: rgba(20, 17, 16, 0.13);
+      --shadow: 0 12px 32px rgba(20, 17, 16, 0.08);
+      --radius: 16px;
+      --font-sans: "Archivo", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      --font-serif: "Noto Serif SC VF", "Source Han Serif SC", "Songti SC", Georgia, serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      --font-script: "Yellowtail", cursive;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.72;
+      overflow-x: clip;
+    }
+    html[lang="zh-CN"] body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+    }
+    html[lang="zh-CN"] h1,
+    html[lang="zh-CN"] h2,
+    html[lang="zh-CN"] .lead {
+      font-family: var(--font-serif);
+    }
+    a { color: var(--tomato-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; height: auto; display: block; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: rgba(20, 17, 16, 0.06);
+      padding: 0.14em 0.42em;
+      border-radius: 6px;
+      word-break: break-word;
+    }
+    pre {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      background: #1b1715;
+      color: #faf3e4;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      line-height: 1.58;
+      border: 1px solid rgba(255, 212, 110, 0.22);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+      word-break: normal;
+    }
+    .code-block {
+      position: relative;
+      margin: 1rem 0 1.25rem;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.55rem;
+      background: var(--butter);
+      color: var(--ink);
+      border: 1px solid rgba(20, 17, 16, 0.18);
+      border-radius: 8px;
+      padding: 0.28rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+    .copy-btn:hover { background: #ffe08a; }
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    /* Shared Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(250, 243, 228, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      min-height: 68px;
+      padding: 0.55rem 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--ink);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      padding: 2px;
+      object-fit: contain;
+    }
+    .brand-wordmark {
+      font-family: var(--font-script);
+      font-size: 1.85rem;
+      line-height: 1;
+      color: var(--tomato);
+      transform: rotate(-5deg);
+    }
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+    .main-nav a {
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.4rem 0.68rem;
+      border-radius: 999px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+    }
+    .main-nav a:hover,
+    .main-nav a[aria-current="page"] {
+      background: rgba(239, 74, 35, 0.12);
+      color: var(--tomato-dark);
+      text-decoration: none;
+    }
+    .header-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.36rem 0.72rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .lang-switch:hover {
+      background: var(--ink);
+      color: var(--cream);
+      text-decoration: none;
+    }
+    /* Zero-JS Accessible Sponsor QR Popover via <details> */
+    .qr-details {
+      position: relative;
+    }
+    .qr-details summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.28rem 0.74rem 0.28rem 0.36rem;
+      background: var(--butter);
+      color: var(--ink);
+      border: 1.8px solid var(--tomato);
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .qr-details summary::-webkit-details-marker { display: none; }
+    .qr-mini {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #fff;
+      padding: 1px;
+      object-fit: cover;
+    }
+    .qr-popover {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      width: 268px;
+      max-width: calc(100vw - 24px);
+      background: var(--paper);
+      border: 2px solid var(--tomato);
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 20px 44px rgba(20, 17, 16, 0.24);
+      z-index: 80;
+      text-align: center;
+    }
+    .qr-popover img {
+      width: 210px;
+      height: 210px;
+      margin: 0.5rem auto 0.65rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .qr-popover-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--ink);
+      margin: 0;
+    }
+    .qr-popover-sub {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 0.25rem 0 0;
+    }
+    /* Main & Breadcrumbs */
+    main {
+      padding: 2rem 0 4rem;
+    }
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.25rem;
+    }
+    .breadcrumbs a { color: var(--ink-muted); }
+    .breadcrumbs a:hover { color: var(--tomato-dark); }
+    .hero-card {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 2rem 2.1rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      background: var(--butter);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.9rem;
+    }
+    h1 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(1.9rem, 3.8vw, 3rem);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    h2 {
+      margin: 2.3rem 0 0.85rem;
+      font-size: clamp(1.38rem, 2.4vw, 1.88rem);
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    h3 {
+      margin: 1.4rem 0 0.55rem;
+      font-size: 1.12rem;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .lead {
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      margin: 0 0 1.35rem;
+      max-width: 72ch;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.72rem;
+      margin-top: 1.15rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: 1.5px solid transparent;
+      transition: transform 0.16s ease, background-color 0.16s ease;
+      text-decoration: none;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--tomato); color: #fffdf8; }
+    .btn-primary:hover { background: var(--tomato-dark); }
+    .btn-secondary { background: var(--cream); color: var(--ink); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--butter); }
+    .btn-dark { background: var(--ink); color: var(--cream); }
+    .btn-dark:hover { background: #2c2623; }
+    .hero-media {
+      margin-top: 1.5rem;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: var(--cream-deep);
+    }
+    .hero-media img { width: 100%; height: auto; }
+    .facts-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1.5rem 0 0;
+    }
+    .fact-pill {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+    }
+    .fact-val {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--tomato-dark);
+      line-height: 1.2;
+    }
+    .fact-lbl {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .card {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      box-shadow: 0 6px 18px rgba(20, 17, 16, 0.04);
+      min-width: 0;
+    }
+    .card h3 { margin-top: 0.1rem; }
+    .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: var(--butter);
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
+    }
+    .badge-tomato {
+      background: rgba(239, 74, 35, 0.14);
+      color: var(--tomato-dark);
+    }
+    .sprite-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 12px;
+      background: var(--cream-deep);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .sprite-frame img {
+      position: absolute;
+      max-width: none;
+      height: auto;
+    }
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      margin: 1rem 0 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.78rem 0.95rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--cream-deep);
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .sha-cell {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      word-break: break-all;
+      color: var(--ink-muted);
+      max-width: 260px;
+    }
+    .callout {
+      background: #fff8e6;
+      border-left: 4px solid var(--tomato);
+      border-radius: 0 12px 12px 0;
+      padding: 1rem 1.2rem;
+      margin: 1.15rem 0 1.4rem;
+    }
+    .callout strong { color: var(--ink); }
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: 0.85rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .faq-item {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+    }
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      color: var(--tomato);
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-answer {
+      margin-top: 0.75rem;
+      padding-top: 0.7rem;
+      border-top: 1px dashed var(--border);
+      color: var(--ink-muted);
+    }
+    .faq-answer p { margin: 0 0 0.65rem; }
+    .faq-answer p:last-child { margin-bottom: 0; }
+    .step-list {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 1.5rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+    .step-list li {
+      position: relative;
+      padding: 1rem 1.15rem 1rem 3.4rem;
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+    }
+    .step-list li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 999px;
+      background: var(--tomato);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Shared Footer */
+    .site-footer {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 2.75rem 0 2.25rem;
+      margin-top: 2rem;
+    }
+    .site-footer a { color: rgba(250, 243, 228, 0.86); }
+    .site-footer a:hover { color: var(--butter); }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 2rem;
+      padding-bottom: 1.85rem;
+      border-bottom: 1px solid rgba(250, 243, 228, 0.16);
+    }
+    .footer-title {
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--butter);
+      font-weight: 800;
+      margin: 0 0 0.75rem;
+    }
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.42rem 1rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+    .footer-links-single {
+      grid-template-columns: 1fr;
+    }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 1.25rem;
+      font-size: 0.85rem;
+      color: rgba(250, 243, 228, 0.72);
+    }
+    .footer-sponsor-inline {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-top: 0.9rem;
+      background: rgba(250, 243, 228, 0.08);
+      border: 1px solid rgba(255, 212, 110, 0.28);
+      border-radius: 12px;
+      padding: 0.65rem;
+    }
+    .footer-sponsor-inline img {
+      width: 68px;
+      height: 68px;
+      border-radius: 8px;
+      background: #fff;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 900px) {
+      .facts-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+    @media (max-width: 640px) {
+      .header-inner { gap: 0.55rem; }
+      .main-nav { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 0.25rem; }
+      .hero-card { padding: 1.35rem 1.15rem; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .facts-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-links { grid-template-columns: 1fr; }
+    }
+  
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="../" class="brand" aria-label="PotePup 首页">
+        <img src="../assets/brand-icon.png" alt="PotePup icon" class="brand-icon" width="64" height="64" decoding="async" />
+        <span class="brand-wordmark">PotePup</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../">首页</a>
+        <a href="../#live-demo">在线试玩</a>
+        <a href="../download/">下载</a>
+        <a href="../desktop-pet-guide/">指南</a>
+        <a href="../workshop/">DIY 工坊</a>
+        <a href="https://github.com/chanke17/PotePup" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="header-tools">
+        <details class="qr-details">
+          <summary aria-label="赞赏支持 PotePup 微信收款码">
+            <img src="../assets/sponsor-qr.png" alt="WeChat Sponsor QR thumbnail" class="qr-mini" width="1037" height="1037" decoding="async" />
+            <span>赞赏码</span>
+          </summary>
+          <div class="qr-popover" role="dialog" aria-label="PotePup 微信赞赏码">
+            <p class="qr-popover-title">微信赞赏 · 支持 PotePup 持续开源</p>
+            <img src="../assets/sponsor-qr.png" alt="PotePup WeChat Sponsor QR Code" width="1037" height="1037" decoding="async" />
+            <p class="qr-popover-sub">100% MIT 开源免费，微信扫一扫请小狗吃份小零食。</p>
+          </div>
+        </details>
+        <a href="../en/security/" class="lang-switch" hreflang="en">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航"><a href="../">首页</a><span aria-hidden="true">/</span><span aria-current="page">安全与隐私</span></nav>
+      
+    <section class="hero-card">
+      <span class="kicker">MIT License · 零按键记录 · 零网络遥测</span>
+      <h1>PotePup 安全与隐私架构说明</h1>
+      <p class="lead">键鼠联动桌宠会感知硬件敲击节拍，因此隐私与安全是 PotePup 不可妥协的底层架构约束。全部原生宿主、更新校验器与皮肤沙箱均以 MIT 协议公开源码接受审计。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/chanke17/PotePup/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md on GitHub</a>
+        <a class="btn btn-secondary" href="https://github.com/chanke17/PotePup/security/advisories/new" target="_blank" rel="noopener">负责任漏洞披露</a>
+        <a class="btn btn-secondary" href="../.well-known/security.txt">/.well-known/security.txt</a>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <span class="badge badge-tomato">核心保证 01</span>
+        <h3>绝不记录按键与密码（零键盘记录器）</h3>
+        <p>硬件扫描码仅在本地易失内存中实时驱动 60FPS 前爪落键与键帽下沉动画，用完即弃：</p>
+        <ul>
+          <li><strong>macOS:</strong> <code>IOHIDManager</code> + <code>.listenOnly</code> <code>CGEventTap</code>；系统密码框启用安全输入（Secure Input）时底层自动静默。</li>
+          <li><strong>Windows:</strong> 仅读取 <code>WM_INPUT</code> Raw Input 硬件扫描码，绝不调用 <code>ToUnicode</code> 或读取 IME 文本缓存。</li>
+          <li><strong>Linux / UOS:</strong> 仅映射物理键码；本地活动统计仅保存纯整数计数，绝不落盘任何字符、剪贴板或窗口标题。</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="badge">核心保证 02</span>
+        <h3>零遥测、零麦克风与零录屏权限</h3>
+        <ul>
+          <li><strong>100% 离线运行:</strong> 原生客户端与离线工坊均不含任何统计埋点、外部 CDN 或账号云服务。</li>
+          <li><strong>只读音频活跃标志:</strong> 听歌 1.5 秒自动戴耳机仅检测扬声器输出状态，绝不请求麦克风权限或录制音频。</li>
+          <li><strong>只读窗口几何边界:</strong> 全屏自动避让仅比对窗口矩形坐标，零像素抓取、无需录屏权限。</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="badge">核心保证 03</span>
+        <h3>SHA-256 + 代码签名双重校验更新</h3>
+        <p>唯一可选的网络请求仅用于检查 GitHub Releases 官方更新。全部发布包提供 <code>SHA256SUMS.txt</code> 校验值，macOS 更新器在替换前强制验证 64 位 SHA-256 哈希与 <code>SecStaticCodeCheckValidity</code> Designated Requirement，任一不符即拒绝安装。</p>
+      </article>
+      <article class="card">
+        <span class="badge">核心保证 04</span>
+        <h3>强校验 .potepup 皮肤沙箱</h3>
+        <p>自定义皮肤包为纯数据格式。CLI 与运行时加载器强制校验单图 <code><= 2 MB</code>、解压总计 <code><= 8 MB</code>、分辨率 <code><= 2048×2048 px</code>、PNG/WebP 魔数与颜色白名单，自动拦截路径穿越、软链接、外链 URL、<code>&lt;script&gt;</code>、SVG 脚本、CSS 注入与原型链污染。</p>
+      </article>
+    </section>
+  
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">PotePup v0.2.0 · MIT Open Source</p>
+          <p style="margin:0;font-size:0.9rem;color:rgba(250,243,228,0.82);">纯原生 MIT 开源 2.5D 狗狗桌宠、61 键 3D 机械键盘与鼠标伴侣、极简 3 步 DIY 皮肤工坊与零依赖 AI MCP 服务，原生覆盖 macOS、Windows、Linux 与统信 UOS / 银河麒麟。</p>
+          <div class="footer-sponsor-inline">
+            <img src="../assets/sponsor-qr.png" alt="PotePup WeChat Sponsor QR" width="1037" height="1037" decoding="async" />
+            <div style="font-size:0.82rem;line-height:1.45;">
+              <strong style="color:#ffd46e;">微信赞赏支持</strong><br />
+              微信扫码请小狗吃小零食，助力新犬种与跨平台原生构建。
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="footer-title">文档与专题指南</p>
+          <ul class="footer-links">
+            <li><a href="../">中文首页</a></li>
+            <li><a href="../en/security/">English Site</a></li>
+            <li><a href="../download/">下载中心</a></li>
+            <li><a href="../faq/">常见问题</a></li>
+            <li><a href="../desktop-pet-guide/">桌宠指南</a></li>
+            <li><a href="../macos-guide/">macOS 指南</a></li>
+            <li><a href="../linux-uos-guide/">Linux / 统信 UOS</a></li>
+            <li><a href="../obs-guide/">OBS 直播指南</a></li>
+            <li><a href="../workshop-guide/">工坊与 MCP</a></li>
+            <li><a href="../security/">安全与隐私</a></li>
+            <li><a href="../changelog/">更新日志</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">项目生态与索引</p>
+          <ul class="footer-links footer-links-single">
+            <li><a href="../#live-demo">1:1 在线实时试玩</a></li>
+            <li><a href="../workshop/">离线 DIY 皮肤工坊</a></li>
+            <li><a href="https://github.com/chanke17/PotePup" target="_blank" rel="noopener">PotePup GitHub</a></li>
+            <li><a href="https://github.com/chanke17/PotePup/releases/tag/v0.2.0" target="_blank" rel="noopener">v0.2.0 安装包与校验</a></li>
+            <li><a href="https://kurocat.cc/" target="_blank" rel="noopener">KuroCat (同作者猫咪桌宠)</a></li>
+            <li><a href="../llms.txt">llms.txt</a> · <a href="../llms-full.txt">llms-full.txt</a></li>
+            <li><a href="../sitemap.xml">sitemap.xml</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 chanke17 &amp; PotePup Contributors · MIT License</span>
+        <span>更新于 2026-12-25</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var pre = btn.parentElement && btn.parentElement.querySelector("pre");
+          if (!pre) return;
+          var txt = pre.textContent || "";
+          var orig = btn.textContent;
+          var done = function () {
+            btn.textContent = btn.getAttribute("data-copied-label") || "Copied";
+            setTimeout(function () { btn.textContent = orig; }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done, done);
+          }
+        });
+      });
+      var qr = document.querySelector(".qr-details");
+      if (qr) {
+        document.addEventListener("click", function (e) {
+          if (qr.open && !qr.contains(e.target)) qr.open = false;
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && qr.open) qr.open = false;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

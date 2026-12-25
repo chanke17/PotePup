@@ -1,0 +1,5 @@
+Contact: https://github.com/chanke17/PotePup/security/advisories/new
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, zh
+Canonical: https://chanke17.github.io/PotePup/.well-known/security.txt
+Policy: https://github.com/chanke17/PotePup/blob/main/SECURITY.md
