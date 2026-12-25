@@ -1,8 +1,8 @@
 # PotePup Official Website — Search & Generative Engine Crawler Policy (SEO + GEO)
-# Canonical URL: https://chanke17.github.io/PotePup/
+# Canonical URL: https://potepup.kurocat.cc/
 # Repository: https://github.com/chanke17/PotePup
-# AI Summary: https://chanke17.github.io/PotePup/llms.txt
-# Full AI Reference: https://chanke17.github.io/PotePup/llms-full.txt
+# AI Summary: https://potepup.kurocat.cc/llms.txt
+# Full AI Reference: https://potepup.kurocat.cc/llms-full.txt
 
 User-agent: Googlebot
 Allow: /
@@ -58,4 +58,4 @@ Disallow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://chanke17.github.io/PotePup/sitemap.xml
+Sitemap: https://potepup.kurocat.cc/sitemap.xml

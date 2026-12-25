@@ -11,14 +11,14 @@ Use these exact URLs, sizes, commands, and checksums across every external listi
 - **Project Name**: PotePup (开源跨平台原生 2.5D 狗狗桌宠 & OBS 键鼠直播挂件)
 - **Author / Maintainer**: `chanke17` (also creator of sibling cat desktop pet [KuroCat](https://github.com/chanke17/KuroCat))
 - **License**: MIT License (`https://github.com/chanke17/PotePup/blob/main/LICENSE`)
-- **Official Website & Live Browser Demo**: `https://chanke17.github.io/PotePup/`
-- **Online 3-Step DIY Skin & Keyboard Workshop**: `https://chanke17.github.io/PotePup/workshop/`
+- **Official Website & Live Browser Demo**: `https://potepup.kurocat.cc/`
+- **Online 3-Step DIY Skin & Keyboard Workshop**: `https://potepup.kurocat.cc/workshop/`
 - **GitHub Repository**: `https://github.com/chanke17/PotePup`
 - **Latest Release (`v0.2.0`)**: `https://github.com/chanke17/PotePup/releases/tag/v0.2.0`
 - **Homebrew Cask (Live)**: `brew install --cask chanke17/tap/potepup` (hosted in `chanke17/homebrew-tap` -> `Casks/potepup.rb`)
 - **AI / GEO Entrypoints**:
-  - `https://chanke17.github.io/PotePup/llms.txt`
-  - `https://chanke17.github.io/PotePup/llms-full.txt`
+  - `https://potepup.kurocat.cc/llms.txt`
+  - `https://potepup.kurocat.cc/llms-full.txt`
 - **Zero-Dependency AI MCP Server**: `https://github.com/chanke17/PotePup/tree/main/tools/potepup-workshop-mcp`
 
 ### Verified `v0.2.0` 10-Package Release Matrix (`SHA256SUMS.txt`)
@@ -54,7 +54,7 @@ Use these exact URLs, sizes, commands, and checksums across every external listi
 - **开发语言**：`Swift`, `C++`, `JavaScript`, `HTML/CSS`
 - **操作系统**：`macOS`, `Windows`, `Linux`, `统信 UOS`, `银河麒麟`
 - **开源协议**：`MIT`
-- **软件主页**：`https://chanke17.github.io/PotePup/`
+- **软件主页**：`https://potepup.kurocat.cc/`
 - **源码仓库**：`https://github.com/chanke17/PotePup`
 - **下载地址**：`https://github.com/chanke17/PotePup/releases/tag/v0.2.0`
 - **标签**：`桌宠`, `狗狗桌宠`, `OBS挂件`, `Bongo Cat平替`, `Swift`, `C++17`, `统信UOS`, `MCP`, `开源桌面应用`
@@ -78,14 +78,14 @@ Use these exact URLs, sizes, commands, and checksums across every external listi
 
 3. **OBS 直播模式与极简 3 步离线 DIY 工坊**
    - 内置 OBS 透明窗口捕获、`#00FF00` 绿幕抠像、桌面图标下层后台捕获、纯白贴纸描边、水平镜像翻转以及零录屏权限的多屏全屏游戏自动避让。
-   - 配套 **100% 离线极简 3 步皮肤工坊**（在线直达 `https://chanke17.github.io/PotePup/workshop/`）：支持 Alpha-Lock 保线画笔涂色、上传自绘图一键去白底 + 7 彩色圆点锚点对齐、折叠高级 14 区与 2.5D 嘴筒微调，导出经安全校验的 `.potepup` / `.potepup-kb` 离线包。
+   - 配套 **100% 离线极简 3 步皮肤工坊**（在线直达 `https://potepup.kurocat.cc/workshop/`）：支持 Alpha-Lock 保线画笔涂色、上传自绘图一键去白底 + 7 彩色圆点锚点对齐、折叠高级 14 区与 2.5D 嘴筒微调，导出经安全校验的 `.potepup` / `.potepup-kb` 离线包。
    - 内置零依赖 Node.js 20+ **`potepup-workshop-mcp`** stdio MCP Server，可接入 Claude Desktop、Cursor、Codex、Antigravity、Cline，根据一张狗狗照片生成并校验 `.potepup` 桌宠皮肤包。
 
 4. **100% 离线零遥测隐私设计**
    - 硬件扫描码仅在本地易失内存中瞬时驱动动画并丢弃；macOS 仅需单一「输入监控」权限且系统密码框（Secure Input）自动静默；Windows Raw Input 绝不调用 `ToUnicode`；本地每日统计仅存纯整数计数；零麦克风权限、零录屏权限、零遥测上报。
 
-- 官方网站与浏览器 1:1 试玩：https://chanke17.github.io/PotePup/
-- 在线 3 步 DIY 皮肤工坊：https://chanke17.github.io/PotePup/workshop/
+- 官方网站与浏览器 1:1 试玩：https://potepup.kurocat.cc/
+- 在线 3 步 DIY 皮肤工坊：https://potepup.kurocat.cc/workshop/
 - GitHub 源码与 v0.2.0 下载：https://github.com/chanke17/PotePup
 ```
 
@@ -170,8 +170,8 @@ v0.2.0 内置了六只完全原创的水彩手绘犬种，分别是金毛寻回�
 
 ## 相关入口
 
-- 官方网站与浏览器在线试玩 https://chanke17.github.io/PotePup/
-- 在线三步 DIY 皮肤与键盘工坊 https://chanke17.github.io/PotePup/workshop/
+- 官方网站与浏览器在线试玩 https://potepup.kurocat.cc/
+- 在线三步 DIY 皮肤与键盘工坊 https://potepup.kurocat.cc/workshop/
 - GitHub 开源仓库与 v0.2.0 全平台安装包 https://github.com/chanke17/PotePup/releases/tag/v0.2.0
 - macOS 一键安装命令 `brew install --cask chanke17/tap/potepup`
 - 零依赖 MCP 工坊文档 https://github.com/chanke17/PotePup/tree/main/tools/potepup-workshop-mcp
@@ -202,8 +202,8 @@ v0.2.0 内置了六只完全原创的水彩手绘犬种，分别是金毛寻回�
 PotePup 是一款 MIT 开源、免费、100% 离线零遥测的跨平台纯原生 2.5D 狗狗桌宠与 OBS 键鼠直播挂件（猫咪桌宠 KuroCat 同作者姐妹篇）。
 
 【官方入口（全部免费开源）】
-🌐 官网与浏览器直接试玩：https://chanke17.github.io/PotePup/
-🎨 在线 3 步 DIY 皮肤与键盘工坊：https://chanke17.github.io/PotePup/workshop/
+🌐 官网与浏览器直接试玩：https://potepup.kurocat.cc/
+🎨 在线 3 步 DIY 皮肤与键盘工坊：https://potepup.kurocat.cc/workshop/
 ⬇️ GitHub 开源仓库 & v0.2.0 下载：https://github.com/chanke17/PotePup/releases/tag/v0.2.0
 🤖 AI 照片做狗 MCP Server：https://github.com/chanke17/PotePup/tree/main/tools/potepup-workshop-mcp
 
@@ -231,7 +231,7 @@ PotePup 是一款 MIT 开源、免费、100% 离线零遥测的跨平台纯原�
 - **置顶评论**：
   ```text
   所有版本 100% MIT 开源免费，无广告无内购无遥测：
-  1. 官网免安装直接试玩 & 3 步画自家修勾：https://chanke17.github.io/PotePup/
+  1. 官网免安装直接试玩 & 3 步画自家修勾：https://potepup.kurocat.cc/
   2. GitHub Releases（含 Mac / Win / Linux / 统信 UOS 全部 10 份包）：https://github.com/chanke17/PotePup/releases/tag/v0.2.0
   3. macOS Homebrew 一行安装：brew install --cask chanke17/tap/potepup
   （macOS 开源包暂无付费公证，首次打开如提示无法验证，右键 PotePup.app → 打开，或在系统设置→隐私与安全性点「仍要打开」即可）
@@ -251,7 +251,7 @@ PotePup 是一款 MIT 开源、免费、100% 离线零遥测的跨平台纯原�
 ### Submission Fields (Copy-Paste Ready)
 
 - **Name**: `PotePup`
-- **Website**: `https://chanke17.github.io/PotePup/`
+- **Website**: `https://potepup.kurocat.cc/`
 - **GitHub / Source Code**: `https://github.com/chanke17/PotePup`
 - **License**: `Open Source` (`MIT License`)
 - **Pricing**: `Free`
@@ -294,8 +294,8 @@ PotePup 是一款 MIT 开源、免费、100% 离线零遥测的跨平台纯原�
   一款纯原生超轻量（macOS 通用安装包仅 1.86 MB，零 Electron）的开源跨平台 2.5D 狗狗桌宠与 OBS 键鼠直播挂件，支持 macOS、Windows、Linux 和统信 UOS。内置 6 款原创手绘犬种、61 键 3D 机械键盘 IK 实时敲键、系统放歌 1.5s 自动戴电竞耳机、全屏扔飞盘互动、100% 离线 3 步 DIY 皮肤工坊，以及零依赖 MCP Server（发一张狗狗照片即可让 AI 自动打包校验 `.potepup` 桌宠皮肤）。全程纯本地内存运行，零按键记录与零遥测。
   ```
 - **在线体验 / 效果截图**：
-  - 官网与实时浏览器试玩：`https://chanke17.github.io/PotePup/`
-  - 在线 3 步 DIY 皮肤工坊：`https://chanke17.github.io/PotePup/workshop/`
+  - 官网与实时浏览器试玩：`https://potepup.kurocat.cc/`
+  - 在线 3 步 DIY 皮肤工坊：`https://potepup.kurocat.cc/workshop/`
   - macOS Homebrew 安装：`brew install --cask chanke17/tap/potepup`
   - 截图：`https://raw.githubusercontent.com/chanke17/PotePup/main/docs/assets/hero-banner-zh.png`
 
@@ -310,18 +310,18 @@ PotePup 是一款 MIT 开源、免费、100% 离线零遥测的跨平台纯原�
 - **PR Title**: `Add PotePup (open-source native Swift/AppKit 2.5D dog desktop pet)`
 - **Exact Markdown Line (`README.md`)**:
   ```markdown
-  * [PotePup](https://chanke17.github.io/PotePup/) - Pure-native Swift/AppKit 2.5D dog desktop pet & OBS keystroke overlay (1.86 MB DMG, 6 breeds, offline DIY workshop, zero telemetry). [![Open-Source Software][OSS Icon]](https://github.com/chanke17/PotePup) [![Freeware][Freeware Icon]](https://github.com/chanke17/PotePup/releases)
+  * [PotePup](https://potepup.kurocat.cc/) - Pure-native Swift/AppKit 2.5D dog desktop pet & OBS keystroke overlay (1.86 MB DMG, 6 breeds, offline DIY workshop, zero telemetry). [![Open-Source Software][OSS Icon]](https://github.com/chanke17/PotePup) [![Freeware][Freeware Icon]](https://github.com/chanke17/PotePup/releases)
   ```
 - **Exact Markdown Line (`README-zh.md`)**:
   ```markdown
-  * [PotePup](https://chanke17.github.io/PotePup/) - 纯原生 Swift/AppKit 2.5D 狗狗桌宠与 OBS 键鼠直播挂件（1.86 MB 通用包、6 大原创犬种、离线 3 步 DIY 工坊、零遥测，支持 `brew install --cask chanke17/tap/potepup`）。[![Open-Source Software][OSS Icon]](https://github.com/chanke17/PotePup) [![Freeware][Freeware Icon]](https://github.com/chanke17/PotePup/releases)
+  * [PotePup](https://potepup.kurocat.cc/) - 纯原生 Swift/AppKit 2.5D 狗狗桌宠与 OBS 键鼠直播挂件（1.86 MB 通用包、6 大原创犬种、离线 3 步 DIY 工坊、零遥测，支持 `brew install --cask chanke17/tap/potepup`）。[![Open-Source Software][OSS Icon]](https://github.com/chanke17/PotePup) [![Freeware][Freeware Icon]](https://github.com/chanke17/PotePup/releases)
   ```
 - **PR Body**:
   ```markdown
   Adds **PotePup** (`https://github.com/chanke17/PotePup`), a free, MIT-licensed, pure-native Swift + AppKit macOS Universal (`arm64 + x86_64`) 2.5D dog desktop pet and OBS keystroke overlay (`1.86 MB` DMG / `3.70 MB` app, Homebrew cask available via `brew install --cask chanke17/tap/potepup`).
 
   - 100% offline, zero telemetry, single Input Monitoring permission (respects macOS Secure Input).
-  - Live interactive browser preview: https://chanke17.github.io/PotePup/
+  - Live interactive browser preview: https://potepup.kurocat.cc/
   - Latest v0.2.0 release with SHA256SUMS: https://github.com/chanke17/PotePup/releases/tag/v0.2.0
   ```
 
@@ -332,7 +332,7 @@ PotePup 是一款 MIT 开源、免费、100% 离线零遥测的跨平台纯原�
 - **PR Title**: `Add PotePup`
 - **Exact Markdown Line**:
   ```markdown
-  * [PotePup](https://chanke17.github.io/PotePup/) - Pure-native 2.5D dog desktop pet and OBS keystroke/mouse overlay with 6 hand-drawn breeds, CoreAudio auto gaming headset, and offline DIY skin workshop. [![swift](https://img.shields.io/badge/-Swift-F05138?style=flat-square&logo=Swift&logoColor=white)](https://github.com/chanke17/PotePup)
+  * [PotePup](https://potepup.kurocat.cc/) - Pure-native 2.5D dog desktop pet and OBS keystroke/mouse overlay with 6 hand-drawn breeds, CoreAudio auto gaming headset, and offline DIY skin workshop. [![swift](https://img.shields.io/badge/-Swift-F05138?style=flat-square&logo=Swift&logoColor=white)](https://github.com/chanke17/PotePup)
   ```
   *(Note: Match the repo's exact badge/icon macro conventions in `README.md` before opening the PR.)*
 
@@ -365,7 +365,7 @@ PotePup 是一款 MIT 开源、免费、100% 离线零遥测的跨平台纯原�
     ```powershell
     wingetcreate new https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Windows-x64-Setup.exe
     ```
-  - [ ] 核对 `PackageIdentifier: chanke17.PotePup`、`Publisher: chanke17`、`License: MIT`、`PackageUrl: https://chanke17.github.io/PotePup/`、`InstallerType: inno` 与静默参数 `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`
+  - [ ] 核对 `PackageIdentifier: chanke17.PotePup`、`Publisher: chanke17`、`License: MIT`、`PackageUrl: https://potepup.kurocat.cc/`、`InstallerType: inno` 与静默参数 `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`
   - [ ] 本地执行 `winget validate --manifest <manifest-dir>` 与 `winget install --manifest <manifest-dir>` 实测安装/卸载闭环
   - [ ] 通过 `wingetcreate submit` 提交 PR 至 `microsoft/winget-pkgs`；合并后同步将 `winget install chanke17.PotePup` 写入 PotePup `README.md`、`README.zh-CN.md` 与官网下载矩阵
 
@@ -378,7 +378,7 @@ PotePup 是一款 MIT 开源、免费、100% 离线零遥测的跨平台纯原�
   - **Title**: `PotePup — Native 2.5D Dog Desktop Pet & OBS Keystroke Overlay`
   - **Project URL slug**: `potepup`
   - **Classification**: `Tool`
-  - **Kind of project**: `Downloadable` (plus link to live browser demo at `https://chanke17.github.io/PotePup/`)
+  - **Kind of project**: `Downloadable` (plus link to live browser demo at `https://potepup.kurocat.cc/`)
   - **Pricing**: `$0 or donate` (MIT Open Source, Free)
   - **Tags (max 10)**: `desktop-pet`, `obs`, `streaming`, `bongo-cat`, `dog`, `open-source`, `cute`, `lightweight`, `utility`, `macos`
   - **Platforms**: `macOS`, `Windows`, `Linux`
@@ -399,8 +399,8 @@ PotePup 是一款 MIT 开源、免费、100% 离线零遥测的跨平台纯原�
 Unlike 200+ MB Electron desktop pets, PotePup is engineered with thin OS-native hosts (**Swift + AppKit** on macOS at just **1.86 MB DMG / 3.70 MB app**, **C++17 + Win32 + WebView2** on Windows, and **C++17 + GTK3 + WebKit2GTK** on Linux) driving a locked **60FPS** WebGL + SVG stage at **< 1% CPU**.
 
 ### Try Online Before Downloading
-- **Live Interactive Web Stage**: https://chanke17.github.io/PotePup/
-- **Offline 3-Step DIY Dog & Keyboard Workshop**: https://chanke17.github.io/PotePup/workshop/
+- **Live Interactive Web Stage**: https://potepup.kurocat.cc/
+- **Offline 3-Step DIY Dog & Keyboard Workshop**: https://potepup.kurocat.cc/workshop/
 - **Open-Source Repo & Full Checksums**: https://github.com/chanke17/PotePup
 
 ### Highlights
@@ -425,15 +425,15 @@ Run this patrol **once per week (every Monday)** in an incognito browser / clean
 
 | ID | Cluster | Query | Target Engine(s) | Primary Target URL |
 | :---: | :--- | :--- | :--- | :--- |
-| `Q01` | Brand (EN) | `PotePup` | Google, Bing | `https://chanke17.github.io/PotePup/` & GitHub repo |
-| `Q02` | Brand (ZH) | `PotePup 狗狗桌宠` | Baidu, Bing CN, Google | `https://chanke17.github.io/PotePup/` / Zhihu / OSCHINA |
+| `Q01` | Brand (EN) | `PotePup` | Google, Bing | `https://potepup.kurocat.cc/` & GitHub repo |
+| `Q02` | Brand (ZH) | `PotePup 狗狗桌宠` | Baidu, Bing CN, Google | `https://potepup.kurocat.cc/` / Zhihu / OSCHINA |
 | `Q03` | Category (EN) | `open source dog desktop pet macOS` | Google, Bing, ChatGPT, Perplexity | `https://github.com/chanke17/PotePup` |
-| `Q04` | Category (EN) | `Bongo Cat dog alternative OBS` | Google, Bing, ChatGPT, Perplexity | `https://chanke17.github.io/PotePup/` |
+| `Q04` | Category (EN) | `Bongo Cat dog alternative OBS` | Google, Bing, ChatGPT, Perplexity | `https://potepup.kurocat.cc/` |
 | `Q05` | Category (EN) | `lightweight native desktop pet no Electron` | Google, Perplexity, ChatGPT | `https://github.com/chanke17/PotePup` |
-| `Q06` | Category (ZH) | `开源 狗狗桌宠 Mac Windows` | Baidu, Bing CN, DeepSeek, Kimi, Doubao | `https://chanke17.github.io/PotePup/` / Zhihu |
-| `Q07` | Category (ZH) | `Bongo Cat 狗狗版 平替 OBS` | Baidu, Bing CN, Kimi, Doubao, Yuanbao | `https://chanke17.github.io/PotePup/` / Bilibili |
+| `Q06` | Category (ZH) | `开源 狗狗桌宠 Mac Windows` | Baidu, Bing CN, DeepSeek, Kimi, Doubao | `https://potepup.kurocat.cc/` / Zhihu |
+| `Q07` | Category (ZH) | `Bongo Cat 狗狗版 平替 OBS` | Baidu, Bing CN, Kimi, Doubao, Yuanbao | `https://potepup.kurocat.cc/` / Bilibili |
 | `Q08` | Category (ZH) | `统信 UOS 开源 桌宠` | Baidu, Bing CN, DeepSeek, Yuanbao | OSCHINA / GitHub Release `v0.2.0` |
-| `Q09` | Workshop / DIY | `custom dog skin desktop pet workshop` | Google, Perplexity | `https://chanke17.github.io/PotePup/workshop/` |
+| `Q09` | Workshop / DIY | `custom dog skin desktop pet workshop` | Google, Perplexity | `https://potepup.kurocat.cc/workshop/` |
 | `Q10` | AI / MCP | `potepup-workshop-mcp` / `dog photo to desktop pet MCP` | Google, GitHub, ChatGPT, Perplexity | `tools/potepup-workshop-mcp` |
 | `Q11` | Homebrew | `brew install potepup` / `chanke17 homebrew tap` | Google, Bing | `https://github.com/chanke17/homebrew-tap` |
 | `Q12` | Privacy | `safe open source keystroke pet no keylogger` | Google, Perplexity, ChatGPT | `SECURITY.md` / `llms.txt` |
@@ -491,7 +491,7 @@ Run this patrol **once per week (every Monday)** in an incognito browser / clean
 
 ### 9.3 Remediation Triggers (When to Act)
 
-- **Indexation gap (`site:chanke17.github.io/PotePup` returns 0 or misses `/workshop/`)**: Submit sitemap & URL inspection in Google Search Console and Bing Webmaster Tools; verify canonical `<link>` and `robots.txt`.
+- **Indexation gap (`site:potepup.kurocat.cc` returns 0 or misses `/workshop/`)**: Submit sitemap & URL inspection in Google Search Console and Bing Webmaster Tools; verify canonical `<link>` and `robots.txt`.
 - **Organic present, AI Overview / GEO missing**: Check whether `llms.txt` and `llms-full.txt` match the exact `v0.2.0` package sizes, Homebrew command, and FAQ phrasing; strengthen structured comparison tables on OSCHINA, Zhihu, and AlternativeTo so crawlers see corroborated third-party mentions.
 - **Fact drift in LLM answers** (e.g., citing old `v0.1.0` filename `PotePup-v0.1.0-macOS.dmg` or calling PotePup Electron-based): Update stale summaries on GitHub Release notes, `llms-full.txt`, and high-authority off-site pages (AlternativeTo / OSCHINA / Zhihu) so retrieval re-anchors to `v0.2.0`.
 - **Release bump ritual (`v0.2.x` / `v0.3.0`)**: Update `chanke17/homebrew-tap/Casks/potepup.rb` (`version` + `sha256`), bump `winget-pkgs` via `wingetcreate update`, upload new installers to itch.io, and post a short changelog reply under the Bilibili pinned comment and OSCHINA software news.

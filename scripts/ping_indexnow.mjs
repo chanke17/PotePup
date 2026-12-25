@@ -21,6 +21,7 @@ const SITE_DIR = path.join(REPO_ROOT, "site");
 const DRY_RUN = process.argv.includes("--dry-run");
 
 const HOST = new URL(BASE_URL).host;
+const SITEMAP_URL = `${BASE_URL}/sitemap.xml`;
 const KEY_LOCATION = `${BASE_URL}/${INDEXNOW_KEY}.txt`;
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 
@@ -72,7 +73,14 @@ function readSitemapUrls() {
 
 function main() {
   const urls = readSitemapUrls();
-  console.log(`[ping_indexnow] Loaded ${urls.length} canonical URLs from site/sitemap.xml`);
+  console.log(`[ping_indexnow] Host: ${HOST} | Sitemap: ${SITEMAP_URL} (${urls.length} canonical URLs)`);
+
+  // 0. Verify live sitemap.xml
+  const sitemapCode = curlStatus(SITEMAP_URL);
+  if (sitemapCode !== 200) {
+    throw new Error(`Live sitemap check failed at ${SITEMAP_URL}: HTTP ${sitemapCode}`);
+  }
+  console.log(`[ping_indexnow] Verified live sitemap: ${SITEMAP_URL} (200 OK)`);
 
   // 1. Verify live key file
   const liveKey = curlText(KEY_LOCATION).trim();

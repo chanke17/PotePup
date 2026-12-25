@@ -1,7 +1,4 @@
-/* PotePup Workshop — Warm Cream Simple-First 3-Step Offline Studio
- * Zero external CDN · Compatible with file:// & static HTTP
- * Enforces .pet-dog-wrap (z-index:2) > #pet-peripherals (z-index:1) so paws stay over keycaps & mouse!
- */
+/* PotePup Workshop */
 :root{--bg:#f6f3ee;--surface:#fff;--surface-soft:#f3eee7;--surface-rail:#ebe4d9;--border:#e2d9cd;--border-strong:#cfc2b1;--ink:#241b14;--ink-2:#5b4c40;--ink-3:#8a7969;--accent:#d97706;--accent-hover:#b45309;--accent-soft:#fef3c7;--accent-ink:#78350f;--cta:#ea580c;--cta-hover:#c2410c;--cta-soft:#fff1e6;--ok-bg:#e7f6ec;--ok-border:#a7dfc0;--ok-ink:#166534;--err-bg:#fdecec;--err-border:#f5b4b4;--err-ink:#991b1b;--r-xl:18px;--r-lg:14px;--r-md:10px;--r-sm:8px;--shadow:0 1px 3px rgba(36,27,20,.05),0 2px 6px rgba(36,27,20,.03);--shadow-lift:0 10px 26px rgba(36,27,20,.09);--ease:cubic-bezier(.22,1,.36,1)}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}

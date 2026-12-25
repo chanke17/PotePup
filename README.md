@@ -12,8 +12,8 @@
   <a href="https://github.com/chanke17/PotePup/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/Release-v0.2.0-241A14?style=flat-square&labelColor=3E2D22" alt="Latest Release v0.2.0" /></a>
   <a href="https://github.com/chanke17/PotePup/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/macOS_Universal-~3.7_MB-E8892B?style=flat-square&labelColor=241A14" alt="macOS Universal ~3.7 MB" /></a>
   <img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20UOS-241A14?style=flat-square&labelColor=3E2D22" alt="macOS | Windows | Linux | UOS" />
-  <a href="https://chanke17.github.io/PotePup/"><img src="https://img.shields.io/badge/Live_Demo-Web_Stage-EF4A23?style=flat-square&labelColor=241A14" alt="Official Website & Live Browser Demo" /></a>
-  <a href="https://chanke17.github.io/PotePup/workshop/"><img src="https://img.shields.io/badge/DIY_Studio-14--Zone_Workshop-C87E3D?style=flat-square&labelColor=241A14" alt="14-Zone DIY Skin & Mechanical Keyboard Workshop" /></a>
+  <a href="https://potepup.kurocat.cc/"><img src="https://img.shields.io/badge/Live_Demo-Web_Stage-EF4A23?style=flat-square&labelColor=241A14" alt="Official Website & Live Browser Demo" /></a>
+  <a href="https://potepup.kurocat.cc/workshop/"><img src="https://img.shields.io/badge/DIY_Studio-14--Zone_Workshop-C87E3D?style=flat-square&labelColor=241A14" alt="14-Zone DIY Skin & Mechanical Keyboard Workshop" /></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/Privacy-100%25%20Offline%20%26%20Zero%20Telemetry-19B08D?style=flat-square&labelColor=241A14" alt="100% Offline & Zero Telemetry" /></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/AI_%2F_GEO-llms.txt-241A14?style=flat-square&labelColor=3E2D22" alt="llms.txt" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-241A14?style=flat-square&labelColor=3E2D22" alt="MIT License" /></a>
@@ -22,8 +22,8 @@
 <p align="center">
   <b>English</b> · <a href="README.zh-CN.md">简体中文</a>
   <br />
-  <a href="https://chanke17.github.io/PotePup/"><b>🌐 Official Website &amp; Live Browser Demo</b></a> ·
-  <a href="https://chanke17.github.io/PotePup/workshop/"><b>🎨 Online 14-Zone DIY Skin &amp; Keyboard Workshop</b></a> ·
+  <a href="https://potepup.kurocat.cc/"><b>🌐 Official Website &amp; Live Browser Demo</b></a> ·
+  <a href="https://potepup.kurocat.cc/workshop/"><b>🎨 Online 14-Zone DIY Skin &amp; Keyboard Workshop</b></a> ·
   <a href="https://github.com/chanke17/PotePup/releases/tag/v0.2.0"><b>⬇️ Download Installers (<code>v0.2.0</code> · macOS / Windows / Linux / UOS)</b></a> ·
   <a href="llms.txt"><code>llms.txt</code></a>
   <br />
@@ -75,7 +75,7 @@ Every built-in breed is **100% original hand-drawn gouache/watercolor artwork** 
 | **Alaskan Malamute** | 阿拉斯加雪橇犬 | `malamute` | Large (`L`) | `bean` | Heart-shaped facial mask, sturdy bear-like build with heavy chest bib & thick curled tail |
 | **Jack Russell Terrier ("Dao Ge")** | 杰克罗素梗（刀哥） | `jack_russell` | Small (`S`) | **`almond_whale`** | Compact brown-and-white folded rose ear with custom **"head turns first, lagging crescent-sclera side-eye"** micro-expression |
 
-> **Unlimited Custom Breeds via `.potepup`**: Want a **Toy Poodle (贵宾犬)**, **Shiba Inu (柴犬)**, **Pembroke Welsh Corgi (柯基)**, **Border Collie (边牧)**, **Doberman (杜宾)**, or your own real-life pup? Craft one in minutes in the **[Online 14-Zone DIY Workshop](https://chanke17.github.io/PotePup/workshop/)**, load ready-made packs from [`examples/`](examples/), or import any **3–4 part transparent PNG/WebP** `.potepup` archive via drag-and-drop!
+> **Unlimited Custom Breeds via `.potepup`**: Want a **Toy Poodle (贵宾犬)**, **Shiba Inu (柴犬)**, **Pembroke Welsh Corgi (柯基)**, **Border Collie (边牧)**, **Doberman (杜宾)**, or your own real-life pup? Craft one in minutes in the **[Online 14-Zone DIY Workshop](https://potepup.kurocat.cc/workshop/)**, load ready-made packs from [`examples/`](examples/), or import any **3–4 part transparent PNG/WebP** `.potepup` archive via drag-and-drop!
 
 ---
 
@@ -130,7 +130,7 @@ Every built-in breed is **100% original hand-drawn gouache/watercolor artwork** 
   <img src="docs/assets/diy-workshop-showcase.png" width="100%" alt="PotePup 14-Zone DIY Skin & Mechanical Keyboard Workshop showing 2.5D parallax black muzzle, four-eye tan brow pips, Shiba white snout & socks, heterochromia eyes, and visual anchor studio." />
 </p>
 
-Launch the Workshop instantly in your browser at **[chanke17.github.io/PotePup/workshop/](https://chanke17.github.io/PotePup/workshop/)** or open the **100% offline studio** bundled inside `PotePup.app` (`workshop/index.html`)—zero servers, zero accounts, zero image uploads:
+Launch the Workshop instantly in your browser at **[potepup.kurocat.cc/workshop/](https://potepup.kurocat.cc/workshop/)** or open the **100% offline studio** bundled inside `PotePup.app` (`workshop/index.html`)—zero servers, zero accounts, zero image uploads:
 
 - **2.5D Volumetric Parallax Snout**: Pick `soft_mask` (German Shepherd charcoal muzzle), `snout_patch`, or `bridge_mask` with dorsal nasal-bridge highlight, draggable `416×416` canvas handles, forward yaw/pitch parallax, and seamless closed-mouth smile blending.
 - **14+ Ink-Preserving Anatomical Fur & Face Zones**: Recolor fur while preserving hand-drawn dark ink outlines and watercolor shading folds across **crown, cheek base, 2.5D snout, brow pips/arches, blush, L/R heterochromia or realistic `almond` amber irises, outer ears, inner ear fluff, back saddle, chest & belly, hind legs, forelegs, 60FPS IK paw socks, tail base & tail tip**.
@@ -200,7 +200,7 @@ All 10 native platform packages and checksums are published on **[GitHub Release
 
 ### 2. Instant Live Browser Demo & Offline Workshop (Zero Install)
 
-- **Play Online Now**: **[Official Website & Live Demo (`chanke17.github.io/PotePup/`)](https://chanke17.github.io/PotePup/)** · **[Online 14-Zone DIY Workshop (`chanke17.github.io/PotePup/workshop/`)](https://chanke17.github.io/PotePup/workshop/)**
+- **Play Online Now**: **[Official Website & Live Demo (`potepup.kurocat.cc`)](https://potepup.kurocat.cc/)** · **[Online 14-Zone DIY Workshop (`potepup.kurocat.cc/workshop/`)](https://potepup.kurocat.cc/workshop/)**
 - **Run Locally**:
   ```bash
   python3 -m http.server 18880
@@ -251,7 +251,7 @@ Yes—<b>PotePup</b> is a purpose-built dog alternative to Bongo Cat for Twitch,
 <details open>
 <summary><b>4. How do I create custom dog breeds (like a Toy Poodle, Shiba Inu, or Corgi) or mechanical keyboard skins?</b></summary>
 <br />
-Open the <a href="https://chanke17.github.io/PotePup/workshop/"><b>Online 14-Zone DIY Workshop</b></a> (or the bundled offline <code>workshop/index.html</code>). You can either recolor 14+ anatomical fur zones, 2.5D parallax snouts, and canine eye styles (<code>almond</code>, <code>almond_whale</code>, <code>bean</code>) from any starter breed, or upload just <b>3–4 transparent PNG/WebP parts</b> (<code>core</code>, <code>tail</code>, optional <code>earLeft</code>/<code>earRight</code>)—the engine animates IK typing paws, blinking eyes, panting, and headphones automatically. Export a validated <code>.potepup</code> or <code>.potepup-kb</code> file and drag it onto PotePup.
+Open the <a href="https://potepup.kurocat.cc/workshop/"><b>Online 14-Zone DIY Workshop</b></a> (or the bundled offline <code>workshop/index.html</code>). You can either recolor 14+ anatomical fur zones, 2.5D parallax snouts, and canine eye styles (<code>almond</code>, <code>almond_whale</code>, <code>bean</code>) from any starter breed, or upload just <b>3–4 transparent PNG/WebP parts</b> (<code>core</code>, <code>tail</code>, optional <code>earLeft</code>/<code>earRight</code>)—the engine animates IK typing paws, blinking eyes, panting, and headphones automatically. Export a validated <code>.potepup</code> or <code>.potepup-kb</code> file and drag it onto PotePup.
 </details>
 
 <details>

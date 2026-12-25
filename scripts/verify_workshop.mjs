@@ -26,9 +26,10 @@ const VALIDATOR_CLI = path.join(REPO_ROOT, "tools", "potepup-skin-validator", "v
 const OUT_DIR = "/tmp/potepup-icons-336";
 const BLOCKED_PORTS = new Set([8765, 8766, 18765, 18767]);
 const ALLOWED_FOOTER_HREFS = [
-  "https://chanke17.github.io/PotePup/",
+  "https://potepup.kurocat.cc/",
   "https://github.com/chanke17/PotePup",
-  "https://kurocat.cc/"
+  "https://kurocat.cc/",
+  "https://beian.miit.gov.cn/"
 ];
 const EMOJI_RE = /[\p{Extended_Pictographic}\uFE0F\u2600-\u27BF]/u;
 

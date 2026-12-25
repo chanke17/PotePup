@@ -21,16 +21,19 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 const SITE_DIR = path.join(REPO_ROOT, "site");
 
-export const SITE_ORIGIN = "https://chanke17.github.io";
-export const BASE_PATH = "/PotePup";
+export const SITE_ORIGIN = "https://potepup.kurocat.cc";
+export const BASE_PATH = "";
 export const BASE_URL = `${SITE_ORIGIN}${BASE_PATH}`;
 export const LASTMOD = "2026-12-25";
 export const VERSION = "0.2.0";
 export const INDEXNOW_KEY = "22674f53604d64dc0479ff7f15a705b6";
 export const REPO_URL = "https://github.com/chanke17/PotePup";
 export const RELEASE_TAG_URL = `${REPO_URL}/releases/tag/v${VERSION}`;
+export const PRIMARY_DL_BASE = `${BASE_URL}/downloads/v${VERSION}`;
 export const RELEASE_DL_BASE = `${REPO_URL}/releases/download/v${VERSION}`;
 export const KUROCAT_URL = "https://kurocat.cc/";
+export const ICP_NUMBER = "京ICP备2025127017号";
+export const ICP_URL = "https://beian.miit.gov.cn/";
 export const OG_IMAGE_URL = `${BASE_URL}/assets/og-card.png`;
 
 // Exact verified v0.2.0 release assets from GitHub Releases API + SHA256SUMS.txt
@@ -312,7 +315,7 @@ function buildOrgAndBaseGraph() {
       "license": "https://opensource.org/licenses/MIT",
       "isAccessibleForFree": true,
       "url": `${BASE_URL}/`,
-      "downloadUrl": `${RELEASE_DL_BASE}/PotePup-macOS-universal.dmg`,
+      "downloadUrl": `${PRIMARY_DL_BASE}/PotePup-macOS-universal.dmg`,
       "codeRepository": REPO_URL,
       "screenshot": OG_IMAGE_URL,
       "author": { "@id": `${BASE_URL}/#organization` },
@@ -1142,7 +1145,7 @@ ${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2)
       </div>
       <div class="footer-bottom">
         <span>© 2026 chanke17 &amp; PotePup Contributors · MIT License</span>
-        <span>${isEn ? `Updated ${LASTMOD}` : `更新于 ${LASTMOD}`}</span>
+        <span><a href="${ICP_URL}" target="_blank" rel="noopener">${ICP_NUMBER}</a> · ${isEn ? `Updated ${LASTMOD}` : `更新于 ${LASTMOD}`}</span>
       </div>
     </div>
   </footer>
@@ -1346,12 +1349,12 @@ function buildDownloadPage(lang) {
   const rows = RELEASE_ASSETS.map((a) => `
     <tr>
       <td><strong>${esc(isEn ? a.platform : a.platformZh)}</strong><br /><span style="font-size:0.82rem;color:var(--ink-muted);">${esc(isEn ? a.arch : a.archZh)}</span></td>
-      <td><a href="${RELEASE_DL_BASE}/${a.name}" rel="noopener"><code>${a.name}</code></a>${a.recommended ? ` <span class="badge badge-tomato">${isEn ? "Recommended" : "推荐"}</span>` : ""}<br /><span style="font-size:0.82rem;color:var(--ink-muted);">${esc(isEn ? a.noteEn : a.noteZh)}</span></td>
+      <td><a href="${PRIMARY_DL_BASE}/${a.name}" rel="noopener"><code>${a.name}</code></a>${a.recommended ? ` <span class="badge badge-tomato">${isEn ? "Recommended" : "推荐"}</span>` : ""} · <a href="${RELEASE_DL_BASE}/${a.name}" target="_blank" rel="noopener" style="font-size:0.8rem;">${isEn ? "GitHub Mirror" : "GitHub 镜像"}</a><br /><span style="font-size:0.82rem;color:var(--ink-muted);">${esc(isEn ? a.noteEn : a.noteZh)}</span></td>
       <td style="white-space:nowrap;"><strong>${a.mb}</strong><br /><span style="font-size:0.8rem;color:var(--ink-muted);">${fmtBytes(a.bytes)} B</span></td>
       <td class="sha-cell">${a.sha256}</td>
     </tr>`).join("");
 
-  const shaVerifyMacLinux = `curl -fsSLO ${RELEASE_DL_BASE}/SHA256SUMS.txt
+  const shaVerifyMacLinux = `curl -fsSLO ${PRIMARY_DL_BASE}/SHA256SUMS.txt
 # macOS
 shasum -a 256 -c --ignore-missing SHA256SUMS.txt
 # Linux / UnionTech UOS / Kylin
@@ -1368,10 +1371,10 @@ sha256sum -c --ignore-missing SHA256SUMS.txt`;
         ? "All 10 official installers are built directly from MIT open-source code with exact verified byte sizes and SHA-256 digests from GitHub Releases."
         : "全部 10 份安装包均由 MIT 开源仓库自动构建，附带 GitHub Releases 实测精确字节数与完整 SHA-256 校验值，零捆绑、零遥测。"}</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="${RELEASE_DL_BASE}/PotePup-macOS-universal.dmg">macOS DMG (1.86 MB)</a>
-        <a class="btn btn-dark" href="${RELEASE_DL_BASE}/PotePup-Windows-x64-Setup.exe">Windows Setup (7.30 MB)</a>
-        <a class="btn btn-secondary" href="${RELEASE_DL_BASE}/PotePup-Linux-amd64.deb">Linux amd64.deb (4.98 MB)</a>
-        <a class="btn btn-secondary" href="${RELEASE_DL_BASE}/PotePup-UOS-amd64.deb">${isEn ? "UOS / Kylin .deb" : "统信 UOS / 麒麟 .deb"}</a>
+        <a class="btn btn-primary" href="${PRIMARY_DL_BASE}/PotePup-macOS-universal.dmg">macOS DMG (1.86 MB)</a>
+        <a class="btn btn-dark" href="${PRIMARY_DL_BASE}/PotePup-Windows-x64-Setup.exe">Windows Setup (7.30 MB)</a>
+        <a class="btn btn-secondary" href="${PRIMARY_DL_BASE}/PotePup-Linux-amd64.deb">Linux amd64.deb (4.98 MB)</a>
+        <a class="btn btn-secondary" href="${PRIMARY_DL_BASE}/PotePup-UOS-amd64.deb">${isEn ? "UOS / Kylin .deb" : "统信 UOS / 麒麟 .deb"}</a>
       </div>
     </section>
 
@@ -1384,8 +1387,8 @@ sha256sum -c --ignore-missing SHA256SUMS.txt`;
     <section>
       <h2>${isEn ? `Complete v${VERSION} Asset Matrix &amp; SHA-256 Checksums` : `v${VERSION} 全平台 10 份安装包与 SHA-256 校验清单`}</h2>
       <p>${isEn
-        ? `Official checksum manifest: <a href="${RELEASE_DL_BASE}/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a> (926 bytes) · <a href="${RELEASE_TAG_URL}" target="_blank" rel="noopener">GitHub Release v${VERSION}</a>.`
-        : `官方校验清单：<a href="${RELEASE_DL_BASE}/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>（926 字节）· <a href="${RELEASE_TAG_URL}" target="_blank" rel="noopener">GitHub Release v${VERSION}</a>。`}</p>
+        ? `Official checksum manifest: <a href="${PRIMARY_DL_BASE}/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a> (926 bytes, direct origin) · <a href="${RELEASE_TAG_URL}" target="_blank" rel="noopener">GitHub Release v${VERSION} Mirror</a>.`
+        : `官方校验清单：<a href="${PRIMARY_DL_BASE}/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>（926 字节，国内直连源）· <a href="${RELEASE_TAG_URL}" target="_blank" rel="noopener">GitHub Release v${VERSION} 备用镜像</a>。`}</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -1734,7 +1737,7 @@ function buildMacosGuide(lang) {
         ? "Built in pure Swift + AppKit with a 1.86 MB Universal DMG (3.70 MB app). Learn how to install via DMG or Homebrew, grant Input Monitoring cleanly once, handle Gatekeeper, and locate local data files."
         : "纯 Swift + AppKit 原生打造，Universal 双架构 DMG 仅 1.86 MB（解压后 .app 3.70 MB）。本指南详解安装步骤、单一「输入监控」权限持久化、Gatekeeper 首次放行与 CoreAudio 自动耳机机制。"}</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="${RELEASE_DL_BASE}/PotePup-macOS-universal.dmg">${isEn ? "Download macOS Universal DMG (1.86 MB)" : "下载 macOS 通用 DMG（1.86 MB）"}</a>
+        <a class="btn btn-primary" href="${PRIMARY_DL_BASE}/PotePup-macOS-universal.dmg">${isEn ? "Download macOS Universal DMG (1.86 MB)" : "下载 macOS 通用 DMG（1.86 MB）"}</a>
         <a class="btn btn-secondary" href="../download/">${isEn ? "All Checksums" : "查看校验值"}</a>
       </div>
     </section>
@@ -1864,8 +1867,8 @@ cd PotePup-Linux-x86_64
         ? "Built in pure C++17 + GTK3 + WebKit2GTK against a Debian Buster glibc 2.28 baseline with automatic runtime WebKit2GTK 4.1 -> 4.0 fallback—one clean native architecture spanning modern Ubuntu 24.04, Arch, Fedora, UnionTech UOS 20, and Kylin V10."
         : "采用纯 C++17 + GTK3 + WebKit2GTK 架构，基于 Debian Buster glibc 2.28 基线编译并在运行时自动完成 WebKit2GTK 4.1 -> 4.0 回退，一套原生架构平滑覆盖 Ubuntu 22.04/24.04、Debian、Arch、Fedora、统信 UOS 20 与银河麒麟 V10。"}</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="${RELEASE_DL_BASE}/PotePup-Linux-amd64.deb">Linux amd64.deb (4.98 MB)</a>
-        <a class="btn btn-dark" href="${RELEASE_DL_BASE}/PotePup-UOS-amd64.deb">${isEn ? "UOS / Kylin amd64.deb" : "统信 UOS / 麒麟 amd64.deb"}</a>
+        <a class="btn btn-primary" href="${PRIMARY_DL_BASE}/PotePup-Linux-amd64.deb">Linux amd64.deb (4.98 MB)</a>
+        <a class="btn btn-dark" href="${PRIMARY_DL_BASE}/PotePup-UOS-amd64.deb">${isEn ? "UOS / Kylin amd64.deb" : "统信 UOS / 麒麟 amd64.deb"}</a>
         <a class="btn btn-secondary" href="../download/">${isEn ? "ARM64 & Tarballs" : "查看 ARM64 与压缩包"}</a>
       </div>
     </section>
@@ -2585,7 +2588,7 @@ Policy: ${REPO_URL}/blob/main/SECURITY.md
 
 function buildLlmsTxt() {
   const assetBullets = RELEASE_ASSETS.map(
-    (a) => `  - \`${a.name}\` (${a.mb}, ${fmtBytes(a.bytes)} bytes, SHA-256: \`${a.sha256}\`)`
+    (a) => `  - \`${a.name}\` (${a.mb}, ${fmtBytes(a.bytes)} bytes, SHA-256: \`${a.sha256}\`) — Primary: ${PRIMARY_DL_BASE}/${a.name} | GitHub Mirror: ${RELEASE_DL_BASE}/${a.name}`
   ).join("\n");
 
   return `# PotePup — Pure-Native Open-Source 2.5D Dog Desktop Pet & 61-Key Mechanical Keyboard Companion (开源跨平台纯原生狗狗桌宠)
@@ -2619,15 +2622,16 @@ function buildLlmsTxt() {
   6. **Jack Russell Terrier "Dao Ge" (\`jack_russell\`, 杰克罗素梗·刀哥, Size S)**: Folded rose ear with \`almond_whale\` lagging crescent-sclera side-eye physics.
 - **Simple 3-Step Offline DIY Workshop (\`${BASE_URL}/workshop/\`)**: Zero-emoji inline Iconfont SVG interface with live 60FPS preview—**Path A** in-browser Alpha-Lock painting (preserving hand-drawn ink lines, presets like Border Collie black-and-white) and **Path B** custom 4-part upload with 1-click white-BG removal, 7-pin visual alignment, and paw sock color, plus a collapsed Advanced drawer (14-zone \`diyZones\`, 2.5D parallax snout, 416×416 bone anchors) and \`.potepup-kb\` mechanical keyboard studio.
 - **Zero-Dependency AI MCP Server (\`potepup-workshop-mcp\`)**: Node.js 20+ stdio JSON-RPC 2.0 server at \`tools/potepup-workshop-mcp/server.mjs\` exposing 6 tools (\`list_builtin_bases\`, \`get_split_template\`, \`create_custom_dog_skin\`, \`create_keyboard_theme\`, \`validate_skin_pack\`, \`get_install_instructions\`) for Claude Desktop, Cursor, Codex, and Antigravity.
-- **v${VERSION} Verified Native Installers (\`${RELEASE_TAG_URL}\`, Homebrew \`brew install --cask chanke17/tap/potepup\`)**:
+- **v${VERSION} Verified Native Installers (Primary Direct Mirror: \`${PRIMARY_DL_BASE}/\`, Secondary GitHub Mirror: \`${RELEASE_TAG_URL}\`, Homebrew \`brew install --cask chanke17/tap/potepup\`)**:
 ${assetBullets}
+  - \`SHA256SUMS.txt\` (926 bytes) — Primary: ${PRIMARY_DL_BASE}/SHA256SUMS.txt | GitHub Mirror: ${RELEASE_DL_BASE}/SHA256SUMS.txt
 - **Privacy, Audio & OBS**: 100% offline in-memory input processing (zero keylogging, macOS Secure Input respected, Windows Raw Input without \`ToUnicode\`, zero telemetry, zero Microphone or Screen Recording permissions), CoreAudio/WASAPI/PipeWire 1.5s auto gaming headset, fullscreen desktop frisbee chase, OBS transparent window + \`#00FF00\` chroma key + desktop-tuck capture, and MIT License.
 `;
 }
 
 function buildLlmsFullTxt() {
   const assetTable = RELEASE_ASSETS.map(
-    (a) => `| ${a.platform} | ${a.arch} | \`${a.name}\` | ${a.mb} (${fmtBytes(a.bytes)} B) | \`${a.sha256}\` |`
+    (a) => `| ${a.platform} | ${a.arch} | \`${a.name}\` | ${a.mb} (${fmtBytes(a.bytes)} B) | \`${a.sha256}\` | [Origin](${PRIMARY_DL_BASE}/${a.name}) · [GitHub](${RELEASE_DL_BASE}/${a.name}) |`
   ).join("\n");
 
   const faqCorpus = getFaqItems("en")
@@ -2656,12 +2660,13 @@ ${PILLAR_SLUGS.map((p) => `- \`${BASE_URL}/${p.slug}/\` | \`${BASE_URL}/en/${p.s
 
 ## 2. Verified v${VERSION} Release Matrix (10 Installers + \`SHA256SUMS.txt\`)
 
-- Release Tag: \`${RELEASE_TAG_URL}\`
-- Checksum Manifest: \`${RELEASE_DL_BASE}/SHA256SUMS.txt\` (926 bytes)
+- Primary Origin Download Mirror: \`${PRIMARY_DL_BASE}/\`
+- Secondary GitHub Release Tag: \`${RELEASE_TAG_URL}\`
+- Checksum Manifest: \`${PRIMARY_DL_BASE}/SHA256SUMS.txt\` (926 bytes; GitHub Mirror: \`${RELEASE_DL_BASE}/SHA256SUMS.txt\`)
 - macOS Homebrew Cask: \`brew install --cask chanke17/tap/potepup\`
 
-| Platform | Architecture | Filename | Exact Size | SHA-256 |
-| :--- | :--- | :--- | :--- | :--- |
+| Platform | Architecture | Filename | Exact Size | SHA-256 | Mirrors |
+| :--- | :--- | :--- | :--- | :--- | :--- |
 ${assetTable}
 
 ---

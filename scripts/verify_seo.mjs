@@ -17,7 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { BASE_URL, BASE_PATH, INDEXNOW_KEY, LASTMOD, PILLAR_SLUGS } from "./build_seo_pages.mjs";
+import { BASE_URL, BASE_PATH, INDEXNOW_KEY, LASTMOD, PILLAR_SLUGS, ICP_NUMBER, ICP_URL } from "./build_seo_pages.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -113,11 +113,11 @@ function resolveDeployedTarget(pageRel, rawUrl) {
   const clean = rawUrl.split("#")[0].split("?")[0];
   if (!clean) return { ok: true, internalUrl: null };
 
-  // Handle root-absolute /PotePup/... paths (used by 404.html)
+  // Handle root-absolute paths (used by 404.html)
   let relFromRoot = null;
-  if (clean.startsWith(`${BASE_PATH}/`)) {
+  if (BASE_PATH && clean.startsWith(`${BASE_PATH}/`)) {
     relFromRoot = clean.slice(`${BASE_PATH}/`.length);
-  } else if (clean === BASE_PATH) {
+  } else if (BASE_PATH && clean === BASE_PATH) {
     relFromRoot = "";
   } else if (clean.startsWith("/")) {
     relFromRoot = clean.slice(1);
@@ -201,6 +201,11 @@ for (const page of ALL_BILINGUAL_PAGES) {
   // OG + Twitter card
   if (!html.includes('property="og:image"') || !html.includes('name="twitter:card"')) {
     fail(`${page.rel}: missing OpenGraph or Twitter card tags`);
+  }
+
+  // ICP filing footer verification
+  if (!html.includes(ICP_NUMBER) || !html.includes(ICP_URL)) {
+    fail(`${page.rel}: missing ICP filing link (${ICP_NUMBER} -> ${ICP_URL})`);
   }
 
   // JSON-LD validation

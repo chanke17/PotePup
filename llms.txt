@@ -4,19 +4,19 @@
 
 ## Canonical Entrypoints & Bilingual Pillar Guides
 
-- [Official Website & 1:1 Interactive Live Browser Demo (ZH / Bilingual)](https://chanke17.github.io/PotePup/)
-- [Dedicated English Landing Page](https://chanke17.github.io/PotePup/en/)
-- [Offline Simple 3-Step DIY Skin & Mechanical Keyboard Workshop](https://chanke17.github.io/PotePup/workshop/)
-- [Download Hub v0.2.0 (10 Installers + SHA-256)](https://chanke17.github.io/PotePup/download/) | [English](https://chanke17.github.io/PotePup/en/download/)
-- [FAQ (14 Verified Technical Q&As)](https://chanke17.github.io/PotePup/faq/) | [English](https://chanke17.github.io/PotePup/en/faq/)
-- [Pure-Native Desktop Pet Guide](https://chanke17.github.io/PotePup/desktop-pet-guide/) | [English](https://chanke17.github.io/PotePup/en/desktop-pet-guide/)
-- [macOS Universal Install & Permissions Guide](https://chanke17.github.io/PotePup/macos-guide/) | [English](https://chanke17.github.io/PotePup/en/macos-guide/)
-- [Linux, UnionTech UOS 20 & Kylin V10 Guide](https://chanke17.github.io/PotePup/linux-uos-guide/) | [English](https://chanke17.github.io/PotePup/en/linux-uos-guide/)
-- [OBS Studio Transparent & #00FF00 Chroma Key Guide](https://chanke17.github.io/PotePup/obs-guide/) | [English](https://chanke17.github.io/PotePup/en/obs-guide/)
-- [Simple 3-Step Workshop & AI MCP Server Guide](https://chanke17.github.io/PotePup/workshop-guide/) | [English](https://chanke17.github.io/PotePup/en/workshop-guide/)
-- [Security & Zero-Keylogging Privacy Architecture](https://chanke17.github.io/PotePup/security/) | [English](https://chanke17.github.io/PotePup/en/security/)
-- [Release Changelog (v0.1.0 -> v0.2.0)](https://chanke17.github.io/PotePup/changelog/) | [English](https://chanke17.github.io/PotePup/en/changelog/)
-- [Full Technical & Schema Reference (`llms-full.txt`)](https://chanke17.github.io/PotePup/llms-full.txt)
+- [Official Website & 1:1 Interactive Live Browser Demo (ZH / Bilingual)](https://potepup.kurocat.cc/)
+- [Dedicated English Landing Page](https://potepup.kurocat.cc/en/)
+- [Offline Simple 3-Step DIY Skin & Mechanical Keyboard Workshop](https://potepup.kurocat.cc/workshop/)
+- [Download Hub v0.2.0 (10 Installers + SHA-256)](https://potepup.kurocat.cc/download/) | [English](https://potepup.kurocat.cc/en/download/)
+- [FAQ (14 Verified Technical Q&As)](https://potepup.kurocat.cc/faq/) | [English](https://potepup.kurocat.cc/en/faq/)
+- [Pure-Native Desktop Pet Guide](https://potepup.kurocat.cc/desktop-pet-guide/) | [English](https://potepup.kurocat.cc/en/desktop-pet-guide/)
+- [macOS Universal Install & Permissions Guide](https://potepup.kurocat.cc/macos-guide/) | [English](https://potepup.kurocat.cc/en/macos-guide/)
+- [Linux, UnionTech UOS 20 & Kylin V10 Guide](https://potepup.kurocat.cc/linux-uos-guide/) | [English](https://potepup.kurocat.cc/en/linux-uos-guide/)
+- [OBS Studio Transparent & #00FF00 Chroma Key Guide](https://potepup.kurocat.cc/obs-guide/) | [English](https://potepup.kurocat.cc/en/obs-guide/)
+- [Simple 3-Step Workshop & AI MCP Server Guide](https://potepup.kurocat.cc/workshop-guide/) | [English](https://potepup.kurocat.cc/en/workshop-guide/)
+- [Security & Zero-Keylogging Privacy Architecture](https://potepup.kurocat.cc/security/) | [English](https://potepup.kurocat.cc/en/security/)
+- [Release Changelog (v0.1.0 -> v0.2.0)](https://potepup.kurocat.cc/changelog/) | [English](https://potepup.kurocat.cc/en/changelog/)
+- [Full Technical & Schema Reference (`llms-full.txt`)](https://potepup.kurocat.cc/llms-full.txt)
 
 ## Key Verified Facts (v0.2.0)
 
@@ -27,17 +27,18 @@
   4. **Siberian Husky (`husky`, 哈士奇, Size M)**: Upright pointed ears, slate-and-snow markings, dynamic ear-sweep physics.
   5. **Alaskan Malamute (`malamute`, 阿拉斯加, Size L)**: Heart-shaped facial mask, broad paws, full curled tail.
   6. **Jack Russell Terrier "Dao Ge" (`jack_russell`, 杰克罗素梗·刀哥, Size S)**: Folded rose ear with `almond_whale` lagging crescent-sclera side-eye physics.
-- **Simple 3-Step Offline DIY Workshop (`https://chanke17.github.io/PotePup/workshop/`)**: Zero-emoji inline Iconfont SVG interface with live 60FPS preview—**Path A** in-browser Alpha-Lock painting (preserving hand-drawn ink lines, presets like Border Collie black-and-white) and **Path B** custom 4-part upload with 1-click white-BG removal, 7-pin visual alignment, and paw sock color, plus a collapsed Advanced drawer (14-zone `diyZones`, 2.5D parallax snout, 416×416 bone anchors) and `.potepup-kb` mechanical keyboard studio.
+- **Simple 3-Step Offline DIY Workshop (`https://potepup.kurocat.cc/workshop/`)**: Zero-emoji inline Iconfont SVG interface with live 60FPS preview—**Path A** in-browser Alpha-Lock painting (preserving hand-drawn ink lines, presets like Border Collie black-and-white) and **Path B** custom 4-part upload with 1-click white-BG removal, 7-pin visual alignment, and paw sock color, plus a collapsed Advanced drawer (14-zone `diyZones`, 2.5D parallax snout, 416×416 bone anchors) and `.potepup-kb` mechanical keyboard studio.
 - **Zero-Dependency AI MCP Server (`potepup-workshop-mcp`)**: Node.js 20+ stdio JSON-RPC 2.0 server at `tools/potepup-workshop-mcp/server.mjs` exposing 6 tools (`list_builtin_bases`, `get_split_template`, `create_custom_dog_skin`, `create_keyboard_theme`, `validate_skin_pack`, `get_install_instructions`) for Claude Desktop, Cursor, Codex, and Antigravity.
-- **v0.2.0 Verified Native Installers (`https://github.com/chanke17/PotePup/releases/tag/v0.2.0`, Homebrew `brew install --cask chanke17/tap/potepup`)**:
-  - `PotePup-macOS-universal.dmg` (1.86 MB, 1,945,492 bytes, SHA-256: `e4c0abaee16d24fac5e0dda24c079264136bd9c99499ba9a150a53532ea09d77`)
-  - `PotePup-macOS-universal.zip` (1.73 MB, 1,812,548 bytes, SHA-256: `c7c7e9174f979acc8ac99302cd9ece44c5f7348b8db20ea3682cf4f6d0164791`)
-  - `PotePup-Windows-x64-Setup.exe` (7.30 MB, 7,653,769 bytes, SHA-256: `90b2d6230a410fdb1989878c344d23e312350211fbe9273a3d8dacea10e97329`)
-  - `PotePup-Windows-x64-portable.zip` (5.37 MB, 5,630,055 bytes, SHA-256: `52f50abccffbcf8f148d6f456df694c2ad774bda0646ed223ae5766c7b83fc6b`)
-  - `PotePup-Linux-amd64.deb` (4.98 MB, 5,222,124 bytes, SHA-256: `b2eba2703ce6c09f5785c65e414f553d3a08f2327aa5422611d42f76b45392e8`)
-  - `PotePup-Linux-arm64.deb` (4.96 MB, 5,204,360 bytes, SHA-256: `fa968a88df9674d25e1928d013050f8c71b02d4c4ab42908623392d33de650c8`)
-  - `PotePup-Linux-x86_64.tar.gz` (5.16 MB, 5,411,711 bytes, SHA-256: `a6a1f5b42ead32ceaad1f8734f43d2019101db119d06a87ee6aeee85c4cbcbe2`)
-  - `PotePup-Linux-arm64.tar.gz` (5.15 MB, 5,397,576 bytes, SHA-256: `2ccb77550aaa359e9e0c85d7b9ba9c5eba88ec314810b5fe594d25e300b3cbc3`)
-  - `PotePup-UOS-amd64.deb` (4.98 MB, 5,222,328 bytes, SHA-256: `96eee1e548bcb083f3e78683ffa9feadc0e72e5ca4785e20c857dbd6236ac9aa`)
-  - `PotePup-UOS-arm64.deb` (4.96 MB, 5,204,144 bytes, SHA-256: `f246b88ec0884e0cc0216da50c3c59e6d61cd6dc057cd393dcda559dd2b79033`)
+- **v0.2.0 Verified Native Installers (Primary Direct Mirror: `https://potepup.kurocat.cc/downloads/v0.2.0/`, Secondary GitHub Mirror: `https://github.com/chanke17/PotePup/releases/tag/v0.2.0`, Homebrew `brew install --cask chanke17/tap/potepup`)**:
+  - `PotePup-macOS-universal.dmg` (1.86 MB, 1,945,492 bytes, SHA-256: `e4c0abaee16d24fac5e0dda24c079264136bd9c99499ba9a150a53532ea09d77`) — Primary: https://potepup.kurocat.cc/downloads/v0.2.0/PotePup-macOS-universal.dmg | GitHub Mirror: https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-macOS-universal.dmg
+  - `PotePup-macOS-universal.zip` (1.73 MB, 1,812,548 bytes, SHA-256: `c7c7e9174f979acc8ac99302cd9ece44c5f7348b8db20ea3682cf4f6d0164791`) — Primary: https://potepup.kurocat.cc/downloads/v0.2.0/PotePup-macOS-universal.zip | GitHub Mirror: https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-macOS-universal.zip
+  - `PotePup-Windows-x64-Setup.exe` (7.30 MB, 7,653,769 bytes, SHA-256: `90b2d6230a410fdb1989878c344d23e312350211fbe9273a3d8dacea10e97329`) — Primary: https://potepup.kurocat.cc/downloads/v0.2.0/PotePup-Windows-x64-Setup.exe | GitHub Mirror: https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Windows-x64-Setup.exe
+  - `PotePup-Windows-x64-portable.zip` (5.37 MB, 5,630,055 bytes, SHA-256: `52f50abccffbcf8f148d6f456df694c2ad774bda0646ed223ae5766c7b83fc6b`) — Primary: https://potepup.kurocat.cc/downloads/v0.2.0/PotePup-Windows-x64-portable.zip | GitHub Mirror: https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Windows-x64-portable.zip
+  - `PotePup-Linux-amd64.deb` (4.98 MB, 5,222,124 bytes, SHA-256: `b2eba2703ce6c09f5785c65e414f553d3a08f2327aa5422611d42f76b45392e8`) — Primary: https://potepup.kurocat.cc/downloads/v0.2.0/PotePup-Linux-amd64.deb | GitHub Mirror: https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Linux-amd64.deb
+  - `PotePup-Linux-arm64.deb` (4.96 MB, 5,204,360 bytes, SHA-256: `fa968a88df9674d25e1928d013050f8c71b02d4c4ab42908623392d33de650c8`) — Primary: https://potepup.kurocat.cc/downloads/v0.2.0/PotePup-Linux-arm64.deb | GitHub Mirror: https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Linux-arm64.deb
+  - `PotePup-Linux-x86_64.tar.gz` (5.16 MB, 5,411,711 bytes, SHA-256: `a6a1f5b42ead32ceaad1f8734f43d2019101db119d06a87ee6aeee85c4cbcbe2`) — Primary: https://potepup.kurocat.cc/downloads/v0.2.0/PotePup-Linux-x86_64.tar.gz | GitHub Mirror: https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Linux-x86_64.tar.gz
+  - `PotePup-Linux-arm64.tar.gz` (5.15 MB, 5,397,576 bytes, SHA-256: `2ccb77550aaa359e9e0c85d7b9ba9c5eba88ec314810b5fe594d25e300b3cbc3`) — Primary: https://potepup.kurocat.cc/downloads/v0.2.0/PotePup-Linux-arm64.tar.gz | GitHub Mirror: https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-Linux-arm64.tar.gz
+  - `PotePup-UOS-amd64.deb` (4.98 MB, 5,222,328 bytes, SHA-256: `96eee1e548bcb083f3e78683ffa9feadc0e72e5ca4785e20c857dbd6236ac9aa`) — Primary: https://potepup.kurocat.cc/downloads/v0.2.0/PotePup-UOS-amd64.deb | GitHub Mirror: https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-UOS-amd64.deb
+  - `PotePup-UOS-arm64.deb` (4.96 MB, 5,204,144 bytes, SHA-256: `f246b88ec0884e0cc0216da50c3c59e6d61cd6dc057cd393dcda559dd2b79033`) — Primary: https://potepup.kurocat.cc/downloads/v0.2.0/PotePup-UOS-arm64.deb | GitHub Mirror: https://github.com/chanke17/PotePup/releases/download/v0.2.0/PotePup-UOS-arm64.deb
+  - `SHA256SUMS.txt` (926 bytes) — Primary: https://potepup.kurocat.cc/downloads/v0.2.0/SHA256SUMS.txt | GitHub Mirror: https://github.com/chanke17/PotePup/releases/download/v0.2.0/SHA256SUMS.txt
 - **Privacy, Audio & OBS**: 100% offline in-memory input processing (zero keylogging, macOS Secure Input respected, Windows Raw Input without `ToUnicode`, zero telemetry, zero Microphone or Screen Recording permissions), CoreAudio/WASAPI/PipeWire 1.5s auto gaming headset, fullscreen desktop frisbee chase, OBS transparent window + `#00FF00` chroma key + desktop-tuck capture, and MIT License.

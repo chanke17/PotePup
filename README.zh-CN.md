@@ -12,8 +12,8 @@
   <a href="https://github.com/chanke17/PotePup/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/Release-v0.2.0-241A14?style=flat-square&labelColor=3E2D22" alt="最新版本 v0.2.0" /></a>
   <a href="https://github.com/chanke17/PotePup/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/macOS_%E9%80%9A%E7%94%A8%E5%8C%85-~3.7_MB-E8892B?style=flat-square&labelColor=241A14" alt="macOS Universal ~3.7 MB" /></a>
   <img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20%E7%BB%9F%E4%BF%A1UOS-241A14?style=flat-square&labelColor=3E2D22" alt="macOS | Windows | Linux | 统信 UOS" />
-  <a href="https://chanke17.github.io/PotePup/"><img src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91_%26_%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%8E%A9-Live_Demo-EF4A23?style=flat-square&labelColor=241A14" alt="官方网站与浏览器在线试玩" /></a>
-  <a href="https://chanke17.github.io/PotePup/workshop/"><img src="https://img.shields.io/badge/DIY_%E5%B7%A5%E5%9D%8A-14%E5%8C%BA%E6%8D%A2%E8%82%A4%E4%B8%8E%E9%94%AE%E7%9B%98-C87E3D?style=flat-square&labelColor=241A14" alt="在线 14 区 DIY 皮肤与机械键盘工坊" /></a>
+  <a href="https://potepup.kurocat.cc/"><img src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91_%26_%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%8E%A9-Live_Demo-EF4A23?style=flat-square&labelColor=241A14" alt="官方网站与浏览器在线试玩" /></a>
+  <a href="https://potepup.kurocat.cc/workshop/"><img src="https://img.shields.io/badge/DIY_%E5%B7%A5%E5%9D%8A-14%E5%8C%BA%E6%8D%A2%E8%82%A4%E4%B8%8E%E9%94%AE%E7%9B%98-C87E3D?style=flat-square&labelColor=241A14" alt="在线 14 区 DIY 皮肤与机械键盘工坊" /></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/%E9%9A%90%E7%A7%81-100%25%20%E7%BA%AF%E6%9C%AC%E5%9C%B0%E9%9B%B6%E9%81%A5%E6%B5%8B-19B08D?style=flat-square&labelColor=241A14" alt="100% 纯本地零遥测" /></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/AI_%2F_GEO-llms.txt-241A14?style=flat-square&labelColor=3E2D22" alt="llms.txt" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-241A14?style=flat-square&labelColor=3E2D22" alt="MIT 开源协议" /></a>
@@ -22,8 +22,8 @@
 <p align="center">
   <a href="README.md">English</a> · <b>简体中文</b>
   <br />
-  <a href="https://chanke17.github.io/PotePup/"><b>🌐 官方网站 &amp; 浏览器在线试玩</b></a> ·
-  <a href="https://chanke17.github.io/PotePup/workshop/"><b>🎨 在线 14 区 DIY 皮肤与机械键盘工坊</b></a> ·
+  <a href="https://potepup.kurocat.cc/"><b>🌐 官方网站 &amp; 浏览器在线试玩</b></a> ·
+  <a href="https://potepup.kurocat.cc/workshop/"><b>🎨 在线 14 区 DIY 皮肤与机械键盘工坊</b></a> ·
   <a href="https://github.com/chanke17/PotePup/releases/tag/v0.2.0"><b>⬇️ 下载全平台安装包（<code>v0.2.0</code> · macOS / Windows / Linux / 统信 UOS）</b></a> ·
   <a href="llms.txt"><code>llms.txt</code></a>
   <br />
@@ -75,7 +75,7 @@ macOS 版采用纯 **Swift + AppKit** 原生打造 **Universal 双架构（`arm6
 | **阿拉斯加雪橇犬** | Alaskan Malamute | `malamute` | 大型（`L`） | `bean` | 桃心面具、憨厚大熊体格与厚实胸围绒毛、饱满大卷尾 |
 | **杰克罗素梗（刀哥）** | Jack Russell Terrier | `jack_russell` | 小型（`S`） | **`almond_whale`** | 紧凑白棕单侧折耳，定制经典**「头先转、眼珠滞后斜视露半月眼白」**傲娇微表情 |
 
-> **通过 `.potepup` 无限扩展任意犬种**：想要 **贵宾犬 / 泰迪（Toy Poodle）**、**柴犬（Shiba Inu）**、**柯基（Corgi）**、**边境牧羊犬（Border Collie）**、**杜宾（Doberman）** 或把自家毛孩子放上桌面？直接打开 **[在线 14 区 DIY 工坊](https://chanke17.github.io/PotePup/workshop/)** 一键调色烘焙、加载 [`examples/`](examples/) 示例包，或仅用 **3–4 张透明 PNG/WebP 部件图**拖入窗口即可热切换！
+> **通过 `.potepup` 无限扩展任意犬种**：想要 **贵宾犬 / 泰迪（Toy Poodle）**、**柴犬（Shiba Inu）**、**柯基（Corgi）**、**边境牧羊犬（Border Collie）**、**杜宾（Doberman）** 或把自家毛孩子放上桌面？直接打开 **[在线 14 区 DIY 工坊](https://potepup.kurocat.cc/workshop/)** 一键调色烘焙、加载 [`examples/`](examples/) 示例包，或仅用 **3–4 张透明 PNG/WebP 部件图**拖入窗口即可热切换！
 
 ---
 
@@ -130,7 +130,7 @@ macOS 版采用纯 **Swift + AppKit** 原生打造 **Universal 双架构（`arm6
   <img src="docs/assets/diy-workshop-showcase.png" width="100%" alt="PotePup 14 区 DIY 皮肤与机械键盘工坊：支持 2.5D 视差黑口套、四眼豆眉、柴犬白嘴套白手套、鸳鸯异色瞳与可视化骨骼锚点校准。" />
 </p>
 
-可直接浏览器访问 **[在线 14 区 DIY 工坊（`chanke17.github.io/PotePup/workshop/`）](https://chanke17.github.io/PotePup/workshop/)**，或打开随 `PotePup.app` 内置的 **100% 离线工坊**（`workshop/index.html`）——零服务器、免登录、绝不上传任何图片：
+可直接浏览器访问 **[在线 14 区 DIY 工坊（`potepup.kurocat.cc/workshop/`）](https://potepup.kurocat.cc/workshop/)**，或打开随 `PotePup.app` 内置的 **100% 离线工坊**（`workshop/index.html`）——零服务器、免登录、绝不上传任何图片：
 
 - **2.5D 视差伪立体嘴筒**：支持 `soft_mask`（德牧炭黑渐变口套）、`snout_patch`（立体圆吻块）、`bridge_mask`（连鼻梁面罩），可在 `416×416` 画布上直接拖拽位置与尺寸手柄，转头时呈现立体前突透视并自动同步闭嘴微笑底色。
 - **14+ 分区保线水彩重染色 + 真实眼型选择**：自由调节 **头顶、脸颊、2.5D 嘴筒、豆眉/弧眉、腮红、眼型（`almond` 杏仁琥珀眼 / `almond_whale` 斜视眼 / `bean` 豆眼）及左右异色虹膜、耳外廓、耳内绒、背鞍披肩、前胸腹部、后腿、双前腿、IK 动态前爪袜套、尾身与尾尖**。
@@ -200,7 +200,7 @@ macOS 版采用纯 **Swift + AppKit** 原生打造 **Universal 双架构（`arm6
 
 ### 2. 在线网页试玩与离线 DIY 工坊（免安装即刻体验）
 
-- **在线直达**：**[官方网站 & 实时互动试玩（`chanke17.github.io/PotePup/`）](https://chanke17.github.io/PotePup/)** · **[在线 14 区 DIY 皮肤与键盘工坊（`chanke17.github.io/PotePup/workshop/`）](https://chanke17.github.io/PotePup/workshop/)**
+- **在线直达**：**[官方网站 & 实时互动试玩（`potepup.kurocat.cc`）](https://potepup.kurocat.cc/)** · **[在线 14 区 DIY 皮肤与键盘工坊（`potepup.kurocat.cc/workshop/`）](https://potepup.kurocat.cc/workshop/)**
 - **本地启动**：
   ```bash
   python3 -m http.server 18880
@@ -251,7 +251,7 @@ macOS 版采用纯 **Swift + AppKit** 原生打造 **Universal 双架构（`arm6
 <details open>
 <summary><b>4. 如何把自家小狗（如贵宾犬、柴犬、柯基、边牧）做成自定义桌宠或定制机械键盘皮肤？</b></summary>
 <br />
-直接打开 <a href="https://chanke17.github.io/PotePup/workshop/"><b>在线 14 区 DIY 工坊</b></a>（或内置离线 <code>workshop/index.html</code>）：既可以基于内置犬种对全身 14+ 色块、2.5D 立体嘴筒与真实犬科眼型（<code>almond</code> 杏仁琥珀眼 / <code>almond_whale</code> / <code>bean</code>）自由调色，也只需上传 <b>3–4 张透明 PNG/WebP 部件图</b>（<code>core</code>、<code>tail</code>、可选双耳），60FPS 打字双前爪、眨眼追鼠、吐舌哈气与电竞耳机均由引擎自动生成，一键导出 <code>.potepup</code> 或 <code>.potepup-kb</code> 拖入窗口即可生效。
+直接打开 <a href="https://potepup.kurocat.cc/workshop/"><b>在线 14 区 DIY 工坊</b></a>（或内置离线 <code>workshop/index.html</code>）：既可以基于内置犬种对全身 14+ 色块、2.5D 立体嘴筒与真实犬科眼型（<code>almond</code> 杏仁琥珀眼 / <code>almond_whale</code> / <code>bean</code>）自由调色，也只需上传 <b>3–4 张透明 PNG/WebP 部件图</b>（<code>core</code>、<code>tail</code>、可选双耳），60FPS 打字双前爪、眨眼追鼠、吐舌哈气与电竞耳机均由引擎自动生成，一键导出 <code>.potepup</code> 或 <code>.potepup-kb</code> 拖入窗口即可生效。
 </details>
 
 <details>
