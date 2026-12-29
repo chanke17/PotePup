@@ -3,8 +3,8 @@
  * PotePup Static SEO + GEO Comprehensive Verification Suite (Zero npm deps)
  *
  * Validates:
- *  - All 20 canonical bilingual HTML pages + 404.html exist
- *  - site/sitemap.xml is valid UTF-8 no-BOM XML with 21 canonical URLs & 5-tag hreflang clusters
+ *  - All canonical bilingual HTML pages + 404.html exist
+ *  - site/sitemap.xml is valid UTF-8 no-BOM XML with all canonical URLs & 5-tag hreflang clusters
  *  - Exact canonical parity & 100% bidirectional 5-tag hreflang symmetry across HTML & sitemap
  *  - Valid JSON-LD on every page with Organization sameAs & ZERO aggregateRating/reviewCount
  *  - Every <img> has alt, width, height; NO loading="lazy" on sponsor QR or hero images
@@ -437,7 +437,7 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`[verify_seo] PASS — ${ALL_BILINGUAL_PAGES.length} bilingual pages + 404.html + 21 sitemap URLs verified`);
+console.log(`[verify_seo] PASS — ${ALL_BILINGUAL_PAGES.length} bilingual pages + 404.html + ${ALL_BILINGUAL_PAGES.length + 1} sitemap URLs verified`);
 console.log(`  - JSON-LD blocks validated: ${totalJsonLdBlocks} (0 aggregateRating)`);
 console.log(`  - Internal links/assets checked: ${totalLinksChecked} (0 broken, 0 orphan pages)`);
 console.log(`  - 5-tag hreflang symmetry: 100% | robots.txt + security.txt + IndexNow + llms*.txt synced | 0 banned tokens/PII`);

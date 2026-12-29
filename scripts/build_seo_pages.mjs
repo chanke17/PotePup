@@ -5,10 +5,10 @@
  *
  * Generates:
  *  - site/en/index.html
- *  - 9 bilingual pillar page pairs (18 pages) under site/<slug>/ and site/en/<slug>/
+ *  - 10 bilingual pillar page pairs (20 pages) under site/<slug>/ and site/en/<slug>/
  *  - site/404.html (noindex, follow)
  *  - site/robots.txt
- *  - site/sitemap.xml (UTF-8 no-BOM, 21 canonical URLs with 5-tag hreflang clusters)
+ *  - site/sitemap.xml (UTF-8 no-BOM, 23 canonical URLs with 5-tag hreflang clusters)
  *  - site/.well-known/security.txt (RFC 9116)
  *  - site/<INDEXNOW_KEY>.txt
  *  - llms.txt, llms-full.txt, site/llms.txt, site/llms-full.txt (byte-identical)
@@ -24,7 +24,7 @@ const SITE_DIR = path.join(REPO_ROOT, "site");
 export const SITE_ORIGIN = "https://potepup.kurocat.cc";
 export const BASE_PATH = "";
 export const BASE_URL = `${SITE_ORIGIN}${BASE_PATH}`;
-export const LASTMOD = "2026-12-25";
+export const LASTMOD = "2026-12-29";
 export const VERSION = "0.2.0";
 export const INDEXNOW_KEY = "22674f53604d64dc0479ff7f15a705b6";
 export const REPO_URL = "https://github.com/chanke17/PotePup";
@@ -172,6 +172,7 @@ export const PILLAR_SLUGS = [
   { slug: "linux-uos-guide", zh: "Linux / 统信 UOS", en: "Linux & UOS Guide", priority: "0.85" },
   { slug: "obs-guide", zh: "OBS 直播指南", en: "OBS Guide", priority: "0.85" },
   { slug: "workshop-guide", zh: "工坊与 MCP", en: "Workshop & MCP", priority: "0.9" },
+  { slug: "custom-dog-skins", zh: "自定义狗狗皮肤", en: "Custom Dog Skins", priority: "0.9" },
   { slug: "security", zh: "安全与隐私", en: "Security & Privacy", priority: "0.8" },
   { slug: "changelog", zh: "更新日志", en: "Changelog", priority: "0.75" }
 ];
@@ -1332,6 +1333,10 @@ function getGuideBlurb(slug, lang) {
       en: "Simple 3-Step Workshop (Alpha-Lock painting & 1-click cutout) plus potepup-workshop-mcp.",
       zh: "极简 3 步皮肤工坊（防出界涂色、一键去白底、7 点对齐）与 AI MCP 接入指南。"
     },
+    "custom-dog-skins": {
+      en: "6 built-in hand-drawn dog breeds, .potepup v1 architecture, Border Collie painting, Bichon Frise cutout & AI MCP.",
+      zh: "6 款内置手绘犬种、.potepup v1 架构、边牧防出界涂色、比熊 4 分件去白底与 AI MCP 看照片做桌宠。"
+    },
     security: {
       en: "Zero-keylogging architecture, Secure Input, SHA-256 updater, and skin pack sandbox.",
       zh: "零按键记录架构证明、Secure Input、双重校验自更新与 .potepup 沙箱规则。"
@@ -1574,6 +1579,7 @@ function buildFaqPage(lang) {
         : "围绕安装包体积、纯原生性能、OBS 绿幕直播、零按键记录隐私、6 款内置犬种、极简 3 步工坊涂色与去白底、AI MCP 服务及 macOS / Linux / 统信 UOS 适配的可核验解答。"}</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="../download/">${isEn ? `Download v${VERSION}` : `下载 v${VERSION}`}</a>
+        <a class="btn btn-secondary" href="../custom-dog-skins/">${isEn ? "Custom Dog Skins" : "自定义狗狗皮肤"}</a>
         <a class="btn btn-secondary" href="../workshop-guide/">${isEn ? "Workshop & MCP Guide" : "工坊与 MCP 指南"}</a>
         <a class="btn btn-secondary" href="../security/">${isEn ? "Security & Privacy" : "安全与隐私详情"}</a>
       </div>
@@ -1680,7 +1686,7 @@ function buildDesktopPetGuide(lang) {
       <ol class="step-list">
         <li><strong>${isEn ? "Test in Browser First (Zero Install)" : "零安装浏览器先试玩"}</strong><br />${isEn ? "Try the exact same WebGL+SVG stage on our homepage Live Demo using your physical keyboard and mouse before installing anything." : "在官网首页「在线实时试玩」直接用真实键盘和鼠标体验与桌面端完全一致的 60FPS 渲染舞台。"}</li>
         <li><strong>${isEn ? "Install Your Native OS Build" : "安装对应平台原生包"}</strong><br />${isEn ? "Download from our <a href='../download/'>Download Center</a> (macOS Universal, Windows x64, Linux, or UnionTech UOS / Kylin) and verify SHA-256." : "前往 <a href='../download/'>下载中心</a> 获取 macOS / Windows / Linux / 统信 UOS 原生包并核对 SHA-256。"}</li>
-        <li><strong>${isEn ? "Pick a Breed or Paint Your Own Dog" : "挑选内置犬种或定制自家小狗"}</strong><br />${isEn ? "Switch between 6 built-in hand-drawn dogs in the 4-tab settings panel, or paint/upload your own dog in the <a href='../workshop-guide/'>Simple 3-Step Workshop</a>." : "在四标签设置面板切换 6 款内置手绘小狗，或打开 <a href='../workshop-guide/'>极简 3 步皮肤工坊</a> 涂色/上传自定义犬种。"}</li>
+        <li><strong>${isEn ? "Pick a Breed or Paint Your Own Dog" : "挑选内置犬种或定制自家小狗"}</strong><br />${isEn ? "Switch between 6 built-in hand-drawn dogs in the 4-tab settings panel, or paint/upload your own dog with our <a href='../custom-dog-skins/'>Custom Dog Skins Guide</a> and <a href='../workshop-guide/'>Simple 3-Step Workshop</a>." : "在四标签设置面板切换 6 款内置手绘小狗，或参考 <a href='../custom-dog-skins/'>自定义狗狗皮肤指南</a> 与 <a href='../workshop-guide/'>极简 3 步皮肤工坊</a> 涂色或上传自定义犬种。"}</li>
         <li><strong>${isEn ? "Tune Focus & OBS Controls" : "按场景微调专注与直播模式"}</strong><br />${isEn ? "Enable Fullscreen Auto-Hide when gaming, toggle <code>⌥⌘H</code> anytime, or switch to OBS transparent/#00FF00 mode via our <a href='../obs-guide/'>OBS Guide</a>." : "打游戏时开启全屏自动避让、随时 <code>⌥⌘H</code> 一键显隐，或按 <a href='../obs-guide/'>OBS 直播指南</a> 开启绿幕/透明捕获。"}</li>
       </ol>
     </section>
@@ -2097,6 +2103,7 @@ node --test <path-to-PotePup>/tools/potepup-workshop-mcp/server.test.mjs`;
         : "无需安装软件，在浏览器里 3 步即可手绘或上传制作边牧、比熊、柯基、柴犬、贵宾或自家爱犬皮肤与 61 键机械键盘主题；也可将零依赖 potepup-workshop-mcp 接入 Claude Desktop、Cursor、Codex 或 Antigravity，发一张狗狗照片自动生成安全合规的 .potepup 包。"}</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="${isEn ? "../../" : "../"}workshop/">${isEn ? "Open Offline DIY Workshop →" : "立即打开离线 DIY 工坊 →"}</a>
+        <a class="btn btn-secondary" href="../custom-dog-skins/">${isEn ? "Custom Dog Skins Guide" : "自定义狗狗皮肤指南"}</a>
         <a class="btn btn-secondary" href="${REPO_URL}/tree/main/tools/potepup-workshop-mcp" target="_blank" rel="noopener">potepup-workshop-mcp</a>
       </div>
       <div class="hero-media">
@@ -2206,6 +2213,317 @@ node --test <path-to-PotePup>/tools/potepup-workshop-mcp/server.test.mjs`;
       { name: isEn ? "Workshop & MCP" : "工坊与 MCP", url: isEn ? `${BASE_URL}/en/workshop-guide/` : `${BASE_URL}/workshop-guide/` }
     ],
     extraSchemas: [articleSchema, howToSchema],
+    bodyHtml
+  });
+}
+
+function buildCustomDogSkinsPage(lang) {
+  const isEn = lang === "en";
+  const rootPrefix = isEn ? "../../" : "../";
+
+  const breedCards = BREEDS.map((b) => `
+    <article class="card">
+      ${renderSpriteCrop(rootPrefix, b.sheet, b.sheetW, b.sheetH, b.cell, `PotePup ${isEn ? b.nameEn : b.nameZh} 2.5D custom desktop pet skin base`, false)}
+      <span class="badge${b.id === "shepherd" ? " badge-tomato" : ""}">${isEn ? `Size ${b.size} · ${b.eyeEn}` : `${b.size} 体型 · ${b.eyeZh}`}</span>
+      <h3>${esc(isEn ? b.nameEn : b.nameZh)} <code>${b.id}</code></h3>
+      <p>${esc(isEn ? b.descEn : b.descZh)}</p>
+    </article>`).join("");
+
+  const skinFaqs = [
+    {
+      q: isEn
+        ? "How many images do I need to make a custom .potepup dog skin?"
+        : "制作一款自定义 .potepup 狗狗桌宠皮肤需要画多少张图？",
+      a: isEn
+        ? "Only 3 to 4 transparent PNG or WebP images plus manifest.json: core (torso and clean fur face), tail, and optional earLeft and earRight (single-ear breeds can set earRight to null). PotePup renders the 60FPS Bezier IK typing forelegs, blinking eyes, mouse-tracking pupils, tongue, and automatic headset procedurally from your palette and anchors."
+        : "只需要 3 到 4 张透明背景 PNG 或 WebP 图片外加 1 份 manifest.json：core（躯干与净脸头部）、tail（独立摇摆尾巴），以及可选的 earLeft / earRight（单耳或折耳犬种可将 earRight 设为 null）。60FPS 拍键盘双前爪、眨眼、看鼠标、吐舌与自动电竞耳机均由引擎按调色板与锚点实时驱动，无需手绘几十帧动画。"
+    },
+    {
+      q: isEn
+        ? "How do I paint a Border Collie or custom coat without painting over the ink lines?"
+        : "怎么在网页里涂一只边牧或自家狗狗的花色，而且不会涂盖原画墨线？",
+      a: isEn
+        ? "Open the offline Simple 3-Step Workshop and choose Path A (Paint in Browser). Select Blank Pup or any built-in breed, click the Border Collie black-and-white preset or pick colors from the 12 pet coat swatches, and paint on the 416×416 core, earLeft, earRight, and tail canvases with Alpha-Lock enabled by default. Alpha-Lock restricts strokes strictly inside the silhouette while preserving the hand-drawn ink outlines."
+        : "打开纯离线「极简 3 步皮肤工坊」并进入「路径 A：网页直接画」。选择纯白小狗或任意内置底型，可一键套用「边牧黑白」花色预设或选用 12 色宠物色板，在 416×416 的身体、左右耳与尾巴图层上直接涂绘。默认开启的「只涂在狗狗身上（Alpha-Lock）」会自动锁定有效轮廓并保留手绘墨线，笔触绝不出界。"
+    },
+    {
+      q: isEn
+        ? "Can I upload a Bichon Frise drawing or pet artwork that still has a white background?"
+        : "如果我自己画的比熊或狗狗分件图还带着白底，可以直接上传制作吗？",
+      a: isEn
+        ? "Yes. Choose Path B (Upload My Art) in the Simple 3-Step Workshop, drop your 4 PNG, WebP, or JPG parts into the visual cards, and click 1-Click White-BG Removal to run boundary flood-fill cutout with smooth anti-aliased edge feathering. Then drag the 7 color-coded alignment pins to position ears, eyes, snout, and tail visually, pick paw and sock colors, and export a ready-to-drop .potepup archive."
+        : "完全可以。进入工坊「路径 B：上传我的图」，把 4 张 PNG / WebP / JPG 分件拖入对应可视化卡片后点击「一键去白底」，工坊会执行边界智能泛洪抠图并柔化边缘抗锯齿；随后拖动 7 个彩色对齐圆点校准双耳、双眼、鼻吻与尾巴位置，选好前爪与袜套配色，命名即可一键导出 .potepup 皮肤包。"
+    },
+    {
+      q: isEn
+        ? "How does potepup-workshop-mcp turn a photo of my real dog into a desktop pet?"
+        : "potepup-workshop-mcp 是如何把我家真实狗狗的照片变成桌面宠物的？",
+      a: isEn
+        ? "Connect the zero-dependency Node.js 20+ stdio MCP server (tools/potepup-workshop-mcp/server.mjs) to Cursor, Codex CLI, Antigravity, or any desktop MCP client and send your dog photo with the dog_photo_to_potepup prompt. The agent inspects list_builtin_bases and get_split_template, maps your dog's ear silhouette, eyeStyle (bean, almond with custom iris color, or almond_whale), and 14-zone diyZones or 4 transparent PNG parts, builds the .potepup ZIP via create_custom_dog_skin, and verifies [PASS] with validate_skin_pack."
+        : "将仓库内置的零依赖 Node.js 20+ stdio MCP 服务（tools/potepup-workshop-mcp/server.mjs）接入 Cursor、Codex CLI、Antigravity 或支持 MCP 的桌面 AI 客户端，发送自家狗狗照片并触发 dog_photo_to_potepup 工作流。AI Agent 会依次调用 list_builtin_bases、get_split_template，匹配犬种耳型、眼型（bean、拟真琥珀 almond 虹膜或 almond_whale）与 14 分区 diyZones（或 4 张透明 PNG 拆件），调用 create_custom_dog_skin 打包并用 validate_skin_pack 校验通过 [PASS]。"
+    },
+    {
+      q: isEn
+        ? "How do I install a custom .potepup skin pack and verify that it is safe?"
+        : "导出后的 .potepup 皮肤包怎么安装？会执行脚本或联网吗？",
+      a: isEn
+        ? "Drag and drop any .potepup ZIP or .potepup.json file directly onto the PotePup window on macOS, Windows, Linux, or UnionTech UOS to hot-swap offline. Every pack is strictly declarative data (zero scripts, zero external URLs, zero SVG/HTML injection, <= 2 MB per image, <= 8 MB unpacked, <= 2048×2048 px) validated both inside the app and by tools/potepup-skin-validator/validate.mjs."
+        : "在 macOS、Windows、Linux 或统信 UOS 上直接把 .potepup ZIP 包或 .potepup.json 拖入 PotePup 窗口即可 100% 离线热切换。所有皮肤包均为纯声明式数据，内置与 CLI 校验器（tools/potepup-skin-validator/validate.mjs）强制限制单图 <= 2 MB、解压总计 <= 8 MB、尺寸 <= 2048×2048 px，并彻底拦截任何脚本、外链或 SVG 注入。"
+    }
+  ];
+
+  const mcpSetupCmd = `# 1. Register potepup-workshop-mcp in Codex CLI (Node.js 20+, zero npm install)
+codex mcp add potepup-workshop -- \\
+  node <path-to-PotePup>/tools/potepup-workshop-mcp/server.mjs
+
+# 2. Or validate any exported .potepup skin offline from CLI
+node <path-to-PotePup>/tools/potepup-skin-validator/validate.mjs my_custom_dog.potepup`;
+
+  const mcpPrompt = isEn
+    ? `Use potepup-workshop MCP (dog_photo_to_potepup workflow) on this photo of my dog:
+1. Inspect list_builtin_bases and get_split_template (416x416 logical space & 4-part RGBA PNG spec).
+2. Match ear shape, eyeStyle (bean / almond + irisColor / almond_whale), coat palette, and 14-zone diyZones (or build 4 transparent PNG parts).
+3. Run create_custom_dog_skin to export a .potepup archive and verify [PASS] with validate_skin_pack.
+4. Return drag-and-drop install steps via get_install_instructions.`
+    : `请调用 potepup-workshop MCP 的 dog_photo_to_potepup 工作流，根据这张我家狗狗的照片制作皮肤：
+1. 先调用 list_builtin_bases 与 get_split_template 读取 416×416 逻辑坐标系与 4 件套透明 PNG 规范；
+2. 匹配照片中的耳型、眼型（bean / 拟真琥珀 almond 虹膜 / almond_whale）、毛色与 14 分区 diyZones（或生成 4 张透明 PNG 分件）；
+3. 调用 create_custom_dog_skin 导出 .potepup 压缩包，并用 validate_skin_pack 校验输出 [PASS]；
+4. 调用 get_install_instructions 给出拖拽离线安装步骤。`;
+
+  const bodyHtml = `
+    <section class="hero-card">
+      <span class="kicker">${isEn ? "6 Built-in Breeds · .potepup v1 · Simple 3-Step Workshop · AI MCP" : "6 款内置犬种 · .potepup v1 · 极简 3 步工坊 · AI MCP"}</span>
+      <h1>${isEn ? "Custom Dog Desktop Pet Skins — Built-in Breeds, Offline DIY Workshop & AI Photo-to-Pet MCP" : "自定义狗狗桌宠皮肤完整指南 — 6 款内置犬种、极简 3 步工坊与 AI 看照片做桌宠"}</h1>
+      <p class="lead">${isEn
+        ? "Start with 6 original hand-drawn 2.5D dog breeds—including our realistic Black-and-Tan German Shepherd with warm-amber almond eyes—or turn any breed (Border Collie, Bichon Frise, Corgi, Shiba Inu, or your own pup) into a 60FPS mechanical-keyboard desktop pet via the offline Simple 3-Step Workshop or zero-dependency potepup-workshop-mcp."
+        : "开箱即享 6 款原创手绘 2.5D 狗狗（含拟真深栗琥珀杏仁眼的黑背铁包金德牧），并可通过 100% 离线「极简 3 步皮肤工坊」或零依赖 AI MCP（potepup-workshop-mcp），把边牧、比熊、柯基、柴犬或自家爱犬照片一键做成 60FPS 敲机械键盘的专属桌面宠物。"}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="${rootPrefix}workshop/">${isEn ? "Open Offline DIY Workshop →" : "立即打开离线 DIY 工坊 →"}</a>
+        <a class="btn btn-dark" href="../download/">${isEn ? `Download PotePup v${VERSION}` : `下载 PotePup v${VERSION}`}</a>
+        <a class="btn btn-secondary" href="../workshop-guide/">${isEn ? "Workshop & MCP Spec" : "工坊与 MCP 技术文档"}</a>
+      </div>
+      <div class="facts-strip">
+        <div class="fact-pill"><div class="fact-val">6 ${isEn ? "Breeds" : "内置犬种"}</div><div class="fact-lbl">${isEn ? "Golden to German Shepherd" : "金毛至琥珀眼黑背德牧"}</div></div>
+        <div class="fact-pill"><div class="fact-val">3–4 PNG</div><div class="fact-lbl">${isEn ? "core, tail & optional ears" : "躯干、尾巴与可选双耳"}</div></div>
+        <div class="fact-pill"><div class="fact-val">7 ${isEn ? "Pins" : "点对齐"}</div><div class="fact-lbl">${isEn ? "1-click white-BG removal" : "一键去白底 + 爪袜配色"}</div></div>
+        <div class="fact-pill"><div class="fact-val">6 MCP ${isEn ? "Tools" : "工具"}</div><div class="fact-lbl">${isEn ? "Zero-dep photo-to-pet" : "零依赖 AI 照片转桌宠"}</div></div>
+      </div>
+      <div class="hero-media">
+        ${renderSpriteCrop(rootPrefix, "work-sheet-1.webp", 2688, 1520, [4, 764, 1336, 752], isEn ? "PotePup Simple 3-Step Offline Custom Dog Skin Workshop with 60FPS stage preview" : "PotePup 极简 3 步离线自定义狗狗皮肤工坊与 60FPS 实时预览舞台", true)}
+      </div>
+    </section>
+
+    <section>
+      <h2>${isEn ? "1. Six Built-in Original Hand-Drawn Dog Breeds (Ready Out of the Box)" : "1. 开箱即用的 6 款原创手绘 2.5D 犬种与眼型引擎"}</h2>
+      <p class="lead">${isEn
+        ? "Every built-in pup uses PotePup's 36×36 WebGL neck-flex deformation mesh, real-time 61-key Bezier IK forelegs strictly above sinking keycaps, and breed-accurate ear and eye physics—and doubles as a clean starting silhouette for custom dog skins."
+        : "全部 6 款内置犬种均采用 36×36 WebGL 柔性脖颈变形网格与严格位于下沉键帽上方的 61 键贝塞尔 IK 双前爪，同时可作为自定义花色的零门槛底稿："}</p>
+      <div class="grid-3">${breedCards}</div>
+      <div class="callout">
+        <strong>${isEn ? "Realistic German Shepherd Almond Amber Eyes & Dao Ge Lagging Side-Eye" : "拟真黑背铁包金德牧琥珀杏仁眼 &amp; 刀哥滞后半月斜眼"}:</strong>
+        ${isEn
+          ? "Alongside classic glossy <code>bean</code> eyes (Golden, Samoyed, Husky, Malamute), PotePup's eye engine supports realistic warm-amber <code>almond</code> eyes on <code>shepherd</code> (a rich <code>#7A3E14 → #B86B26</code> amber iris gliding inside charcoal <code>#1C1410</code> almond eyeliner) and <code>almond_whale</code> delayed crescent-sclera side-eye tracking on <code>jack_russell</code>. Custom <code>.potepup</code> skins can select any of these eye styles."
+          : "除经典高光豆豆眼（<code>bean</code>：金毛、萨摩耶、哈士奇、阿拉斯加）外，渲染引擎还内置 <code>shepherd</code> 专属拟真 <code>almond</code> 杏仁眼（深栗琥珀虹膜 <code>#7A3E14 → #B86B26</code> 在炭黑眼线 <code>#1C1410</code> 杏仁裁剪框内灵动追随光标）以及 <code>jack_russell</code> 刀哥标志性的 <code>almond_whale</code> 滞后半月斜眼，自定义 <code>.potepup</code> 皮肤均可直接调用。"}
+      </div>
+    </section>
+
+    <section>
+      <h2>${isEn ? "2. Declarative .potepup v1 Custom Skin Architecture" : "2. .potepup v1 自定义狗狗皮肤分层架构与安全红线"}</h2>
+      <p>${isEn
+        ? "Instead of drawing dozens of animation frames, PotePup splits every custom dog into 3–4 static transparent sprites in a <code>416×416</code> logical coordinate space while the native 60FPS engine animates breathing, head tilt, ear springs, tail wags, typing forelegs, blinking, and gaming headsets automatically:"
+        : "无需手绘几十张逐帧动画，PotePup 将每只小狗抽象为 <code>416×416</code> 逻辑坐标系下的 3–4 张透明静态分件，呼吸、转头、弹簧耳朵、摇尾巴、61 键拍键前爪、眨眼与自动耳机全部由引擎 60FPS 实时生成："}</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>${isEn ? "Render Layer" : "渲染层级"}</th>
+              <th>${isEn ? "Part / Engine Role" : "部件 / 引擎职责"}</th>
+              <th>${isEn ? "Authoring Requirement" : "制作要求"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>L1 tail</code></td>
+              <td>${isEn ? "Independent wagging tail behind the torso" : "躯干后方独立摇摆尾巴"}</td>
+              <td>${isEn ? "Required transparent PNG/WebP + <code>tailPivot</code>" : "必填透明 PNG/WebP + <code>tailPivot</code> 旋转轴"}</td>
+            </tr>
+            <tr>
+              <td><code>L2 farLeg</code> / <code>L4 nearLeg</code></td>
+              <td>${isEn ? "61-key mechanical keyboard & 3D mouse Bezier IK forelegs" : "61 键机械键盘与 3D 鼠标贝塞尔 IK 双前爪"}</td>
+              <td>${isEn ? "<strong>Auto-drawn by engine</strong> from your <code>palette</code> &amp; paw sock tint" : "<strong>引擎按调色板与袜套色自动绘制</strong>，无需手绘"}</td>
+            </tr>
+            <tr>
+              <td><code>L3 core</code></td>
+              <td>${isEn ? "Torso + clean fur face with WebGL <code>neckWarp</code> band" : "主体躯干 + 无五官净脸头部（支持 WebGL 脖颈柔弯）"}</td>
+              <td>${isEn ? "Required transparent PNG/WebP (leave eyes/mouth fur-filled)" : "必填透明 PNG/WebP（眼鼻嘴区域保留底毛色即可）"}</td>
+            </tr>
+            <tr>
+              <td><code>L5 earLeft</code> / <code>earRight</code></td>
+              <td>${isEn ? "Dual or single spring-physics ears reacting to typing bursts" : "随打字节奏弹跳的双耳或单折耳"}</td>
+              <td>${isEn ? "Optional transparent PNG/WebP (set <code>null</code> for single-ear breeds)" : "可选透明 PNG/WebP（单耳/折耳犬种可设为 <code>null</code>）"}</td>
+            </tr>
+            <tr>
+              <td><code>L6 eyes / mouth / headset</code></td>
+              <td>${isEn ? "Live blinking, cursor tracking, panting tongue &amp; 1.5s auto headset" : "实时眨眼、看鼠标、吐舌哈气与听歌 1.5 秒自动戴耳机"}</td>
+              <td>${isEn ? "Driven by <code>eyeStyle</code>, <code>anchors</code>, <code>mouth</code> &amp; optional 14-zone <code>diyZones</code>" : "由 <code>eyeStyle</code>、<code>anchors</code>、<code>mouth</code> 及可选 14 分区 <code>diyZones</code> 驱动"}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>${isEn ? "Zero-Script Sandbox Limits (Enforced Offline)" : "零脚本离线安全沙箱限额"}</h3>
+        <ul>
+          <li><strong>${isEn ? "Distribution Formats" : "分发形态"}:</strong> ${isEn ? "Standard ZIP archive (<code>.potepup</code> containing root <code>manifest.json</code> + <code>parts/*.png|webp</code>) or single-file base64 <code>.potepup.json</code>." : "标准 ZIP 压缩包（<code>.potepup</code>，根目录含 <code>manifest.json</code> 与 <code>parts/*.png|webp</code>）或内联 base64 的单文件 <code>.potepup.json</code>。"}</li>
+          <li><strong>${isEn ? "Strict Size & Magic-Byte Checks" : "体积与真实魔数校验"}:</strong> ${isEn ? "<code>schemaVersion: 1</code>, <code><= 2 MB</code> per image, <code><= 8 MB</code> total unpacked, <code><= 2048×2048 px</code>, verified PNG/WebP alpha magic bytes, strict <code>#HEX</code>/<code>rgba()</code> color whitelist." : "<code>schemaVersion: 1</code>，单图 <code><= 2 MB</code>、解压总计 <code><= 8 MB</code>、分辨率 <code><= 2048×2048 px</code>，真 PNG/WebP 透明通道魔数与严格色值白名单校验。"}</li>
+          <li><strong>${isEn ? "Zero Code Execution" : "绝对零脚本零外链"}:</strong> ${isEn ? "Rejects <code>..</code> traversal, symlinks, external URLs, <code>&lt;script&gt;</code>, <code>data:image/svg+xml</code>, CSS injection, and prototype pollution." : "自动拦截路径穿越、软链接、外链 URL、<code>&lt;script&gt;</code>、SVG 载荷、CSS 注入与原型链污染。"}</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>${isEn ? "3. Simple 3-Step Offline DIY Workshop (Two Zero-Friction Workflows)" : "3. 极简 3 步离线 DIY 皮肤工坊（两条零门槛创作路径）"}</h2>
+      <p class="lead">${isEn
+        ? "Open the browser-based Workshop with zero installation, zero cloud upload, and a 1:1 60FPS live stage updating on every stroke or pin drag."
+        : "打开浏览器里的纯离线工坊即可创作，图片全程留在本地内存零上传，右侧 1:1 60FPS 敲键舞台实时同步每一笔涂色与锚点拖拽："}</p>
+      <div class="grid-2">
+        <article class="card">
+          <span class="badge badge-tomato">${isEn ? "Path A · In-Browser Alpha-Lock Painting" : "路径 A · 网页防出界 Alpha-Lock 涂色"}</span>
+          <h3>${isEn ? "Example: Painting a Border Collie in 3 Minutes" : "实战示例：3 分钟涂出一只经典黑白边牧"}</h3>
+          <ol style="padding-left:1.2rem;margin:0.55rem 0 0;">
+            <li><strong>${isEn ? "Pick a Base & Preset" : "选底稿或一键套花色预设"}:</strong> ${isEn ? "Start from Blank Pup or Samoyed, or click the built-in <strong>Border Collie black-and-white</strong> preset to load clean saddle, collar, and blaze blocks immediately." : "选择纯白小狗或萨摩耶底型，也可一键套用内置「<strong>边牧黑白</strong>」预设，立刻铺好黑白背鞍、白围脖与额头白线底色。"}</li>
+            <li><strong>${isEn ? "Paint with Ink-Preserving Alpha-Lock" : "开启「只涂在狗狗身上」防出界细画"}:</strong> ${isEn ? "Switch between <code>core</code>, <code>earLeft</code>, <code>earRight</code>, and <code>tail</code> on the <code>416×416</code> canvas using brush, fill bucket, eraser, eyedropper, undo/redo, and 12 pet coat swatches. <strong>Alpha-Lock</strong> is on by default so every brushstroke stays cleanly inside the dog and keeps the original hand-drawn ink lines sharp." : "在 <code>416×416</code> 画布上切换身体、左耳、右耳与尾巴图层，使用画笔、油漆桶、橡皮擦、吸管、撤销/重做与 12 色宠物色板细调斑纹；默认开启的 <strong>Alpha-Lock</strong> 严格锁住轮廓并完整保留手绘墨线。"}</li>
+            <li><strong>${isEn ? "Finish Eyes, Paws & Export" : "选眼神前爪并导出 .potepup"}:</strong> ${isEn ? "Choose eye style and white paw-sock tint, name your Border Collie, export <code>.potepup</code>, and drag it onto PotePup." : "选定眼神风格与边牧招牌白手套前爪配色，起名导出 <code>.potepup</code> 拖入 PotePup 窗口即刻换肤。"}</li>
+          </ol>
+        </article>
+        <article class="card">
+          <span class="badge">${isEn ? "Path B · Custom 4-Part Upload & Cutout" : "路径 B · 4 分件上传 + 一键去白底"}</span>
+          <h3>${isEn ? "Example: Turning Bichon Frise Art into a Live Pup" : "实战示例：把比熊犬 4 张白底图变成活桌宠"}</h3>
+          <ol style="padding-left:1.2rem;margin:0.55rem 0 0;">
+            <li><strong>${isEn ? "Drop 4 Visual Parts + 1-Click White-BG Removal" : "拖入 4 分件并点击「一键去白底」"}:</strong> ${isEn ? "Upload your fluffy Bichon Frise PNG, WebP, or JPG drawings into the <code>core</code>, <code>tail</code>, <code>earLeft</code>, and <code>earRight</code> cards. Click <strong>1-Click White-BG Removal</strong> on any white-background card to run boundary flood-fill cutout with soft anti-aliased edge feathering." : "把画好或生成的棉花糖比熊 PNG / WebP / JPG 拖入身体、尾巴、左耳、右耳 4 张卡片；带白底的图片直接点「<strong>一键去白底</strong>」，自动完成边界泛洪抠图与柔边抗锯齿羽化。"}</li>
+            <li><strong>${isEn ? "Drag 7 Color-Coded Visual Alignment Pins" : "拖动 7 个彩色圆点可视化对齐"}:</strong> ${isEn ? "No JSON math needed—drag the 7 color-coded pins directly over your Bichon canvas to anchor left/right ears, left/right eyes, snout/mouth, and tail pivot while watching the live 60FPS preview update." : "告别手填像素坐标：直接在画布上拖动 7 个彩色圆点对齐双耳、双眼、鼻吻与尾巴旋转轴，右侧 60FPS 舞台实时反馈眨眼与摇耳效果。"}</li>
+            <li><strong>${isEn ? "Pick Paw Styling & Export .potepup" : "搭配前爪袜套并一键导出"}:</strong> ${isEn ? "Match the cloud-white paw fur and soft pad/sock styling, name your Bichon Frise, and download the validated <code>.potepup</code> pack." : "配好比熊雪白毛色与前爪肉垫/袜套配色，命名导出并通过安全校验的 <code>.potepup</code> 包即可全平台通用。"}</li>
+          </ol>
+        </article>
+      </div>
+      <div class="callout">
+        <strong>${isEn ? "Need 14-Zone Watercolor Controls or Custom Keyboards?" : "想进阶微调 14 分区毛色或配套机械键盘？"}</strong>
+        ${isEn
+          ? "Expand the Workshop's collapsed Advanced Drawer for 14-zone <code>diyZones</code>, 2.5D parallax snout tuning, and headset eye-axis alignment, or read the full <a href='../workshop-guide/'>Workshop &amp; MCP Guide</a>."
+          : "可在工坊展开默认折叠的「高级微调」抽屉精调 14 分区 <code>diyZones</code>、2.5D 视差口鼻与耳机轴线，或前往 <a href='../workshop-guide/'>工坊与 MCP 完整指南</a> 查看键盘主题 <code>.potepup-kb</code> 规范。"}
+      </div>
+    </section>
+
+    <section>
+      <h2>${isEn ? "4. AI Agent Dog-Photo-to-Pet Workflow (potepup-workshop-mcp)" : "4. AI Agent 看照片自动做桌宠（potepup-workshop-mcp）"}</h2>
+      <p class="lead">${isEn
+        ? "Have a real photo of your dog? Connect PotePup's zero-dependency Node.js 20+ stdio JSON-RPC 2.0 MCP server (<code>tools/potepup-workshop-mcp/server.mjs</code>) to Cursor, Codex CLI, Antigravity, or desktop MCP clients to build and validate a custom <code>.potepup</code> pack automatically."
+        : "手机里有自家毛孩子的照片？直接挂载 PotePup 内置的零依赖 Node.js 20+ stdio MCP 服务（<code>tools/potepup-workshop-mcp/server.mjs</code>）到 Cursor、Codex CLI、Antigravity 或支持 MCP 的桌面 AI 客户端，让 AI 端到端生成并通过校验的 <code>.potepup</code> 桌宠包："}</p>
+      <ol class="step-list">
+        <li><strong>${isEn ? "Inspect Built-in Bases & 4-Part Spec" : "读取内置底型与 4 件套拆件规范"}</strong><br />${isEn ? "The agent calls <code>list_builtin_bases</code> and <code>get_split_template</code> to inspect all 6 silhouettes, <code>416×416</code> logical coordinates, and RGBA PNG part constraints." : "AI 先调用 <code>list_builtin_bases</code> 与 <code>get_split_template</code>，获取 6 款内置底型配方、<code>416×416</code> 坐标系与 4 件套透明 PNG 规范。"}</li>
+        <li><strong>${isEn ? "Match Your Dog's Photo Features" : "解析照片中的犬种特征与眼型花色"}</strong><br />${isEn ? "Maps ear shape, <code>eyeStyle</code> (<code>bean</code>, realistic amber <code>almond</code> with custom iris color, or <code>almond_whale</code>), coat palette, and 14-zone <code>diyZones</code>—or generates 4 clean transparent PNG parts." : "对照你的狗狗照片匹配耳型、眼型（<code>bean</code>、自定义虹膜色 <code>almond</code> 或 <code>almond_whale</code>）、毛色与 14 分区 <code>diyZones</code>（具备生图能力时也可产出 4 张透明 PNG 拆件）。"}</li>
+        <li><strong>${isEn ? "Pack & Security-Validate Offline" : "本地打包并强制通过安全校验"}</strong><br />${isEn ? "Calls <code>create_custom_dog_skin</code> to assemble a real <code>.potepup</code> ZIP archive and runs <code>validate_skin_pack</code> (<code>tools/potepup-skin-validator/validate.mjs</code>) until it returns <code>[PASS]</code>." : "调用 <code>create_custom_dog_skin</code> 打包真实 <code>.potepup</code> ZIP，并自动运行 <code>validate_skin_pack</code> 校验，确保返回 <code>[PASS]</code> 零安全隐患。"}</li>
+        <li><strong>${isEn ? "Drag & Drop to Equip on Any OS" : "拖拽离线换肤，全平台通用"}</strong><br />${isEn ? "Calls <code>get_install_instructions</code> and hands you a validated <code>.potepup</code> pack ready to drag onto PotePup on macOS, Windows, Linux, or UnionTech UOS." : "调用 <code>get_install_instructions</code> 输出安装步骤，把通过校验的 <code>.potepup</code> 拖入 macOS、Windows、Linux 或统信 UOS 窗口即可启用。"}</li>
+      </ol>
+      <div class="grid-2">
+        <div class="card">
+          <h3>${isEn ? "Register MCP Server & CLI Validator" : "挂载 MCP 服务与 CLI 离线校验"}</h3>
+          ${codeBlock(mcpSetupCmd, lang)}
+        </div>
+        <div class="card">
+          <h3>${isEn ? "Ready-to-Use dog_photo_to_potepup Prompt" : "发给 AI 的 dog_photo_to_potepup 提示词"}</h3>
+          ${codeBlock(mcpPrompt, lang)}
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>${isEn ? "5. Custom Dog Skins FAQ" : "5. 自定义狗狗皮肤常见问题"}</h2>
+      <div class="faq-list">
+        ${skinFaqs.map((f, idx) => `<details class="faq-item"${idx < 2 ? " open" : ""}><summary>${esc(f.q)}</summary><div class="faq-answer"><p>${esc(f.a)}</p></div></details>`).join("")}
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="${rootPrefix}workshop/">${isEn ? "Start Creating Your Dog Skin →" : "立即进入工坊制作专属小狗 →"}</a>
+        <a class="btn btn-secondary" href="../faq/">${isEn ? "Read All 14 PotePup FAQs" : "查看全部 14 项 PotePup 问答"}</a>
+        <a class="btn btn-secondary" href="../desktop-pet-guide/">${isEn ? "Desktop Pet Guide" : "纯原生桌宠选型指南"}</a>
+      </div>
+    </section>
+  `;
+
+  const articleSchema = {
+    "@type": "Article",
+    "headline": isEn
+      ? "Custom Dog Desktop Pet Skins — Built-in Breeds, Offline DIY Workshop & AI Photo-to-Pet MCP"
+      : "自定义狗狗桌宠皮肤完整指南 — 6 款内置犬种、极简 3 步工坊与 AI 看照片做桌宠",
+    "datePublished": LASTMOD,
+    "dateModified": LASTMOD,
+    "author": { "@id": `${BASE_URL}/#organization` },
+    "publisher": { "@id": `${BASE_URL}/#organization` },
+    "image": OG_IMAGE_URL
+  };
+  const howToSchema = {
+    "@type": "HowTo",
+    "name": isEn
+      ? "How to create a custom dog desktop pet skin for PotePup"
+      : "如何制作 PotePup 自定义狗狗桌宠皮肤（.potepup）",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": isEn ? "Choose a built-in breed base or 4-part upload" : "选择内置底稿涂色或上传 4 分件",
+        "text": isEn
+          ? "Open the offline Simple 3-Step Workshop and pick Path A (Alpha-Lock painting, e.g., Border Collie preset) or Path B (upload 4 PNG/WebP/JPG parts, e.g., Bichon Frise, with 1-click white-BG removal)."
+          : "打开纯离线极简 3 步皮肤工坊，选择路径 A（Alpha-Lock 防出界涂色，如边牧黑白预设）或路径 B（上传比熊等 4 张分件并一键去白底）。"
+      },
+      {
+        "@type": "HowToStep",
+        "name": isEn ? "Align 7 pins, eye style & paw styling" : "校准 7 个对齐圆点、眼型与前爪袜套",
+        "text": isEn
+          ? "Drag the 7 color-coded pins to position ears, eyes, snout, and tail, choose bean, realistic almond amber, or almond_whale eyes, and set paw sock colors."
+          : "拖动 7 个彩色圆点对齐耳尾与五官，选择豆豆眼、拟真琥珀杏仁眼或滞后斜眼，并设定前爪与袜套配色。"
+      },
+      {
+        "@type": "HowToStep",
+        "name": isEn ? "Or generate from a dog photo via potepup-workshop-mcp" : "或通过 potepup-workshop-mcp 看照片自动生成",
+        "text": isEn
+          ? "Optionally connect tools/potepup-workshop-mcp/server.mjs and run dog_photo_to_potepup to build and validate a .potepup pack directly from your dog's photo."
+          : "也可挂载 tools/potepup-workshop-mcp/server.mjs 并发送自家狗狗照片触发 dog_photo_to_potepup，自动打包并校验 .potepup。"
+      },
+      {
+        "@type": "HowToStep",
+        "name": isEn ? "Export and drag into PotePup" : "导出并拖入 PotePup 窗口离线换肤",
+        "text": isEn
+          ? "Download the validated .potepup archive and drag it onto the PotePup window on macOS, Windows, Linux, or UnionTech UOS."
+          : "下载通过安全校验的 .potepup 皮肤包，直接拖入 macOS、Windows、Linux 或统信 UOS 上的 PotePup 窗口即可启用。"
+      }
+    ]
+  };
+  const faqSchema = {
+    "@type": "FAQPage",
+    "mainEntity": skinFaqs.map((f) => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": { "@type": "Answer", "text": f.a }
+    }))
+  };
+
+  return renderLayout({
+    lang,
+    slug: "custom-dog-skins",
+    title: isEn
+      ? "Custom Dog Desktop Pet Skins — 6 Built-in Breeds, .potepup DIY Workshop & AI MCP | PotePup"
+      : "自定义狗狗桌宠皮肤指南 — 6 款内置犬种、.potepup 极简工坊与 AI MCP | PotePup",
+    description: isEn
+      ? "Create custom dog desktop pet skins in PotePup v0.2.0: 6 built-in breeds (including realistic Black-and-Tan German Shepherd with almond amber eyes), Simple 3-Step Workshop (Border Collie Alpha-Lock painting & Bichon Frise 4-part white-BG cutout), .potepup v1 architecture, and potepup-workshop-mcp AI photo-to-pet workflow."
+      : "全面掌握 PotePup v0.2.0 自定义狗狗桌宠皮肤：6 款内置原创犬种（含琥珀杏仁眼黑背铁包金德牧）、.potepup v1 分层架构、极简 3 步工坊（边牧防出界涂色与比熊 4 分件一键去白底 + 7 点对齐）及 potepup-workshop-mcp AI 看照片做桌宠。",
+    canonicalUrl: isEn ? `${BASE_URL}/en/custom-dog-skins/` : `${BASE_URL}/custom-dog-skins/`,
+    zhUrl: `${BASE_URL}/custom-dog-skins/`,
+    enUrl: `${BASE_URL}/en/custom-dog-skins/`,
+    rootPrefix,
+    breadcrumbs: [
+      { name: isEn ? "Home" : "首页", url: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/`, relHref: "../" },
+      { name: isEn ? "Custom Dog Skins" : "自定义狗狗皮肤", url: isEn ? `${BASE_URL}/en/custom-dog-skins/` : `${BASE_URL}/custom-dog-skins/` }
+    ],
+    extraSchemas: [articleSchema, howToSchema, faqSchema],
     bodyHtml
   });
 }
@@ -2607,6 +2925,7 @@ function buildLlmsTxt() {
 - [Linux, UnionTech UOS 20 & Kylin V10 Guide](${BASE_URL}/linux-uos-guide/) | [English](${BASE_URL}/en/linux-uos-guide/)
 - [OBS Studio Transparent & #00FF00 Chroma Key Guide](${BASE_URL}/obs-guide/) | [English](${BASE_URL}/en/obs-guide/)
 - [Simple 3-Step Workshop & AI MCP Server Guide](${BASE_URL}/workshop-guide/) | [English](${BASE_URL}/en/workshop-guide/)
+- [Custom Dog Desktop Pet Skins Guide (6 Breeds, Workshop & AI MCP)](${BASE_URL}/custom-dog-skins/) | [English](${BASE_URL}/en/custom-dog-skins/)
 - [Security & Zero-Keylogging Privacy Architecture](${BASE_URL}/security/) | [English](${BASE_URL}/en/security/)
 - [Release Changelog (v0.1.0 -> v${VERSION})](${BASE_URL}/changelog/) | [English](${BASE_URL}/en/changelog/)
 - [Full Technical & Schema Reference (\`llms-full.txt\`)](${BASE_URL}/llms-full.txt)
@@ -2741,6 +3060,8 @@ function main() {
     [path.join(SITE_DIR, "en", "obs-guide", "index.html"), buildObsGuide("en")],
     [path.join(SITE_DIR, "workshop-guide", "index.html"), buildWorkshopGuide("zh")],
     [path.join(SITE_DIR, "en", "workshop-guide", "index.html"), buildWorkshopGuide("en")],
+    [path.join(SITE_DIR, "custom-dog-skins", "index.html"), buildCustomDogSkinsPage("zh")],
+    [path.join(SITE_DIR, "en", "custom-dog-skins", "index.html"), buildCustomDogSkinsPage("en")],
     [path.join(SITE_DIR, "security", "index.html"), buildSecurityPage("zh")],
     [path.join(SITE_DIR, "en", "security", "index.html"), buildSecurityPage("en")],
     [path.join(SITE_DIR, "changelog", "index.html"), buildChangelogPage("zh")],

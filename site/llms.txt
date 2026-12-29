@@ -14,6 +14,7 @@
 - [Linux, UnionTech UOS 20 & Kylin V10 Guide](https://potepup.kurocat.cc/linux-uos-guide/) | [English](https://potepup.kurocat.cc/en/linux-uos-guide/)
 - [OBS Studio Transparent & #00FF00 Chroma Key Guide](https://potepup.kurocat.cc/obs-guide/) | [English](https://potepup.kurocat.cc/en/obs-guide/)
 - [Simple 3-Step Workshop & AI MCP Server Guide](https://potepup.kurocat.cc/workshop-guide/) | [English](https://potepup.kurocat.cc/en/workshop-guide/)
+- [Custom Dog Desktop Pet Skins Guide (6 Breeds, Workshop & AI MCP)](https://potepup.kurocat.cc/custom-dog-skins/) | [English](https://potepup.kurocat.cc/en/custom-dog-skins/)
 - [Security & Zero-Keylogging Privacy Architecture](https://potepup.kurocat.cc/security/) | [English](https://potepup.kurocat.cc/en/security/)
 - [Release Changelog (v0.1.0 -> v0.2.0)](https://potepup.kurocat.cc/changelog/) | [English](https://potepup.kurocat.cc/en/changelog/)
 - [Full Technical & Schema Reference (`llms-full.txt`)](https://potepup.kurocat.cc/llms-full.txt)
