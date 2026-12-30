@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>potepup-workshop-mcp 接入指南 — 6 个 MCP 工具、资源与 AI 看照片做狗狗桌宠 | PotePup</title>
+  <meta name="description" content="potepup-workshop-mcp 完整配置与工具参考：零依赖 Node.js 20+ stdio MCP 服务，含 6 个真实工具、2 项资源与 dog_photo_to_potepup 工作流，适配 Claude Desktop、Cursor、Codex 与 Antigravity。" />
+  <meta name="author" content="chanke17 &amp; PotePup Contributors" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#faf3e4" />
+  <link rel="canonical" href="https://potepup.kurocat.cc/ai-mcp-guide/" />
+  <link rel="alternate" hreflang="zh" href="https://potepup.kurocat.cc/ai-mcp-guide/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://potepup.kurocat.cc/ai-mcp-guide/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://potepup.kurocat.cc/ai-mcp-guide/" />
+  <link rel="alternate" hreflang="en" href="https://potepup.kurocat.cc/en/ai-mcp-guide/" />
+  <link rel="alternate" hreflang="x-default" href="https://potepup.kurocat.cc/ai-mcp-guide/" />
+  <link rel="icon" type="image/png" href="../assets/brand-icon.png" />
+  <link rel="apple-touch-icon" href="../assets/brand-icon.png" />
+  <link rel="alternate" type="text/plain" title="PotePup llms.txt" href="https://potepup.kurocat.cc/llms.txt" />
+  <link rel="alternate" type="text/plain" title="PotePup llms-full.txt" href="https://potepup.kurocat.cc/llms-full.txt" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PotePup" />
+  <meta property="og:title" content="potepup-workshop-mcp 接入指南 — 6 个 MCP 工具、资源与 AI 看照片做狗狗桌宠 | PotePup" />
+  <meta property="og:description" content="potepup-workshop-mcp 完整配置与工具参考：零依赖 Node.js 20+ stdio MCP 服务，含 6 个真实工具、2 项资源与 dog_photo_to_potepup 工作流，适配 Claude Desktop、Cursor、Codex 与 Antigravity。" />
+  <meta property="og:url" content="https://potepup.kurocat.cc/ai-mcp-guide/" />
+  <meta property="og:image" content="https://potepup.kurocat.cc/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PotePup — Pure-Native Open-Source 2.5D Dog Desktop Pet" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="potepup-workshop-mcp 接入指南 — 6 个 MCP 工具、资源与 AI 看照片做狗狗桌宠 | PotePup" />
+  <meta name="twitter:description" content="potepup-workshop-mcp 完整配置与工具参考：零依赖 Node.js 20+ stdio MCP 服务，含 6 个真实工具、2 项资源与 dog_photo_to_potepup 工作流，适配 Claude Desktop、Cursor、Codex 与 Antigravity。" />
+  <meta name="twitter:image" content="https://potepup.kurocat.cc/assets/og-card.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://potepup.kurocat.cc/#organization",
+      "name": "PotePup",
+      "alternateName": [
+        "开源狗狗桌宠",
+        "PotePup Contributors"
+      ],
+      "url": "https://potepup.kurocat.cc/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://potepup.kurocat.cc/assets/brand-icon.png",
+        "width": 64,
+        "height": 64
+      },
+      "sameAs": [
+        "https://github.com/chanke17/PotePup",
+        "https://potepup.kurocat.cc/workshop/",
+        "https://kurocat.cc/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://potepup.kurocat.cc/#website",
+      "url": "https://potepup.kurocat.cc/",
+      "name": "PotePup",
+      "alternateName": [
+        "开源狗狗桌宠",
+        "PotePup Desktop Pet"
+      ],
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://potepup.kurocat.cc/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://potepup.kurocat.cc/#software",
+      "name": "PotePup",
+      "alternateName": "开源狗狗桌宠",
+      "applicationCategory": "DesktopEnhancementApplication",
+      "applicationSubCategory": "Desktop Pet & Keystroke Overlay",
+      "operatingSystem": "macOS 12+, Windows 10/11, Linux (Ubuntu/Debian/Arch/Fedora), UnionTech UOS 20, Kylin V10",
+      "softwareVersion": "0.2.0",
+      "fileSize": "1.86 MB (1,945,492 bytes macOS Universal DMG)",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "url": "https://potepup.kurocat.cc/",
+      "downloadUrl": "https://potepup.kurocat.cc/downloads/v0.2.0/PotePup-macOS-universal.dmg",
+      "codeRepository": "https://github.com/chanke17/PotePup",
+      "screenshot": "https://potepup.kurocat.cc/assets/og-card.png",
+      "author": {
+        "@id": "https://potepup.kurocat.cc/#organization"
+      },
+      "publisher": {
+        "@id": "https://potepup.kurocat.cc/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://potepup.kurocat.cc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI MCP 接入指南",
+          "item": "https://potepup.kurocat.cc/ai-mcp-guide/"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "potepup-workshop-mcp 接入指南 — 6 个 MCP 工具、资源与 AI 看照片做狗狗桌宠",
+      "proficiencyLevel": "Beginner",
+      "dependencies": "Node.js 20+ (zero npm dependencies)",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "author": {
+        "@id": "https://potepup.kurocat.cc/#organization"
+      },
+      "publisher": {
+        "@id": "https://potepup.kurocat.cc/#organization"
+      },
+      "image": "https://potepup.kurocat.cc/assets/og-card.png"
+    },
+    {
+      "@type": "HowTo",
+      "name": "如何用 potepup-workshop-mcp 把狗狗照片变成通过校验的 .potepup 桌面宠物",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "在 AI 客户端挂载 potepup-workshop-mcp",
+          "text": "将 node <path-to-PotePup>/tools/potepup-workshop-mcp/server.mjs 配置到 Claude Desktop、Cursor、Antigravity 或 Codex CLI，无需安装 npm 依赖。"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "读取内置底型与 4 分件拆件规范",
+          "text": "发送狗狗照片并让 Agent 调用 list_builtin_bases 与 get_split_template，匹配耳型、眼型、毛色与 14 分区 diyZones 或 4 张透明 RGBA PNG 分件。"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "打包并通过 validate_skin_pack 安全校验",
+          "text": "调用 create_custom_dog_skin 打包 .potepup 并通过 validate_skin_pack 校验返回 [PASS]（零脚本、零外链、严格体积与魔数校验）。"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "拖入 PotePup 窗口离线换肤",
+          "text": "按 get_install_instructions 指引，将通过校验的 .potepup 文件直接拖入 macOS、Windows、Linux 或统信 UOS 上的 PotePup 窗口即可启用。"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "运行 potepup-workshop-mcp 需要 npm install、Python 或付费 API Key 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "完全不需要。tools/potepup-workshop-mcp/server.mjs 仅依赖 Node.js 20+ 原生内置模块（node:fs、node:os、node:path、node:vm、node:readline、node:child_process），零 npm 第三方依赖、零外部网络请求，基于标准换行分隔 JSON-RPC 2.0（协议版本 2024-11-05）通过 stdin/stdout 通信，日志严格输出至 stderr。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如果我的 AI 客户端没有生图工具，只靠看照片能做出自定义狗狗皮肤吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "完全可以。dog_photo_to_potepup 工作流支持两条路径：（1）快速 14 分区 DIY 路径——直接调用 create_custom_dog_skin（省略自定义 PNG 路径），自动克隆最匹配的内置耳型底稿并叠加照片提取的毛色、eyeStyle、irisColor 与 14 分区 diyZones；（2）完整 4 分件自绘路径——若 Agent 具备生图/抠图工具，可按 get_split_template 规范生成 4 张透明 RGBA PNG 并传入路径打包。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么 list_builtin_bases 会警告不要把 husky 当作其他花纹犬种的 img2img 底图？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "内置 husky 底图带有高对比度的「三把火」额头面具，用于图生图（img2img）时极易透色串纹。制作非哈士奇花纹犬种时，建议优先选用 golden（垂耳）、samoyed（蓬松立耳）、shepherd（俐落立耳 + 杏仁眼）或 jack_russell（小型短毛折耳）作为干净底型。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "potepup-workshop-mcp 允许把生成的 .potepup 和 .potepup-kb 写到哪些目录？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "出于本地安全考虑，resolveSafeOutputPath 严格将写入范围限制在当前工作目录（cwd）、PotePup 仓库根目录、系统临时目录（tmpdir），或你显式设置的 POTEPUP_MCP_ALLOW_DIR 环境变量目录内，自动拦截相对路径穿越（..）、软链接、空字节与 URI 协议。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "这个 MCP 服务会把我的狗狗照片上传到服务器，或在皮肤包里塞入脚本吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "绝不会。potepup-workshop-mcp 100% 在本机离线运行，零遥测、零网络请求。所有生成的 .potepup 与 .potepup-kb 均为纯声明式数据（schemaVersion: 1、单图 <= 2 MB、解压总计 <= 8 MB、尺寸 <= 2048×2048 px、真 PNG/WebP 魔数与色值白名单），返回前均强制通过 tools/potepup-skin-validator/validate.mjs 安全校验。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("../assets/vendor/fonts/archivo-var-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Yellowtail";
+      src: url("../assets/vendor/fonts/yellowtail-latin.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Serif SC VF";
+      src: url("../assets/vendor/noto-serif-sc-var-subset.woff2") format("woff2");
+      font-weight: 200 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --cream: #faf3e4;
+      --cream-deep: #f2e6cf;
+      --paper: #fffdf8;
+      --ink: #141110;
+      --ink-muted: #524944;
+      --tomato: #ef4a23;
+      --tomato-dark: #c93714;
+      --butter: #ffd46e;
+      --border: rgba(20, 17, 16, 0.13);
+      --shadow: 0 12px 32px rgba(20, 17, 16, 0.08);
+      --radius: 16px;
+      --font-sans: "Archivo", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      --font-serif: "Noto Serif SC VF", "Source Han Serif SC", "Songti SC", Georgia, serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      --font-script: "Yellowtail", cursive;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.72;
+      overflow-x: clip;
+    }
+    html[lang="zh-CN"] body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+    }
+    html[lang="zh-CN"] h1,
+    html[lang="zh-CN"] h2,
+    html[lang="zh-CN"] .lead {
+      font-family: var(--font-serif);
+    }
+    a { color: var(--tomato-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; height: auto; display: block; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: rgba(20, 17, 16, 0.06);
+      padding: 0.14em 0.42em;
+      border-radius: 6px;
+      word-break: break-word;
+    }
+    pre {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      background: #1b1715;
+      color: #faf3e4;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      line-height: 1.58;
+      border: 1px solid rgba(255, 212, 110, 0.22);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+      word-break: normal;
+    }
+    .code-block {
+      position: relative;
+      margin: 1rem 0 1.25rem;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.55rem;
+      background: var(--butter);
+      color: var(--ink);
+      border: 1px solid rgba(20, 17, 16, 0.18);
+      border-radius: 8px;
+      padding: 0.28rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+    .copy-btn:hover { background: #ffe08a; }
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    /* Shared Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(250, 243, 228, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      min-height: 68px;
+      padding: 0.55rem 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--ink);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      padding: 2px;
+      object-fit: contain;
+    }
+    .brand-wordmark {
+      font-family: var(--font-script);
+      font-size: 1.85rem;
+      line-height: 1;
+      color: var(--tomato);
+      transform: rotate(-5deg);
+    }
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+    .main-nav a {
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.4rem 0.68rem;
+      border-radius: 999px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+    }
+    .main-nav a:hover,
+    .main-nav a[aria-current="page"] {
+      background: rgba(239, 74, 35, 0.12);
+      color: var(--tomato-dark);
+      text-decoration: none;
+    }
+    .header-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.36rem 0.72rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .lang-switch:hover {
+      background: var(--ink);
+      color: var(--cream);
+      text-decoration: none;
+    }
+    /* Zero-JS Accessible Sponsor QR Popover via <details> */
+    .qr-details {
+      position: relative;
+    }
+    .qr-details summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.28rem 0.74rem 0.28rem 0.36rem;
+      background: var(--butter);
+      color: var(--ink);
+      border: 1.8px solid var(--tomato);
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .qr-details summary::-webkit-details-marker { display: none; }
+    .qr-mini {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #fff;
+      padding: 1px;
+      object-fit: cover;
+    }
+    .qr-popover {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      width: 268px;
+      max-width: calc(100vw - 24px);
+      background: var(--paper);
+      border: 2px solid var(--tomato);
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 20px 44px rgba(20, 17, 16, 0.24);
+      z-index: 80;
+      text-align: center;
+    }
+    .qr-popover img {
+      width: 210px;
+      height: 210px;
+      margin: 0.5rem auto 0.65rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .qr-popover-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--ink);
+      margin: 0;
+    }
+    .qr-popover-sub {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 0.25rem 0 0;
+    }
+    /* Main & Breadcrumbs */
+    main {
+      padding: 2rem 0 4rem;
+    }
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.25rem;
+    }
+    .breadcrumbs a { color: var(--ink-muted); }
+    .breadcrumbs a:hover { color: var(--tomato-dark); }
+    .hero-card {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 2rem 2.1rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      background: var(--butter);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.9rem;
+    }
+    h1 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(1.9rem, 3.8vw, 3rem);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    h2 {
+      margin: 2.3rem 0 0.85rem;
+      font-size: clamp(1.38rem, 2.4vw, 1.88rem);
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    h3 {
+      margin: 1.4rem 0 0.55rem;
+      font-size: 1.12rem;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .lead {
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      margin: 0 0 1.35rem;
+      max-width: 72ch;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.72rem;
+      margin-top: 1.15rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: 1.5px solid transparent;
+      transition: transform 0.16s ease, background-color 0.16s ease;
+      text-decoration: none;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--tomato); color: #fffdf8; }
+    .btn-primary:hover { background: var(--tomato-dark); }
+    .btn-secondary { background: var(--cream); color: var(--ink); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--butter); }
+    .btn-dark { background: var(--ink); color: var(--cream); }
+    .btn-dark:hover { background: #2c2623; }
+    .hero-media {
+      margin-top: 1.5rem;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: var(--cream-deep);
+    }
+    .hero-media img { width: 100%; height: auto; }
+    .facts-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1.5rem 0 0;
+    }
+    .fact-pill {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+    }
+    .fact-val {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--tomato-dark);
+      line-height: 1.2;
+    }
+    .fact-lbl {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .card {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      box-shadow: 0 6px 18px rgba(20, 17, 16, 0.04);
+      min-width: 0;
+    }
+    .card h3 { margin-top: 0.1rem; }
+    .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: var(--butter);
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
+    }
+    .badge-tomato {
+      background: rgba(239, 74, 35, 0.14);
+      color: var(--tomato-dark);
+    }
+    .sprite-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 12px;
+      background: var(--cream-deep);
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+    .sprite-frame img {
+      position: absolute;
+      max-width: none;
+      height: auto;
+    }
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      margin: 1rem 0 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.78rem 0.95rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--cream-deep);
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .sha-cell {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      word-break: break-all;
+      color: var(--ink-muted);
+      max-width: 260px;
+    }
+    .callout {
+      background: #fff8e6;
+      border-left: 4px solid var(--tomato);
+      border-radius: 0 12px 12px 0;
+      padding: 1rem 1.2rem;
+      margin: 1.15rem 0 1.4rem;
+    }
+    .callout strong { color: var(--ink); }
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: 0.85rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .faq-item {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+    }
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      color: var(--tomato);
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-answer {
+      margin-top: 0.75rem;
+      padding-top: 0.7rem;
+      border-top: 1px dashed var(--border);
+      color: var(--ink-muted);
+    }
+    .faq-answer p { margin: 0 0 0.65rem; }
+    .faq-answer p:last-child { margin-bottom: 0; }
+    .step-list {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 1.5rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+    .step-list li {
+      position: relative;
+      padding: 1rem 1.15rem 1rem 3.4rem;
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+    }
+    .step-list li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 999px;
+      background: var(--tomato);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Shared Footer */
+    .site-footer {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 2.75rem 0 2.25rem;
+      margin-top: 2rem;
+    }
+    .site-footer a { color: rgba(250, 243, 228, 0.86); }
+    .site-footer a:hover { color: var(--butter); }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 2rem;
+      padding-bottom: 1.85rem;
+      border-bottom: 1px solid rgba(250, 243, 228, 0.16);
+    }
+    .footer-title {
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--butter);
+      font-weight: 800;
+      margin: 0 0 0.75rem;
+    }
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.42rem 1rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+    .footer-links-single {
+      grid-template-columns: 1fr;
+    }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 1.25rem;
+      font-size: 0.85rem;
+      color: rgba(250, 243, 228, 0.72);
+    }
+    .footer-sponsor-inline {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-top: 0.9rem;
+      background: rgba(250, 243, 228, 0.08);
+      border: 1px solid rgba(255, 212, 110, 0.28);
+      border-radius: 12px;
+      padding: 0.65rem;
+    }
+    .footer-sponsor-inline img {
+      width: 68px;
+      height: 68px;
+      border-radius: 8px;
+      background: #fff;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 900px) {
+      .facts-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+    @media (max-width: 640px) {
+      .header-inner { gap: 0.55rem; }
+      .main-nav { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 0.25rem; }
+      .hero-card { padding: 1.35rem 1.15rem; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .facts-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-links { grid-template-columns: 1fr; }
+    }
+  
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="../" class="brand" aria-label="PotePup 首页">
+        <img src="../assets/brand-icon.png" alt="PotePup icon" class="brand-icon" width="64" height="64" decoding="async" />
+        <span class="brand-wordmark">PotePup</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../">首页</a>
+        <a href="../#live-demo">在线试玩</a>
+        <a href="../download/">下载</a>
+        <a href="../desktop-pet-guide/">指南</a>
+        <a href="../workshop/">DIY 工坊</a>
+        <a href="https://github.com/chanke17/PotePup" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="header-tools">
+        <details class="qr-details">
+          <summary aria-label="赞赏支持 PotePup 微信收款码">
+            <img src="../assets/sponsor-qr.png" alt="WeChat Sponsor QR thumbnail" class="qr-mini" width="1037" height="1037" decoding="async" />
+            <span>赞赏码</span>
+          </summary>
+          <div class="qr-popover" role="dialog" aria-label="PotePup 微信赞赏码">
+            <p class="qr-popover-title">微信赞赏 · 支持 PotePup 持续开源</p>
+            <img src="../assets/sponsor-qr.png" alt="PotePup WeChat Sponsor QR Code" width="1037" height="1037" decoding="async" />
+            <p class="qr-popover-sub">100% MIT 开源免费，微信扫一扫请小狗吃份小零食。</p>
+          </div>
+        </details>
+        <a href="../en/ai-mcp-guide/" class="lang-switch" hreflang="en">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航"><a href="../">首页</a><span aria-hidden="true">/</span><span aria-current="page">AI MCP 接入指南</span></nav>
+      
+    <section class="hero-card">
+      <span class="kicker">potepup-workshop-mcp v0.2.0 · 零依赖 Node.js 20+ Stdio MCP 服务</span>
+      <h1>potepup-workshop-mcp 接入指南 — 让 AI 看照片一键生成 .potepup 狗狗桌宠</h1>
+      <p class="lead">无需 npm install、零外部依赖：将仓库内置的 Node.js 20+ stdio JSON-RPC 2.0 MCP 服务（<code>tools/potepup-workshop-mcp/server.mjs</code>）一键挂载到 Claude Desktop、Cursor、Codex CLI、Antigravity 或 Cline，通过 6 个真实工具、2 个资源与 <code>dog_photo_to_potepup</code> 工作流，把自家狗狗照片直接变成通过安全校验的纯离线 <code>.potepup</code> 桌宠与 <code>.potepup-kb</code> 键盘主题。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#mcp-setup">一键复制客户端配置 →</a>
+        <a class="btn btn-dark" href="../workshop/">打开离线 DIY 工坊</a>
+        <a class="btn btn-secondary" href="../custom-dog-skins/">自定义狗狗皮肤指南</a>
+        <a class="btn btn-secondary" href="https://github.com/chanke17/PotePup/tree/main/tools/potepup-workshop-mcp" target="_blank" rel="noopener">GitHub Source</a>
+      </div>
+      <div class="facts-strip">
+        <div class="fact-pill"><div class="fact-val">0 npm</div><div class="fact-lbl">纯 Node.js 20+ 零第三方依赖</div></div>
+        <div class="fact-pill"><div class="fact-val">6 核心工具</div><div class="fact-lbl">底型、拆件、打包与离线校验</div></div>
+        <div class="fact-pill"><div class="fact-val">2 内置资源</div><div class="fact-lbl">拆件文档 + 实时犬种配方</div></div>
+        <div class="fact-pill"><div class="fact-val">100% 离线</div><div class="fact-lbl">Stdio JSON-RPC 2.0 安全沙箱</div></div>
+      </div>
+      <div class="hero-media">
+        <div class="sprite-frame" style="aspect-ratio:1336/752;"><img src="../assets/work-sheet-1.webp" alt="PotePup 皮肤工坊与 potepup-workshop-mcp 自动化狗狗桌宠生成流程" width="2688" height="1520" decoding="async" style="width:201.1976%;height:202.1277%;left:-0.2994%;top:-101.5957%;" /></div>
+      </div>
+    </section>
+
+    <section id="mcp-setup">
+      <h2>1. 一键接入配置（Claude Desktop / Cursor / Codex CLI / Antigravity）</h2>
+      <p class="lead">克隆 PotePup 仓库并确认本机已安装 Node.js 20+（<code>node -v</code>），把下方 <code>&lt;path-to-PotePup&gt;</code> 替换为你的本地仓库路径即可。服务日志严格输出到 <code>stderr</code>，确保 <code>stdout</code> 为 100% 纯净 JSON-RPC 协议流。</p>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge badge-tomato">JSON Config</span>
+          <h3>Claude Desktop / Cursor / Antigravity / Cline</h3>
+          <p>将下方配置写入 <code>claude_desktop_config.json</code>、<code>.cursor/mcp.json</code> 或 Antigravity / Cline 的 MCP 配置文件：</p>
+          <div class="code-block"><button type="button" class="copy-btn" data-copy-target data-copied-label="已复制 ✓">复制</button><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;potepup-workshop&quot;: {
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [
+        &quot;&lt;path-to-PotePup&gt;/tools/potepup-workshop-mcp/server.mjs&quot;
+      ]
+    }
+  }
+}</code></pre></div>
+        </div>
+        <div class="card">
+          <span class="badge">CLI &amp; E2E Test</span>
+          <h3>Codex CLI &amp; 本地协议自检</h3>
+          <p>一行命令注册至 Codex CLI，并可通过内置 Node 测试套件一键验证全部 6 个工具、2 个资源与 1 个提示词：</p>
+          <div class="code-block"><button type="button" class="copy-btn" data-copy-target data-copied-label="已复制 ✓">复制</button><pre><code># 1. Register potepup-workshop-mcp in Codex CLI (Node.js 20+, zero npm install)
+codex mcp add potepup-workshop -- \
+  node &lt;path-to-PotePup&gt;/tools/potepup-workshop-mcp/server.mjs
+
+# 2. Optional: allow exporting .potepup packs to a custom folder
+POTEPUP_MCP_ALLOW_DIR=&quot;&lt;path-to-output-dir&gt;&quot; \
+  node &lt;path-to-PotePup&gt;/tools/potepup-workshop-mcp/server.mjs
+
+# 3. Verify stdio JSON-RPC 2.0 server with the built-in E2E test suite
+node --test &lt;path-to-PotePup&gt;/tools/potepup-workshop-mcp/server.test.mjs</code></pre></div>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>本地写入安全边界:</strong>
+        <code>create_custom_dog_skin</code> 与 <code>create_keyboard_theme</code> 仅允许写入当前工作目录（<code>cwd</code>）、仓库根目录、系统 <code>tmpdir</code> 或显式配置的 <code>POTEPUP_MCP_ALLOW_DIR</code>，自动拦截 <code>..</code> 路径穿越、软链接与非法 URI。
+      </div>
+    </section>
+
+    <section id="mcp-tools">
+      <h2>2. 全部 6 个真实 MCP 工具完整参考</h2>
+      <p>以下 6 个工具均直接定义于 <code>tools/potepup-workshop-mcp/server.mjs</code>，具备严格 JSON Schema 校验（<code>additionalProperties: false</code>）与结构化 JSON 返回值：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>工具名称</th>
+              <th>参数（* 为必填）</th>
+              <th>功能与输出</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>list_builtin_bases</code></td><td>无参数（<code>{}</code>）</td><td>列出全部 6 款内置犬种（<code>golden</code>、<code>samoyed</code>、<code>shepherd</code>、<code>husky</code>、<code>malamute</code>、<code>jack_russell</code> 及别名 <code>jack</code>/<code>jrt</code>/<code>gsd</code>）、体型、眼型、虹膜色、<code>416×416</code> 锚点位置与 4 套 14 分区 <code>diyZoneRecipes</code> 配方。</td></tr><tr><td><code>get_split_template</code></td><td><code>baseBreed?</code>, <code>dogDescription?</code></td><td>返回精确的 4 件套透明 RGBA PNG/WebP 规范（<code>parts/core.png</code>、<code>parts/tail.png</code>、可选 <code>earLeft.png</code> 与可空 <code>earRight.png</code>）、<code>416×416</code> 逻辑坐标 / <code>1024×1024</code> 推荐导出尺寸、<code>anchors</code>、<code>neckWarp</code>、<code>mouth</code> 与定制生图提示词模板。</td></tr><tr><td><code>create_custom_dog_skin</code></td><td><code>id*</code>, <code>nameZh*</code>, <code>nameEn?</code>, <code>baseBreed?</code>, <code>size?</code>, <code>parts?</code>, <code>eyeStyle?</code>, <code>irisColor?</code>, <code>ink?</code>, <code>legPrimary?</code>, <code>legShade?</code>, <code>badgeColor?</code>, <code>diyZones?</code>, <code>outputPath?</code></td><td>生成真实离线 <code>.potepup</code> ZIP 桌宠包：支持传入 4 张自定义透明 PNG/WebP 路径，或直接克隆干净的 <code>baseBreed</code> 底件并叠加自定义调色板、眼型与 14 分区 <code>diyZones</code>，写入后自动调用 <code>validate.mjs --type skin</code> 校验。</td></tr><tr><td><code>create_keyboard_theme</code></td><td><code>id*</code>, <code>nameZh*</code>, <code>nameEn?</code>, <code>caseColor?</code>, <code>plateColor?</code>, <code>keyColor?</code>, <code>accentColor?</code>, <code>legendColor?</code>, <code>glowColor?</code>, <code>rgbMode?</code>, <code>outputPath?</code></td><td>生成并通过校验的 <code>.potepup-kb</code> 61 键 3D 机械键盘与无线鼠标主题 JSON，自动计算外壳/键帽立体明暗渐变，支持 <code>off</code>、<code>static</code>、<code>breathe</code>、<code>wave</code>、<code>reactive</code>、<code>rainbow</code> 六种 RGB 灯效。</td></tr><tr><td><code>validate_skin_pack</code></td><td><code>path*</code>, <code>type?</code> (<code>skin</code> | <code>kb</code>)</td><td>对 <code>.potepup</code>、<code>.potepup-kb</code>、<code>.json</code> 或解包皮肤目录执行零依赖安全与 Schema 校验器（<code>tools/potepup-skin-validator/validate.mjs</code>），返回结构化错误、警告与 CLI <code>[PASS]</code> 摘要。</td></tr><tr><td><code>get_install_instructions</code></td><td><code>platform?</code> (<code>all|macos|windows|linux|uos</code>), <code>packType?</code> (<code>skin|keyboard-theme</code>)</td><td>返回 macOS、Windows 10/11、Linux 与统信 UOS / 银河麒麟的离线拖拽与偏好设置导入步骤，并附带 CLI 校验命令与离线工坊入口。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>工具调用示例：create_custom_dog_skin</h3>
+          <div class="code-block"><button type="button" class="copy-btn" data-copy-target data-copied-label="已复制 ✓">复制</button><pre><code>{
+  &quot;tool&quot;: &quot;create_custom_dog_skin&quot;,
+  &quot;arguments&quot;: {
+    &quot;id&quot;: &quot;my_corgi_mochi&quot;,
+    &quot;nameZh&quot;: &quot;麻薯柯基&quot;,
+    &quot;nameEn&quot;: &quot;Mochi Corgi&quot;,
+    &quot;baseBreed&quot;: &quot;samoyed&quot;,
+    &quot;size&quot;: &quot;M&quot;,
+    &quot;eyeStyle&quot;: &quot;bean&quot;,
+    &quot;ink&quot;: &quot;#4A2E1B&quot;,
+    &quot;legPrimary&quot;: &quot;#E59856&quot;,
+    &quot;legShade&quot;: &quot;#CC7E3F&quot;,
+    &quot;outputPath&quot;: &quot;./my_corgi_mochi.potepup&quot;
+  }
+}</code></pre></div>
+        </div>
+        <div class="card">
+          <h3>工具调用示例：create_keyboard_theme</h3>
+          <div class="code-block"><button type="button" class="copy-btn" data-copy-target data-copied-label="已复制 ✓">复制</button><pre><code>{
+  &quot;tool&quot;: &quot;create_keyboard_theme&quot;,
+  &quot;arguments&quot;: {
+    &quot;id&quot;: &quot;matcha_cream_kb&quot;,
+    &quot;nameZh&quot;: &quot;抹茶奶油键盘&quot;,
+    &quot;nameEn&quot;: &quot;Matcha Cream Keyboard&quot;,
+    &quot;caseColor&quot;: &quot;#E8EFE2&quot;,
+    &quot;plateColor&quot;: &quot;#3D4F3A&quot;,
+    &quot;keyColor&quot;: &quot;#FAF7EE&quot;,
+    &quot;accentColor&quot;: &quot;#6B9B59&quot;,
+    &quot;legendColor&quot;: &quot;#243022&quot;,
+    &quot;rgbMode&quot;: &quot;breathe&quot;,
+    &quot;outputPath&quot;: &quot;./matcha_cream_kb.potepup-kb&quot;
+  }
+}</code></pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mcp-resources">
+      <h2>3. 内置 2 项资源、dog_photo_to_potepup 提示词与 4 套 14 分区配方</h2>
+      <div class="grid-3">
+        <article class="card">
+          <span class="badge">Resource 01 · text/markdown</span>
+          <h3><code>potepup://docs/split-guide</code></h3>
+          <p>直接向 Agent 提供官方 <code>docs/custom-skin-format.md</code> 规范文档，涵盖 <code>.potepup</code> v1 压缩包结构、<code>416×416</code> 逻辑坐标、4 件套透明 PNG 规则与 <code>.potepup-kb</code> 键盘格式。</p>
+        </article>
+        <article class="card">
+          <span class="badge">Resource 02 · application/json</span>
+          <h3><code>potepup://breeds/builtin</code></h3>
+          <p>动态读取真实 <code>app/renderer/js/breeds.js</code> 与 <code>breed_assets.js</code>，返回 6 款内置犬种、骨骼锚点坐标、调色板色值及 4 套 14 分区 DIY 配方。</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-tomato">Prompt · Multimodal Workflow</span>
+          <h3><code>dog_photo_to_potepup</code></h3>
+          <p>可复用 MCP Prompt（支持可选 <code>dogDescription</code> 与 <code>baseBreed</code> 参数），引导 Agent 按标准 6 步把用户上传的狗狗照片转化为校验通过的 <code>.potepup</code> 桌宠包。</p>
+        </article>
+      </div>
+
+      <h3>list_builtin_bases 内置的 4 套 14 分区 diyZoneRecipes 精选配方</h3>
+      <div class="grid-2">
+        <article class="card"><span class="badge">shepherd · almond (#6E3714)</span><h3>德牧铁包金黑口套 <code>shepherd_black_mask</code></h3><p>正宗黑背铁包金背鞍、柔边炭黑口套、豆点眉、深色爪袜与温润深栗琥珀色杏仁眼。</p></article><article class="card"><span class="badge">samoyed · bean</span><h3>柯基 / 柴犬白围脖白袜 <code>corgi_white_socks</code></h3><p>暖红金毛色配雪白围脖、白嘴套、豆点眉、柔粉腮红与标志性白手套爪袜。</p></article><article class="card"><span class="badge">samoyed · almond (#2EA8E6 / #D9821E)</span><h3>烟灰冰蓝异瞳 <code>ice_blue_heterochromia</code></h3><p>烟灰头顶与背鞍、雪白胸毛与白爪袜、弯眉，搭配左眼冰蓝 + 右眼暖琥珀双色异瞳。</p></article><article class="card"><span class="badge">golden · bean</span><h3>焦糖奶茶垂耳修勾 <code>caramel_milk_tea</code></h3><p>烤焦糖奶茶色被毛、奶油嘴套与胸毛、柔和腮红与圆润豆豆眼，适合泰迪、比熊混血或金毛系垂耳犬。</p></article>
+      </div>
+    </section>
+
+    <section id="photo-to-pet">
+      <h2>4. 从一张狗狗照片到活体桌宠（完整 6 步工作流）</h2>
+      <p class="lead">在 Claude Desktop、Cursor、Codex 或 Antigravity 中发一张清晰狗狗照片，Agent 将自动执行以下 6 步端到端流程：</p>
+      <ol class="step-list">
+        <li><strong>读取 6 款内置底型与 14 分区配方</strong><br />调用 <code>list_builtin_bases</code> 获取全部耳型轮廓、体型（S/M/L）、眼型引擎与 4 套精选配方。</li>
+        <li><strong>解析照片中的耳型、毛色、眼型与斑纹</strong><br />按耳型匹配底稿：垂耳选 <code>golden</code>、蓬松立耳选 <code>samoyed</code>/<code>malamute</code>、俐落立耳与杏仁眼选 <code>shepherd</code>、小型短毛折耳选 <code>jack_russell</code>；同时提取眼型（<code>bean</code> / 自定义虹膜色 <code>almond</code> / <code>almond_whale</code>）与 14 分区花纹（口套、眉毛、腮红、异瞳、爪袜与 9 个毛色区）。</li>
+        <li><strong>调用 get_split_template 读取 4 分件契约</strong><br />读取 <code>416×416</code> 逻辑锚点、<code>1024×1024</code> 推荐画布与生图约束：<code>core.png</code> 保持无五官净脸且不画双前爪，把眨眼、看鼠标、吐舌、耳机与贝塞尔 IK 敲键前爪完全交给 60FPS 引擎实时驱动。</li>
+        <li><strong>调用 create_custom_dog_skin 打包 .potepup</strong><br />调用 <code>create_custom_dog_skin</code>：既可秒速克隆干净底件叠加 14 分区配色，也可打包 4 张自定义透明 RGBA PNG/WebP 拆件，并在生成后自动执行安全校验。</li>
+        <li><strong>调用 validate_skin_pack 复核 [PASS]</strong><br />复核 <code>schemaVersion: 1</code>、单图 <code><= 2 MB</code>、解压总计 <code><= 8 MB</code>、分辨率 <code><= 2048×2048 px</code>、真 RGBA 魔数、严格色值白名单与零脚本/零外链。</li>
+        <li><strong>拖入 PotePup 离线启用（可选配套键盘）</strong><br />调用 <code>get_install_instructions</code> 输出 macOS、Windows、Linux 或统信 UOS 拖拽导入步骤，还可选调用 <code>create_keyboard_theme</code> 生成配色呼应的 <code>.potepup-kb</code> 机械键盘主题。</li>
+      </ol>
+      <h3>连同狗狗照片一起发送给 AI 的开箱提示词</h3>
+      <div class="code-block"><button type="button" class="copy-btn" data-copy-target data-copied-label="已复制 ✓">复制</button><pre><code>请调用 potepup-workshop MCP 的 dog_photo_to_potepup 工作流，根据我附上的狗狗照片制作专属桌宠：
+1. 先调用 list_builtin_bases 查看 6 款内置底型与 4 套 14 分区 diyZoneRecipes 配方；
+2. 对照照片匹配耳型底图、毛色、eyeStyle（bean / 自定义虹膜色 almond / almond_whale）与花纹（注意：非哈士奇花纹犬种不要拿 husky 当 img2img 底稿）；
+3. 调用 get_split_template 获取目标底型的 416×416 坐标与 4 件套透明 PNG 拆件规范；
+4. 调用 create_custom_dog_skin（快速 14 分区 DIY 或传入 4 张透明 RGBA PNG 分件）打包 .potepup；
+5. 调用 validate_skin_pack 校验输出 [PASS]，再调用 get_install_instructions 返回拖拽离线安装步骤。</code></pre></div>
+    </section>
+
+    <section id="mcp-faq">
+      <h2>5. potepup-workshop-mcp 常见问题</h2>
+      <div class="faq-list">
+        <details class="faq-item" open><summary>运行 potepup-workshop-mcp 需要 npm install、Python 或付费 API Key 吗？</summary><div class="faq-answer"><p>完全不需要。tools/potepup-workshop-mcp/server.mjs 仅依赖 Node.js 20+ 原生内置模块（node:fs、node:os、node:path、node:vm、node:readline、node:child_process），零 npm 第三方依赖、零外部网络请求，基于标准换行分隔 JSON-RPC 2.0（协议版本 2024-11-05）通过 stdin/stdout 通信，日志严格输出至 stderr。</p></div></details><details class="faq-item" open><summary>如果我的 AI 客户端没有生图工具，只靠看照片能做出自定义狗狗皮肤吗？</summary><div class="faq-answer"><p>完全可以。dog_photo_to_potepup 工作流支持两条路径：（1）快速 14 分区 DIY 路径——直接调用 create_custom_dog_skin（省略自定义 PNG 路径），自动克隆最匹配的内置耳型底稿并叠加照片提取的毛色、eyeStyle、irisColor 与 14 分区 diyZones；（2）完整 4 分件自绘路径——若 Agent 具备生图/抠图工具，可按 get_split_template 规范生成 4 张透明 RGBA PNG 并传入路径打包。</p></div></details><details class="faq-item"><summary>为什么 list_builtin_bases 会警告不要把 husky 当作其他花纹犬种的 img2img 底图？</summary><div class="faq-answer"><p>内置 husky 底图带有高对比度的「三把火」额头面具，用于图生图（img2img）时极易透色串纹。制作非哈士奇花纹犬种时，建议优先选用 golden（垂耳）、samoyed（蓬松立耳）、shepherd（俐落立耳 + 杏仁眼）或 jack_russell（小型短毛折耳）作为干净底型。</p></div></details><details class="faq-item"><summary>potepup-workshop-mcp 允许把生成的 .potepup 和 .potepup-kb 写到哪些目录？</summary><div class="faq-answer"><p>出于本地安全考虑，resolveSafeOutputPath 严格将写入范围限制在当前工作目录（cwd）、PotePup 仓库根目录、系统临时目录（tmpdir），或你显式设置的 POTEPUP_MCP_ALLOW_DIR 环境变量目录内，自动拦截相对路径穿越（..）、软链接、空字节与 URI 协议。</p></div></details><details class="faq-item"><summary>这个 MCP 服务会把我的狗狗照片上传到服务器，或在皮肤包里塞入脚本吗？</summary><div class="faq-answer"><p>绝不会。potepup-workshop-mcp 100% 在本机离线运行，零遥测、零网络请求。所有生成的 .potepup 与 .potepup-kb 均为纯声明式数据（schemaVersion: 1、单图 &lt;= 2 MB、解压总计 &lt;= 8 MB、尺寸 &lt;= 2048×2048 px、真 PNG/WebP 魔数与色值白名单），返回前均强制通过 tools/potepup-skin-validator/validate.mjs 安全校验。</p></div></details>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../workshop/">进入离线皮肤工坊试玩 →</a>
+        <a class="btn btn-secondary" href="../workshop-guide/">皮肤工坊与格式规范</a>
+        <a class="btn btn-secondary" href="../custom-dog-skins/">自定义狗狗皮肤指南</a>
+        <a class="btn btn-secondary" href="../download/">下载 PotePup v0.2.0</a>
+      </div>
+    </section>
+  
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">PotePup v0.2.0 · MIT Open Source</p>
+          <p style="margin:0;font-size:0.9rem;color:rgba(250,243,228,0.82);">纯原生 MIT 开源 2.5D 狗狗桌宠、61 键 3D 机械键盘与鼠标伴侣、极简 3 步 DIY 皮肤工坊与零依赖 AI MCP 服务，原生覆盖 macOS、Windows、Linux 与统信 UOS / 银河麒麟。</p>
+          <div class="footer-sponsor-inline">
+            <img src="../assets/sponsor-qr.png" alt="PotePup WeChat Sponsor QR" width="1037" height="1037" decoding="async" />
+            <div style="font-size:0.82rem;line-height:1.45;">
+              <strong style="color:#ffd46e;">微信赞赏支持</strong><br />
+              微信扫码请小狗吃小零食，助力新犬种与跨平台原生构建。
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="footer-title">文档与专题指南</p>
+          <ul class="footer-links">
+            <li><a href="../">中文首页</a></li>
+            <li><a href="../en/ai-mcp-guide/">English Site</a></li>
+            <li><a href="../download/">下载中心</a></li>
+            <li><a href="../faq/">常见问题</a></li>
+            <li><a href="../desktop-pet-guide/">桌宠指南</a></li>
+            <li><a href="../macos-guide/">macOS 指南</a></li>
+            <li><a href="../linux-uos-guide/">Linux / 统信 UOS</a></li>
+            <li><a href="../obs-guide/">OBS 直播指南</a></li>
+            <li><a href="../workshop-guide/">工坊与 MCP</a></li>
+            <li><a href="../custom-dog-skins/">自定义狗狗皮肤</a></li>
+            <li><a href="../ai-mcp-guide/">AI MCP 接入指南</a></li>
+            <li><a href="../security/">安全与隐私</a></li>
+            <li><a href="../changelog/">更新日志</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">项目生态与索引</p>
+          <ul class="footer-links footer-links-single">
+            <li><a href="../#live-demo">1:1 在线实时试玩</a></li>
+            <li><a href="../workshop/">离线 DIY 皮肤工坊</a></li>
+            <li><a href="https://github.com/chanke17/PotePup" target="_blank" rel="noopener">PotePup GitHub</a></li>
+            <li><a href="https://github.com/chanke17/PotePup/releases/tag/v0.2.0" target="_blank" rel="noopener">v0.2.0 安装包与校验</a></li>
+            <li><a href="https://kurocat.cc/" target="_blank" rel="noopener">KuroCat (同作者猫咪桌宠)</a></li>
+            <li><a href="../llms.txt">llms.txt</a> · <a href="../llms-full.txt">llms-full.txt</a></li>
+            <li><a href="../sitemap.xml">sitemap.xml</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 chanke17 &amp; PotePup Contributors · MIT License</span>
+        <span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2025127017号</a> · 更新于 2026-12-30</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var pre = btn.parentElement && btn.parentElement.querySelector("pre");
+          if (!pre) return;
+          var txt = pre.textContent || "";
+          var orig = btn.textContent;
+          var done = function () {
+            btn.textContent = btn.getAttribute("data-copied-label") || "Copied";
+            setTimeout(function () { btn.textContent = orig; }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done, done);
+          }
+        });
+      });
+      var qr = document.querySelector(".qr-details");
+      if (qr) {
+        document.addEventListener("click", function (e) {
+          if (qr.open && !qr.contains(e.target)) qr.open = false;
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && qr.open) qr.open = false;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

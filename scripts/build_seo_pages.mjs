@@ -5,10 +5,10 @@
  *
  * Generates:
  *  - site/en/index.html
- *  - 10 bilingual pillar page pairs (20 pages) under site/<slug>/ and site/en/<slug>/
+ *  - 11 bilingual pillar page pairs (22 pages) under site/<slug>/ and site/en/<slug>/
  *  - site/404.html (noindex, follow)
  *  - site/robots.txt
- *  - site/sitemap.xml (UTF-8 no-BOM, 23 canonical URLs with 5-tag hreflang clusters)
+ *  - site/sitemap.xml (UTF-8 no-BOM, 25 canonical URLs with 5-tag hreflang clusters)
  *  - site/.well-known/security.txt (RFC 9116)
  *  - site/<INDEXNOW_KEY>.txt
  *  - llms.txt, llms-full.txt, site/llms.txt, site/llms-full.txt (byte-identical)
@@ -24,7 +24,7 @@ const SITE_DIR = path.join(REPO_ROOT, "site");
 export const SITE_ORIGIN = "https://potepup.kurocat.cc";
 export const BASE_PATH = "";
 export const BASE_URL = `${SITE_ORIGIN}${BASE_PATH}`;
-export const LASTMOD = "2026-12-29";
+export const LASTMOD = "2026-12-30";
 export const VERSION = "0.2.0";
 export const INDEXNOW_KEY = "22674f53604d64dc0479ff7f15a705b6";
 export const REPO_URL = "https://github.com/chanke17/PotePup";
@@ -173,6 +173,7 @@ export const PILLAR_SLUGS = [
   { slug: "obs-guide", zh: "OBS 直播指南", en: "OBS Guide", priority: "0.85" },
   { slug: "workshop-guide", zh: "工坊与 MCP", en: "Workshop & MCP", priority: "0.9" },
   { slug: "custom-dog-skins", zh: "自定义狗狗皮肤", en: "Custom Dog Skins", priority: "0.9" },
+  { slug: "ai-mcp-guide", zh: "AI MCP 接入指南", en: "AI MCP Guide", priority: "0.9" },
   { slug: "security", zh: "安全与隐私", en: "Security & Privacy", priority: "0.8" },
   { slug: "changelog", zh: "更新日志", en: "Changelog", priority: "0.75" }
 ];
@@ -1337,6 +1338,10 @@ function getGuideBlurb(slug, lang) {
       en: "6 built-in hand-drawn dog breeds, .potepup v1 architecture, Border Collie painting, Bichon Frise cutout & AI MCP.",
       zh: "6 款内置手绘犬种、.potepup v1 架构、边牧防出界涂色、比熊 4 分件去白底与 AI MCP 看照片做桌宠。"
     },
+    "ai-mcp-guide": {
+      en: "Complete setup & 6-tool reference for potepup-workshop-mcp: turn a dog photo into a validated .potepup pet via Claude Desktop, Cursor, Codex, or Antigravity.",
+      zh: "potepup-workshop-mcp 零依赖接入与 6 工具参考：Claude Desktop / Cursor / Codex / Antigravity 看照片一键生成 .potepup 桌宠。"
+    },
     security: {
       en: "Zero-keylogging architecture, Secure Input, SHA-256 updater, and skin pack sandbox.",
       zh: "零按键记录架构证明、Secure Input、双重校验自更新与 .potepup 沙箱规则。"
@@ -1580,6 +1585,7 @@ function buildFaqPage(lang) {
       <div class="cta-row">
         <a class="btn btn-primary" href="../download/">${isEn ? `Download v${VERSION}` : `下载 v${VERSION}`}</a>
         <a class="btn btn-secondary" href="../custom-dog-skins/">${isEn ? "Custom Dog Skins" : "自定义狗狗皮肤"}</a>
+        <a class="btn btn-secondary" href="../ai-mcp-guide/">${isEn ? "AI MCP Guide" : "AI MCP 接入指南"}</a>
         <a class="btn btn-secondary" href="../workshop-guide/">${isEn ? "Workshop & MCP Guide" : "工坊与 MCP 指南"}</a>
         <a class="btn btn-secondary" href="../security/">${isEn ? "Security & Privacy" : "安全与隐私详情"}</a>
       </div>
@@ -2104,6 +2110,7 @@ node --test <path-to-PotePup>/tools/potepup-workshop-mcp/server.test.mjs`;
       <div class="cta-row">
         <a class="btn btn-primary" href="${isEn ? "../../" : "../"}workshop/">${isEn ? "Open Offline DIY Workshop →" : "立即打开离线 DIY 工坊 →"}</a>
         <a class="btn btn-secondary" href="../custom-dog-skins/">${isEn ? "Custom Dog Skins Guide" : "自定义狗狗皮肤指南"}</a>
+        <a class="btn btn-secondary" href="../ai-mcp-guide/">${isEn ? "AI MCP Tool Reference" : "AI MCP 完整接入文档"}</a>
         <a class="btn btn-secondary" href="${REPO_URL}/tree/main/tools/potepup-workshop-mcp" target="_blank" rel="noopener">potepup-workshop-mcp</a>
       </div>
       <div class="hero-media">
@@ -2159,8 +2166,8 @@ node --test <path-to-PotePup>/tools/potepup-workshop-mcp/server.test.mjs`;
     <section>
       <h2>${isEn ? "3. AI MCP Server (potepup-workshop-mcp) Setup" : "3. AI MCP 服务（potepup-workshop-mcp）配置指南"}</h2>
       <p>${isEn
-        ? "Requires Node.js 20+ only—zero <code>npm install</code> needed. Exposes 6 stdio JSON-RPC 2.0 tools (<code>list_builtin_bases</code>, <code>get_split_template</code>, <code>create_custom_dog_skin</code>, <code>create_keyboard_theme</code>, <code>validate_skin_pack</code>, <code>get_install_instructions</code>)."
-        : "仅需本机安装 Node.js 20+，无需 <code>npm install</code>。基于标准 stdio JSON-RPC 2.0 协议暴露 6 个工具（<code>list_builtin_bases</code>、<code>get_split_template</code>、<code>create_custom_dog_skin</code>、<code>create_keyboard_theme</code>、<code>validate_skin_pack</code>、<code>get_install_instructions</code>）。"}</p>
+        ? "Requires Node.js 20+ only—zero <code>npm install</code> needed. Exposes 6 stdio JSON-RPC 2.0 tools (<code>list_builtin_bases</code>, <code>get_split_template</code>, <code>create_custom_dog_skin</code>, <code>create_keyboard_theme</code>, <code>validate_skin_pack</code>, <code>get_install_instructions</code>). See our dedicated <a href='../ai-mcp-guide/'>AI MCP Setup &amp; Tool Reference Guide</a> for full parameter schemas, resources, and photo-to-pet workflows."
+        : "仅需本机安装 Node.js 20+，无需 <code>npm install</code>。基于标准 stdio JSON-RPC 2.0 协议暴露 6 个工具（<code>list_builtin_bases</code>、<code>get_split_template</code>、<code>create_custom_dog_skin</code>、<code>create_keyboard_theme</code>、<code>validate_skin_pack</code>、<code>get_install_instructions</code>）。查看完整的参数表、资源 URI 与看照片做桌宠流程，请前往 <a href='../ai-mcp-guide/'>AI MCP 完整接入指南</a>。"}</p>
       <div class="grid-2">
         <div class="card">
           <h3>Claude Desktop / Cursor / Antigravity / Cline</h3>
@@ -2301,6 +2308,7 @@ node <path-to-PotePup>/tools/potepup-skin-validator/validate.mjs my_custom_dog.p
       <div class="cta-row">
         <a class="btn btn-primary" href="${rootPrefix}workshop/">${isEn ? "Open Offline DIY Workshop →" : "立即打开离线 DIY 工坊 →"}</a>
         <a class="btn btn-dark" href="../download/">${isEn ? `Download PotePup v${VERSION}` : `下载 PotePup v${VERSION}`}</a>
+        <a class="btn btn-secondary" href="../ai-mcp-guide/">${isEn ? "AI MCP Setup Guide" : "AI MCP 接入指南"}</a>
         <a class="btn btn-secondary" href="../workshop-guide/">${isEn ? "Workshop & MCP Spec" : "工坊与 MCP 技术文档"}</a>
       </div>
       <div class="facts-strip">
@@ -2435,6 +2443,9 @@ node <path-to-PotePup>/tools/potepup-skin-validator/validate.mjs my_custom_dog.p
           ${codeBlock(mcpPrompt, lang)}
         </div>
       </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../ai-mcp-guide/">${isEn ? "Full AI MCP Setup & 6-Tool Reference →" : "查看 AI MCP 完整配置与 6 工具参考 →"}</a>
+      </div>
     </section>
 
     <section>
@@ -2524,6 +2535,428 @@ node <path-to-PotePup>/tools/potepup-skin-validator/validate.mjs my_custom_dog.p
       { name: isEn ? "Custom Dog Skins" : "自定义狗狗皮肤", url: isEn ? `${BASE_URL}/en/custom-dog-skins/` : `${BASE_URL}/custom-dog-skins/` }
     ],
     extraSchemas: [articleSchema, howToSchema, faqSchema],
+    bodyHtml
+  });
+}
+
+function buildAiMcpGuidePage(lang) {
+  const isEn = lang === "en";
+  const rootPrefix = isEn ? "../../" : "../";
+
+  const claudeCursorJson = JSON.stringify({
+    mcpServers: {
+      "potepup-workshop": {
+        command: "node",
+        args: ["<path-to-PotePup>/tools/potepup-workshop-mcp/server.mjs"]
+      }
+    }
+  }, null, 2);
+
+  const codexCliCmd = `# 1. Register potepup-workshop-mcp in Codex CLI (Node.js 20+, zero npm install)
+codex mcp add potepup-workshop -- \\
+  node <path-to-PotePup>/tools/potepup-workshop-mcp/server.mjs
+
+# 2. Optional: allow exporting .potepup packs to a custom folder
+POTEPUP_MCP_ALLOW_DIR="<path-to-output-dir>" \\
+  node <path-to-PotePup>/tools/potepup-workshop-mcp/server.mjs
+
+# 3. Verify stdio JSON-RPC 2.0 server with the built-in E2E test suite
+node --test <path-to-PotePup>/tools/potepup-workshop-mcp/server.test.mjs`;
+
+  const photoPrompt = isEn
+    ? `Use the potepup-workshop MCP server and follow the dog_photo_to_potepup prompt for this photo of my dog:
+1. Call list_builtin_bases to inspect all 6 built-in silhouettes and 4 curated 14-zone diyZoneRecipes.
+2. Match my dog's ear silhouette, coat colors, eyeStyle (bean, almond + irisColor, or almond_whale), and markings (avoid husky as an img2img base for patterned breeds).
+3. Call get_split_template with the best baseBreed and a concise dogDescription.
+4. Call create_custom_dog_skin (fast 14-zone DIY path or 4 clean transparent RGBA PNG parts) to build a .potepup ZIP pack.
+5. Call validate_skin_pack to confirm [PASS] with zero errors, then call get_install_instructions.`
+    : `请调用 potepup-workshop MCP 的 dog_photo_to_potepup 工作流，根据我附上的狗狗照片制作专属桌宠：
+1. 先调用 list_builtin_bases 查看 6 款内置底型与 4 套 14 分区 diyZoneRecipes 配方；
+2. 对照照片匹配耳型底图、毛色、eyeStyle（bean / 自定义虹膜色 almond / almond_whale）与花纹（注意：非哈士奇花纹犬种不要拿 husky 当 img2img 底稿）；
+3. 调用 get_split_template 获取目标底型的 416×416 坐标与 4 件套透明 PNG 拆件规范；
+4. 调用 create_custom_dog_skin（快速 14 分区 DIY 或传入 4 张透明 RGBA PNG 分件）打包 .potepup；
+5. 调用 validate_skin_pack 校验输出 [PASS]，再调用 get_install_instructions 返回拖拽离线安装步骤。`;
+
+  const sampleSkinCall = JSON.stringify({
+    tool: "create_custom_dog_skin",
+    arguments: {
+      id: "my_corgi_mochi",
+      nameZh: "麻薯柯基",
+      nameEn: "Mochi Corgi",
+      baseBreed: "samoyed",
+      size: "M",
+      eyeStyle: "bean",
+      ink: "#4A2E1B",
+      legPrimary: "#E59856",
+      legShade: "#CC7E3F",
+      outputPath: "./my_corgi_mochi.potepup"
+    }
+  }, null, 2);
+
+  const sampleKbCall = JSON.stringify({
+    tool: "create_keyboard_theme",
+    arguments: {
+      id: "matcha_cream_kb",
+      nameZh: "抹茶奶油键盘",
+      nameEn: "Matcha Cream Keyboard",
+      caseColor: "#E8EFE2",
+      plateColor: "#3D4F3A",
+      keyColor: "#FAF7EE",
+      accentColor: "#6B9B59",
+      legendColor: "#243022",
+      rgbMode: "breathe",
+      outputPath: "./matcha_cream_kb.potepup-kb"
+    }
+  }, null, 2);
+
+  const mcpTools = [
+    {
+      name: "list_builtin_bases",
+      params: isEn ? "None (<code>{}</code>)" : "无参数（<code>{}</code>）",
+      desc: isEn
+        ? "Lists all 6 built-in breeds (<code>golden</code>, <code>samoyed</code>, <code>shepherd</code>, <code>husky</code>, <code>malamute</code>, <code>jack_russell</code> + aliases <code>jack</code>/<code>jrt</code>/<code>gsd</code>), <code>sizeClass</code>, <code>eyeStyle</code>, <code>irisColor</code>, <code>416×416</code> placements, and 4 curated 14-zone <code>diyZoneRecipes</code>."
+        : "列出全部 6 款内置犬种（<code>golden</code>、<code>samoyed</code>、<code>shepherd</code>、<code>husky</code>、<code>malamute</code>、<code>jack_russell</code> 及别名 <code>jack</code>/<code>jrt</code>/<code>gsd</code>）、体型、眼型、虹膜色、<code>416×416</code> 锚点位置与 4 套 14 分区 <code>diyZoneRecipes</code> 配方。"
+    },
+    {
+      name: "get_split_template",
+      params: "<code>baseBreed?</code>, <code>dogDescription?</code>",
+      desc: isEn
+        ? "Returns the exact 4-part transparent RGBA PNG/WebP contract (<code>parts/core.png</code>, <code>parts/tail.png</code>, optional <code>earLeft.png</code>, nullable <code>earRight.png</code>), <code>416×416</code> logical / <code>1024×1024</code> recommended canvas specs, <code>anchors</code>, <code>neckWarp</code>, <code>mouth</code>, and tailored image-generation prompts."
+        : "返回精确的 4 件套透明 RGBA PNG/WebP 规范（<code>parts/core.png</code>、<code>parts/tail.png</code>、可选 <code>earLeft.png</code> 与可空 <code>earRight.png</code>）、<code>416×416</code> 逻辑坐标 / <code>1024×1024</code> 推荐导出尺寸、<code>anchors</code>、<code>neckWarp</code>、<code>mouth</code> 与定制生图提示词模板。"
+    },
+    {
+      name: "create_custom_dog_skin",
+      params: "<code>id*</code>, <code>nameZh*</code>, <code>nameEn?</code>, <code>baseBreed?</code>, <code>size?</code>, <code>parts?</code>, <code>eyeStyle?</code>, <code>irisColor?</code>, <code>ink?</code>, <code>legPrimary?</code>, <code>legShade?</code>, <code>badgeColor?</code>, <code>diyZones?</code>, <code>outputPath?</code>",
+      desc: isEn
+        ? "Builds a real offline <code>.potepup</code> ZIP archive—either packing custom 4-part transparent PNG/WebP paths or cloning clean <code>baseBreed</code> sprites with custom palette, eye style, and 14-zone <code>diyZones</code>—then automatically validates it with <code>validate.mjs --type skin</code>."
+        : "生成真实离线 <code>.potepup</code> ZIP 桌宠包：支持传入 4 张自定义透明 PNG/WebP 路径，或直接克隆干净的 <code>baseBreed</code> 底件并叠加自定义调色板、眼型与 14 分区 <code>diyZones</code>，写入后自动调用 <code>validate.mjs --type skin</code> 校验。"
+    },
+    {
+      name: "create_keyboard_theme",
+      params: "<code>id*</code>, <code>nameZh*</code>, <code>nameEn?</code>, <code>caseColor?</code>, <code>plateColor?</code>, <code>keyColor?</code>, <code>accentColor?</code>, <code>legendColor?</code>, <code>glowColor?</code>, <code>rgbMode?</code>, <code>outputPath?</code>",
+      desc: isEn
+        ? "Generates a validated <code>.potepup-kb</code> JSON theme for the 61-key 3D mechanical keyboard &amp; wireless mouse with automatic 3D case/keycap bevel shading and RGB modes (<code>off</code>, <code>static</code>, <code>breathe</code>, <code>wave</code>, <code>reactive</code>, <code>rainbow</code>)."
+        : "生成并通过校验的 <code>.potepup-kb</code> 61 键 3D 机械键盘与无线鼠标主题 JSON，自动计算外壳/键帽立体明暗渐变，支持 <code>off</code>、<code>static</code>、<code>breathe</code>、<code>wave</code>、<code>reactive</code>、<code>rainbow</code> 六种 RGB 灯效。"
+    },
+    {
+      name: "validate_skin_pack",
+      params: "<code>path*</code>, <code>type?</code> (<code>skin</code> | <code>kb</code>)",
+      desc: isEn
+        ? "Executes PotePup's zero-dependency security &amp; schema validator (<code>tools/potepup-skin-validator/validate.mjs</code>) on a <code>.potepup</code>, <code>.potepup-kb</code>, <code>.json</code>, or unpacked skin directory, returning structured errors, warnings, and CLI <code>[PASS]</code> summary."
+        : "对 <code>.potepup</code>、<code>.potepup-kb</code>、<code>.json</code> 或解包皮肤目录执行零依赖安全与 Schema 校验器（<code>tools/potepup-skin-validator/validate.mjs</code>），返回结构化错误、警告与 CLI <code>[PASS]</code> 摘要。"
+    },
+    {
+      name: "get_install_instructions",
+      params: "<code>platform?</code> (<code>all|macos|windows|linux|uos</code>), <code>packType?</code> (<code>skin|keyboard-theme</code>)",
+      desc: isEn
+        ? "Returns platform-specific drag-and-drop and Preferences offline import instructions for macOS, Windows 10/11, Linux, and UnionTech UOS / Kylin, plus the validator CLI command."
+        : "返回 macOS、Windows 10/11、Linux 与统信 UOS / 银河麒麟的离线拖拽与偏好设置导入步骤，并附带 CLI 校验命令与离线工坊入口。"
+    }
+  ];
+
+  const diyRecipes = [
+    {
+      id: "shepherd_black_mask",
+      title: isEn ? "Shepherd Black Mask & Saddle" : "德牧铁包金黑口套",
+      base: "shepherd · almond (#6E3714)",
+      desc: isEn
+        ? "Classic black-and-tan back saddle, soft charcoal muzzle mask, tan pip eyebrows, dark paw socks, and warm chestnut-amber almond eyes."
+        : "正宗黑背铁包金背鞍、柔边炭黑口套、豆点眉、深色爪袜与温润深栗琥珀色杏仁眼。"
+    },
+    {
+      id: "corgi_white_socks",
+      title: isEn ? "Corgi / Shiba White Bib & Socks" : "柯基 / 柴犬白围脖白袜",
+      base: "samoyed · bean",
+      desc: isEn
+        ? "Warm red-gold coat with crisp white chest bib, white snout patch, pip brows, soft cheek blush, and white paw socks."
+        : "暖红金毛色配雪白围脖、白嘴套、豆点眉、柔粉腮红与标志性白手套爪袜。"
+    },
+    {
+      id: "ice_blue_heterochromia",
+      title: isEn ? "Smoky Slate & Ice-Blue Heterochromia" : "烟灰冰蓝异瞳",
+      base: "samoyed · almond (#2EA8E6 / #D9821E)",
+      desc: isEn
+        ? "Smoky slate crown and back saddle, snowy chest and paw socks, arch brows, and ice-blue left eye paired with warm amber right eye."
+        : "烟灰头顶与背鞍、雪白胸毛与白爪袜、弯眉，搭配左眼冰蓝 + 右眼暖琥珀双色异瞳。"
+    },
+    {
+      id: "caramel_milk_tea",
+      title: isEn ? "Caramel Milk-Tea Floppy Pup" : "焦糖奶茶垂耳修勾",
+      base: "golden · bean",
+      desc: isEn
+        ? "Toasted caramel coat, cream snout and chest bib, soft blush, and round glossy bean eyes—ideal for poodles, doodles, or golden mixes."
+        : "烤焦糖奶茶色被毛、奶油嘴套与胸毛、柔和腮红与圆润豆豆眼，适合泰迪、比熊混血或金毛系垂耳犬。"
+    }
+  ];
+
+  const mcpFaqs = [
+    {
+      q: isEn
+        ? "Does potepup-workshop-mcp require npm install, Python, or an API key?"
+        : "运行 potepup-workshop-mcp 需要 npm install、Python 或付费 API Key 吗？",
+      a: isEn
+        ? "No. tools/potepup-workshop-mcp/server.mjs uses only Node.js 20+ standard library modules (node:fs, node:os, node:path, node:vm, node:readline, node:child_process) with zero npm dependencies and zero external network calls. It speaks standard newline-delimited JSON-RPC 2.0 (protocol 2024-11-05) over stdin/stdout while routing diagnostics strictly to stderr."
+        : "完全不需要。tools/potepup-workshop-mcp/server.mjs 仅依赖 Node.js 20+ 原生内置模块（node:fs、node:os、node:path、node:vm、node:readline、node:child_process），零 npm 第三方依赖、零外部网络请求，基于标准换行分隔 JSON-RPC 2.0（协议版本 2024-11-05）通过 stdin/stdout 通信，日志严格输出至 stderr。"
+    },
+    {
+      q: isEn
+        ? "Can I generate a custom dog skin from a photo even if my AI client has no image-generation tool?"
+        : "如果我的 AI 客户端没有生图工具，只靠看照片能做出自定义狗狗皮肤吗？",
+      a: isEn
+        ? "Yes. The dog_photo_to_potepup workflow supports two paths: (1) Fast 14-Zone DIY Path—call create_custom_dog_skin without custom PNG paths to clone the closest built-in baseBreed silhouette (floppy golden, fluffy erect samoyed/malamute, sleek shepherd, or compact jack_russell) and apply your dog's exact coat palette, eyeStyle, irisColor, and 14-zone diyZones; (2) Full Custom 4-Part Artwork Path—if your agent has an image generator, produce 4 transparent RGBA PNGs (core, tail, earLeft, earRight) using get_split_template and pass their paths to create_custom_dog_skin."
+        : "完全可以。dog_photo_to_potepup 工作流支持两条路径：（1）快速 14 分区 DIY 路径——直接调用 create_custom_dog_skin（省略自定义 PNG 路径），自动克隆最匹配的内置耳型底稿并叠加照片提取的毛色、eyeStyle、irisColor 与 14 分区 diyZones；（2）完整 4 分件自绘路径——若 Agent 具备生图/抠图工具，可按 get_split_template 规范生成 4 张透明 RGBA PNG 并传入路径打包。"
+    },
+    {
+      q: isEn
+        ? "Why does list_builtin_bases warn against using husky as an img2img base for patterned dogs?"
+        : "为什么 list_builtin_bases 会警告不要把 husky 当作其他花纹犬种的 img2img 底图？",
+      a: isEn
+        ? "The built-in husky sprite carries a high-contrast three-flame forehead mask that strongly bleeds through image-to-image models when generating other breeds. Choose golden (floppy ears), samoyed (fluffy erect ears), shepherd (sleek erect ears + almond eyes), or jack_russell (small smooth single-folded ear) as clean reference silhouettes instead."
+        : "内置 husky 底图带有高对比度的「三把火」额头面具，用于图生图（img2img）时极易透色串纹。制作非哈士奇花纹犬种时，建议优先选用 golden（垂耳）、samoyed（蓬松立耳）、shepherd（俐落立耳 + 杏仁眼）或 jack_russell（小型短毛折耳）作为干净底型。"
+    },
+    {
+      q: isEn
+        ? "Where is potepup-workshop-mcp allowed to write generated .potepup and .potepup-kb files?"
+        : "potepup-workshop-mcp 允许把生成的 .potepup 和 .potepup-kb 写到哪些目录？",
+      a: isEn
+        ? "For security, resolveSafeOutputPath strictly confines writes to the current working directory (cwd), the PotePup repository root, the OS temp directory (tmpdir), or an explicit directory you opt into via the POTEPUP_MCP_ALLOW_DIR environment variable. Relative '..' path traversal, symlinks, null bytes, and URI schemes are rejected automatically."
+        : "出于本地安全考虑，resolveSafeOutputPath 严格将写入范围限制在当前工作目录（cwd）、PotePup 仓库根目录、系统临时目录（tmpdir），或你显式设置的 POTEPUP_MCP_ALLOW_DIR 环境变量目录内，自动拦截相对路径穿越（..）、软链接、空字节与 URI 协议。"
+    },
+    {
+      q: isEn
+        ? "Does the MCP server upload my dog photo or execute scripts inside exported packs?"
+        : "这个 MCP 服务会把我的狗狗照片上传到服务器，或在皮肤包里塞入脚本吗？",
+      a: isEn
+        ? "Never. potepup-workshop-mcp runs 100% locally on your machine with zero telemetry or network calls. Every generated .potepup and .potepup-kb file is strictly declarative data (schemaVersion: 1, <= 2 MB/image, <= 8 MB unpacked, <= 2048x2048 px, RGBA magic bytes, strict #HEX/rgba() color whitelist) verified by tools/potepup-skin-validator/validate.mjs before returning."
+        : "绝不会。potepup-workshop-mcp 100% 在本机离线运行，零遥测、零网络请求。所有生成的 .potepup 与 .potepup-kb 均为纯声明式数据（schemaVersion: 1、单图 <= 2 MB、解压总计 <= 8 MB、尺寸 <= 2048×2048 px、真 PNG/WebP 魔数与色值白名单），返回前均强制通过 tools/potepup-skin-validator/validate.mjs 安全校验。"
+    }
+  ];
+
+  const bodyHtml = `
+    <section class="hero-card">
+      <span class="kicker">potepup-workshop-mcp v${VERSION} · ${isEn ? "Zero-Dep Node.js 20+ Stdio MCP" : "零依赖 Node.js 20+ Stdio MCP 服务"}</span>
+      <h1>${isEn ? "PotePup AI MCP Guide — Build Validated .potepup Dog Pets from a Photo" : "potepup-workshop-mcp 接入指南 — 让 AI 看照片一键生成 .potepup 狗狗桌宠"}</h1>
+      <p class="lead">${isEn
+        ? "Connect PotePup's zero-dependency Node.js 20+ stdio JSON-RPC 2.0 MCP server (<code>tools/potepup-workshop-mcp/server.mjs</code>) to Claude Desktop, Cursor, Codex CLI, Antigravity, or Cline. Exposes 6 real tools, 2 resources, and the <code>dog_photo_to_potepup</code> workflow prompt to pack and security-validate offline <code>.potepup</code> dog skins and <code>.potepup-kb</code> mechanical keyboard themes."
+        : "无需 npm install、零外部依赖：将仓库内置的 Node.js 20+ stdio JSON-RPC 2.0 MCP 服务（<code>tools/potepup-workshop-mcp/server.mjs</code>）一键挂载到 Claude Desktop、Cursor、Codex CLI、Antigravity 或 Cline，通过 6 个真实工具、2 个资源与 <code>dog_photo_to_potepup</code> 工作流，把自家狗狗照片直接变成通过安全校验的纯离线 <code>.potepup</code> 桌宠与 <code>.potepup-kb</code> 键盘主题。"}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#mcp-setup">${isEn ? "Copy Client Config →" : "一键复制客户端配置 →"}</a>
+        <a class="btn btn-dark" href="${rootPrefix}workshop/">${isEn ? "Open Offline DIY Workshop" : "打开离线 DIY 工坊"}</a>
+        <a class="btn btn-secondary" href="../custom-dog-skins/">${isEn ? "Custom Dog Skins Guide" : "自定义狗狗皮肤指南"}</a>
+        <a class="btn btn-secondary" href="${REPO_URL}/tree/main/tools/potepup-workshop-mcp" target="_blank" rel="noopener">GitHub Source</a>
+      </div>
+      <div class="facts-strip">
+        <div class="fact-pill"><div class="fact-val">0 npm</div><div class="fact-lbl">${isEn ? "Pure Node.js 20+ built-ins" : "纯 Node.js 20+ 零第三方依赖"}</div></div>
+        <div class="fact-pill"><div class="fact-val">6 ${isEn ? "Tools" : "核心工具"}</div><div class="fact-lbl">${isEn ? "Bases, templates, pack & validate" : "底型、拆件、打包与离线校验"}</div></div>
+        <div class="fact-pill"><div class="fact-val">2 ${isEn ? "Resources" : "内置资源"}</div><div class="fact-lbl">${isEn ? "Split guide + live breed catalog" : "拆件文档 + 实时犬种配方"}</div></div>
+        <div class="fact-pill"><div class="fact-val">100% ${isEn ? "Offline" : "离线"}</div><div class="fact-lbl">${isEn ? "Stdio JSON-RPC 2.0 (2024-11-05)" : "Stdio JSON-RPC 2.0 安全沙箱"}</div></div>
+      </div>
+      <div class="hero-media">
+        ${renderSpriteCrop(rootPrefix, "work-sheet-1.webp", 2688, 1520, [4, 764, 1336, 752], isEn ? "PotePup Workshop & potepup-workshop-mcp automated custom dog skin creation" : "PotePup 皮肤工坊与 potepup-workshop-mcp 自动化狗狗桌宠生成流程", true)}
+      </div>
+    </section>
+
+    <section id="mcp-setup">
+      <h2>${isEn ? "1. Quick Setup (Claude Desktop, Cursor, Codex CLI & Antigravity)" : "1. 一键接入配置（Claude Desktop / Cursor / Codex CLI / Antigravity）"}</h2>
+      <p class="lead">${isEn
+        ? "Clone the PotePup repository locally, verify Node.js 20+ (<code>node -v</code>), and replace <code>&lt;path-to-PotePup&gt;</code> with your local repository directory. Diagnostics print strictly to <code>stderr</code> so <code>stdout</code> stays pure JSON-RPC."
+        : "克隆 PotePup 仓库并确认本机已安装 Node.js 20+（<code>node -v</code>），把下方 <code>&lt;path-to-PotePup&gt;</code> 替换为你的本地仓库路径即可。服务日志严格输出到 <code>stderr</code>，确保 <code>stdout</code> 为 100% 纯净 JSON-RPC 协议流。"}</p>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge badge-tomato">JSON Config</span>
+          <h3>Claude Desktop / Cursor / Antigravity / Cline</h3>
+          <p>${isEn
+            ? "Add this entry to <code>claude_desktop_config.json</code>, <code>.cursor/mcp.json</code>, or your Antigravity / Cline MCP JSON config:"
+            : "将下方配置写入 <code>claude_desktop_config.json</code>、<code>.cursor/mcp.json</code> 或 Antigravity / Cline 的 MCP 配置文件："}</p>
+          ${codeBlock(claudeCursorJson, lang)}
+        </div>
+        <div class="card">
+          <span class="badge">CLI &amp; E2E Test</span>
+          <h3>Codex CLI &amp; ${isEn ? "Stdio Self-Test" : "本地协议自检"}</h3>
+          <p>${isEn
+            ? "Register in one command and verify all 6 tools, 2 resources, and 1 prompt using the built-in Node test runner:"
+            : "一行命令注册至 Codex CLI，并可通过内置 Node 测试套件一键验证全部 6 个工具、2 个资源与 1 个提示词："}</p>
+          ${codeBlock(codexCliCmd, lang)}
+        </div>
+      </div>
+      <div class="callout">
+        <strong>${isEn ? "Safe Output Sandbox" : "本地写入安全边界"}:</strong>
+        ${isEn
+          ? "<code>create_custom_dog_skin</code> and <code>create_keyboard_theme</code> only write inside <code>cwd</code>, the PotePup repo root, system <code>tmpdir</code>, or an explicit <code>POTEPUP_MCP_ALLOW_DIR</code> folder—automatically rejecting <code>..</code> traversal, symlinks, and URI paths."
+          : "<code>create_custom_dog_skin</code> 与 <code>create_keyboard_theme</code> 仅允许写入当前工作目录（<code>cwd</code>）、仓库根目录、系统 <code>tmpdir</code> 或显式配置的 <code>POTEPUP_MCP_ALLOW_DIR</code>，自动拦截 <code>..</code> 路径穿越、软链接与非法 URI。"}
+      </div>
+    </section>
+
+    <section id="mcp-tools">
+      <h2>${isEn ? "2. Complete Reference of All 6 MCP Tools" : "2. 全部 6 个真实 MCP 工具完整参考"}</h2>
+      <p>${isEn
+        ? "Every tool is registered in <code>tools/potepup-workshop-mcp/server.mjs</code> with strict JSON Schema validation (<code>additionalProperties: false</code>) and structured JSON text responses:"
+        : "以下 6 个工具均直接定义于 <code>tools/potepup-workshop-mcp/server.mjs</code>，具备严格 JSON Schema 校验（<code>additionalProperties: false</code>）与结构化 JSON 返回值："}</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>${isEn ? "Tool Name" : "工具名称"}</th>
+              <th>${isEn ? "Parameters (* = required)" : "参数（* 为必填）"}</th>
+              <th>${isEn ? "Behavior & Output" : "功能与输出"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${mcpTools.map((t) => `<tr><td><code>${t.name}</code></td><td>${t.params}</td><td>${t.desc}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>${isEn ? "Sample Tool Call: create_custom_dog_skin" : "工具调用示例：create_custom_dog_skin"}</h3>
+          ${codeBlock(sampleSkinCall, lang)}
+        </div>
+        <div class="card">
+          <h3>${isEn ? "Sample Tool Call: create_keyboard_theme" : "工具调用示例：create_keyboard_theme"}</h3>
+          ${codeBlock(sampleKbCall, lang)}
+        </div>
+      </div>
+    </section>
+
+    <section id="mcp-resources">
+      <h2>${isEn ? "3. Built-in Resources, dog_photo_to_potepup Prompt & 4 DIY Recipes" : "3. 内置 2 项资源、dog_photo_to_potepup 提示词与 4 套 14 分区配方"}</h2>
+      <div class="grid-3">
+        <article class="card">
+          <span class="badge">Resource 01 · text/markdown</span>
+          <h3><code>potepup://docs/split-guide</code></h3>
+          <p>${isEn
+            ? "Streams the official <code>docs/custom-skin-format.md</code> specification covering <code>.potepup</code> v1 ZIP structure, <code>416×416</code> logical coordinates, 4-part RGBA PNG rules, and <code>.potepup-kb</code> schema."
+            : "直接向 Agent 提供官方 <code>docs/custom-skin-format.md</code> 规范文档，涵盖 <code>.potepup</code> v1 压缩包结构、<code>416×416</code> 逻辑坐标、4 件套透明 PNG 规则与 <code>.potepup-kb</code> 键盘格式。"}</p>
+        </article>
+        <article class="card">
+          <span class="badge">Resource 02 · application/json</span>
+          <h3><code>potepup://breeds/builtin</code></h3>
+          <p>${isEn
+            ? "Dynamic JSON catalog reading real <code>app/renderer/js/breeds.js</code> and <code>breed_assets.js</code>—providing all 6 built-in dog bases, anchor coordinates, palette hex values, and curated 14-zone DIY recipes."
+            : "动态读取真实 <code>app/renderer/js/breeds.js</code> 与 <code>breed_assets.js</code>，返回 6 款内置犬种、骨骼锚点坐标、调色板色值及 4 套 14 分区 DIY 配方。"}</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-tomato">Prompt · Multimodal Workflow</span>
+          <h3><code>dog_photo_to_potepup</code></h3>
+          <p>${isEn
+            ? "Reusable MCP prompt accepting optional <code>dogDescription</code> and <code>baseBreed</code> arguments, instructing the agent through all 6 steps from inspecting a user's dog photo to returning a validated <code>.potepup</code> pack."
+            : "可复用 MCP Prompt（支持可选 <code>dogDescription</code> 与 <code>baseBreed</code> 参数），引导 Agent 按标准 6 步把用户上传的狗狗照片转化为校验通过的 <code>.potepup</code> 桌宠包。"}</p>
+        </article>
+      </div>
+
+      <h3>${isEn ? "4 Curated 14-Zone diyZoneRecipes Returned by list_builtin_bases" : "list_builtin_bases 内置的 4 套 14 分区 diyZoneRecipes 精选配方"}</h3>
+      <div class="grid-2">
+        ${diyRecipes.map((r) => `<article class="card"><span class="badge">${esc(r.base)}</span><h3>${esc(r.title)} <code>${r.id}</code></h3><p>${esc(r.desc)}</p></article>`).join("")}
+      </div>
+    </section>
+
+    <section id="photo-to-pet">
+      <h2>${isEn ? "4. Step-by-Step Photo-to-Pet Workflow (6 Steps)" : "4. 从一张狗狗照片到活体桌宠（完整 6 步工作流）"}</h2>
+      <p class="lead">${isEn
+        ? "Attach any clear photo of your dog in Claude Desktop, Cursor, Codex, or Antigravity and let the agent run the exact <code>dog_photo_to_potepup</code> sequence:"
+        : "在 Claude Desktop、Cursor、Codex 或 Antigravity 中发一张清晰狗狗照片，Agent 将自动执行以下 6 步端到端流程："}</p>
+      <ol class="step-list">
+        <li><strong>${isEn ? "Inspect Built-in Bases & Curated Recipes" : "读取 6 款内置底型与 14 分区配方"}</strong><br />${isEn ? "Calls <code>list_builtin_bases</code> to inspect ear silhouettes, <code>sizeClass</code> (S/M/L), eye engines, and 4 starting <code>diyZoneRecipes</code>." : "调用 <code>list_builtin_bases</code> 获取全部耳型轮廓、体型（S/M/L）、眼型引擎与 4 套精选配方。"}</li>
+        <li><strong>${isEn ? "Analyze Ear Shape, Coat Palette, Eye Style & Markings" : "解析照片中的耳型、毛色、眼型与斑纹"}</strong><br />${isEn ? "Maps floppy ears to <code>golden</code>, fluffy erect ears to <code>samoyed</code>/<code>malamute</code>, sleek erect ears + almond eyes to <code>shepherd</code>, or small smooth single-folded ear to <code>jack_russell</code>—and extracts <code>eyeStyle</code> (<code>bean</code> / <code>almond</code> + <code>irisColor</code> / <code>almond_whale</code>) plus 14-zone <code>diyZones</code> (muzzle, brows, cheeks, eyes, pawSocks, and 9 fur zones)." : "按耳型匹配底稿：垂耳选 <code>golden</code>、蓬松立耳选 <code>samoyed</code>/<code>malamute</code>、俐落立耳与杏仁眼选 <code>shepherd</code>、小型短毛折耳选 <code>jack_russell</code>；同时提取眼型（<code>bean</code> / 自定义虹膜色 <code>almond</code> / <code>almond_whale</code>）与 14 分区花纹（口套、眉毛、腮红、异瞳、爪袜与 9 个毛色区）。"}</li>
+        <li><strong>${isEn ? "Fetch 4-Part Split Contract via get_split_template" : "调用 get_split_template 读取 4 分件契约"}</strong><br />${isEn ? "Retrieves the <code>416×416</code> logical anchors, <code>1024×1024</code> recommended export size, and prompts ensuring <code>core.png</code> has a clean fur face (no drawn eyes/nose/mouth) and no front legs so the 60FPS engine animates blinking, gaze, panting, headset, and Bezier IK paws." : "读取 <code>416×416</code> 逻辑锚点、<code>1024×1024</code> 推荐画布与生图约束：<code>core.png</code> 保持无五官净脸且不画双前爪，把眨眼、看鼠标、吐舌、耳机与贝塞尔 IK 敲键前爪完全交给 60FPS 引擎实时驱动。"}</li>
+        <li><strong>${isEn ? "Assemble .potepup Pack (Fast 14-Zone DIY or Custom 4-Part PNGs)" : "调用 create_custom_dog_skin 打包 .potepup"}</strong><br />${isEn ? "Calls <code>create_custom_dog_skin</code>—either cloning clean base sprites with your custom palette &amp; <code>diyZones</code> in seconds, or packing 4 custom transparent RGBA PNG/WebP sprites—and automatically runs the validator." : "调用 <code>create_custom_dog_skin</code>：既可秒速克隆干净底件叠加 14 分区配色，也可打包 4 张自定义透明 RGBA PNG/WebP 拆件，并在生成后自动执行安全校验。"}</li>
+        <li><strong>${isEn ? "Confirm [PASS] with validate_skin_pack" : "调用 validate_skin_pack 复核 [PASS]"}</strong><br />${isEn ? "Verifies <code>schemaVersion: 1</code>, <code><= 2 MB</code>/image, <code><= 8 MB</code> unpacked, <code><= 2048×2048 px</code>, true RGBA magic bytes, strict color whitelist, and zero scripts/URLs." : "复核 <code>schemaVersion: 1</code>、单图 <code><= 2 MB</code>、解压总计 <code><= 8 MB</code>、分辨率 <code><= 2048×2048 px</code>、真 RGBA 魔数、严格色值白名单与零脚本/零外链。"}</li>
+        <li><strong>${isEn ? "Drop into PotePup & Optional Matching Keyboard" : "拖入 PotePup 离线启用（可选配套键盘）"}</strong><br />${isEn ? "Calls <code>get_install_instructions</code> for macOS, Windows, Linux, or UnionTech UOS drag-and-drop import—and optionally calls <code>create_keyboard_theme</code> to craft a matching <code>.potepup-kb</code> mechanical keyboard." : "调用 <code>get_install_instructions</code> 输出 macOS、Windows、Linux 或统信 UOS 拖拽导入步骤，还可选调用 <code>create_keyboard_theme</code> 生成配色呼应的 <code>.potepup-kb</code> 机械键盘主题。"}</li>
+      </ol>
+      <h3>${isEn ? "Copy-Ready Prompt to Send Along with Your Dog's Photo" : "连同狗狗照片一起发送给 AI 的开箱提示词"}</h3>
+      ${codeBlock(photoPrompt, lang)}
+    </section>
+
+    <section id="mcp-faq">
+      <h2>${isEn ? "5. potepup-workshop-mcp FAQ" : "5. potepup-workshop-mcp 常见问题"}</h2>
+      <div class="faq-list">
+        ${mcpFaqs.map((f, idx) => `<details class="faq-item"${idx < 2 ? " open" : ""}><summary>${esc(f.q)}</summary><div class="faq-answer"><p>${esc(f.a)}</p></div></details>`).join("")}
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="${rootPrefix}workshop/">${isEn ? "Try the Offline DIY Workshop →" : "进入离线皮肤工坊试玩 →"}</a>
+        <a class="btn btn-secondary" href="../workshop-guide/">${isEn ? "Workshop & Spec Guide" : "皮肤工坊与格式规范"}</a>
+        <a class="btn btn-secondary" href="../custom-dog-skins/">${isEn ? "Custom Dog Skins" : "自定义狗狗皮肤指南"}</a>
+        <a class="btn btn-secondary" href="../download/">${isEn ? `Download PotePup v${VERSION}` : `下载 PotePup v${VERSION}`}</a>
+      </div>
+    </section>
+  `;
+
+  const techArticleSchema = {
+    "@type": "TechArticle",
+    "headline": isEn
+      ? "PotePup AI MCP Guide — potepup-workshop-mcp Setup, 6 Tools & Photo-to-Pet Workflow"
+      : "potepup-workshop-mcp 接入指南 — 6 个 MCP 工具、资源与 AI 看照片做狗狗桌宠",
+    "proficiencyLevel": "Beginner",
+    "dependencies": "Node.js 20+ (zero npm dependencies)",
+    "datePublished": LASTMOD,
+    "dateModified": LASTMOD,
+    "author": { "@id": `${BASE_URL}/#organization` },
+    "publisher": { "@id": `${BASE_URL}/#organization` },
+    "image": OG_IMAGE_URL
+  };
+  const howToSchema = {
+    "@type": "HowTo",
+    "name": isEn
+      ? "How to turn a dog photo into a validated .potepup desktop pet via potepup-workshop-mcp"
+      : "如何用 potepup-workshop-mcp 把狗狗照片变成通过校验的 .potepup 桌面宠物",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": isEn ? "Register potepup-workshop-mcp in your AI client" : "在 AI 客户端挂载 potepup-workshop-mcp",
+        "text": isEn
+          ? "Add node <path-to-PotePup>/tools/potepup-workshop-mcp/server.mjs to Claude Desktop, Cursor, Antigravity, or Codex CLI with zero npm dependencies."
+          : "将 node <path-to-PotePup>/tools/potepup-workshop-mcp/server.mjs 配置到 Claude Desktop、Cursor、Antigravity 或 Codex CLI，无需安装 npm 依赖。"
+      },
+      {
+        "@type": "HowToStep",
+        "name": isEn ? "Inspect built-in bases and split template" : "读取内置底型与 4 分件拆件规范",
+        "text": isEn
+          ? "Attach your dog's photo and let the agent call list_builtin_bases and get_split_template to match ear shape, eyeStyle, palette, and 14-zone diyZones or 4 transparent RGBA PNG parts."
+          : "发送狗狗照片并让 Agent 调用 list_builtin_bases 与 get_split_template，匹配耳型、眼型、毛色与 14 分区 diyZones 或 4 张透明 RGBA PNG 分件。"
+      },
+      {
+        "@type": "HowToStep",
+        "name": isEn ? "Pack and validate the .potepup archive" : "打包并通过 validate_skin_pack 安全校验",
+        "text": isEn
+          ? "Call create_custom_dog_skin and confirm [PASS] with validate_skin_pack (zero scripts, zero external URLs, strict size and RGBA magic-byte checks)."
+          : "调用 create_custom_dog_skin 打包 .potepup 并通过 validate_skin_pack 校验返回 [PASS]（零脚本、零外链、严格体积与魔数校验）。"
+      },
+      {
+        "@type": "HowToStep",
+        "name": isEn ? "Drag and drop into PotePup offline" : "拖入 PotePup 窗口离线换肤",
+        "text": isEn
+          ? "Follow get_install_instructions to drag the validated .potepup file onto PotePup on macOS, Windows, Linux, or UnionTech UOS."
+          : "按 get_install_instructions 指引，将通过校验的 .potepup 文件直接拖入 macOS、Windows、Linux 或统信 UOS 上的 PotePup 窗口即可启用。"
+      }
+    ]
+  };
+  const faqSchema = {
+    "@type": "FAQPage",
+    "mainEntity": mcpFaqs.map((f) => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": { "@type": "Answer", "text": f.a }
+    }))
+  };
+
+  return renderLayout({
+    lang,
+    slug: "ai-mcp-guide",
+    title: isEn
+      ? "PotePup AI MCP Guide — potepup-workshop-mcp Setup, 6 Tools & Photo-to-Pet Workflow"
+      : "potepup-workshop-mcp 接入指南 — 6 个 MCP 工具、资源与 AI 看照片做狗狗桌宠 | PotePup",
+    description: isEn
+      ? "Complete setup and tool reference for potepup-workshop-mcp: zero-dependency Node.js 20+ stdio MCP server with 6 real tools, 2 resources, and the dog_photo_to_potepup prompt for Claude Desktop, Cursor, Codex, and Antigravity."
+      : "potepup-workshop-mcp 完整配置与工具参考：零依赖 Node.js 20+ stdio MCP 服务，含 6 个真实工具、2 项资源与 dog_photo_to_potepup 工作流，适配 Claude Desktop、Cursor、Codex 与 Antigravity。",
+    canonicalUrl: isEn ? `${BASE_URL}/en/ai-mcp-guide/` : `${BASE_URL}/ai-mcp-guide/`,
+    zhUrl: `${BASE_URL}/ai-mcp-guide/`,
+    enUrl: `${BASE_URL}/en/ai-mcp-guide/`,
+    rootPrefix,
+    breadcrumbs: [
+      { name: isEn ? "Home" : "首页", url: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/`, relHref: "../" },
+      { name: isEn ? "AI MCP Guide" : "AI MCP 接入指南", url: isEn ? `${BASE_URL}/en/ai-mcp-guide/` : `${BASE_URL}/ai-mcp-guide/` }
+    ],
+    extraSchemas: [techArticleSchema, howToSchema, faqSchema],
     bodyHtml
   });
 }
@@ -2926,6 +3359,7 @@ function buildLlmsTxt() {
 - [OBS Studio Transparent & #00FF00 Chroma Key Guide](${BASE_URL}/obs-guide/) | [English](${BASE_URL}/en/obs-guide/)
 - [Simple 3-Step Workshop & AI MCP Server Guide](${BASE_URL}/workshop-guide/) | [English](${BASE_URL}/en/workshop-guide/)
 - [Custom Dog Desktop Pet Skins Guide (6 Breeds, Workshop & AI MCP)](${BASE_URL}/custom-dog-skins/) | [English](${BASE_URL}/en/custom-dog-skins/)
+- [AI MCP Setup & Tool Reference (\`potepup-workshop-mcp\`: 6 Tools, 2 Resources & \`dog_photo_to_potepup\`)](${BASE_URL}/ai-mcp-guide/) | [English](${BASE_URL}/en/ai-mcp-guide/)
 - [Security & Zero-Keylogging Privacy Architecture](${BASE_URL}/security/) | [English](${BASE_URL}/en/security/)
 - [Release Changelog (v0.1.0 -> v${VERSION})](${BASE_URL}/changelog/) | [English](${BASE_URL}/en/changelog/)
 - [Full Technical & Schema Reference (\`llms-full.txt\`)](${BASE_URL}/llms-full.txt)
@@ -2940,7 +3374,7 @@ function buildLlmsTxt() {
   5. **Alaskan Malamute (\`malamute\`, 阿拉斯加, Size L)**: Heart-shaped facial mask, broad paws, full curled tail.
   6. **Jack Russell Terrier "Dao Ge" (\`jack_russell\`, 杰克罗素梗·刀哥, Size S)**: Folded rose ear with \`almond_whale\` lagging crescent-sclera side-eye physics.
 - **Simple 3-Step Offline DIY Workshop (\`${BASE_URL}/workshop/\`)**: Zero-emoji inline Iconfont SVG interface with live 60FPS preview—**Path A** in-browser Alpha-Lock painting (preserving hand-drawn ink lines, presets like Border Collie black-and-white) and **Path B** custom 4-part upload with 1-click white-BG removal, 7-pin visual alignment, and paw sock color, plus a collapsed Advanced drawer (14-zone \`diyZones\`, 2.5D parallax snout, 416×416 bone anchors) and \`.potepup-kb\` mechanical keyboard studio.
-- **Zero-Dependency AI MCP Server (\`potepup-workshop-mcp\`)**: Node.js 20+ stdio JSON-RPC 2.0 server at \`tools/potepup-workshop-mcp/server.mjs\` exposing 6 tools (\`list_builtin_bases\`, \`get_split_template\`, \`create_custom_dog_skin\`, \`create_keyboard_theme\`, \`validate_skin_pack\`, \`get_install_instructions\`) for Claude Desktop, Cursor, Codex, and Antigravity.
+- **Zero-Dependency AI MCP Server (\`potepup-workshop-mcp\`)**: Node.js 20+ stdio JSON-RPC 2.0 server at \`tools/potepup-workshop-mcp/server.mjs\` exposing 6 tools (\`list_builtin_bases\`, \`get_split_template\`, \`create_custom_dog_skin\`, \`create_keyboard_theme\`, \`validate_skin_pack\`, \`get_install_instructions\`), 2 resources (\`potepup://docs/split-guide\`, \`potepup://breeds/builtin\`), and the \`dog_photo_to_potepup\` prompt for Claude Desktop, Cursor, Codex, and Antigravity — full setup guide at \`${BASE_URL}/ai-mcp-guide/\` & \`${BASE_URL}/en/ai-mcp-guide/\`.
 - **v${VERSION} Verified Native Installers (Primary Direct Mirror: \`${PRIMARY_DL_BASE}/\`, Secondary GitHub Mirror: \`${RELEASE_TAG_URL}\`, Homebrew \`brew install --cask chanke17/tap/potepup\`)**:
 ${assetBullets}
   - \`SHA256SUMS.txt\` (926 bytes) — Primary: ${PRIMARY_DL_BASE}/SHA256SUMS.txt | GitHub Mirror: ${RELEASE_DL_BASE}/SHA256SUMS.txt
@@ -3022,8 +3456,9 @@ ${assetTable}
 - Enforces \`schemaVersion: 1\`, \`<= 2 MB\` per image, \`<= 8 MB\` total unpacked, \`<= 2048×2048 px\`, PNG/WebP magic bytes with alpha, strict \`#HEX\`/\`rgba()\` color whitelist, and zero tolerance for \`..\` traversal, symlinks, external URLs, \`<script>\`, \`data:image/svg+xml\`, CSS injection, or prototype pollution.
 
 ### Zero-Dependency AI MCP Server (\`tools/potepup-workshop-mcp/server.mjs\`)
-- Node.js 20+ stdio JSON-RPC 2.0 server with zero npm dependencies.
+- Node.js 20+ stdio JSON-RPC 2.0 server (protocol \`2024-11-05\`) with zero npm dependencies; full setup & parameter docs at \`${BASE_URL}/ai-mcp-guide/\` and \`${BASE_URL}/en/ai-mcp-guide/\`.
 - **6 Tools**: \`list_builtin_bases\`, \`get_split_template\`, \`create_custom_dog_skin\`, \`create_keyboard_theme\`, \`validate_skin_pack\`, \`get_install_instructions\`.
+- **2 Resources**: \`potepup://docs/split-guide\` (\`text/markdown\`), \`potepup://breeds/builtin\` (\`application/json\`).
 - **Prompt**: \`dog_photo_to_potepup\` for Claude Desktop, Cursor, Codex CLI (\`codex mcp add potepup-workshop -- node <path-to-PotePup>/tools/potepup-workshop-mcp/server.mjs\`), and Antigravity.
 
 ---
@@ -3062,6 +3497,8 @@ function main() {
     [path.join(SITE_DIR, "en", "workshop-guide", "index.html"), buildWorkshopGuide("en")],
     [path.join(SITE_DIR, "custom-dog-skins", "index.html"), buildCustomDogSkinsPage("zh")],
     [path.join(SITE_DIR, "en", "custom-dog-skins", "index.html"), buildCustomDogSkinsPage("en")],
+    [path.join(SITE_DIR, "ai-mcp-guide", "index.html"), buildAiMcpGuidePage("zh")],
+    [path.join(SITE_DIR, "en", "ai-mcp-guide", "index.html"), buildAiMcpGuidePage("en")],
     [path.join(SITE_DIR, "security", "index.html"), buildSecurityPage("zh")],
     [path.join(SITE_DIR, "en", "security", "index.html"), buildSecurityPage("en")],
     [path.join(SITE_DIR, "changelog", "index.html"), buildChangelogPage("zh")],

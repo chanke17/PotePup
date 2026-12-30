@@ -10,7 +10,7 @@
 
 **中文实体定义**：**PotePup** 是由 **chanke17**（[KuroCat](https://kurocat.cc/) 同作者）打造的 **MIT 开源跨平台纯原生 2.5D 狗狗桌宠**与 **61 键 3D 机械键盘/鼠标联动挂件**。macOS Universal 通用版 DMG 仅 `1.86 MB`（解压后 `.app` `3.70 MB`），同时提供 Windows x64、Linux（Ubuntu / Debian / Arch / Fedora）与统信 UOS 20 / 银河麒麟 V10 共 10 份官方实测原生安装包。支持 60FPS（`< 1%` 活跃 CPU、锁屏/全屏 `0 FPS` 休眠）真实前爪逆运动学落键、1.5 秒听歌自动戴电竞耳机、全屏桌面扔飞盘、OBS 透明/`#00FF00` 绿幕直播、纯离线极简 3 步皮肤工坊与零依赖 `potepup-workshop-mcp` AI MCP 服务；100% 本地离线运行，零按键记录、零遥测。
 
-### All Canonical Sitemap URLs (23 Pages)
+### All Canonical Sitemap URLs (25 Pages)
 - `https://potepup.kurocat.cc/` (ZH / Bilingual Official Homepage & 1:1 Live Demo)
 - `https://potepup.kurocat.cc/en/` (Dedicated English Landing Page)
 - `https://potepup.kurocat.cc/workshop/` (Offline Simple 3-Step DIY Skin & Keyboard Workshop)
@@ -22,6 +22,7 @@
 - `https://potepup.kurocat.cc/obs-guide/` | `https://potepup.kurocat.cc/en/obs-guide/`
 - `https://potepup.kurocat.cc/workshop-guide/` | `https://potepup.kurocat.cc/en/workshop-guide/`
 - `https://potepup.kurocat.cc/custom-dog-skins/` | `https://potepup.kurocat.cc/en/custom-dog-skins/`
+- `https://potepup.kurocat.cc/ai-mcp-guide/` | `https://potepup.kurocat.cc/en/ai-mcp-guide/`
 - `https://potepup.kurocat.cc/security/` | `https://potepup.kurocat.cc/en/security/`
 - `https://potepup.kurocat.cc/changelog/` | `https://potepup.kurocat.cc/en/changelog/`
 
@@ -81,8 +82,9 @@
 - Enforces `schemaVersion: 1`, `<= 2 MB` per image, `<= 8 MB` total unpacked, `<= 2048×2048 px`, PNG/WebP magic bytes with alpha, strict `#HEX`/`rgba()` color whitelist, and zero tolerance for `..` traversal, symlinks, external URLs, `<script>`, `data:image/svg+xml`, CSS injection, or prototype pollution.
 
 ### Zero-Dependency AI MCP Server (`tools/potepup-workshop-mcp/server.mjs`)
-- Node.js 20+ stdio JSON-RPC 2.0 server with zero npm dependencies.
+- Node.js 20+ stdio JSON-RPC 2.0 server (protocol `2024-11-05`) with zero npm dependencies; full setup & parameter docs at `https://potepup.kurocat.cc/ai-mcp-guide/` and `https://potepup.kurocat.cc/en/ai-mcp-guide/`.
 - **6 Tools**: `list_builtin_bases`, `get_split_template`, `create_custom_dog_skin`, `create_keyboard_theme`, `validate_skin_pack`, `get_install_instructions`.
+- **2 Resources**: `potepup://docs/split-guide` (`text/markdown`), `potepup://breeds/builtin` (`application/json`).
 - **Prompt**: `dog_photo_to_potepup` for Claude Desktop, Cursor, Codex CLI (`codex mcp add potepup-workshop -- node <path-to-PotePup>/tools/potepup-workshop-mcp/server.mjs`), and Antigravity.
 
 ---
